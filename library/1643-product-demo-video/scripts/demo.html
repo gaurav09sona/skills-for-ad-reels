@@ -1,0 +1,584 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<!-- The compositor. render(t) sets every element from the film time t, so frame-by-frame
+     screenshots are deterministic. No CSS animations or transitions in here, ever. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  .scene { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+  .bg { position: absolute; inset: -4%; will-change: transform; }
+  .grain { position: absolute; inset: 0; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .wipe { position: absolute; inset: 0; visibility: hidden; }
+  .sprite { position: absolute; left: 0; top: 0; background-repeat: no-repeat; background-size: contain; background-position: center; will-change: transform; }
+
+  .h { position: absolute; left: 0; right: 0; text-align: center; line-height: 1.02; white-space: nowrap; }
+  .w { display: inline-block; will-change: transform; }
+  .mk { position: relative; display: inline-block; }
+  .mk > i { position: absolute; left: -0.08em; right: -0.08em; top: 0.12em; bottom: 0.02em; border-radius: 0.08em; transform-origin: 0 50%; transform: scaleX(0); z-index: -1; }
+  body.emph-color .mk > i { display: none; } /* premium: the key word turns the accent colour, no highlighter block */
+
+  /* The product window on the brand background */
+  .win { position: absolute; left: 160px; top: 36px; width: 1600px; height: 900px; overflow: hidden; will-change: transform;
+    box-shadow: 0 0 0 1.5px rgb(0 0 0 / .1), 0 2px 6px rgb(0 0 0 / .08), 0 30px 80px rgb(0 0 0 / .28); }
+  .cam { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; will-change: transform; }
+  .cam > img { position: absolute; inset: 0; width: 1600px; height: 900px; }
+  .cursor { position: absolute; left: 0; top: 0; width: 26px; height: 26px; will-change: transform; filter: drop-shadow(0 1.5px 2px rgb(0 0 0 / .35)); }
+  .ripple { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 4px solid;
+    box-shadow: 0 0 0 1.5px rgb(0 0 0 / .45); visibility: hidden; }
+
+  .logo { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+  .logo img { display: block; }
+
+  /* Quiet caption: lives in the band under the window, never over the product */
+  #cap { position: absolute; left: 50%; top: 1008px; display: flex; align-items: center; gap: 14px; white-space: nowrap;
+    padding: 12px 26px; border-radius: 18px; visibility: hidden; z-index: 900; letter-spacing: -0.02em; line-height: 1.15; }
+  #cap.frost { backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 10px 30px rgb(0 0 0 / .08); }
+  #cap.plain { background: none !important; box-shadow: none; border: 0 !important; text-shadow: 0 1px 2px rgb(255 255 255 / .5), 0 0 24px rgb(255 255 255 / .55); }
+  #cap .sprite { position: relative; width: 44px; height: 44px; flex: none; }
+  #cap .mk > i { top: auto; bottom: -0.04em; height: 0.11em; border-radius: 0.06em; left: 0; right: 0; z-index: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="wipes"></div><div id="cap"><div class="sprite" id="capSprite"></div><span id="capText"></span></div></div>
+
+<script src="clips.js"></script>
+<script src="brand.js"></script>
+<script src="direction.js"></script>
+<script src="timeline.js"></script>
+<script src="frag.js"></script><script src="fx/frags.js" onerror="window.FRAGS = {}"></script>
+<script>
+const B = window.BRAND, CAP = B.caption, DIR = resolveDirection(B), MO = DIR.motion
+// The finish (storytelling.md §11–12): premium = a quiet void ground, colour only on the UI and one accent word;
+// expressive = loud on purpose: the hook on the darkest brand ground (backgrounds[0]) with light type.
+const PREMIUM = DIR.finish === 'premium', EXPRESSIVE = DIR.finish === 'expressive'
+const VOID = B.void || '#0b0b0d', VOID_INK = B.voidInk || '#f5f5f7'
+const HOOK_GROUND = PREMIUM ? VOID : EXPRESSIVE ? B.backgrounds[0] : B.paper
+const HOOK_INK = PREMIUM || EXPRESSIVE ? VOID_INK : B.ink
+const EMPH = B.emphasis || (PREMIUM ? 'color' : 'mark')
+const $ = (s, r = document) => r.querySelector(s)
+const el = (tag, cls, parent) => { const d = document.createElement(tag); if (cls) d.className = cls; if (parent) parent.appendChild(d); return d }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const lerp = (a, b, k) => a + (b - a) * k
+const prog = (t, a, b) => clamp((t - a) / (b - a))
+const eOut = (k) => 1 - Math.pow(1 - k, 3)
+const eOut5 = (k) => 1 - Math.pow(1 - k, 5)
+const eIn = (k) => k * k * k
+const eIO = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2)
+// Damped spring step response: 0 → 1 with natural overshoot. dt in seconds since it started.
+function spring(dt, stiff = 190, damp = 13) {
+  if (dt <= 0) return 0
+  const w0 = Math.sqrt(stiff), z = damp / (2 * Math.sqrt(stiff))
+  if (z >= 1) return 1 - Math.exp(-w0 * dt) * (1 + w0 * dt)
+  const wd = w0 * Math.sqrt(1 - z * z)
+  return 1 - Math.exp(-z * w0 * dt) * (Math.cos(wd * dt) + ((z * w0) / wd) * Math.sin(wd * dt))
+}
+const show = (e, on) => (e.style.visibility = on ? 'visible' : 'hidden')
+const isImg = (s) => /\.(png|jpe?g|webp|avif|svg)(\?|$)/i.test(s)
+const bgCss = (s) => (isImg(s) ? `center / cover no-repeat url('${s}')` : s)
+// Colour of a CSS value via a 1px canvas: [r, g, b] 0–255, or null if the browser can't parse it.
+const cvx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+const rgbOf = (c) => {
+  cvx.fillStyle = '#010203'; cvx.fillStyle = c
+  if (cvx.fillStyle === '#010203' && !/^#010203$/i.test(c)) return null
+  cvx.clearRect(0, 0, 1, 1); cvx.fillRect(0, 0, 1, 1)
+  const [r, g, b] = cvx.getImageData(0, 0, 1, 1).data
+  return [r, g, b]
+}
+const relL = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) }
+const contrast = (a, b) => { const [x, y] = [relL(a), relL(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
+const chroma = ([r, g, b]) => (Math.max(r, g, b) - Math.min(r, g, b)) / 255
+// A ground or background may be 'frag:<name>': a shader from fx/frags.js (toolkit.md), drawn in render(t).
+const GROUNDS = []
+const paint = (elm, v, i) => {
+  if (typeof v !== 'string' || !v.startsWith('frag:')) { elm.style.background = bgCss(v); return }
+  const c = el('canvas', null, elm)
+  c.width = 960; c.height = 540
+  Object.assign(c.style, { position: 'absolute', inset: 0, width: '100%', height: '100%' })
+  if (!elm.style.position) elm.style.position = 'absolute'
+  GROUNDS.push({ i, draw: makeFrag(c, v.slice(5), [B.marker, B.paper, B.ink, B.muted]) })
+}
+const mk = (html) => html.replace(/<mk>(.*?)<\/mk>/g, '<span class="mk"><i></i>$1</span>')
+// Emphasis on <mk> words at progress k: a highlighter block drawn in ('mark'), or the word shifting
+// from the line's ink to the accent ('color'). ko (B.markInk): the word knocks out to this colour as the
+// block draws under it, so light type on a dark card still reads on a bright highlighter.
+const emph = (root, k, base, acc, ko) => root.querySelectorAll('.mk').forEach((m) => {
+  if (EMPH === 'color') m.style.color = `color-mix(in oklab, ${acc} ${(clamp(k) * 100).toFixed(1)}%, ${base})`
+  else {
+    const i = m.querySelector('i'); if (i) i.style.transform = `scaleX(${k})`
+    if (ko) m.style.color = `color-mix(in oklab, ${ko} ${(clamp(k * 1.6 - 0.3) * 100).toFixed(1)}%, ${base})`
+  }
+})
+const words = (count) => (count || '').replace(/<[^>]+>/g, '').trim().split(/\s+/).filter(Boolean).length
+const spriteStyle = (d, name) => {
+  const s = B.sprites?.[name]
+  if (!s) { d.style.backgroundImage = 'none'; return false }
+  const o = typeof s === 'string' ? { src: s } : s
+  d.style.backgroundImage = `url('${o.src}')`
+  d.style.backgroundSize = o.size || 'contain'
+  d.style.backgroundPosition = o.pos || 'center'
+  return true
+}
+const mkSprite = (name, size, parent) => { const d = el('div', 'sprite', parent); d.style.width = d.style.height = size + 'px'; spriteStyle(d, name); return d }
+
+/* Fonts and base styles from BRAND */
+if (B.font.src) {
+  const st = document.createElement('style')
+  st.textContent = `@font-face { font-family: '${B.font.family}'; src: url('${B.font.src}'); font-weight: 100 900; }`
+  document.head.appendChild(st)
+}
+Object.assign(document.body.style, { fontFamily: `'${B.font.family}', system-ui, sans-serif`, fontWeight: B.font.weight, color: B.ink, background: B.paper })
+if (EMPH === 'color') document.body.classList.add('emph-color')
+const stage = $('#stage')
+if (PREMIUM) stage.style.background = VOID // what shows at a push's seam
+const WW = 1600, WH = 900
+
+/* ------------------------------------------------------------ scenes */
+const SC = TL.scenes.map((s, i) => {
+  const sec = el('section', 'scene')
+  sec.style.zIndex = 10 + i * 10
+  stage.insertBefore(sec, $('#wipes'))
+  const o = { ...s, i, sec }
+  // The ground this scene sits on (a glide pushes across matching grounds and fades between different ones).
+  o.gk = String(s.kind === 'clip' ? B.backgrounds[(s.bg ?? i) % B.backgrounds.length] : s.ground || (s.kind === 'hook' ? HOOK_GROUND : B.paper))
+
+  if (s.kind === 'hook') {
+    // A card may sit on a brand background (ground) with light type (ink): a dark ground reads richer than paper.
+    // Premium: a card with no ground of its own sits on the void with light type (expressive: the darkest brand ground).
+    paint(sec, s.ground || HOOK_GROUND, i)
+    o.ink = s.ink || (!s.ground ? HOOK_INK : B.ink)
+    sec.style.color = o.ink
+    const head = el('div', 'h', sec)
+    Object.assign(head.style, { top: (s.top ?? 300) + 'px', fontSize: (s.size ?? 156) + 'px', letterSpacing: B.font.tracking })
+    if (MO.hookAlign === 'left') Object.assign(head.style, { textAlign: 'left', paddingLeft: '170px' })
+    head.innerHTML = s.lines.map((line) => TL.tokens(line).map((w) => `<span class="w">${mk(w)}</span>`).join(' ')).join('<br>')
+    head.querySelectorAll('.mk > i').forEach((x) => (x.style.background = B.marker))
+    o.head = head
+    o.wordEls = [...head.querySelectorAll('.w')]
+    o.ghosts = B.hookExit === 'ghost' ? B.ghosts.map((c) => {
+      const g = head.cloneNode(true)
+      g.style.color = c; g.style.mixBlendMode = o.ink !== B.ink ? 'screen' : 'multiply' // echoes glow on a dark ground
+      g.querySelectorAll('i').forEach((x) => x.remove())
+      sec.insertBefore(g, head)
+      return { el: g, words: [...g.querySelectorAll('.w')] }
+    }) : []
+    if (s.sub) {
+      o.subEl = el('div', 'h', sec)
+      Object.assign(o.subEl.style, { top: (s.subTop ?? 690) + 'px', fontSize: '56px', color: B.muted, letterSpacing: '-0.03em' })
+      if (MO.hookAlign === 'left') Object.assign(o.subEl.style, { textAlign: 'left', paddingLeft: '170px' })
+      o.subEl.innerHTML = mk(s.sub)
+    }
+    // Sprites: optional per-card spots [x, y], spriteSize (number or per sprite) and spriteAt (entry times, scene s).
+    const spots = s.spots || [[250, 820], [1580, 800], [120, 180], [1700, 150], [900, 860], [60, 520]]
+    const size = (j) => (Array.isArray(s.spriteSize) ? s.spriteSize[j] : s.spriteSize) || 150
+    o.sprites = (s.sprites || []).map((name, j) => ({ el: mkSprite(name, size(j), sec), x: spots[j % spots.length][0], y: spots[j % spots.length][1], j }))
+  }
+
+  if (s.kind === 'clip') {
+    const take = CLIPS[s.take]
+    if (!take) throw new Error(`clips.js has no take "${s.take}" — capture it, then run gen-clips.mjs`)
+    const bg = el('div', 'bg', sec)
+    const bgs = B.backgrounds
+    paint(bg, bgs[(s.bg ?? i) % bgs.length], i)
+    if (B.grain) el('div', 'grain', sec).style.opacity = B.grain
+    const win = el('div', 'win', sec)
+    win.style.borderRadius = B.window.radius + 'px'
+    win.style.background = B.window.ground
+    // A rim on a dark void (premium), so a dark UI still separates from the ground.
+    if (B.window.edge) win.style.boxShadow = `0 0 0 1.5px ${B.window.edge}, 0 2px 6px rgb(0 0 0 / .08), 0 30px 80px rgb(0 0 0 / .28)`
+    // Framing: 'window' (floating on the brand background), 'tilt' (3D mockup settling flat-ish),
+    // 'bleed' (the app fills the frame; captions then sit over its bottom edge).
+    o.frame = s.frame || MO.frame
+    if (o.frame === 'bleed') Object.assign(win.style, { borderRadius: '0', boxShadow: 'none' })
+    const cam = el('div', 'cam', win)
+    const img = el('img', '', cam)
+    const rip = el('div', 'ripple', cam)
+    rip.style.borderColor = B.marker
+    cam.insertAdjacentHTML('beforeend', `<svg class="cursor" viewBox="0 0 26 26"><path d="M4 2.5v18.2l4.6-4.4 3 7 3.3-1.4-3-6.8h6.4z" fill="${B.cursor.fill}" stroke="${B.cursor.stroke}" stroke-width="1.6" stroke-linejoin="round"/></svg>`)
+    // Element refs get an El suffix so they never shadow the scene's own fields (cam keys, bg index…).
+    Object.assign(o, { take, k: WW / take.vw, bgEl: bg, winEl: win, camEl: cam, img, rip, cur: $('.cursor', cam) })
+  }
+
+  if (s.kind === 'end') {
+    paint(sec, s.ground || B.paper, i)
+    o.ink = s.ink || B.ink
+    if (s.ink) sec.style.color = s.ink
+    o.logoEl = el('div', 'logo', sec)
+    o.logoEl.style.top = (s.logoTop ?? 330) + 'px'
+    if (B.logo) {
+      const im = el('img', '', o.logoEl)
+      im.src = B.logo.src
+      im.style.height = (B.logo.h ?? 150) + 'px'
+    } else {
+      const w = el('div', '', o.logoEl)
+      Object.assign(w.style, { fontSize: (s.wordSize ?? 150) + 'px', letterSpacing: B.font.tracking, lineHeight: 1.1 }) // wordSize: a quieter mark
+      w.textContent = B.wordmark
+    }
+    o.tagEl = el('div', 'h', sec)
+    Object.assign(o.tagEl.style, { top: (s.tagTop ?? 584) + 'px', fontSize: '68px', letterSpacing: '-0.035em' })
+    o.tagEl.innerHTML = mk(s.tagline || '')
+    o.tagEl.querySelectorAll('.mk > i').forEach((x) => (x.style.background = B.marker))
+    o.smallEl = el('div', 'h', sec)
+    Object.assign(o.smallEl.style, { top: (s.smallTop ?? 690) + 'px', fontSize: '34px', color: B.muted, letterSpacing: '-0.02em' })
+    o.smallEl.innerHTML = mk(s.small || '')
+    // Up to 8 sprites on an ellipse around the lockup, filling the corners first.
+    const DEG = [150, 30, -150, -30, 115, 65, -115, -65]
+    // orbit: which sprites circle the lockup (default: all of them); orbitSize px; orbitR [rx, ry].
+    // Premium keeps the end card to the logo and one line: sprites orbit only when the card names them.
+    o.orbit = (s.orbit || (PREMIUM ? [] : Object.keys(B.sprites || {}))).slice(0, 8).map((name, j) => {
+      const a = (DEG[j] * Math.PI) / 180
+      const z = s.orbitSize || 150
+      return { el: mkSprite(name, z, sec), x: 960 + Math.cos(a) * (s.orbitR?.[0] ?? 700) - z / 2, y: 540 - Math.sin(a) * (s.orbitR?.[1] ?? 370) - z / 2, j }
+    })
+  }
+  return o
+})
+
+/* ------------------------------------------------------------ wipes */
+const ORIGINS = [[960, 540], [1500, 300], [400, 540], [1500, 200], [700, 760]]
+const WIPE_STAG = 0.06
+// Reveal shape for progress p (0..1): circle from the action, or a slide / diagonal / drop across the frame.
+const reveal = (p, w) => {
+  const e = eIO(p)
+  const kind = w.s.wipe || MO.wipe // a scene may override the film's wipe (maxx mode)
+  if (kind === 'slide') return `inset(0 ${(1 - e) * 100}% 0 0)`
+  if (kind === 'drop') return `inset(0 0 ${(1 - e) * 100}% 0)`
+  if (kind === 'diag') { const x = e * 125; return `polygon(0 0, ${x}% 0, ${x - 25}% 100%, 0 100%)` }
+  return `circle(${e * w.R}px at ${w.ox}px ${w.oy}px)`
+}
+const maxR = (x, y) => Math.max(...[[0, 0], [1920, 0], [0, 1080], [1920, 1080]].map(([a, b]) => Math.hypot(a - x, b - y))) + 8
+const WIPES = SC.slice(1).map((s, j) => {
+  const [ox, oy] = s.wipeFrom || ORIGINS[j % ORIGINS.length]
+  const colors = B.wipes[j % B.wipes.length]
+  const els = colors.map((c, k) => {
+    const d = el('div', 'wipe', $('#wipes'))
+    d.style.background = c
+    d.style.zIndex = +s.sec.style.zIndex - 3 + k
+    return d
+  })
+  return { s, at: s.at, ox, oy, R: maxR(ox, oy), els }
+})
+
+/* ------------------------------------------------------------ clip lookups */
+const frameAt = (take, src) => {
+  const f = take.frames
+  if (src <= f[0][0]) return f[0][1]
+  let lo = 0, hi = f.length - 1
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (f[m][0] <= src) lo = m; else hi = m - 1 }
+  return f[lo][1]
+}
+const cursorAt = (take, src) => {
+  const c = take.cursor
+  if (!c.length) return [src, -100, -100, 0]
+  if (src <= c[0][0]) return c[0]
+  for (let i = 1; i < c.length; i++) if (c[i][0] > src) {
+    const a = c[i - 1], b = c[i], k = (src - a[0]) / (b[0] - a[0] || 1)
+    return [src, lerp(a[1], b[1], k), lerp(a[2], b[2], k), a[3]]
+  }
+  return c[c.length - 1]
+}
+const lastPress = (take, src) => {
+  let t = -99
+  take.cursor.forEach((p, i) => { if (p[3] && !(take.cursor[i - 1] || [])[3] && p[0] <= src) t = p[0] })
+  return t
+}
+const camAt = (keys, src) => {
+  if (!keys || !keys.length) return [1, 0.5, 0.5]
+  if (src <= keys[0][0]) return keys[0].slice(1)
+  for (let i = 1; i < keys.length; i++) if (keys[i][0] >= src) {
+    const a = keys[i - 1], b = keys[i], k = eIO((src - a[0]) / (b[0] - a[0] || 1))
+    return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]
+  }
+  return keys[keys.length - 1].slice(1)
+}
+
+/* ------------------------------------------------------------ glide (premium cuts) */
+// The cut you barely see. On the same ground (the void on both sides) the two shots push across together,
+// eased, with motion blur, so it reads as one camera move and no seam shows. Onto a different ground (the
+// paper end card) the window slides out first and the new ground fades up behind it.
+// glideDir: 'left' (default) | 'right' | 'up' | 'down'.
+const DIRV = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }
+const isGlide = (s) => s && s.i > 0 && (s.wipe || MO.wipe) === 'glide'
+const glideOf = (s, t) => {
+  const g = { sx: 0, sy: 0, op: 1, wx: 0, wy: 0, wb: 0, in: false } // section offset/opacity; window offset/blur
+  const prev = SC[s.i - 1], next = SC[s.i + 1]
+  if (isGlide(s)) {
+    const D = s.wipeD || MO.wipeD, p = prog(t, s.at, s.at + D), [dx, dy] = DIRV[s.glideDir] || DIRV.left
+    g.in = true
+    if (prev.gk === s.gk) { const e = 1 - eIO(p); g.sx -= dx * 1920 * e; g.sy -= dy * 1080 * e; g.wb += 9 * Math.sin(Math.PI * p) }
+    else { const q = prog(p, 0.45, 1), e = 1 - eOut(q); g.op = eIO(q); g.wx -= dx * 120 * e; g.wy -= dy * 120 * e }
+  }
+  if (isGlide(next)) {
+    const D = next.wipeD || MO.wipeD, p = prog(t, next.at, next.at + D), [dx, dy] = DIRV[next.glideDir] || DIRV.left
+    if (next.gk === s.gk) { const e = eIO(p); g.sx += dx * 1920 * e; g.sy += dy * 1080 * e; g.wb += 9 * Math.sin(Math.PI * p) }
+    else { const q = prog(p, 0, 0.6), e = eIO(q); g.wx += dx * 1920 * e; g.wy += dy * 1080 * e; g.wb += 9 * Math.sin(Math.PI * q) }
+  }
+  return g
+}
+
+/* ------------------------------------------------------------ render */
+async function render(t) {
+  for (const s of SC) show(s.sec, t >= s.at && t < s.to)
+  for (const g of GROUNDS) { const s = SC[g.i]; if (t >= s.at && t < s.to) g.draw(t - s.at, t) }
+  for (const w of WIPES) {
+    if ((w.s.wipe || MO.wipe) === 'glide') { w.els.forEach((e) => show(e, false)); w.s.sec.style.clipPath = 'none'; continue } // drawn per scene below
+    w.els.forEach((e, k) => {
+      const D = w.s.wipeD || MO.wipeD, p = prog(t, w.at + k * WIPE_STAG, w.at + k * WIPE_STAG + D)
+      show(e, p > 0 && t < w.at + 0.7)
+      e.style.clipPath = reveal(p, w)
+    })
+    const D = w.s.wipeD || MO.wipeD, p = prog(t, w.at + 3 * WIPE_STAG, w.at + 3 * WIPE_STAG + D)
+    w.s.sec.style.clipPath = p < 1 ? reveal(p, w) : 'none'
+  }
+
+  for (const s of SC) {
+    if (t < s.at || t >= s.to) continue
+    const l = t - s.at
+    const gl = glideOf(s, t)
+    s.sec.style.opacity = gl.op
+    // Whole pixels, so the two grounds of a push meet without a hairline.
+    s.sec.style.transform = gl.sx || gl.sy ? `translate(${Math.round(gl.sx)}px, ${Math.round(gl.sy)}px)` : ''
+
+    if (s.kind === 'hook') {
+      s.wordEls.forEach((w, i) => {
+        const hs = s.style || MO.hook, k = spring(l - s.words[i], ...MO.hookSpring)
+        if (hs === 'fade') { w.style.transform = `translateY(${(1 - k) * 18}px)`; w.style.filter = `blur(${(1 - clamp(k)) * 12}px)` }
+        else if (hs === 'mask') { w.style.transform = `translateY(${(1 - k) * 60}px)` }  // 'mask': firm, no overshoot
+        else w.style.transform = `translateY(${(1 - k) * 70}px) scale(${0.82 + 0.18 * k})`
+        w.style.opacity = clamp(k * (hs === 'mask' ? 4 : 2.2))
+      })
+      if (s.mark) emph(s.head, eOut(prog(l, s.mark[0], s.mark[1])), s.ink, B.marker, B.markInk)
+      const ex = eIO(prog(t, s.exit[0], s.exit[1]))
+      if (s.subEl) {
+        const k = spring(l - s.subAt, 210, 14)
+        s.subEl.style.opacity = clamp(k * 2) * (1 - ex)
+        s.subEl.style.transform = `translateY(${(1 - k) * 40}px)`
+      }
+      s.sprites.forEach(({ el, x, y, j }) => {
+        const k = spring(l - (s.spriteAt ? s.spriteAt[j] : 0.5 + j * 0.12), 170, 11)
+        el.style.transform = `translate(${x}px, ${lerp(y + 260, y, k) + Math.sin(l * 2.4 + j) * 10}px) rotate(${(1 - k) * 30 + Math.sin(l * 1.8 + j) * 5}deg) scale(${0.6 + 0.4 * clamp(k, 0, 1.2)})`
+        el.style.opacity = clamp(k * 2) * (1 - ex)
+      })
+      s.head.style.filter = `blur(${ex * 14}px)`
+      s.head.style.opacity = 1 - ex * (s.ghosts.length ? 0.7 : 1)
+      s.ghosts.forEach((g, i) => {
+        g.el.style.opacity = Math.sin(prog(t, s.exit[0], s.exit[1] + 0.1) * Math.PI) * 0.85
+        g.el.style.transform = `translate(${[-1, 1, 0][i % 3] * ex * 46}px, ${[0, 0, 1][i % 3] * ex * 30}px)`
+        g.el.style.filter = `blur(${ex * 6}px)`
+        g.words.forEach((w, j) => (w.style.transform = s.wordEls[j].style.transform))
+      })
+    }
+
+    if (s.kind === 'clip') {
+      const src = TL.srcAt(s, l)
+      const file = `${s.take.dir}/${frameAt(s.take, src)}`
+      if (s.img.getAttribute('src') !== file) { s.img.src = file; await s.img.decode().catch(() => {}) }
+      // The window rises in under the wipe; the background drifts slowly.
+      // Under a glide the window is carried in by the slide instead (one motion, not two).
+      const ws = gl.in ? 1 : spring(l - 0.05, ...MO.winSpring)
+      const slide = `translate(${gl.wx.toFixed(1)}px, ${gl.wy.toFixed(1)}px) `
+      if (s.frame === 'bleed') s.winEl.style.transform = slide + `translateY(54px) scale(${1.2 * (1.035 - 0.035 * ws)})`
+      else if (s.frame === 'tilt') {
+        const k = eOut(prog(l, 0, 2.6))
+        s.winEl.style.transform = slide + `perspective(2600px) translateY(${(1 - ws) * 90 - 10}px) rotateX(${lerp(14, 5, k)}deg) rotateY(${lerp(-20, -8, k)}deg) scale(${(0.84 + 0.06 * ws)})`
+      } else s.winEl.style.transform = slide + `translateY(${(1 - ws) * 70}px) scale(${0.93 + 0.07 * ws})`
+      s.winEl.style.filter = gl.wb > 0.05 ? `blur(${gl.wb.toFixed(2)}px)` : 'none'
+      s.bgEl.style.transform = (s.bgMotion || MO.bg) === 'still' ? 'scale(1.05)' : `scale(${1.1 - 0.06 * eOut(prog(l, 0, 4))})`
+      // Camera, clamped so it never shows past the frame's edges.
+      const [z, fx, fy] = camAt(s.cam, src)
+      const tx = clamp(WW / 2 - fx * WW * z, WW - WW * z, 0)
+      const ty = clamp(WH / 2 - fy * WH * z, WH - WH * z, 0)
+      s.camEl.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`
+      // Cursor and press ripple, counter-scaled so they stay one size on screen.
+      show(s.cur, !s.noCursor)
+      const [, cx, cy, down] = cursorAt(s.take, src)
+      const X = cx * s.k, Y = cy * s.k
+      s.cur.style.transformOrigin = '4px 2px'
+      s.cur.style.transform = `translate(${X - 4}px, ${Y - 2}px) scale(${((down ? 0.86 : 1) / z) * 1.15})`
+      const rk = (src - lastPress(s.take, src)) / 0.42
+      const on = !s.noCursor && rk >= 0 && rk < 1
+      show(s.rip, on)
+      if (on) { s.rip.style.transform = `translate(${X}px, ${Y}px) scale(${((0.3 + 0.9 * eOut(rk)) / z) * 1.1})`; s.rip.style.opacity = 1 - rk }
+    }
+
+    if (s.kind === 'end') {
+      const k = spring(t - s.logoAt, 160, 12)
+      const r = eOut5(prog(t, s.reveal[0], s.reveal[1]))
+      s.logoEl.style.transform = `translateY(${(1 - k) * 40}px) scale(${0.85 + 0.15 * k})`
+      s.logoEl.style.clipPath = `inset(-20% ${100 - r * 100}% -20% 0)`
+      const tk = spring(t - s.tagAt, 200, 14)
+      s.tagEl.style.opacity = clamp(tk * 2)
+      s.tagEl.style.transform = `translateY(${(1 - tk) * 36}px)`
+      emph(s.tagEl, eOut(prog(t, s.tagAt + 0.25, s.tagAt + 0.5)), s.ink, B.marker, B.markInk)
+      const sk = spring(t - s.smallAt, 200, 14)
+      s.smallEl.style.opacity = clamp(sk * 2)
+      s.smallEl.style.transform = `translateY(${(1 - sk) * 24}px)`
+      s.orbit.forEach(({ el, x, y, j }) => {
+        const k2 = spring(t - s.spritesAt - j * 0.075, 200, 11)
+        const bob = Math.sin((t - s.spritesAt - j * 0.075) * 3.2 + j) * 10 * prog(t, s.spritesAt + 0.7, s.spritesAt + 1.3)
+        el.style.transform = `translate(${x}px, ${lerp(1140, y, k2) + bob}px) rotate(${(1 - k2) * (j % 2 ? 30 : -30) + Math.sin(t * 2 + j) * 4}deg) scale(${0.5 + 0.5 * clamp(k2, 0, 1.2)})`
+      })
+    }
+  }
+
+  /* Caption: a soft fade-and-rise, a thin underline drawn under the key word, a quick fade out. */
+  const cap = $('#cap')
+  const cur = TL.captions.find(([a, b]) => t >= a && t < b + 0.22)
+  if (!cur) show(cap, false)
+  else {
+    const [a, b, html, sprite] = cur
+    if (cap.dataset.key !== html) {
+      cap.dataset.key = html
+      $('#capText').innerHTML = mk(html)
+      cap.querySelectorAll('.mk > i').forEach((x) => (x.style.background = CAP.underline))
+      const hasSprite = CAP.sprite && sprite && spriteStyle($('#capSprite'), sprite)
+      $('#capSprite').style.display = hasSprite ? 'block' : 'none'
+    }
+    show(cap, true)
+    const k = eOut(prog(t, a, a + 0.32))
+    const out = eIn(prog(t, b, b + 0.22))
+    cap.style.opacity = k * (1 - out)
+    cap.style.filter = `blur(${(1 - k) * 6 + out * 4}px)`
+    cap.style.transform = `translate(-50%, calc(-50% + ${(1 - k) * 12 + out * 6}px))`
+    emph(cap, eOut(prog(t, a + 0.2, a + 0.5)), CAP.ink, CAP.underline)
+  }
+}
+
+// Hook / end timings come from timeline.js so the score can use them too.
+const cap = $('#cap')
+cap.className = CAP.style
+Object.assign(cap.style, { borderRadius: MO.capRadius + 'px', fontSize: CAP.size + 'px', fontWeight: CAP.weight, color: CAP.ink, background: CAP.chip, border: `1px solid ${CAP.edge}` })
+// Plain light type on a dark void needs no glow, only a hairline of shadow.
+if (CAP.style === 'plain' && relL(rgbOf(CAP.ink) || [0, 0, 0]) > 0.5) cap.style.textShadow = '0 1px 2px rgb(0 0 0 / .3)'
+
+/* ------------------------------------------------------------ checks (printed by stills.mjs) */
+// Cadence: for each clip scene, how many distinct source frames it shows and its longest hold.
+window.cadence = (fps = 60) => SC.filter((s) => s.kind === 'clip').map((s) => {
+  let prev = null, run = 0, longest = 0, at = 0
+  const seen = new Set()
+  for (let l = 0; l < s.to - s.at; l += 1 / fps) {
+    const f = frameAt(s.take, TL.srcAt(s, l))
+    seen.add(f)
+    if (f === prev) { if (++run > longest) { longest = run; at = s.at + l } } else run = 0
+    prev = f
+  }
+  return { scene: s.id, filmFrames: Math.round((s.to - s.at) * fps), sourceFrames: seen.size, longestHold: +(longest / fps).toFixed(2), holdAt: +at.toFixed(2) }
+})
+// Lint: rules that keep the film readable (see references/storytelling.md).
+window.lint = () => {
+  const warn = [], f2 = (x) => x.toFixed(2)
+  for (const s of SC.filter((s) => s.kind === 'clip')) {
+    // The last ~0.4s of a scene is hidden under the next wipe, so a freeze there doesn't show.
+    const visible = s.to - s.at - (s === SC.at(-1) ? 0 : 0.4)
+    const need = TL.srcAt(s, visible), has = s.take.end ?? s.take.frames.at(-1)[0]
+    if (need > has + 0.05) warn.push(`${s.id}: take "${s.take.dir}" ends at ${f2(has)}s, scene needs ${f2(need)}s (freezes ${f2((need - has) / s.speed)}s). Fix: shorten the scene by ${f2((need - has) / s.speed)}s, or record ${f2(need - has + 0.5)}s more tail`)
+    const zs = (s.cam || []).map((c) => c[1])
+    if (Math.max(...zs, 1) > 1.75) warn.push(`${s.id}: zoom ${Math.max(...zs)} is past ~1.7x. Fix: capture at dpr 3 or keep zoom ≤1.7`)
+    const moves = (s.cam || []).filter((c, i, a) => i && (c[1] !== a[i - 1][1] || c[2] !== a[i - 1][2] || c[3] !== a[i - 1][3])).length
+    if (moves > 3) warn.push(`${s.id}: ${moves} camera moves in ${f2(s.to - s.at)}s reads as nervous. Fix: one move per beat, hold between`)
+    if (Math.max(...zs, 1) < 1.25 && !s.noCursor) warn.push(`${s.id}: never pushes past ${Math.max(...zs, 1)}x — UI is unreadable on a phone. Fix: push to 1.3–1.7x on what matters`)
+  }
+  const caps = TL.captions
+  caps.forEach(([a, b, html], i) => {
+    const n = words(html), d = b - a, min = n <= 4 ? 2.2 : 2.8
+    if (n > 6) warn.push(`caption "${html}" has ${n} words. Fix: cut to ≤6`)
+    if (d < min - 0.01) warn.push(`caption "${html}" is up ${f2(d)}s, needs ${min}s. Fix: start at ${f2(b - min)} or lengthen the scene by ${f2(min - d)}s`)
+    for (const w of TL.wipes) if (a < w + 0.4 && b > w - 0.1) warn.push(`caption "${html}" (${f2(a)}–${f2(b)}) runs into the cut at ${f2(w)}. Fix: ${a < w ? `end at ${f2(w - 0.1)}` : `start at ${f2(w + 0.4)}`}`)
+    if (i && a < caps[i - 1][1] + 0.2) warn.push(`captions "${caps[i - 1][2]}" and "${html}" overlap. Fix: start the second at ${f2(caps[i - 1][1] + 0.2)}`)
+  })
+  const ends = caps.map(([, , h]) => /[.!?…]$/.test(h.replace(/<[^>]+>/g, '').trim()))
+  if (ends.length > 1 && new Set(ends).size > 1) warn.push('captions mix ending punctuation. Fix: all end with a full stop, or none do')
+  const hook = SC.find((s) => s.kind === 'hook')
+  if (hook && words(hook.lines.join(' ')) > 7) warn.push(`hook has ${words(hook.lines.join(' '))} words. Fix: ≤6, one <mk> word`)
+  const first = SC.find((s) => s.kind === 'clip')
+  if (first && first.at > 3) warn.push(`the product first appears at ${f2(first.at)}s. Fix: shorten the hook so it's on screen by ~2.5s`)
+  if (TL.END > 32) warn.push(`${f2(TL.END)}s is long for a feed. Fix: cut a scene (aim for 20–30s)`)
+  if (TL.END < 12) warn.push(`${f2(TL.END)}s is very short. Fix: let payoffs hold, or add a scene`)
+  // Typography: the brand's own face on every title, caption and end card, or the film reads as anyone's.
+  if (fontMissing()) warn.push(`font "${B.font.family}" isn't loaded, so titles fall back to a system face. Fix: copy the product's font file into assets/ and set font.src`)
+  // Music locked to the cut: every cut lands on the score's beat (bars start at 0).
+  const BEAT = 60 / DIR.bpm
+  for (const s of SC.slice(1)) {
+    const g = Math.round(s.at / BEAT) * BEAT, d = s.at - g
+    if (Math.abs(d) > 0.05) warn.push(`cut into ${s.id} at ${f2(s.at)}s is ${Math.round(d * 1000)} ms off the beat (${DIR.bpm} BPM). Fix: move it to ${f2(g)}`)
+  }
+  // Hits: premium ≤3 (only the ones that matter), expressive ≤6 (a cue on every move stops meaning anything).
+  if (TL.cues.length > DIR.sound.cues) warn.push(`${TL.cues.length} sound cues. Fix: ≤${DIR.sound.cues}, ${PREMIUM ? 'only the hits that matter (the payoff, the reveal)' : 'the biggest on the differentiator, the rest on payoffs'}`)
+  if (PREMIUM) warn.push(...restraint())
+  else warn.push(...floors())
+  return warn
+}
+// A ground's stops (hex and colour functions in a CSS background); image and shader grounds are skipped.
+const groundOf = (v) => {
+  if (typeof v !== 'string' || v.startsWith('frag:') || isImg(v)) return null
+  const stops = (v.match(/#[0-9a-f]{3,8}\b|(?:rgba?|hsla?|oklab|oklch|lab|lch|color-mix|color)\((?:[^()]|\([^()]*\))*\)/gi) || [v]).map(rgbOf).filter(Boolean)
+  if (!stops.length) return null
+  const avg = [0, 1, 2].map((k) => stops.reduce((a, c) => a + c[k], 0) / stops.length)
+  return { avg, L: relL(avg), loud: Math.max(...stops.map(chroma)) > 0.35 && Math.max(...stops.map(relL)) > 0.12 }
+}
+const fontMissing = () => {
+  const probe = 'mmmmmmmmmmlli1WQ@#'
+  return ['monospace', 'serif'].every((fb) => {
+    cvx.font = `100px ${fb}`; const a = cvx.measureText(probe).width
+    cvx.font = `100px '${B.font.family}', ${fb}`; return cvx.measureText(probe).width === a
+  })
+}
+// Premium restraint (storytelling.md §11): one loud thing per frame, quiet ground, one idea per shot, few hits.
+const restraint = () => {
+  const warn = [], win = rgbOf(B.window.ground), loud = []
+  for (const s of SC) {
+    const raw = s.kind === 'clip' ? B.backgrounds[(s.bg ?? s.i) % B.backgrounds.length] : s.ground || (s.kind === 'hook' ? VOID : B.paper)
+    const g = groundOf(raw)
+    if (!g) continue
+    if (g.loud) loud.push(s.id)
+    if (s.kind === 'clip' && win) {
+      if (g.loud && relL(win) > 0.45) warn.push(`${s.id}: a loud ground behind a light window is bright on bright. Fix: bg: 0 (the void); save the colour for a card`)
+      if (contrast(g.avg, win) < 1.3 && !B.window.edge) warn.push(`${s.id}: the window melts into its ground. Fix: set window.edge (a 1px rim) or use the other void`)
+    }
+    const ink = s.kind === 'hook' ? s.ink : s.kind === 'end' ? s.ink : CAP.ink
+    const inkRgb = rgbOf(ink)
+    if (inkRgb && contrast(inkRgb, g.avg) < 3) warn.push(`${s.id}: ${s.kind === 'clip' ? 'caption' : 'title'} ink ${ink} on this ground is ${contrast(inkRgb, g.avg).toFixed(1)}:1. Fix: ≥3:1 (light ink on the void)`)
+    const mut = rgbOf(B.muted)
+    if (mut && ((s.kind === 'hook' && s.sub) || (s.kind === 'end' && s.small)) && contrast(mut, g.avg) < 3) warn.push(`${s.id}: the ${s.kind === 'hook' ? 'sub-line' : 'small line'} (muted ${B.muted}) is ${contrast(mut, g.avg).toFixed(1)}:1 on its ground. Fix: a muted tone ≥3:1 there`)
+    const acc = rgbOf(s.kind === 'clip' ? CAP.underline : B.marker)
+    if (EMPH === 'color' && acc && contrast(acc, g.avg) < 2.5) warn.push(`${s.id}: the accent word (${s.kind === 'clip' ? 'caption.underline' : 'marker'}) is ${contrast(acc, g.avg).toFixed(1)}:1 on its ground. Fix: a lighter tint, color-mix(in oklab, <accent> 65%, white)`)
+    if (s.kind === 'clip') {
+      const n = TL.captions.filter(([a]) => a >= s.at && a < s.to - 0.6).length
+      if (n > 1) warn.push(`${s.id}: ${n} captions in one shot. Fix: one idea per shot: one caption, or split the scene`)
+    }
+  }
+  if (loud.length > 1) warn.push(`${loud.length} loud grounds (${loud.join(', ')}). Fix: one loud thing: keep the void and save the colour for one beat`)
+  return warn
+}
+// Lively and expressive (storytelling.md §12): loud is allowed, unreadable is not. Titles must read on
+// their ground, and a knocked-out highlight word must read on the highlighter.
+const floors = () => {
+  const warn = []
+  for (const s of SC) {
+    if (s.kind === 'clip') continue
+    const g = groundOf(s.ground || (s.kind === 'hook' ? HOOK_GROUND : B.paper)), ink = rgbOf(s.ink)
+    if (g && ink && contrast(ink, g.avg) < 3) warn.push(`${s.id}: title ink ${s.ink} is ${contrast(ink, g.avg).toFixed(1)}:1 on its ground. Fix: ≥3:1 (light ink on a dark ground, or a darker ground)`)
+  }
+  const ko = rgbOf(B.markInk), mc = rgbOf(B.marker)
+  if (EMPH !== 'color' && ko && mc && contrast(ko, mc) < 3) warn.push(`the highlighted word (markInk ${B.markInk}) is ${contrast(ko, mc).toFixed(1)}:1 on the highlighter (${B.marker}). Fix: ≥3:1`)
+  return warn
+}
+// Health of the frame just rendered: catches blank frames without looking at an image.
+window.health = (t) => SC.filter((s) => s.kind === 'clip' && t >= s.at && t < s.to && s.img.getAttribute('src') && !s.img.naturalWidth).map((s) => `${f2(t)}s ${s.id}: frame image missing`)
+const f2 = (x) => x.toFixed(2)
+window.ready = (async () => {
+  await document.fonts.load(`${B.font.weight} 100px '${B.font.family}'`).catch(() => {})
+  await document.fonts.ready
+  const imgs = [...Object.values(B.sprites || {}).map((s) => (typeof s === 'string' ? s : s.src)), ...(B.logo ? [B.logo.src] : []), ...B.backgrounds.filter((b) => typeof b === 'string' && isImg(b))]
+  await Promise.all([...new Set(imgs)].map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => console.warn('missing image', src)) }))
+  return true
+})()
+window.render = render
+window.END = TL.END
+</script>
+</body>
+</html>

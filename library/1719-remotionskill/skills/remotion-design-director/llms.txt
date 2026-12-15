@@ -1,0 +1,23 @@
+# remotionskill — THE BEST Remotion launch skill
+
+Every video on-brand + totally unique + showcase-worthy. Nothing hardcoded.
+
+**Load first:** `references/the-best.md` → `references/zero-hardcode.md` → `references/on-brand.md`
+
+| Film | Reference |
+|------|-----------|
+| **Every film** | `zero-hardcode.md` — JSON brief drives all values |
+| **Every real brand** | `on-brand.md` → `brand-read.json` |
+| **Every video** | `showcase-worthy.md`, `human-craft.md`, `unique-every-time.md` |
+| Launch 30s | `beat-motion.md` |
+| Product 15–24s | `showcase-caliber.md`, bespoke `[Brand]Film.tsx` |
+| Always | `anti-slop.md`, `remotion-first.md` |
+
+Personality → pace: playful=fast · luxury=slow · instrument=calm · devtools=crisp  
+Uniqueness → pre-flight ≥ 92 · 8+ diffFromShowcase · no gallery clone
+
+```bash
+npx skills add github:arjunkshah/remotion-design-director -g -y
+```
+
+Proof: https://videoskill.ideatr.dev

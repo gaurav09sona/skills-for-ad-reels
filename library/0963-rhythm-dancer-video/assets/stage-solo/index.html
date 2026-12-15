@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solo Stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Solo stage: dancer centre, no HUD. Everything reacts to cues.json (from compose_beat.py). */
+:root{ --deep:#020814; --mid:#06244a; --beam:#9fe6ff; --warm:#ffb35c; --ink:#e9f6ff; --dim:rgba(200,230,255,.4); }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;color:var(--ink);font-family:"Chakra Petch",sans-serif}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1600px;height:900px;overflow:hidden;transform-origin:center;
+  background:radial-gradient(1100px 700px at 50% 20%,var(--mid),var(--deep) 70%)}
+#cam{position:absolute;inset:0;transform-origin:50% 62%}
+#bg,#fx{position:absolute;inset:0}
+#dancerBox{position:absolute;left:800px;bottom:250px;transform:translateX(-50%)}
+#dancer{display:block;height:620px;-webkit-box-reflect:below 0 linear-gradient(transparent 60%,rgba(255,255,255,.18))}
+#flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(220,245,255,.5),transparent 65%);opacity:0}
+.vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.72))}
+#title{position:absolute;left:64px;bottom:52px;font-weight:700;letter-spacing:.45em;font-size:15px}
+#title b{color:var(--beam)}
+#title small{display:block;margin-top:8px;font:400 9px "JetBrains Mono",monospace;letter-spacing:.35em;color:var(--dim)}
+#sec{position:absolute;right:64px;bottom:52px;text-align:right;font-weight:700;letter-spacing:.4em;font-size:15px}
+#sec small{display:block;margin-bottom:8px;font:400 9px "JetBrains Mono",monospace;letter-spacing:.35em;color:var(--dim)}
+#bar{position:absolute;left:64px;right:64px;bottom:34px;height:1px;background:rgba(200,230,255,.12)}
+#bar i{position:absolute;left:0;top:0;height:1px;background:var(--beam);box-shadow:0 0 8px var(--beam)}
+#start{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(2,8,20,.7);backdrop-filter:blur(6px);cursor:pointer}
+#start h1{font-size:56px;letter-spacing:.3em;text-align:center}
+#start h1 b{color:var(--beam)}
+#start p{margin-top:24px;text-align:center;font:400 12px "JetBrains Mono",monospace;letter-spacing:.4em;color:var(--dim)}
+body.render #start{display:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div id="cam">
+    <canvas id="bg" width="1600" height="900"></canvas>
+    <div id="dancerBox"><canvas id="dancer"></canvas></div>
+    <canvas id="fx" width="1600" height="900"></canvas>
+  </div>
+  <div id="flash"></div><div class="vign"></div>
+  <div id="title"><span id="t1">RHYTHM</span> <b id="t2">FATFISH</b><small id="sub"></small></div>
+  <div id="sec"><small>SECTION</small><span id="secName">—</span></div>
+  <div id="bar"><i id="barFill"></i></div>
+  <div id="start"><div><h1><span id="s1">RHYTHM</span> <b id="s2">FATFISH</b></h1><p>CLICK TO PLAY · SPACE 暂停</p></div></div>
+</div></div>
+<script>
+// ---------- config ----------
+const getJSON=u=>{ try{ const x=new XMLHttpRequest(); x.open("GET",u,false); x.send(); return x.status===200?JSON.parse(x.responseText):null; }catch(e){ return null; } };
+const CFG=Object.assign({title:["RHYTHM","FATFISH"],subtitle:"",music:"music.wav",cues:"cues.json",video:"dancer.mp4",poster:"poster.png",
+  palette:{beam:"#9fe6ff",warm:"#ffb35c",mid:"#06244a",deep:"#020814"}}, getJSON("stage.json")||{});
+const CUES=getJSON(CFG.cues); if(!CUES) document.body.insertAdjacentHTML("afterbegin","<p style='color:#f66;padding:20px'>cues.json missing</p>");
+const $=id=>document.getElementById(id);
+for(const [id,v] of [["t1",CFG.title[0]],["t2",CFG.title[1]],["s1",CFG.title[0]],["s2",CFG.title[1]],["sub",CFG.subtitle||(CUES.bpm+" BPM")]]) $(id).textContent=v;
+document.title=CFG.title.join(" ");
+for(const k in CFG.palette) document.documentElement.style.setProperty("--"+k,CFG.palette[k]);
+const LEN=CUES.length, BAR=CUES.bar, BEAT=BAR/4;
+const HITS=CUES.hits, SECTIONS=CUES.sections;
+const secAt=t=>SECTIONS.find(s=>t>=s.start&&t<s.end)||SECTIONS[SECTIONS.length-1];
+
+// ---------- envelopes derived from cues (pure functions of time => frame-exact render) ----------
+// value of the most recent hit of a type, decayed exponentially; idx caches speed up the search
+function lastHit(type,t){ let best=-1; for(const h of HITS){ if(h.t>t) break; if(h.type===type) best=h.t; } return best; }
+const pulse=(type,t,tau)=>{ const h=lastHit(type,t); return h<0?0:Math.exp(-(t-h)/tau); };
+function riserAmt(t){ for(const h of HITS){ if(h.type==="riser" && t<h.t && t>h.t-BAR) return (t-(h.t-BAR))/BAR; } return 0; }
+
+// ---------- background: caustics + light beams ----------
+const bg=$("bg").getContext("2d"), fx=$("fx").getContext("2d");
+const BUB=Array.from({length:90},(_,i)=>({x:Math.random()*1600,y:Math.random()*900,r:1+Math.random()*3.5,v:.3+Math.random()*.9,ph:Math.random()*6}));
+function drawBg(t,k,s,c,sec){
+  bg.clearRect(0,0,1600,900);
+  const e=sec.energy;
+  // caustic ripples on the back wall
+  bg.globalCompositeOperation="lighter";
+  for(let i=0;i<7;i++){ const y=120+i*55, a=.025+.02*e;
+    bg.strokeStyle=`rgba(140,220,255,${a})`; bg.lineWidth=18-i*1.5; bg.beginPath();
+    for(let x=0;x<=1600;x+=20){ const yy=y+Math.sin(x/140+t*(.6+i*.13)+i)*14+Math.sin(x/53-t*.9)*6; x?bg.lineTo(x,yy):bg.moveTo(x,yy); } bg.stroke(); }
+  // beams from above: count grows with energy, sweep on riser, flare on snare
+  const n=3+Math.round(e*4), r=riserAmt(t);
+  for(let i=0;i<n;i++){ const base=(i+.5)/n*1600, sw=Math.sin(t*.5+i*1.7)*120*(.4+e)+(r? (i%2?1:-1)*r*260:0);
+    const x=base+sw, w=60+e*50, g=bg.createLinearGradient(x,0,800,620), a=(.06+.12*e)*(1+s*1.6+c*2);
+    g.addColorStop(0,`rgba(190,240,255,${a})`); g.addColorStop(1,"rgba(190,240,255,0)");
+    bg.fillStyle=g; bg.beginPath(); bg.moveTo(x-w/2,0); bg.lineTo(x+w/2,0); bg.lineTo(800+80,640); bg.lineTo(800-80,640); bg.fill(); }
+  // floor + kick ring
+  const fl=bg.createLinearGradient(0,640,0,900); fl.addColorStop(0,"rgba(80,170,255,.16)"); fl.addColorStop(1,"rgba(0,0,0,0)");
+  bg.globalCompositeOperation="source-over"; bg.fillStyle=fl; bg.fillRect(0,640,1600,260);
+  bg.globalCompositeOperation="lighter";
+  for(const [amp,rad] of [[k,1],[pulse("crash",t,.6),1.6]]){ if(amp<.01) continue;
+    const R=(190+ (1-amp)*260)*rad; bg.strokeStyle=`rgba(159,230,255,${amp*.7})`; bg.lineWidth=2+amp*4;
+    bg.beginPath(); bg.ellipse(800,652,R,R*.16,0,0,7); bg.stroke(); }
+  bg.fillStyle=`rgba(255,179,92,${.10+k*.25})`; bg.beginPath(); bg.ellipse(800,652,170,26,0,0,7); bg.fill();
+  bg.globalCompositeOperation="source-over";
+}
+function drawFx(t,k,c){
+  fx.clearRect(0,0,1600,900); fx.globalCompositeOperation="lighter";
+  for(const b of BUB){ const y=((b.y-t*60*b.v*(1+c*3))%960+960)%960-30, x=b.x+Math.sin(t*1.3+b.ph)*12;
+    fx.strokeStyle=`rgba(200,240,255,${.25+k*.25})`; fx.lineWidth=1; fx.beginPath(); fx.arc(x,y,b.r*(1+k*.3),0,7); fx.stroke(); }
+  fx.globalCompositeOperation="source-over";
+}
+
+// ---------- chroma key dancer (same shader as the HUD stage) ----------
+const cv=$("dancer"), gl=cv.getContext("webgl",{premultipliedAlpha:true,alpha:true,preserveDrawingBuffer:true});
+const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s;};
+const pg=gl.createProgram();
+gl.attachShader(pg,sh(gl.VERTEX_SHADER,"attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}"));
+gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform sampler2D t;uniform vec3 tint;uniform float rim;varying vec2 v;
+void main(){vec4 c=texture2D(t,v);float m=max(c.r,c.b);float g=c.g-m;float a=1.0-smoothstep(.10,.30,g);
+ float sh=1.0-smoothstep(.25,.75,c.g);a=max(a,sh*.5*(1.0-a)); if(c.g>m)c.g=mix(c.g,m,.95);
+ vec3 col=c.rgb+tint*rim*(1.0-a*a);           /* rim light on soft edges */
+ gl_FragColor=vec4(col*a,a);}`));
+gl.linkProgram(pg); gl.useProgram(pg);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(pg,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+const uT=gl.getUniformLocation(pg,"tint"), uR=gl.getUniformLocation(pg,"rim");
+let src=null,isVideo=false;
+const video=document.createElement("video"); video.src=CFG.video; video.muted=true; video.playsInline=true; video.preload="auto";
+const img=new Image(); img.src=CFG.poster;
+function useSource(s,v){ src=s; isVideo=v; const w=v?s.videoWidth:s.naturalWidth,h=v?s.videoHeight:s.naturalHeight;
+  cv.height=Math.min(h,1240); cv.width=Math.round(cv.height*w/h); cv.style.height="620px"; cv.style.width=(620*w/h)+"px"; gl.viewport(0,0,cv.width,cv.height); }
+video.addEventListener("loadeddata",()=>useSource(video,true));
+img.onload=()=>{ if(!isVideo) useSource(img,false); };
+function drawDancer(rim){ if(!src||(isVideo&&video.readyState<2)) return;
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+  gl.uniform3f(uT,.55,.85,1.0); gl.uniform1f(uR,rim);
+  gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+
+// ---------- one frame at loop time t ----------
+function update(t){
+  const sec=secAt(t), k=pulse("kick",t,.12), s=Math.max(pulse("snare",t,.14),pulse("clap",t,.14)), c=pulse("crash",t,.5);
+  // camera: slow push per section, punch on kick (bigger in high energy), tiny roll on snare
+  const p=(t-sec.start)/(sec.end-sec.start);
+  const z=1+sec.energy*.05*p+k*(.008+.02*sec.energy)+c*.04, roll=s*sec.energy*.5*(Math.floor(t/BEAT)%2?1:-1);
+  $("cam").style.transform=`scale(${z}) rotate(${roll}deg)`;
+  $("flash").style.opacity=Math.min(1,s*.35*sec.energy+c*.8);
+  $("dancerBox").style.filter=`drop-shadow(0 0 ${10+s*30}px rgba(150,220,255,${.25+s*.5}))`;
+  $("secName").textContent=sec.name; $("barFill").style.width=(t/LEN*100)+"%";
+  drawBg(t,k,s,c,sec); drawFx(t,k,c); drawDancer(.25+s*.9+c);
+}
+
+// ---------- live playback ----------
+let ac=null, t0=0, buf=null, playing=false;
+async function start(){
+  $("start").style.display="none";
+  if(!ac){ ac=new AudioContext(); buf=await ac.decodeAudioData(await (await fetch(CFG.music)).arrayBuffer()); }
+  const n=ac.createBufferSource(); n.buffer=buf; n.connect(ac.destination);
+  t0=ac.currentTime+.05; n.start(t0); playing=true;
+  if(isVideo){ video.currentTime=0; video.play().catch(()=>{}); }
+  n.onended=()=>{ playing=false; video.pause(); $("start").style.display="grid"; };
+}
+function loop(){ if(!document.body.classList.contains("render")){
+    const t=playing?Math.max(0,ac.currentTime-t0):0;
+    if(playing&&isVideo&&Math.abs(video.currentTime-t)>.08) video.currentTime=Math.min(t,video.duration-.05);
+    update(t); }
+  requestAnimationFrame(loop); }
+$("start").addEventListener("click",start);
+addEventListener("keydown",e=>{ if(e.code==="Space"&&ac){ e.preventDefault(); ac.state==="running"?(ac.suspend(),video.pause()):(ac.resume(),isVideo&&video.play()); } });
+function fit(){ $("stage").style.transform=`scale(${Math.min(innerWidth/1600,innerHeight/900)})`; }
+addEventListener("resize",fit); fit(); requestAnimationFrame(loop);
+
+// ---------- offline render API (scripts/render.mjs) ----------
+if(new URLSearchParams(location.search).has("render")){
+  document.body.classList.add("render");
+  window.__render={ LEN,
+    async ready(){ await document.fonts.ready;
+      if(!isVideo) await new Promise(r=>{ if(video.readyState>=2) return r(); video.addEventListener("loadeddata",()=>setTimeout(r,50),{once:true}); video.addEventListener("error",r,{once:true}); setTimeout(r,8000); });
+      if(!isVideo&&!src) await new Promise(r=>{ if(img.complete){ useSource(img,false); r(); } else { img.onload=()=>{ useSource(img,false); r(); }; img.onerror=r; } });
+      return {isVideo,dur:isVideo?video.duration:null}; },
+    async audio(){ const b=new Uint8Array(await (await fetch(CFG.music)).arrayBuffer()); let s="";
+      for(let i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s); },
+    async frame(t){ if(isVideo){ const x=Math.min(t,video.duration-.02); await new Promise(r=>{ video.addEventListener("seeked",r,{once:true}); video.currentTime=x; }); }
+      update(t); }
+  };
+}
+</script>
+</body>
+</html>

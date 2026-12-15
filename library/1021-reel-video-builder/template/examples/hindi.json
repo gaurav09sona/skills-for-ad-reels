@@ -1,0 +1,27 @@
+{
+  "meta": { "title": "Demo (Hindi captions)", "brand": "Reel Video Builder", "language": "hi", "kind": "organic", "audioDir": "audio" },
+  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "theme": { "bg": "#14122B", "ink": "#FFFFFF", "dim": "#A59FD0", "accent": "#FF8A3D", "good": "#2DBE7E", "bad": "#E5484D", "logo": "assets/logo.png" },
+  "captions": { "style": "pop", "size": 15 },
+  "lines": [
+    { "say": "रील बनानी है, पर बजट नहीं है?", "cap": "रील बनानी है, पर *बजट नहीं?*" },
+    { "say": "पहले स्क्रिप्ट लिखिए।", "cap": "पहले *स्क्रिप्ट* लिखिए" },
+    { "say": "फिर हर सीन बताइए।", "cap": "फिर हर *सीन* बताइए" },
+    { "say": "एक कमांड चलाइए, MP4 तैयार।", "cap": "एक कमांड चलाइए, *MP4* तैयार" },
+    { "say": "सिर्फ़ फ्री टूल्स, कोई वॉटरमार्क नहीं।", "cap": "सिर्फ़ *फ्री* टूल्स, कोई वॉटरमार्क नहीं" },
+    { "say": "आज ही अपनी रील बनाइए।", "cap": "आज ही *अपनी रील* बनाइए" }
+  ],
+  "scenes": [
+    { "type": "bubble", "lines": [0, 0], "text": "रील बनानी है, पर बजट नहीं", "stars": 0 },
+    {
+      "type": "cards", "lines": [1, 3],
+      "items": [
+        { "label": "स्टेप 1", "title": "स्क्रिप्ट लिखिए", "note": "छोटी-छोटी लाइनें", "tone": "accent" },
+        { "label": "स्टेप 2", "title": "सीन चुनिए", "note": "reel.json में", "tone": "accent" },
+        { "label": "स्टेप 3", "title": "एक कमांड चलाइए", "note": "MP4 तैयार", "tone": "good" }
+      ]
+    },
+    { "type": "bigtext", "lines": [4, 4], "big": "मुफ़्त", "small": "सिर्फ़ फ्री टूल्स", "chips": ["Node.js", "ffmpeg", "₹0 सॉफ़्टवेयर"] },
+    { "type": "cta", "lines": [5, 5], "button": "फ्री और ओपन सोर्स", "headline": "आज ही *शुरू* कीजिए" }
+  ]
+}

@@ -1,0 +1,7 @@
+faster-whisper
+ctranslate2
+opencv-python
+pillow
+transformers
+torch
+easyocr

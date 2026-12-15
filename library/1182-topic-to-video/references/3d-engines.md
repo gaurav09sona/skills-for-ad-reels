@@ -1,0 +1,340 @@
+# 3D engines: three.js (the page's stage) and Blender — which, when, and how to get each to its ceiling
+
+Read when a shot has a 3D object, product, device, character or simulation in it. SKILL.md step 6 points here.
+
+## The evidence this rests on
+
+One object, one camera, one HDRI, rendered every way (an MRI scanner modeled once in Blender, exported as GLB;
+`~/code_project/film_work/three_vs_blender`, 2026-11-25). Luminance measured against Cycles in the same regions
+(gantry / floor / pad):
+
+| Render | Time a 1080p frame | Gantry · floor · pad | What it looked like |
+|---|---|---|---|
+| Blender Cycles, 128 spp, denoised | ~45 s | 205 · 214 · 192 | the reference: soft area shadows, contact darkening, real reflections |
+| Stage3D as it was (RoomEnvironment, ACES, one hard key) | <1 s | 199 · 223 · 193 | clean but CG: flat white ground, stepped shadow edges, no grounding |
+| three.js raster + rect area lights + GTAO + whole-frame bloom | <1 s | 198 · 220 · 190 | bright haze: bloom smeared the white shell over every dark part |
+| **Stage3D now: `hdri` + `areaLight` + `passes: 64` + `glb({ao})`, AgX** | **~0.3 s** (64 passes, 4K internal) | **189 · 210 · 188** | close to Cycles: soft penumbras, falloff on the wall, dark trim stays dark |
+| three-gpu-pathtracer (WebGL), 64 spp, no denoiser | ~50 s | — | grainy; **clearcoat rendered black**; slower and noisier than Cycles |
+
+So: three.js, used properly, gets within ~10 % of Cycles on an opaque product at ~1/100 of the time, and keeps what
+only the page has (text, captions, screens and marks in the same frame, a camera on the voice's clock, the checks
+looking inside it). Cycles still wins on inter-reflection and on materials whose look IS light transport.
+
+## Which engine
+
+| The shot | Engine | Why |
+|---|---|---|
+| An opaque product or device (plastic, paint, anodised or brushed metal) that the camera moves around, with words or marks on it | **three.js stage**, model made in Blender (`blender_clip.py --glb --ao`) | the measured case above: HDRI + area lights + passes + baked AO |
+| Characters that act, panels and real screens in 3D, data or a simulation drawn from the content (a field, particles, a growing structure, a map) | **three.js stage** | it is code on the film's clock; the picture computes from the subject itself |
+| A hero whose look IS the material or the light: glass seen through glass, liquid in a bottle, gems and dispersion, caustics, subsurface (skin, wax, food, marble), smoke and volumetric light, true displacement | **Blender Cycles clip** (`blender_clip.py --engine cycles`) | built-in transmission cannot see other transmissive objects; three.js SSS and caustics are approximations |
+| Physics and simulation as the subject's own behaviour (cloth, fluid, rigid bodies, hair) | **Blender** (simulate and render; or bake to GLB animation for the stage) | only Blender has the solvers and grooming |
+| A detailed real-world device built to look manufactured (a scanner, a camera, earbuds) | **Blender models it, always**; render in **three.js** when the shot also carries words or moves on the voice, in **Cycles** when the material close-up is the hero | modelling is Blender's either way; the render follows the shot |
+| "It must look like a photograph" on a still or slow shot with no overlay | **Cycles** | the shortest path to photoreal: tuning three.js to match Cycles is time better spent in Blender |
+
+Both in one film is normal: Cycles clips for the material heroes, the three.js stage for everything that moves with
+the voice. Match them by lighting both with the SAME HDRI (`blender/kit/hdri/studio_small_09_1k.hdr`), both under
+AgX (`Stage3D.create({toneMapping: 'agx'})`; Blender's `render.configure` sets AgX).
+
+## three.js at its ceiling (the Stage3D kit; commands in the toolbox)
+
+In order of what moved the picture most on the bench:
+
+1. **A real HDRI, not a procedural room.** `await st.hdri('studio_small_09_1k.hdr', {intensity: 0.5})`. It is the light
+   AND what every glossy surface reflects; a white plastic shell is mostly the studio it mirrors. `rotation` turns the
+   reflections (judge on the frame: Blender and three.js do not orient an equirect the same way).
+2. **Area lights averaged over passes.** `Stage3D.create({passes: 64})` + `st.areaLight({pos, aim, size, power})`
+   (`power` ~ Blender area-light watts). Each pass moves every area light over its square and the camera by a
+   sub-pixel (Halton sequences, so any K covers them evenly and the frame stays a pure function of the state).
+   Real penumbras, no stepped shadow-map edges, supersampled edges. 64 passes took 0.3 s at 1080p with pixelRatio 2 (measured on the bench page).
+   An offline film can afford this; a live page cannot, which is why web demos never look like this.
+3. **AgX tone mapping**, once, at the end (the kit's OutputPass). ACES shifts hues and clips whites on white
+   products; `neutral` keeps brand colours exact on flat graphics.
+4. **Cycles-baked ambient occlusion on the model** (`blender_clip.py --glb --ao 2048` → `st.glb(url, {ao})`).
+   Contact darkening (a bore, a seam, where a part meets another) that screen-space AO did not deliver: the GTAO pass
+   changed the bench frame by under 1 %. The atlas darkens the environment light, so pair it with `hdri()`.
+5. **Depth of field by the lens**, under passes: `st.render({..., lens: 0.02, focus})` (aperture radius in metres)
+   — every pass sees from another point of the lens, aimed at the focus plane. True blur with no halo around edges;
+   the old `dof` (BokehPass) ghosts words and marks and cannot be mixed with passes.
+6. **Materials from the model** (glTF PBR → MeshPhysicalMaterial): clearcoat for gloss plastic and paint, anisotropy
+   for brushed metal, sheen for fabric, transmission + thickness + ior for one glass part over opaque ones, emissive
+   strength for LEDs and screens. Use the kit finishes in Blender (`blender/kit/materials.py`) and export.
+
+Not in the kit, and why: whole-frame bloom (see pitfalls; glow belongs to emissive parts only: the stage's selective
+pass, `st.finish({bloom})`, director-toolbox "Lens and finish"); the WebGL path tracer (deprecated upstream, slower
+than Cycles here); WebGPU SSGI/SSR/TRAA (three.js r17x+ WebGPU-only; the stage runs three r180 on the WebGLRenderer,
+its own pin apart from Remotion's r169 — revisit when the kit moves to WebGPURenderer and headless Chrome WebGPU
+capture is proven on this machine).
+
+## Blender at its ceiling (blender/kit; references/blender-plates.md for the scene API)
+
+Measured on the same scanner through the kit's own product path (`studio.product_light` + `sweep` +
+`tune_cycles`, 1080p, M-series GPU, 2026-11-25):
+
+| Setting | Frame time | Picture |
+|---|---|---|
+| 24 spp, OIDN on the CPU (the kit before) | 25.6 s | the reference look |
+| 24 spp, **OIDN on the GPU** (the kit now: `render.configure`, `tune_cycles`) | 19.8 s | same (mean diff 0.33/255 vs 128 spp, as before) |
+| 16 spp, OIDN on the GPU | 10-13 s | same on a still (0.39/255); between two noise seeds 0.9 % of pixels move > 3 levels, so it does not boil on clean studio surfaces |
+| light tree off | 46.7 s | — keep it on (the kit asserts it) |
+| first frame of a process | +30 s | Metal kernels compile once: render a clip's frames in ONE process (the runner does) |
+
+What lifts the picture, in order (each judged on the bench or in the craft study):
+
+- **Light is the HDRI plus shaped soft boxes** (`studio.product_light`: a broad key, two tall rim strips, a top strip,
+  a weak fill, sized from the object; `turn_light` swings the studio so a highlight travels). Light linking
+  (`stage.product_rig`) gives a rim to one part only. Three soft boxes alone left metal clean but empty (WorkBuddy
+  2026-11-07); a single-colour world drew a horizon line, the cyclorama (`studio.sweep`) removes it.
+- **The view transform follows the product's colour** (`product_light(view=)`): AgX for white, light and glossy
+  products (it keeps the highlight that draws an edge; Neutral turned the white shell creamy and flat); **Khronos PBR
+  Neutral for a brand colour** (a #e4572e shell: saturation 0.72 under Neutral, 0.61 under AgX and Standard, target
+  0.80). The page's stage has the same pair: `toneMapping: 'agx' | 'neutral'`.
+- **Every part a named manufactured finish** (`materials.finish`) and a chamfer on hard edges (`materials.chamfer`):
+  one flat grey per part reads as clay. `materials.micro(m)` varies a gloss or satin finish's roughness so a large face
+  mirrors the studio unevenly, like a moulded part (subtle at 1080p; leave a hero polished metal or glass clean).
+- **Cycles where the look is light transport, EEVEE where it is not.** EEVEE has no anisotropy, a crude sheen, one
+  refraction event, no Bevel node, no area-light spread, screen-space reflections only: brushed metal, fabric and glass
+  go to Cycles; matte and satin plastics and fast motion-design moves can stay EEVEE.
+- **Camera like a product photographer**: 36 mm sensor; 70-120 mm for a hero close-up (no distortion), wider for a
+  dynamic move; depth of field (`cam.data.dof`, a focus EMPTY that can travel for a rack focus, f/2.8-f/8 at product
+  scale) shows only on a long lens close in — at 40 mm and 6 m it changed nothing visible; true motion blur
+  (`render.use_motion_blur`, shutter 0.5) for parts that move fast.
+- **Over the page, not baked on a backdrop**: a clip placed over the film's own ground renders `rgba` with a shadow
+  catcher floor (`obj.is_shadow_catcher = True`, the laptop scene does) so its contact shadow lands on any ground.
+- **The compositor sparingly.** Blender 5's Glare node takes its type as an INPUT (`gl.inputs["Type"].default_value =
+  "Fog Glow"`; the old `glare_type` property is gone, and the default is Streaks). Fog glow above the white shell's
+  level left every dark part unchanged and added little; grain and vignette belong to the film's own finish, once,
+  not to each render.
+- **Simulation is Blender's alone** (cloth, rigid body, fluid, Geometry Nodes simulation zones): bake it to disk before
+  frames are rendered in chunks; a Geometry Nodes modifier's inputs live at `modifier.properties.inputs` in 5.2.
+- **Model for three.js with `--glb`**: modifiers applied, sheen fixed, AO atlas optional; build at real scale in
+  metres (glTF is metres, Y-up; the exporter converts Blender's Z-up).
+
+Blender 5 API traps met or documented: the compositor is `scene.compositing_node_group` (a `CompositorNodeTree` with a
+Group Output, `scene.node_tree` is gone); EEVEE's id is `BLENDER_EEVEE`; a UV-layer reference dangles after
+`uv_layers.new()`; with `--factory-startup` no GPU is enabled unless set (the kit's `render.configure` enables it and
+refuses to fall back to the CPU).
+
+## Look development (blender/kit/lookdev.py, scripts/lookdev_bench.py)
+**What:** parameterised Principled-BSDF recipes for the surfaces a photoreal shot is made of — `lunar_regolith`,
+`desert_sand`, `granite`, `basalt`, `concrete`, `asphalt` (dry to wet, puddles, tyre polish), `painted_metal`
+(panels, rivets, edge wear, crevice dirt, clearcoat), `steel` (bare to rusted), `aluminium` (brushed), `glass`,
+`rubber`, `plastic`, `fabric` — each with wear/age/wetness params documented in its docstring; and `pbr_set` for a
+Poly Haven texture set from `asset_fetch.py`. **When:** every surface of a `"look": "photoreal"` shot, before writing
+a material from scratch (the astra trial's from-scratch regolith, wet asphalt and aircraft skin all read as CG).
+**The call:**
+
+    m = lookdev.asphalt(wetness=0.6, puddles=0.5, tyre_polish=0.4)        # lookdev.RECIPES[name](**params)
+    m = lookdev.pbr_set("<film>/assets/polyhaven/asphalt_02", tile_m=3.0, disp_m=0.01)   # stochastic box tiling
+    python3 scripts/lookdev_bench.py <dir> --recipes asphalt --refs <dir with asphalt_near.jpg, asphalt_far.jpg> \
+        --sky <clear HDRI> --overcast <overcast HDRI> [--pbr <folder>=<tile_m>,<disp_m>,<ref key>]
+
+**Scan first, procedural on top (measured, 2026-12-13).** On the lookdev bench, beside real photos at 100 %, 13 of
+the 14 looks were procedural recipes and read as CG; the one that read as its material was a Poly Haven SCAN
+(`pbr_set`, asphalt). For a photoreal surface start from a CC0 scan of that material (`asset_fetch.py`, stochastic
+tiling), and use the recipes' layers for what a scan cannot carry — wetness, puddles, dust, wear, rust spread, per-shot
+tint — or where no scan exists (another body's regolith), then hold it to the bench. Bench sheets:
+`~/code_project/film_work/kit_bench/lookdev/`.
+
+Rules (each from the trial):
+- **Multi-scale** — macro albedo patches (m), meso breakup (cm), micro grain (mm): a real surface varies at every
+  distance the camera stands at; one noise reads as a CG fill at all but one.
+- **No repetition** — every layer samples its own rotated, offset domain at a non-integer size ratio, with a domain
+  warp; a texture set gets box projection plus a 180°-turned offset second sample blended by noise: the trial's
+  regolith speckle repeated in rows.
+- **Measured values** — base colour (linear luminance = albedo) and roughness inside published ranges, cited in each
+  recipe (EPA pavements, Oke, Lucey, Hoffman's F0); where no table exists the code says the value came from the
+  reference photos: a guessed albedo is the first thing that reads CG beside a photo.
+- **References** — accept a look only on the bench sheet, beside real photos of the material at both scales (a Poly
+  Haven scan for near, a licensed Commons/NASA photo for far); a sheet seen alone flatters every look.
+- Heights are metres (bump by default; `displace=True` on a dense mesh); `space="world"` for ground, `"object"` +
+  `units` for props. Edge wear and crevice dirt use Cycles' Bevel and AO nodes: the first frame with them compiles
+  extra kernels (~5 min once on the M4), later frames are normal.
+
+## Rocks, scatter, terrain (blender/kit: rocks, scatter, terrain)
+
+Ground for a photoreal shot. Why: the astra trial's blind judge called its ground CG mainly for cone-shaped rocks with
+needle shadows, ground speckle repeating in rows, and terrain built by one-off code (2026-12-13).
+
+- `rocks.make(kind, seed)` makes one seated clast: breccia, basalt, granite or sandstone (`rocks.TYPES`). Each is a
+  lumpy ellipsoid cut by fracture planes, one of them the face it rests on, then lightly displaced and rounded at the
+  edges, buried 5-30 % and given a soil skirt (material 1). A draw that would read as a cone or a spike is measured and
+  drawn again. `rocks.library(kind, n)` puts n variants in a collection that is not linked to the scene.
+  `rocks.power_law` draws the sizes.
+- `scatter.points(bbox, density, seed, camera=scatter.Camera.from_bpy(cam, scene), zfn=T, weight=, keep=)`, then
+  `scatter.instance(name, pts, library)`: one point mesh and a Geometry Nodes Instance on Points, with no Python
+  object per rock. Sizes follow N(>D) = density x D^-alpha per m^2. Nothing is placed behind the camera, off the frame
+  (beyond the margin) or under `min_px` (1.5) pixels. `weight` comes from `near`, `along` and `steeper`. Each rock is
+  tilted onto the ground's plane under it and sunk by the deepest dip below it, and none is placed above `max_slope`.
+  A draw over `max_n` is refused.
+- `terrain.open_tiff(url)` and `terrain.window(info, x, y, half)` read a window of any GeoTIFF DEM by HTTP range
+  requests: classic or BigTIFF, strips or tiles, none / LZW / Deflate, predictors 1-3, overview levels.
+  `terrain.Terrain(z, x0, y0, d, fine_cell=, fine_extent=, fine_center=)` gives the heights: bicubic, an edge-padded
+  continuation, and relief below the data spacing calibrated to the DEM's own structure function. For airless bodies,
+  `crater_sites` and `crater_layer` feed `T.layers`. `terrain.build(name, T, cam, r_max, radius=)` builds the
+  camera-adaptive fan mesh, optionally on a sphere. Work in local coordinates (subtract the window's centre): float32
+  vertices at UTM eastings are only good to about 6 cm.
+- Measured on the M4 (2026-12-13, 1080p, 64 spp, Cycles on the GPU) over 1 km of USGS 3DEP 1 m lidar at Hidden
+  Valley, Joshua Tree (`USGS_one_meter_x57y377_CA_SE_Fault_Zone_2017`, public domain):
+  - reading the window (25 LZW tiles): 16 s;
+  - the fan mesh (1.9 M vertices): 3 s;
+  - the boulder instances (121 k): 11 s;
+  - rendering: 19 s a frame, or 36-61 s with 320-840 k instances facing a slope;
+  - no seam showed at the window's edge.
+  The sheets are in `~/code_project/film_work/kit_bench/rocks/`.
+- Limits:
+  - A bare-earth DEM drapes a boulder pile as a smooth spire with vertical streaks on its faces. Scatter big boulders
+    over those cells rather than trust the drape.
+  - That tile's overview levels read as all nodata (the cause was not traced). Read level 0.
+  - The bench materials are placeholders: `kit.lookdev` owns the look.
+
+## Effects (blender/kit/fx.py, scripts/fx_bench.py)
+
+**What:** seeded, metre-scaled effects on the scene clock (GN Scene Time, `frame / fps` drivers, linear keys; the
+runner's frame reuse switches itself off for them). Physics helpers are host-testable (`tests/test_fx_physics.py`).
+
+| Call | Physics | When |
+|---|---|---|
+| `rain(col, cam, rate)` | Marshall-Palmer sizes at the real number density in the camera's view to `far` (beyond: `rain_extinction` into the haze), each drop at its Gunn-Kinzer/Atlas terminal speed + wind; water only, no emission | any rain shot |
+| `splashes(col, cam, rate)` | impacts at the physical drop flux; ejecta on drag-ballistic arcs (ejecta speed/size are a look choice) | wet ground near the lens |
+| `puddle_surface(mat, rain_rate=)` | wet darkening + film roughness, flat puddles, rain rings at the impact rate (0.23 m/s capillary ring) | any wet surface |
+| `lens_drops(cam)` | clear domes on a filter plane; needs DOF to read | rain on the lens |
+| `burst`, `puff`, `dust_kickup`, `water_splash` | linear drag (tau = v_terminal / g), puff r^2 = r0^2 + 4Kt, density (r0/r)^3 | spray, mist, dust, breach |
+| `haze`, `ground_fog` | beta = 3.912 / visibility (Koschmieder), g 0.7; fog beta0 exp(-z/H) | distance, god-rays (beta 0.01-0.05), low fog |
+| `ocean(col, wind=)` | Ocean modifier spectrum; foam thresholded to the Monahan whitecap fraction | open water |
+| `plume`, `smoke_sim` | MTT plume b = b0 + 1.2 alpha z, noise advected at the rise speed; Mantaflow bake to a cache dir | steam, smoke |
+
+**Particles are streaks, not motion blur.** Cycles (5.2, Metal) rendered Scene-Time-driven GN points as sharp dots
+with motion blur on, with or without a `velocity` attribute; each particle is therefore a segment of length
+v x shutter / fps (`streak_length`), opacity D / (D + L), motion blur off on that object.
+
+**Measured (M4, 960x540, 64 spp, GPU shared with two other renders, 2026-12-13):** rain scene (1.0 M drops, 34 k
+impacts / 271 k ejecta, puddles + rings, haze) 15-22 s a frame, build 5-27 s. The first render of a new feature set
+(point clouds, curves, volumes) pays a Metal kernel compile of 2-10 min, once per machine: bench a look on a second
+frame. Other panels: `bench.json` / `sheet.jpg` in `~/code_project/film_work/kit_bench/fx/` when the bench has run.
+
+**Fixed (2026-12-13; was: no streak in any render):** the streaks were curves made by a Mesh object's GN modifier,
+which Cycles drops (a bevel-less legacy CURVE instance: opaque 1 cm streaks changed 0 px); they are a hair Curves
+object now. Each is drawn >= 1 px wide at its distance (opacity x true / drawn width: same energy) and shaded with a
+random sphere normal (the shutter-averaged round drop, roughness 0.1) so it catches the lamps. Rain reads as lit dashes
+and sparkles near lamps; OIDN erases them as noise, and at ~1 % coverage a pixel they
+read as sparkle at 100 % short of hundreds of spp: superseded by the rain pass below. Splash ejecta share the drawing.
+
+**Rain is a separate opaque pass (`rain_pass(scene, [rain, splashes])`, 2026-12-13).** In the beauty render a
+streak is a ~1 % see-through hair and Cycles' stochastic transparency needs hundreds of spp before it stops reading as
+sparkle. `rain_pass` renders the streaks OPAQUE in their own view layer (coverage converges through pixel filtering
+at normal spp), every solid held out, no world in camera rays, no denoiser; the compositor lays them over the beauty
+layer (which keeps OIDN and no longer sees the rain) premultiplied: out = A x L_drop + (1 - A) x beauty, A = coverage
+x D / (D + L) x true / drawn width (AOVs `fx_cov`, `fx_opac`): deterministic, no extra samples. It moves objects linked
+straight to the scene collection into `fx_solids` / `fx_lit` (a view layer can hold out only collections).
+**The streak's colour L_drop is the drop optics of Garg & Nayar** ("Vision and Rain", IJCV 2007,
+doi:10.1007/s11263-006-0028-6, sec. 4.2; "Photorealistic Rendering of Rain Streaks", SIGGRAPH 2006): a drop is a
+~165 deg wide-angle lens, its radiance a weighted average of the environment (refraction (1-k)^2 turned 2(i-r), surface
+reflection k, 1-2 internal reflections; `drop_phase` gives the kernel K(theta) in 1/sr, `drop_radiance` applies it),
+so it is usually brighter than the background it hides. `rain_pass` renders one small equirect light probe at the
+camera (rain hidden, lamps not seen directly; 128x64, 32 spp, ~3 s), convolves it with K into a map looked up along
+each camera ray, and adds every lamp analytically by its direction from each drop (K(angle) x irradiance, Cycles units
+measured: point/spot P/4pi d^2 in the cone, area P cos/pi d^2, sun = strength; no lamp shadowing). Splash ejecta
+share it. The emission shading replaced lit hair (rain came out within ~1 code value of the haze: the refractive hair,
+and a compositor Set Alpha "Apply Mask" that made the rain A^2 x L, now "Replace Alpha"). Measured (bench street,
+1080p, 64 spp beauty + 8 spp rain, M4, 2026-12-13): 58 s a frame vs 34 s beauty alone (1.7x); thin streaks clearly
+visible against the dark sky and lamp-lit haze, faint over the lit asphalt (frame mean +1.8 code values, 20 % of
+pixels > +3). The probe is fixed at build time: a camera or lamp that moves far needs a new pass.
+
+## Photoreal shots: the cinematography spec and the realism loop
+**When:** a 3D shot whose look must read as FILMED — a real place, terrain, weather, a vehicle, a real object in its
+world. Not a diagram, a stylized look (ink, clay, paper), type or UI: those are designed, not photographed. Mark the shot
+`"look": "photoreal"` in `shot_plan.json` and give it a `cine` spec (below) before anything is modelled.
+
+**Why (measured):** the Astra trial (2026-12-13, `~/code_project/film_work/astra_trial/NOTES.md`) already rendered in
+Cycles with AgX, and still three material rounds were called CG at 85-97 % by a blind judge. The tells were never the
+engine: craters that repeat like a stamp, a near field with no geometry, shadows that are a black void, a frame too
+clean, an untextured hero, rain that reads as a post layer. Each is something a written spec names before building
+and a judge on stills catches before a clip is rendered. Adapted from a published Blender realism brief (Khazix, X,
+2026-12) and the trial's judge findings.
+
+### The spec — `cine`, every field, written from real reference photos
+- `reference` — 2+ real photos of this kind of scene (paths under `input/`, licence recorded via `asset_fetch.py` or
+  `imagefetch.py`) and what each one is for (material, light, composition). The shot is matched to these, never to an
+  idea of "cinematic". Pick references that show the same thing in the same light (a wet asphalt runway at night, not a
+  snowy grass strip).
+- `scale` — real sizes in metres: the hero, the world around it, camera height, distance to the subject. Model at true
+  scale: light falloff, depth of field and motion blur all follow scale; a world at the wrong scale reads as a model.
+- `camera` — sensor (e.g. Super 35, 24.9 mm wide), focal length (mm), aperture (f/), focus distance (m), shutter angle
+  (180° by default: motion blur over half the frame time), noise level, ONE move (dolly, crane, track, slow push,
+  handheld drift with its amplitude), speed in m/s and its ease. A real rig's limits: no impossible acceleration, no swim.
+- `light` — key source and direction (sun elevation/azimuth, or the practical), colour temperature in K per source,
+  key:fill ratio in stops, the fill's physical source (sky, bounce, earthshine, wet ground), atmosphere (aerial
+  perspective distance, volumetric density and colour), practicals in frame.
+- `detail` — an inventory per depth band, each with its size range and density: near (what real GEOMETRY lies within
+  ~20 m of the lens: rocks 5-50 cm, 3 per m², clustered where physics puts them), mid, far (silhouette, haze). Near-field
+  relief that catches grazing light must be geometry: a normal or bump map goes flat at a low angle (the trial's Moon
+  foreground).
+- `wear` — the traces of time and use this subject really carries (dust, water stains, scuffs, tyre marks, rust,
+  fabric creases, damp edges, smoke or steam, wind), each placed where physics leaves it (dust in crevices, wear on edges
+  and contact points), never uniform. Brand-new plastic is the first CG tell; a scene can be empty of people and still
+  show that someone was just there.
+- `variation` — how repetition is broken: power-law sizes, clustered placement, per-instance rotation, scale and
+  material shifts, no tile period visible at any framing. A procedural stamp that reads as a pattern IS a repeated asset.
+- `optics` — depth of field, shutter motion blur, a little lens softness, slight chromatic aberration and vignetting,
+  flare only from bright sources in frame, noise by brightness, an AgX look chosen to match the references' contrast.
+  No pure black and no pure white unless the references have them.
+- `budget` — the delivery resolution and frame rate (the plan's `fps`; a 24 fps element in a 30/60 fps film stutters,
+  `cadence` in film_qc), target seconds per frame on this machine, samples, preview size, and the 2-3 frames to judge
+  as stills.
+
+### Rules (each from a trial failure)
+- No cartoon or game look: no smooth low-poly blocks, no copy-pasted assets, no one-angle fake perspective, no 2D
+  cards standing in for 3D.
+- The world holds beyond the frame: complete and explorable for the whole move, so no edge, seam, tile border or
+  hollow back ever shows (the trial's Moon showed its terrain's edge on the horizon).
+- Frame the shot in the regime real photographs of it are taken in. A physically true picture nobody has seen a
+  photo of (a camera 4 km up staring into a permanently shadowed crater at a 1.8° sun) reads as CG however exact:
+  two material rounds did not move a 93 % CG verdict; the framing did the damage. Keep the physics, move the camera.
+- A shadow is never a void: a physical fill (sky, bounce, earthshine) keeps shadowed relief faintly readable, unless
+  the references show true black.
+- Reflections, refractions and volumes are rendered (Cycles), not painted on afterwards: a zoom-blur "rain" layer and
+  smeared streaks read as post effects.
+- The camera behaves like a real cinema camera: restrained, one purposeful move, blur from the shutter.
+- Realism is the world's, not the words': captions, labels and a HUD over the shot stay crisp.
+
+### The loop — on stills, light on tokens, never endless
+1. **Blockout**: simple shapes at low resolution with the real camera move on the film's clock; settle framing and
+   rhythm before any detail.
+2. **Detail** to the spec: geometry, materials, wear, light, atmosphere.
+3. **Judge stills only** — never re-render the clip per round: render the spec's 2-3 frames (720p-1080p), give them
+   with the reference photos, shuffled, unlabeled and in one format (a PNG beside JPEGs is a tell; so are three
+   near-identical framings beside three different photos: send one still per framing), to `agents/realism-judge.md` (a fresh context, images only; a
+   lighter model is fine). It answers "filmed or game?" and names only the 3-5 most fatal flaws.
+4. **Fix exactly those.** At most 3 substantive rounds; stop as soon as it passes. Each round is written to
+   `design/realism/<shot>.json`: `{"rounds": [{"stills", "verdict", "confidence", "flaws", "fixes"}], "result":
+   "pass" | "accepted-loss", "why"}`.
+5. **Only after the stills pass, render the clip once**, and save the `.blend` beside it. Still failing after 3
+   rounds: keep the best round and tell the user plainly what still reads as CG (an `accepted-loss` with its why), or
+   change the shot (closer, night, haze, a stylized look) — never loop on.
+
+## Pitfalls found on the bench (each cost a wrong picture first)
+
+- **glTF drops Sheen Weight.** Blender's exporter writes Sheen Tint (white) as sheenColorFactor: a 0.25 sheen became a
+  full white one and the dark plinth and slate pad rendered light grey. `blender/kit/glb.py` folds the weight into the
+  tint for the export.
+- **Whole-frame bloom lifts every dark part near a white one.** A white shell is above 1.0 in linear light, so even a
+  1.2 threshold bloomed it over the control panels (measured 172 vs 91 without; Cycles 120).
+- **Additive blending in three.js multiplies by alpha**: averaging passes with `AdditiveBlending` came out at 1/K² (a
+  black frame). The kit sums with one + one blending.
+- **The WebGL path tracer renders clearcoat black** (three-gpu-pathtracer 0.0.28, three r187) and its loop must yield
+  to the event loop while shaders compile (a tight loop never advances).
+- **A Blender UV-layer reference dangles after `uv_layers.new()`** (the collection reallocates): set the active layer
+  by index.
+- **Rect area lights cast no shadows in the rasteriser**: they light, but nothing grounds the object. The kit's
+  `areaLight` is a shadowing spot moved across the light's square under passes.
+- **Tone mappers differ between engines** even by the same name: judge against a reference frame, not by settings.
+
+## Sources (research 2026-11-25)
+
+three.js manual: color management, WebGPU post-processing; Scene.js (environmentIntensity/Rotation, background
+blurriness); three.js forum: "photorealistic render comparison — why does three.js look so bad", "tone mapping
+overview" (Don McCurdy), lightmaps from Blender in glTF; pmndrs postprocessing README, drei AccumulativeShadows /
+MeshTransmissionMaterial / Caustics docs; three-gpu-pathtracer README, API.md, releases and `example/renderVideo.js`;
+Codrops case studies (Windland, Forged.build: baked lighting from Blender); Blender manual (Cycles light paths, MNEE
+caustics limits, GPU rendering, EEVEE limitations, light linking, shadow catcher, Bevel node); Blender release notes
+4.0-5.3 (light linking, Khronos PBR Neutral, OIDN on Apple GPUs, the 5.0 compositor and Python API changes); Poly Haven licence (CC0 HDRIs); Khronos glTF-Sample-Assets (per-model licences).

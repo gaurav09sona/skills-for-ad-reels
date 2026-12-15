@@ -1,0 +1,29 @@
+{
+  "skill_name": "video-subtitle-pipeline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我有一個 interview.mp4，想要幫它生成字幕 SRT 檔，有兩個說話者。請問怎麼跑？",
+      "expected_output": "應該說明用 uv run transcribe.py interview.mp4 執行，提到 HUGGINGFACE_TOKEN 設定，說明 pipeline 流程（audio → asr → diarize → merge → srt），以及輸出會是 interview.srt",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "跑完 transcribe.py 之後字幕都集中在 SPEAKER_00，根本沒有分到第二個說話者，怎麼 debug？",
+      "expected_output": "應該引導檢查 .cache/<hash>/diarization.json 的內容，確認 pyannote 有沒有正確偵測到多個 speaker，提到可能的原因（音訊品質、說話者聲音太像），並說明如何查看 cache 位置",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "字幕 SRT 已經生成好了，我想把它燒進影片裡，輸出一個獨立的 MP4 檔案，要怎麼做？",
+      "expected_output": "應該說明用 uv run burn_subs.py . 或指定資料夾，解釋輸出會是 <video>_subtitled.mp4，提到 PIL 方式（不需要 libass）",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "我想在這個 pipeline 的 merge 和 srt_writer 之間加一個翻譯 stage，把中文字幕翻成英文，要怎麼做？",
+      "expected_output": "應該說明在 transcribe.py 的 process_video() 加新 stage，提供 pipeline stage 的標準寫法模板（cache check pattern），提到可以用 Claude API 或其他翻譯服務",
+      "files": []
+    }
+  ]
+}

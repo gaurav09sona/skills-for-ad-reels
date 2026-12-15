@@ -1,0 +1,36 @@
+{
+  "name": "inimotion-lyrics",
+  "version": "1.0.0",
+  "description": "Studio-grade 1080x1920 @ 60fps Found Lyrics multi-world kinetic typography Remotion engine & universal AI Agent Skill",
+  "license": "MIT",
+  "author": "Abdulloh Azis (@iniabdulloh)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abdullohazis/inimotion-lyrics.git"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "typecheck": "tsc --noEmit",
+    "render:demo": "remotion render DemoShowcase out/demo-showcase.mp4"
+  },
+  "dependencies": {
+    "@mediabunny/server": "1.62.0",
+    "@remotion/captions": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/google-fonts": "4.0.539",
+    "@remotion/media": "4.0.539",
+    "@remotion/whisper-webgpu": "4.0.539",
+    "mediabunny": "1.62.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.539"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

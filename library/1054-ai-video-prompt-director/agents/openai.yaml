@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 视频提示词导演"
+  short_description: "把创意与参考素材转成可生成、可控的导演级视频提示词"
+  default_prompt: "使用 $ai-video-prompt-director 根据我的主题和参考素材，生成结构清晰的导演级 AI 视频提示词。"

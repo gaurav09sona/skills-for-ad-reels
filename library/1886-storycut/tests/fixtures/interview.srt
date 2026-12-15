@@ -1,0 +1,28 @@
+1
+00:00:00,000 --> 00:00:07,500
+We almost closed the company. It was the hardest week of the year.
+
+2
+00:00:07,500 --> 00:00:16,000
+We had built a product without speaking to a single customer.
+
+3
+00:00:16,000 --> 00:00:25,000
+So we stopped coding for a week and started asking questions.
+
+4
+00:00:25,000 --> 00:00:34,000
+One teacher told us she needed feedback for her students immediately.
+
+5
+00:00:34,000 --> 00:00:42,000
+We built a tiny demo that same evening and showed it to her.
+
+6
+00:00:42,000 --> 00:00:51,500
+The next morning she asked when she could use it in her class.
+
+7
+00:00:51,500 --> 00:01:01,000
+The lesson was simple. We needed to listen before we built anything.
+

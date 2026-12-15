@@ -1,0 +1,1 @@
+{"name":"grok-video-template","type":"module","private":true,"scripts":{"build":"sh build.sh"},"dependencies":{"playwright":"^1.64.1"}}

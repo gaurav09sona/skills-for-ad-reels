@@ -1,0 +1,8 @@
+{
+  "_note": "Swap source/start/end here, then run ./build.sh. Times in seconds of the source file. crop=w:h:x:y removes browser chrome (72px tab+URL bar in the original 1280x800 recording).",
+  "fps": 30,
+  "crop": "1280:728:0:72",
+  "clips": {
+    "demo": {"source": "recordings/sample.mp4", "start": 0, "end": 6}
+  }
+}

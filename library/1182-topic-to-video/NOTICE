@@ -1,0 +1,31 @@
+topic-to-video
+Copyright (c) addsumtech. Licensed under the MIT License (see LICENSE).
+
+This product includes motion timing values adapted from video-shotcraft
+(https://github.com/Vincentwei1021/video-shotcraft), Copyright 2026 Wei Yihao,
+licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+Adapted: starting values (frame counts, easing curves, floors) for the motions in
+assets/html/moments.js — the one-frame press and the solid flip, the floor for unchosen
+options, the one-frame "become" cut and its travel curve, the title demotion, the slot
+and reel beats, the lead word, the marker stroke, the scan lag, the bracket bite, the
+contact shadow, the list drift and the strip-away. The code, its API and the two
+techniques built on the film's own material (the real-state morph and the keyword
+that performs on the voice's word clock) are this project's own. No video-shotcraft
+source file, template, recipe card or text is included.
+
+Adapted likewise: starting values for the shot-level moves in assets/html/promo.js, each
+naming the recipe card it learned from (brand-ink-open, spotlight-hero-card,
+letterspace-materialize, bottom-push-stack-wipe, circle-match-iris, crash-zoom-punch,
+card-flip-reveal, deck-deal-flyin, collab-cursor-moves, theme-switch-moves,
+type-and-filter, neon-triple-marquee, outro-group-photo-launch,
+logo-shrink-wordmark-lockup, ui-to-brand-morph, ui-strip-away-outro) and rules from its
+aesthetic-rules (holds, acceleration, one protagonist, landing slots). The code is this
+project's own, written from the cards' descriptions and re-tuned to this project's rules;
+no video-shotcraft source, demo, card or text is included.
+
+This product includes GSAP 3.15.1 (https://gsap.com): the unmodified minified builds of
+the core, SplitText, DrawSVGPlugin and MorphSVGPlugin in assets/html/gsap/, Copyright
+GreenSock / Webflow, used under GSAP's Standard "No Charge" License
+(https://gsap.com/standard-license; a copy in assets/html/gsap/LICENSE.md), not under
+this project's MIT License.

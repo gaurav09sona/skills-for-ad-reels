@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D 口播与空间分镜"
+  short_description: "把口播文案转成三维空间分镜，设计可替换参数并核对音画同步"
+  default_prompt: "用 $3d-motion-video 把我的口播稿做成 3D 分镜，标出关键词落点、可替换素材和镜头衔接。"

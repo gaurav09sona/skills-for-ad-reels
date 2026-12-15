@@ -1,0 +1,25 @@
+{
+  "name": "chengfeng-video-huamian",
+  "version": "0.5.0",
+  "description": "Agent Skill that draws explainer-video visuals as code, times every shot to the voiceover's per-character timeline, renders frame by frame with headless Chrome, and outputs an mp4 with voice and subtitles; also carries 19 code-video styles (16 of them formerly chengfeng-video-styles)",
+  "license": "Apache-2.0",
+  "author": "成峰 / AI产品自由",
+  "bin": {
+    "chengfeng-video-huamian": "bin/install.js",
+    "chengfeng-video-styles": "bin/install.js",
+    "chengfeng-videocut-huamian": "bin/install.js"
+  },
+  "files": ["bin/", "skills/", "README.md", "LICENSE", "NOTICE.md", "CITATION.cff", "SKILL.md"],
+  "keywords": ["agent", "agent-skill", "skill", "claude-code", "codex", "video", "motion-graphics", "explainer", "canvas", "playwright", "ffmpeg"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Agentchengfeng/chengfeng-video-huamian.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Agentchengfeng/chengfeng-video-huamian/issues"
+  },
+  "homepage": "https://github.com/Agentchengfeng/chengfeng-video-huamian#readme",
+  "engines": {
+    "node": ">=18"
+  }
+}

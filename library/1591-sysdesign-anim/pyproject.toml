@@ -1,0 +1,16 @@
+[project]
+name = "sdanim"
+version = "0.1.0"
+description = "Neon line-art system-design animations on top of Manim Community Edition"
+requires-python = ">=3.10"
+dependencies = ["manim>=0.18"]
+
+[project.optional-dependencies]
+voice = ["manim-voiceover[gtts]", "edge-tts", "pyttsx3"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sdanim"]

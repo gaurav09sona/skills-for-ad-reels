@@ -1,0 +1,11 @@
+time,dur,layer,what,file,gain_db,note
+0.00,,ambience,room tone / street / rain (continuous),,-28,runs under everything
+0.00,,music,bed in (name the track and its start offset),,-18,ducks 8-12 dB under voice
+0.00,0.4,foley,hook action in the style's material,,-8,
+,,transition,whoosh peaking on the cut,,-10,
+,,silence,music and ambience out before the turn,,,first sound after it matters
+,,hit,impact on the first frame of the new shot (+ sub layer),,-6,
+,,silence,before the punch,,,6-12 frames
+,,foley,reaction (blink / tiny sound),,-12,
+,,music,back in on the next downbeat,,-18,
+,,music,ends on a downbeat under the sign-off,,,no slow fade

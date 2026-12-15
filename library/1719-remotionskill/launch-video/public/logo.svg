@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Remotion Design Director">
+  <rect width="128" height="128" rx="28" fill="#141414"/>
+  <rect x="28" y="34" width="72" height="60" rx="6" stroke="#F4F0E8" stroke-width="4"/>
+  <path d="M44 88 L84 40" stroke="#C4A574" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="84" cy="40" r="5" fill="#C4A574"/>
+  <path d="M36 98 H92" stroke="#F4F0E8" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+</svg>

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "title": "Demo: a free reel from one file",
+    "brand": "Reel Video Builder",
+    "handle": "",
+    "language": "en",
+    "kind": "organic",
+    "disclaimer": "",
+    "audioDir": "audio"
+  },
+  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "theme": {
+    "bg": "#0E1A2B",
+    "ink": "#FFFFFF",
+    "dim": "#8EA2BC",
+    "accent": "#FFB020",
+    "good": "#2DBE7E",
+    "bad": "#E5484D",
+    "logo": "assets/logo.png",
+    "logoPosition": "top-right"
+  },
+  "captions": { "style": "pop", "size": 15 },
+  "lines": [
+    { "say": "Need a reel, but no budget?", "cap": "Need a reel, but *no budget?*", "start": 0.3, "end": 2.6 },
+    { "say": "Write your script as simple lines.", "cap": "Write your script as *simple lines.*", "start": 2.95, "end": 5.5 },
+    { "say": "Describe each scene in one file.", "cap": "Describe each scene in *one file.*", "start": 5.85, "end": 8.3 },
+    { "say": "Run one command and get an MP4.", "cap": "Run one command. *Get an MP4.*", "start": 8.65, "end": 11.2 },
+    { "say": "Plain text in, finished video out.", "cap": "Plain text in. *Video out.*", "start": 11.55, "end": 14.0 },
+    { "say": "Free tools only. No watermark.", "cap": "Free tools only. *No watermark.*", "start": 14.35, "end": 16.9 },
+    { "say": "Open source. Make yours today.", "cap": "Open source. *Make yours today.*", "start": 17.25, "end": 19.8 }
+  ],
+  "scenes": [
+    { "type": "title", "lines": [0, 0], "text": "Need a reel, but *no budget?*", "sub": "Here is a free way.", "icon": "logo" },
+    {
+      "type": "steps", "lines": [1, 3],
+      "items": [
+        { "title": "Write the script", "note": "One short line at a time" },
+        { "title": "Describe the scenes", "note": "Pick a scene type for each line" },
+        { "title": "Run one command", "note": "npm run render" }
+      ]
+    },
+    {
+      "type": "compare", "lines": [4, 4], "delays": [0, 0.8, 1.7],
+      "left": { "label": "Input", "title": "reel.json", "note": "Plain text file", "tone": "neutral" },
+      "right": { "label": "Output", "title": "reel.mp4", "note": "1080 x 1920, 30 fps", "tone": "good" },
+      "result": { "text": "Vertical 9:16 video", "tone": "good" }
+    },
+    { "type": "bigtext", "lines": [5, 5], "big": "Free", "small": "tools only", "chips": ["Node.js", "ffmpeg", "MIT licence"] },
+    { "type": "cta", "lines": [6, 6], "button": "Free and open source", "headline": "Make yours *today*" }
+  ]
+}

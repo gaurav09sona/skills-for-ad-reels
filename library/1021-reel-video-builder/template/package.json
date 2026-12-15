@@ -1,0 +1,23 @@
+{
+  "name": "reel-video-project",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Free, code-rendered 9:16 reel builder. Node.js + @napi-rs/canvas + ffmpeg-static. No paid tools, no browser.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "doctor": "node doctor.mjs",
+    "lint": "node lint.mjs",
+    "stills": "node render.mjs stills",
+    "estimate": "node sync.mjs --estimate",
+    "tts": "node tools/tts-edge.mjs",
+    "sync": "node sync.mjs",
+    "render": "node render.mjs",
+    "build": "node lint.mjs && node render.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.1.0",
+    "ffmpeg-static": "^5.3.0"
+  },
+  "license": "MIT"
+}

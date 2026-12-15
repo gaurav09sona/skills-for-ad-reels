@@ -1,0 +1,25 @@
+{
+  "name": "overlay-text-video-editor",
+  "version": "1.9.0",
+  "description": "Automated TikTok-style vertical video caption overlay generator using HyperFrames and FFmpeg",
+  "module": "index.ts",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "start": "bun run src/cli.ts",
+    "generate": "bun run src/cli.ts",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@hyperframes/core": "^0.8.20",
+    "hyperframes": "^0.8.20",
+    "puppeteer": "^25.9.0"
+  }
+}

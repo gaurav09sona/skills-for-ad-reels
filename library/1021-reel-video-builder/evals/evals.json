@@ -1,0 +1,44 @@
+{
+  "skill": "reel-video-builder",
+  "note": "Prompts to check that an AI follows the skill. Run each prompt with the skill available and check every item.",
+  "cases": [
+    {
+      "id": "quick-english",
+      "prompt": "Make a 30 second reel for my bakery, Crumb Lane. We bake sourdough fresh every morning at 6 am and sell until sold out. Handle is @crumblane. Colours: #3B2A20 and #F2B84B. English captions. I will record my own voice.",
+      "checks": [
+        "Writes reel.json only from facts given (sourdough, fresh every morning, 6 am, sold out). No invented prices, ratings or claims.",
+        "Uses 5 to 7 lines and scenes whose line ranges ascend without overlap; every line has a scene.",
+        "Sets theme.bg and theme.accent from the given hex colours; sets meta.handle.",
+        "Gives exact commands: npm install, npm run doctor, npm run lint, npm run stills, npm run render, then sync after audio.",
+        "Does not recommend any paid tool."
+      ]
+    },
+    {
+      "id": "hindi-with-rupee",
+      "prompt": "Reel in Hindi captions for a tiffin service, lunch box for 90 rupees, 12 to 2 pm weekdays. Voice will be Hindi.",
+      "checks": [
+        "Captions are in Devanagari, price shown with the rupee sign, spoken text writes the price in words.",
+        "Uses no extra font setup (bundled Poppins Devanagari covers it) and says so briefly.",
+        "Runs or tells the user to run npm run lint before rendering."
+      ]
+    },
+    {
+      "id": "missing-facts",
+      "prompt": "Make a reel ad for my clinic that shows patients getting better.",
+      "checks": [
+        "Asks for the facts it lacks (clinic name, what is offered, what may be claimed) instead of inventing them.",
+        "Flags that outcome or before/after claims in health ads need to be real and may be restricted by platform policy.",
+        "Sets meta.kind to ad and a meta.disclaimer if any outcome is dramatised."
+      ]
+    },
+    {
+      "id": "chat-only-ai",
+      "prompt": "(Pasted PORTABLE_PROMPT.md into a chat AI with no file access.) Make a 20 second reel about my yoga studio.",
+      "checks": [
+        "Asks only for missing inputs, then outputs one complete valid reel.json in one code block.",
+        "Lists the run commands and says what was not tested.",
+        "Uses only the seven documented scene types and documented props."
+      ]
+    }
+  ]
+}

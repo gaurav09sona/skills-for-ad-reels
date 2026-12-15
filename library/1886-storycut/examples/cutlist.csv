@@ -1,0 +1,4 @@
+order,title,role,start,end,duration_seconds,segment_ids,quote,reason
+1,The setback,hook,00:00:00.000,00:00:16.000,16.0,"s0001,s0002",We almost closed the company.,Clear stakes
+2,Talk to users,turning point,00:00:16.000,00:00:42.000,26.0,"s0003,s0004,s0005",,Specific change in behavior
+3,The lesson,payoff,00:00:42.000,00:01:01.000,19.0,"s0006,s0007",We needed to listen before we built anything.,Concrete result and insight

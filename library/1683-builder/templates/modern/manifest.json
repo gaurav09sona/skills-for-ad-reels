@@ -1,0 +1,29 @@
+{
+  "name": "modern",
+  "version": "2.8.0",
+  "archetypes": [
+    "cover",
+    "problem",
+    "product",
+    "features",
+    "usp",
+    "pricing",
+    "metrics",
+    "ecosystem",
+    "closing"
+  ],
+  "slots": {
+    "cover": "hero",
+    "problem": "problem",
+    "product": "macro",
+    "features": "hands",
+    "usp": "viewfinder",
+    "pricing": "lens",
+    "metrics": "metrics",
+    "ecosystem": "ecosystem",
+    "closing": "closing"
+  },
+  "cssFile": "theme.css",
+  "shellFile": "shell.html",
+  "renderer": "modern"
+}

@@ -1,0 +1,12 @@
+{
+  "meta": { "brand": "Crumb Lane", "handle": "@crumblane" },
+  "theme": { "bg": "#3B2A20", "accent": "#F2B84B" },
+  "lines": [
+    { "say": "Fresh sourdough at six every morning.", "cap": "Fresh sourdough at *six* every morning" },
+    { "say": "Come early. We sell out.", "cap": "Come early. *We sell out.*" }
+  ],
+  "scenes": [
+    { "type": "title", "lines": [0, 0], "text": "Fresh sourdough, *6 am*", "icon": "logo" },
+    { "type": "cta", "lines": [1, 1], "button": "Visit us today" }
+  ]
+}

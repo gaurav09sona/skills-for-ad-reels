@@ -1,0 +1,37 @@
+{
+  "name": "veo-vibe-banana",
+  "version": "1.0.0",
+  "description": "MCP server for image and video generation using CLIProxyAPI (Veo, Imagen)",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "veo-vibe-banana": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "veo",
+    "video-generation",
+    "image-generation",
+    "cliproxyapi",
+    "gemini"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

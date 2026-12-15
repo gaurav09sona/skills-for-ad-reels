@@ -1,0 +1,34 @@
+{
+  "name": "remotion-guofeng-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "一个用 Remotion 出「国风纸片分层动画」的最小起手模板，改文案和图层就能做自己的成语/古诗短片。",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts IdiomShouZhuDaiTu out/idiom-shou-zhu-dai-tu.mp4 --crf=18 --concurrency=2 --timeout=120000",
+    "render:jiang-xue": "remotion render src/index.ts PoemJiangXue out/poem-jiang-xue.mp4 --crf=18 --concurrency=2 --timeout=120000",
+    "finalize": "ffmpeg -loglevel error -y -i out/idiom-shou-zhu-dai-tu.mp4 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -af loudnorm=I=-18:TP=-2:LRA=7 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/idiom-shou-zhu-dai-tu-final.mp4",
+    "finalize:jiang-xue": "ffmpeg -loglevel error -y -i out/poem-jiang-xue.mp4 -vf scale=in_range=pc:out_range=tv -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709 -af loudnorm=I=-18:TP=-2:LRA=7 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/poem-jiang-xue-final.mp4",
+    "still:opening": "remotion still src/index.ts IdiomShouZhuDaiTu out/still-opening.png --frame=84",
+    "still:impact": "remotion still src/index.ts IdiomShouZhuDaiTu out/still-impact.png --frame=184",
+    "still:waiting": "remotion still src/index.ts IdiomShouZhuDaiTu out/still-waiting.png --frame=430",
+    "still:withered": "remotion still src/index.ts IdiomShouZhuDaiTu out/still-withered.png --frame=550",
+    "still:moral": "remotion still src/index.ts IdiomShouZhuDaiTu out/still-moral.png --frame=680",
+    "still:jiang-xue:opening": "remotion still src/index.ts PoemJiangXue out/jiang-xue-opening.png --frame=72",
+    "still:jiang-xue:footprints": "remotion still src/index.ts PoemJiangXue out/jiang-xue-footprints.png --frame=500",
+    "still:jiang-xue:boat": "remotion still src/index.ts PoemJiangXue out/jiang-xue-boat.png --frame=900",
+    "still:jiang-xue:poem": "remotion still src/index.ts PoemJiangXue out/jiang-xue-poem.png --frame=1705",
+    "still:jiang-xue:end": "remotion still src/index.ts PoemJiangXue out/jiang-xue-end.png --frame=2540"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.484",
+    "remotion": "4.0.484",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "typescript": "6.0.3"
+  }
+}

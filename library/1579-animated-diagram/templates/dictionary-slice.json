@@ -1,0 +1,50 @@
+{
+  "//": "Add this slice to BOTH src/app/[lang]/dictionaries/en.json AND pt.json. Mirror the keys exactly; PT values translated. The component reads dict.<myDiagram>.* via Slice<\"myDiagram\">.",
+
+  "myDiagram": {
+    "eyebrow": "Section eyebrow — short uppercase label",
+    "title": {
+      "line1": "First line of the H2 title",
+      "italic": "italic punch line"
+    },
+    "lead": "1–2 sentence subhead that explains what the diagram shows.",
+
+    "cardEyebrow": "Card-level eyebrow (e.g. 'Pattern 01 — RAG copilot')",
+    "cardTitle": "Card title (e.g. 'Support agent answering a billing question')",
+
+    "agents": {
+      "//": "One entry per node label. Keys are arbitrary; the SVG <text> blocks reference these. Keep labels short and uppercase to match the mono font style.",
+      "user":  "USER",
+      "agent": "AGENT",
+      "tool":  "TOOL"
+    },
+
+    "messages": [
+      { "//": "List of 6 (or 8) message tuples. `from` MUST match a key in the `dest` table in the component (case-sensitive). The component glides each message FROM the centre TO the named agent's position.",
+        "from": "USER",  "text": "first beat message" },
+      { "from": "AGENT", "text": "second beat message" },
+      { "from": "TOOL",  "text": "third beat message" },
+      { "from": "AGENT", "text": "fourth beat message" },
+      { "from": "AGENT", "text": "fifth beat message" },
+      { "from": "USER",  "text": "sixth beat message — final reply" }
+    ],
+
+    "output": {
+      "header": "header.ext",
+      "lines": [
+        "first reveal line",
+        "second reveal line",
+        "third reveal line",
+        "fourth reveal line"
+      ],
+      "stamp": "complete"
+    },
+
+    "metrics": [
+      { "label": "metric one",   "value": "123" },
+      { "label": "metric two",   "value": "0.92" },
+      { "label": "p95 latency",  "value": "1.8s" },
+      { "label": "$/req",        "value": "0.004" }
+    ]
+  }
+}

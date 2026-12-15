@@ -1,0 +1,4 @@
+interface:
+  display_name: "Living Presentations"
+  short_description: "Cinematic, story-driven slide and motion design"
+  default_prompt: "Use $living-presentations to create a cinematic, cohesive PowerPoint with cross-slide continuity."

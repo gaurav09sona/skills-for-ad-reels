@@ -1,0 +1,41 @@
+{
+  "meta": { "title": "Every scene type, for reference", "brand": "Sample Brand", "handle": "@samplebrand", "language": "en", "kind": "ad", "disclaimer": "Sample content. Replace with your own facts." },
+  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "theme": { "bg": "#1B1226", "ink": "#FFFFFF", "dim": "#B3A6C9", "accent": "#FF5C8A", "good": "#2DBE7E", "bad": "#E5484D", "logo": "assets/logo.png", "logoPosition": "top-left" },
+  "captions": { "style": "line", "size": 15 },
+  "lines": [
+    { "say": "Sample complaint line.", "cap": "A quote or a *question* in the viewer's voice" },
+    { "say": "Four cards one by one.", "cap": "Up to *four* cards, revealed line by line" },
+    { "say": "Second card.", "cap": "Each card has a label, title and note" },
+    { "say": "Third card.", "cap": "Tones: neutral, accent, good, bad" },
+    { "say": "Fourth card.", "cap": "Fourth and last card" },
+    { "say": "Five steps.", "cap": "Steps can number up to *five*" },
+    { "say": "Compare two things.", "cap": "Compare two things *side by side*" },
+    { "say": "Big number or word.", "cap": "One big *word or number*" },
+    { "say": "Call to action.", "cap": "End with one clear *action*" }
+  ],
+  "scenes": [
+    { "type": "bubble", "lines": [0, 0], "text": "A short quote in the viewer's own voice", "stars": 5, "tone": "bad" },
+    {
+      "type": "cards", "lines": [1, 4],
+      "items": [
+        { "label": "Label", "title": "Neutral card", "note": "A short note", "tone": "neutral" },
+        { "label": "Accent", "title": "Accent card", "note": "Highlights one idea", "tone": "accent", "badge": "NEW" },
+        { "label": "Good", "title": "Good card", "note": "Positive outcome", "tone": "good" },
+        { "label": "Bad", "title": "Bad card", "note": "Negative outcome", "tone": "bad" }
+      ]
+    },
+    {
+      "type": "steps", "lines": [5, 5], "delays": [0, 0.5, 1.0, 1.5, 2.0],
+      "items": [{ "title": "Step one" }, { "title": "Step two" }, { "title": "Step three" }, { "title": "Step four" }, { "title": "Step five" }]
+    },
+    {
+      "type": "compare", "lines": [6, 6], "delays": [0, 0.7, 1.5],
+      "left": { "label": "Before", "title": "Option A", "note": "Short note", "tone": "bad" },
+      "right": { "label": "After", "title": "Option B", "note": "Short note", "tone": "good" },
+      "result": { "text": "One-line takeaway", "tone": "accent" }
+    },
+    { "type": "bigtext", "lines": [7, 7], "big": "100%", "small": "your own number", "chips": ["Chip one", "Chip two"] },
+    { "type": "cta", "lines": [8, 8], "button": "Follow for more", "headline": "A *short* reason to act", "handle": "@samplebrand", "image": "assets/logo.png" }
+  ]
+}

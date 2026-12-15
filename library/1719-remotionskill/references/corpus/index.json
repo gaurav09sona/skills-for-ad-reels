@@ -1,0 +1,165 @@
+{
+  "version": 2,
+  "description": "Analyzed professional launch films — deep index at references/launch-video-database.md",
+  "entries": [
+    {
+      "id": "motion-launch-deep",
+      "file": "corpus/motion-launch-deep.md",
+      "tier": "S",
+      "category": ["launch", "flythrough", "cinematic", "benchmark"],
+      "duration_typical": "30s",
+      "steal": ["flythrough-camera", "whip-zoom", "angled-type", "chord-score", "no-opacity-slideshow"],
+      "never": ["transition-series-stack", "opacity-crossfade-beats", "metronomic-beeps", "static-camera"]
+    },
+    {
+      "id": "linear-ship-deep",
+      "file": "corpus/linear-ship-deep.md",
+      "tier": "S",
+      "category": ["devtools", "minimal", "b2b"],
+      "duration_typical": "15-30s",
+      "steal": ["blur-slide-hero", "flat-black", "hard-cuts-4-8f", "ui-before-logo"],
+      "never": ["gradient-mesh", "center-fade-ups", "slow-fades"]
+    },
+    {
+      "id": "stripe-sessions-deep",
+      "file": "corpus/stripe-sessions-deep.md",
+      "tier": "S",
+      "category": ["fintech", "ui-proof", "b2b"],
+      "duration_typical": "30-90s",
+      "steal": ["real-ui", "confident-holds", "muted-palette", "data-as-hero"],
+      "never": ["fake-metrics", "busy-backgrounds"]
+    },
+    {
+      "id": "vercel-ship-deep",
+      "file": "corpus/vercel-ship-deep.md",
+      "tier": "S",
+      "category": ["devtools", "ship", "terminal"],
+      "duration_typical": "20-45s",
+      "steal": ["terminal-ui-intercut", "ship-rhythm", "monospace-labels"],
+      "never": ["stock-photos", "no-terminal"]
+    },
+    {
+      "id": "loom-launch",
+      "file": "corpus/loom-launch.md",
+      "tier": "A",
+      "category": ["productivity", "video", "meta"],
+      "duration_typical": "20-40s",
+      "steal": ["product-in-product", "record-ui", "timeline-scrub"],
+      "never": ["abstract-no-recording-ui"]
+    },
+    {
+      "id": "framer-launch",
+      "file": "corpus/framer-launch.md",
+      "tier": "A",
+      "category": ["design-tool", "canvas", "kinetic"],
+      "duration_typical": "20-45s",
+      "steal": ["canvas-zoom", "layer-panel", "publish-climax"],
+      "never": ["static-mockup-only"]
+    },
+    {
+      "id": "ramp-launch",
+      "file": "corpus/ramp-launch.md",
+      "tier": "A",
+      "category": ["fintech", "editorial", "data"],
+      "duration_typical": "20-35s",
+      "steal": ["big-numerals", "card-3d-tilt", "yellow-accent-discipline"],
+      "never": ["feature-bullet-wall"]
+    },
+    {
+      "id": "linear",
+      "file": "corpus/linear.md",
+      "category": ["devtools", "minimal", "b2b"],
+      "duration_typical": "15-30s",
+      "steal": ["flat-black", "blur-slide-hero", "hard-cuts", "no-decoration"],
+      "never": ["gradient-mesh", "center-fade-ups", "slow-fades"]
+    },
+    {
+      "id": "stripe",
+      "file": "corpus/stripe.md",
+      "category": ["fintech", "ui-demo", "b2b"],
+      "duration_typical": "30-90s",
+      "steal": ["real-ui", "confident-holds", "data-as-hero", "muted-palette"],
+      "never": ["fake-dashboards", "explainer-cartoons", "busy-backgrounds"]
+    },
+    {
+      "id": "vercel",
+      "file": "corpus/vercel.md",
+      "category": ["devtools", "ship", "developer"],
+      "duration_typical": "20-45s",
+      "steal": ["terminal-ui-intercut", "monospace-labels", "ship-rhythm"],
+      "never": ["stock-photos", "generic-corporate"]
+    },
+    {
+      "id": "notion",
+      "file": "corpus/notion.md",
+      "category": ["productivity", "consumer", "ui"],
+      "duration_typical": "30-60s",
+      "steal": ["ui-as-hero", "soft-ease", "phrase-type", "warm-neutral"],
+      "never": ["aggressive-slam", "dark-mode-default"]
+    },
+    {
+      "id": "arc",
+      "file": "corpus/arc.md",
+      "category": ["browser", "craft", "consumer"],
+      "duration_typical": "20-40s",
+      "steal": ["asymmetric-layout", "taste-forward", "micro-interaction"],
+      "never": ["template-cards", "explainer-voiceover-slides"]
+    },
+    {
+      "id": "figma-config",
+      "file": "corpus/figma-config.md",
+      "category": ["design", "keynote", "product"],
+      "duration_typical": "60-180s",
+      "steal": ["live-demo", "feature-per-beat", "audience-scale"],
+      "never": ["static-mockups-only"]
+    },
+    {
+      "id": "raycast",
+      "file": "corpus/raycast.md",
+      "category": ["mac", "utility", "developer"],
+      "duration_typical": "15-30s",
+      "steal": ["native-chrome", "keyboard-rhythm", "instant-feedback"],
+      "never": ["web-only-mocks"]
+    },
+    {
+      "id": "apple-product",
+      "file": "corpus/apple-product.md",
+      "category": ["hardware", "benchmark", "premium"],
+      "duration_typical": "30-120s",
+      "steal": ["one-idea-per-beat", "sound-led-reveal", "hold-discipline"],
+      "never": ["busy-compositions", "fast-cuts-everywhere"]
+    },
+    {
+      "id": "supabase",
+      "file": "corpus/supabase.md",
+      "category": ["devtools", "open-source", "backend"],
+      "duration_typical": "20-45s",
+      "steal": ["sql-editor", "real-dashboard", "query-result-proof"],
+      "never": ["generic-cloud-stock", "feature-list-no-ui"]
+    },
+    {
+      "id": "retool",
+      "file": "corpus/retool.md",
+      "category": ["enterprise", "ui-builder", "internal-tools"],
+      "duration_typical": "30-60s",
+      "steal": ["drag-drop-builder", "live-preview", "workflow-outcome"],
+      "never": ["empty-wireframes", "manifesto-without-ui"]
+    },
+    {
+      "id": "motion-so",
+      "file": "corpus/motion-so.md",
+      "category": ["ai-motion", "launch", "cinematic", "kinetic-type"],
+      "duration_typical": "30s",
+      "steal": ["research-plan-gates", "four-beat-storyboard", "kinetic-hook-before-ui", "cinematic-dark", "serif-display"],
+      "never": ["browser-first-open", "skip-hook-beat", "invented-palette", "render-before-plan"]
+    },
+    {
+      "id": "y-combinator",
+      "file": "corpus/y-combinator.md",
+      "category": ["accelerator", "institution", "brutalist", "anti-design"],
+      "duration_typical": "20-45s",
+      "steal": ["orange-blocks", "0px-radius", "white-canvas", "apply-flow-ui", "founder-copy"],
+      "never": ["rounded-saas-cards", "gradient-hero", "dark-mode-default", "generic-manifesto"]
+    }
+  ]
+}

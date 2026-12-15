@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "skill_version": "0.4.3",
+  "runtime_version": "0.5.0",
+  "runtime_repository": "https://github.com/antropos17/chatgpt-gif-cinema.git",
+  "runtime_commit": "197068b60f1c4c4b9d3cd70d4a5faeca043f5c23",
+  "runtime_bundled": false,
+  "python": ">=3.10",
+  "pillow": ">=10.1",
+  "media_only_dependencies": [
+    "Python",
+    "Pillow",
+    "pinned gif-cinema runtime"
+  ],
+  "film_dependencies": [
+    "ffmpeg",
+    "ffprobe"
+  ],
+  "offline_features": [
+    "full-frame review",
+    "GIF sprite packing",
+    "PNG grid slicing",
+    "story projects",
+    "story pages",
+    "whole-shot chapters",
+    "editable graphic layers",
+    "authored stroke reveal",
+    "complete layered output verification",
+    "native-timing GIF layers",
+    "whole-image motion recipes and complete smoke checks",
+    "hash-pinned offline factory collections and ZIP verification",
+    "lossless decoded-RGBA masters with exact native delays",
+    "optional lossy viewing MP4 with local audio",
+    "source-only script montage with hash-pinned native drawing ranges and exact SRT/timeline sidecars",
+    "immutable authored sequence revisions with verified scene reuse and interruption resume",
+    "lossless original-RGBA scene sequence masters with per-frame timing verification",
+    "native camera/effect shot projects with exact authored actor-loop clocks",
+    "bounded GFC1 working-project export with verified RGBA frames and native holds"
+  ],
+  "notice": "Skill and runtime have separate version numbers. Install the immutable commit; a runtime version string alone does not establish compatibility. Git and network access are needed for the documented initial pip install. No provider calls are needed for local review, sprite export or smoke tests.",
+  "lossless_dependencies": [
+    "av>=16.1,<17",
+    "PyAV FFV1 encoder and decoder"
+  ]
+}

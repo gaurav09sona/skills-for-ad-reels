@@ -1,0 +1,109 @@
+/*
+ * Starter keyframes for an animated diagram. Append to src/app/globals.css.
+ *
+ * The .ag-msg / .ag-row / .ag-live / .ag-stamp base styles are already in
+ * globals.css from the existing AgentDemo. If you're creating a new
+ * standalone diagram with different base styling, copy those too — but
+ * usually the right move is to reuse them so palette and motion stay
+ * consistent across the site.
+ *
+ * This file is just the keyframes. Pick the loop-length section that
+ * matches your beat count and paste it. Delete the others.
+ */
+
+/* ────────────────────────────────────────────────────────────── */
+/* OPTION A — 6-beat loop, 12s total (2s/beat)                    */
+/* Use for short demos, support flows, RAG patterns.              */
+/* ────────────────────────────────────────────────────────────── */
+
+@keyframes agBeat1 {
+  0%       { opacity: 0; transform: translate(-50%, -50%) scale(.85); }
+  1.5%     { opacity: 1; transform: translate(-50%, -50%) scale(.95); }
+  12%      { opacity: 1; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(1); }
+  15%      { opacity: 0; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(.95); }
+  16.67%, 100% { opacity: 0; }
+}
+@keyframes agBeat2 {
+  0%, 16.67% { opacity: 0; transform: translate(-50%, -50%) scale(.85); }
+  18%      { opacity: 1; transform: translate(-50%, -50%) scale(.95); }
+  29%      { opacity: 1; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(1); }
+  32%      { opacity: 0; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(.95); }
+  33.33%, 100% { opacity: 0; }
+}
+@keyframes agBeat3 {
+  0%, 33.33% { opacity: 0; transform: translate(-50%, -50%) scale(.85); }
+  35%      { opacity: 1; transform: translate(-50%, -50%) scale(.95); }
+  46%      { opacity: 1; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(1); }
+  49%      { opacity: 0; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(.95); }
+  50%, 100% { opacity: 0; }
+}
+@keyframes agBeat4 {
+  0%, 50%  { opacity: 0; transform: translate(-50%, -50%) scale(.85); }
+  51.5%    { opacity: 1; transform: translate(-50%, -50%) scale(.95); }
+  62%      { opacity: 1; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(1); }
+  65%      { opacity: 0; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(.95); }
+  66.67%, 100% { opacity: 0; }
+}
+@keyframes agBeat5 {
+  0%, 66.67% { opacity: 0; transform: translate(-50%, -50%) scale(.85); }
+  68%      { opacity: 1; transform: translate(-50%, -50%) scale(.95); }
+  79%      { opacity: 1; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(1); }
+  82%      { opacity: 0; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(.95); }
+  83.33%, 100% { opacity: 0; }
+}
+@keyframes agBeat6 {
+  0%, 83.33% { opacity: 0; transform: translate(-50%, -50%) scale(.85); }
+  85%      { opacity: 1; transform: translate(-50%, -50%) scale(.95); }
+  96%      { opacity: 1; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(1); }
+  98%      { opacity: 0; transform: translate(calc(-50% + var(--dx) * 1cqw), calc(-50% + var(--dy) * 1cqw)) scale(.95); }
+  100%     { opacity: 0; }
+}
+
+/* Right-side reveal rows — fade in at beat N, persist until loop end. */
+@keyframes agRow1 { 0%, 1%     { opacity: 0; transform: translateY(4px); } 5%   { opacity: 1; transform: translateY(0); } 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes agRow2 { 0%, 16.67% { opacity: 0; transform: translateY(4px); } 20%  { opacity: 1; transform: translateY(0); } 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes agRow3 { 0%, 33.33% { opacity: 0; transform: translateY(4px); } 37%  { opacity: 1; transform: translateY(0); } 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes agRow4 { 0%, 50%    { opacity: 0; transform: translateY(4px); } 53%  { opacity: 1; transform: translateY(0); } 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes agRow5 { 0%, 66.67% { opacity: 0; transform: translateY(4px); } 70%  { opacity: 1; transform: translateY(0); } 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes agRow6 { 0%, 83.33% { opacity: 0; transform: translateY(4px); } 86%  { opacity: 1; transform: translateY(0); } 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+/* End-of-loop stamp (12s loop) */
+@keyframes agStamp {
+  0%, 83%   { opacity: 0; transform: scale(.9); }
+  86%       { opacity: 1; transform: scale(1.06); }
+  90%, 97%  { opacity: 1; transform: scale(1); }
+  100%      { opacity: 0; transform: scale(.9); }
+}
+
+
+/* ────────────────────────────────────────────────────────────── */
+/* OPTION B — 8-beat loop, 16s total (2s/beat)                    */
+/* Use when the narrative needs PLAN → BUILD → REVIEW → DEPLOY    */
+/* with multiple build/review steps in between.                   */
+/* See src/app/globals.css for the production version (msgBeat1   */
+/* through msgBeat8) used by Orchestration.tsx.                   */
+/* Slot width = 12.5%. Naming: agBeat1 .. agBeat8.                */
+/* ────────────────────────────────────────────────────────────── */
+
+/* Boilerplate per beat — you can copy/paste from globals.css existing
+ * msgBeat1..msgBeat8 keyframes if you want the 8-beat option. The
+ * shape is the same as 6-beat above, just with different boundary
+ * percentages: beat K runs in [(K-1)*12.5%, K*12.5%].
+ */
+
+
+/* ────────────────────────────────────────────────────────────── */
+/* prefers-reduced-motion override                                */
+/* Add your new selectors to the existing rule in globals.css     */
+/* — don't create a second @media block.                          */
+/* ────────────────────────────────────────────────────────────── */
+
+/*
+@media (prefers-reduced-motion: reduce) {
+  .ag-msg, .ag-row, .ag-stamp, .ag-live {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .ag-msg { transform: translate(-50%, -50%) !important; }
+}
+*/

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shadcnvids</title>
+  <meta name="description" content="Fast animated launch videos from shadcn and ChatGPT-style product components, with music in every render." />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <div class="ascii-field" aria-hidden="true">
+    <div class="ascii-track">[Card] [Command] [Tabs] [Table] [Dialog] [Toast] [Progress] [Tool call] [Preview pane]</div>
+    <div class="ascii-track ascii-track--slow">music -> motion -> component state -> code block -> file card -> action row -> cut -> render -></div>
+    <div class="ascii-track ascii-track--reverse">not a slideshow / 15f beat / animated subject / audio stream / ship /</div>
+  </div>
+
+  <header class="site-header">
+    <a href="#" class="brand">
+      <img src="logo.svg" alt="" width="26" height="26" class="logo-img logo-img--dark" />
+      <img src="logo-light.svg" alt="" width="26" height="26" class="logo-img logo-img--light" />
+      <span>shadcnvids</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#videos">Videos</a>
+      <a href="#features">Rules</a>
+      <a href="#install">Install</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="icon-button theme-toggle" aria-label="Theme: system">◐</button>
+      <a class="button button-outline" href="#videos">Watch</a>
+      <a class="button button-primary" href="#install">Install</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge-row">
+        <span class="badge">0.5s component beats</span>
+        <span class="badge">music required</span>
+        <span class="badge">not slideshows</span>
+        <span class="badge">ChatGPT-grade UI</span>
+      </div>
+      <h1>Animated launch videos from real components.</h1>
+      <p class="hero-copy">A Codex skill that turns shadcn primitives and ChatGPT-style product surfaces into rapid Remotion videos with scored music, continuous animation, and zero slideshow energy.</p>
+      <div class="hero-actions">
+        <button class="button button-primary" data-copy="npx skills add github:arjunkshah/launch-video-gen -g -y">Copy install</button>
+        <button class="button button-outline" data-video="launch-video.mp4" data-title="shadcnvids launch video">Open launch video</button>
+      </div>
+      <div class="hero-panel reveal">
+        <div class="window-bar"><span></span><span></span><span></span></div>
+        <div class="component-grid">
+          <div class="mini-card mini-card--wide"><span class="mini-label">Command</span><strong>/generate launch video</strong><small>15-frame component swaps with music.</small></div>
+          <div class="mini-card"><span class="mini-label">Motion</span><strong>Always moving</strong><small>No static slide holds.</small></div>
+          <div class="mini-card"><span class="mini-label">Audio</span><strong>Scored bed</strong><small>Every final MP4.</small></div>
+          <div class="mini-card mini-card--wide"><span class="mini-label">Animated subject</span><strong>Card -> Table -> Toast -> Dialog -> Preview</strong><small>Every beat behaves like product UI.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos" class="section reveal">
+      <div class="section-heading">
+        <span class="badge">Carousel</span>
+        <h2>Videos made with the skill</h2>
+        <p>Every video in this gallery has an audio stream and visible motion. Open a card to hear the score.</p>
+      </div>
+      <div class="video-carousel">
+        <article class="video-card" data-video="launch-video.mp4" data-title="shadcnvids launch video"><video muted playsinline preload="metadata" poster="gallery/poster-launch.jpg"><source src="launch-video.mp4" type="video/mp4" /></video><div><strong>shadcnvids</strong><span>music + motion</span></div></article>
+        <article class="video-card" data-video="gallery/livekit.mp4" data-title="LiveKit launch video"><video muted playsinline preload="metadata"><source src="gallery/livekit.mp4" type="video/mp4" /></video><div><strong>LiveKit</strong><span>music + motion</span></div></article>
+        <article class="video-card" data-video="gallery/rork.mp4" data-title="Rork launch video"><video muted playsinline preload="metadata"><source src="gallery/rork.mp4" type="video/mp4" /></video><div><strong>Rork</strong><span>music + motion</span></div></article>
+        <article class="video-card" data-video="gallery/anara.mp4" data-title="Anara launch video"><video muted playsinline preload="metadata"><source src="gallery/anara.mp4" type="video/mp4" /></video><div><strong>Anara</strong><span>music + motion</span></div></article>
+        <article class="video-card" data-video="gallery/sync-labs.mp4" data-title="Sync Labs launch video"><video muted playsinline preload="metadata"><source src="gallery/sync-labs.mp4" type="video/mp4" /></video><div><strong>Sync Labs</strong><span>music + motion</span></div></article>
+      </div>
+    </section>
+
+    <section id="features" class="section reveal">
+      <div class="section-heading">
+        <span class="badge">Rules</span>
+        <h2>It has to feel animated, not decorated.</h2>
+        <p>The skill blocks silent renders and slideshow-like compositions.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card"><span>01</span><h3>Music required</h3><p>Every final render ships with a scored audio track.</p></article>
+        <article class="card"><span>02</span><h3>Continuous motion</h3><p>Component states, cursor movement, progress, rows, tabs, scroll, camera, cuts.</p></article>
+        <article class="card"><span>03</span><h3>No slideshow output</h3><p>No stack of title cards with small fade-ins.</p></article>
+        <article class="card"><span>04</span><h3>Real UI subject</h3><p>shadcn and ChatGPT surfaces carry the animation.</p></article>
+      </div>
+    </section>
+
+    <section class="cta section reveal">
+      <span class="badge">Ship it</span>
+      <h2>Make product videos feel alive.</h2>
+      <p>Music, motion, and strong UI states moving fast.</p>
+      <button class="button button-primary" data-copy="npx skills add github:arjunkshah/launch-video-gen -g -y">Copy install command</button>
+    </section>
+
+    <section id="install" class="section install-section reveal">
+      <div>
+        <span class="badge">Install</span>
+        <h2>Add the skill globally</h2>
+        <p>Ask for a launch video with music and continuous animated component states.</p>
+      </div>
+      <div class="command-card">
+        <code>npx skills add github:arjunkshah/launch-video-gen -g -y</code>
+        <button class="button button-outline" data-copy="npx skills add github:arjunkshah/launch-video-gen -g -y">Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#">shadcnvids</a>
+    <a href="#videos">Videos</a>
+    <a href="#features">Rules</a>
+    <a href="#install">Install</a>
+    <a href="https://ui.shadcn.com">shadcn/ui</a>
+    <a href="https://chatgpt.com">ChatGPT</a>
+    <a href="https://www.remotion.dev">Remotion</a>
+  </footer>
+
+  <dialog class="video-dialog" id="video-dialog">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <strong id="dialog-title">Launch video</strong>
+        <button class="icon-button" id="dialog-close" type="button" aria-label="Close video">x</button>
+      </div>
+      <video id="dialog-video" controls playsinline></video>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

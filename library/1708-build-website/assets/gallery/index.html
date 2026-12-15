@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation gallery</title>
+<!-- Live demo of every animation in references/animation-menu.md. Serve the skill's assets/ folder
+     and open /gallery/. Preview a brand's colours with ?accent=E2481F&bg=F4EEE6&ink=121110 or ?dark=1 -->
+<link rel="stylesheet" href="../starter/public/assets/css/motion.css">
+<style>
+:root { --bg: #FAF9F6; --surface: #FFFFFF; --ink: #17181A; --muted: #62666D; --line: #E7E5E0; --line-strong: #CFCBC3; --accent: #E2481F; --accent-text: color-mix(in srgb, var(--accent) 68%, #000); --accent-btn: color-mix(in srgb, var(--accent) 86%, #000); --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--surface)); --glow: color-mix(in srgb, var(--accent) 16%, transparent); --header-h: 56px; --gutter: 24px; --shimmer-a: var(--muted); --shimmer-b: var(--ink); }
+:root.dark { --accent-text: color-mix(in srgb, var(--accent) 62%, #fff); --bg: #07080B; --surface: #101319; --ink: #F2F3F5; --muted: #9BA1AC; --line: #1E232D; --line-strong: #323947; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; } h1, h2, h3 { font-weight: 600; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+a { color: inherit; } button { font: inherit; color: inherit; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--gutter); }
+.mono { font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); font-weight: 600; cursor: pointer; text-decoration: none; transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-1), border-color var(--dur-1); }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn--primary { background: var(--accent-btn); border-color: transparent; color: #fff; }
+.btn .arrow { transition: transform .3s var(--ease-out); } .btn:hover .arrow { transform: translateX(4px); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.top { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; }
+.top.is-scrolled { border-bottom-color: var(--line); }
+.top .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top nav { display: flex; gap: 18px; font-size: 14px; } .top nav a { text-decoration: none; color: var(--muted); } .top nav a:hover { color: var(--ink); }
+.top .btn { min-height: 34px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+@media (max-width: 720px) { .top nav { display: none; } }
+
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: 96px 0 88px; text-align: center; }
+.hero h1 { font-size: clamp(40px, 6.4vw, 84px); max-width: 14ch; margin: 18px auto 0; }
+.hero p { max-width: 560px; margin: 22px auto 0; font-size: 19px; color: var(--muted); }
+.hero .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); }
+.accent { color: var(--accent-btn); } .mono.accent { color: var(--accent-text); }
+
+.group { padding: 72px 0 8px; } .group h2 { font-size: clamp(30px, 4vw, 48px); } .group p { margin-top: 10px; color: var(--muted); max-width: 620px; }
+.demo { padding: 56px 0; border-top: 1px solid var(--line); margin-top: 40px; }
+.demo__head { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: baseline; margin-bottom: 28px; }
+.demo__id { padding: 3px 9px; border-radius: 7px; background: var(--ink); color: var(--bg); }
+.demo__head h3 { font-size: 24px; } .demo__head p { flex-basis: 100%; color: var(--muted); max-width: 720px; }
+.demo__head .seen { color: var(--accent-text); }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.ph { border-radius: 12px; background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--accent) 34%, var(--surface))); }
+.logo { font-weight: 700; font-size: 22px; letter-spacing: -.03em; color: var(--ink); opacity: .72; white-space: nowrap; }
+
+/* A2 wall */
+.wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; height: 440px; }
+.wall .marquee { --gap: 16px; height: 100%; } .quote { font-size: 14.5px; } .quote b { display: block; margin-top: 10px; font-size: 13px; }
+@media (max-width: 760px) { .wall { grid-template-columns: 1fr 1fr; } .wall > :last-child { display: none; } }
+/* A3 */
+.orbit__item span { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-weight: 700; font-size: 13px; box-shadow: 0 6px 16px rgba(0, 0, 0, .06); }
+.orbit__core { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 22px; background: var(--accent-btn); color: #fff; font-weight: 700; }
+/* A4 */
+.flowbox { position: relative; max-width: 760px; margin: 0 auto; } .flowbox svg { display: block; width: 100%; height: auto; }
+.node { fill: var(--surface); stroke: var(--line-strong); } .node-t { font: 600 13px Inter, system-ui, sans-serif; fill: var(--ink); text-anchor: middle; }
+/* A5 */
+.chat { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; min-height: 290px; }
+.bubble { align-self: flex-end; padding: 9px 14px; border-radius: 16px; background: var(--accent-soft); font-size: 15px; }
+.answer { font-size: 15px; } .src { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: 12.5px; font-weight: 600; align-self: flex-start; }
+.statline { display: flex; gap: 18px; font-size: 13px; color: var(--muted); } .statline b { color: var(--ink); }
+.chat .think { display: none; } .chat.thinking .think { display: block; } .chat.answered .think { display: none; }
+/* A9 */
+.tabs { display: grid; gap: 20px; } .tabs [role="tablist"] { display: flex; flex-direction: column; gap: 4px; }
+.tabs [role="tab"] { text-align: left; padding: 14px 16px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; font-weight: 600; color: var(--muted); overflow: hidden; }
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.tabs [role="tabpanel"] { min-height: 200px; display: grid; place-items: center; text-align: center; }
+@media (min-width: 800px) { .tabs { grid-template-columns: 280px 1fr; } }
+/* S4 */
+.s4 .pin__stage { display: grid; place-items: center; background: var(--surface); border-radius: 24px; border: 1px solid var(--line); }
+.s4 .copy { position: relative; z-index: 2; text-align: center; max-width: 520px; padding: 24px; } .s4 h3 { font-size: clamp(32px, 4.6vw, 60px); }
+.s4 .copy::before { content: ''; position: absolute; inset: -14%; z-index: -1; background: radial-gradient(closest-side, var(--surface) 60%, transparent); }
+.flycard { width: 230px; font-size: 13.5px; box-shadow: 0 0 0 3px var(--glow), 0 14px 34px rgba(0, 0, 0, .08); border-color: color-mix(in srgb, var(--accent) 34%, var(--line)); }
+.flycard b { display: block; margin-bottom: 4px; }
+.s4 .is-live .flycard, .s4.is-live .flycard { position: absolute; top: var(--y); }
+.s4.is-live .flycard[data-fly="left"] { left: var(--x); } .s4.is-live .flycard[data-fly="right"] { right: var(--x); }
+.s4:not(.is-live) .pin__stage { display: flex; flex-direction: column; gap: 14px; padding: 32px 16px; }
+/* S5 */
+.scene h4 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.02em; } .scene p { color: var(--muted); max-width: 36ch; }
+.scene__stage { border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+.panel { display: grid; place-content: center; gap: 12px; padding: 28px; } .row-ui { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; min-width: min(360px, 70vw); font-size: 14px; background: var(--bg); }
+.row-ui i { width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); flex: none; } .tag { margin-left: auto; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-text); font-size: 11.5px; font-weight: 600; }
+/* S6 */
+.s6 .pin__stage { display: flex; flex-direction: column; justify-content: center; gap: 28px; } .s6 .tile { width: min(420px, 78vw); height: 300px; display: flex; flex-direction: column; justify-content: flex-end; }
+.s6:not(.is-live) .pin__stage { padding: 8px 0; } .s6 .hscroll__track { --gutter: max(24px, calc((100vw - 1112px) / 2)); }
+/* S7 */
+.stack-cards .card { min-height: 220px; box-shadow: 0 -8px 30px rgba(0, 0, 0, .05); }
+/* S8 */
+.s8 .pin__stage { display: grid; place-items: center; text-align: center; } .s8 h3 { font-size: clamp(30px, 4.4vw, 58px); max-width: 16ch; }
+/* S9 */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; } .stats b { display: block; font-size: 52px; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+/* S10 */
+.chart svg { display: block; width: 100%; height: auto; } .chart path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; } .chart .axis { stroke: var(--line); stroke-width: 1; }
+/* S11 */
+.depth { position: relative; height: 380px; border-radius: 24px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; }
+.depth span { position: absolute; border-radius: 50%; } .depth .d1 { width: 360px; height: 360px; border: 1px dashed var(--line-strong); } .depth .d2 { width: 220px; height: 220px; background: var(--accent-soft); } .depth .d3 { width: 90px; height: 90px; background: var(--accent); left: 58%; top: 26%; }
+.depth h3 { position: relative; font-size: 34px; }
+/* S12 */
+.expand { height: 420px; border-radius: 40px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+/* I4 */
+.biglist .acc__item { border-top: 1px solid var(--line-strong); } .biglist .acc__item:last-child { border-bottom: 1px solid var(--line-strong); }
+.biglist .acc__trigger { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; background: none; border: 0; cursor: pointer; font-size: clamp(28px, 4.4vw, 54px); font-weight: 700; letter-spacing: -.03em; text-transform: uppercase; transition: padding .4s var(--ease-out), color .2s; }
+.biglist .acc__trigger:hover { padding-left: 14px; color: var(--accent); } .biglist .acc__panel p { padding: 0 0 22px; max-width: 560px; color: var(--muted); }
+.acc__icon { font-size: 30px; font-weight: 400; }
+.note { margin-top: 18px; color: var(--muted); font-size: 14px; }
+footer { padding: 72px 0; color: var(--muted); text-align: center; border-top: 1px solid var(--line); margin-top: 56px; }
+</style>
+</head>
+<body>
+<div data-scroll-bar></div>
+<header class="top" data-header="autohide">
+  <div class="wrap">
+    <b>Animation gallery</b>
+    <nav><a href="#always">Always running</a><a href="#scroll">Scroll</a><a href="#touch">Hover and click</a></nav>
+    <button class="btn" data-motion-toggle data-label-on="Play animations">Pause animations</button>
+  </div>
+</header>
+
+<section class="hero" data-depth-scope>
+  <div class="bg-aurora" aria-hidden="true"><i style="--x: 22%; --y: 18%"></i><i style="--x: 80%; --y: 30%; --i: 1; --o: .18"></i></div>
+  <div class="bg-grid" aria-hidden="true" data-lean="8"></div>
+  <div class="wrap">
+    <span class="kicker mono" data-enter><i class="pulse-dot"></i> 30 animations, all live on this page</span>
+    <h1 data-enter style="--i: 1">Pick the motion for <span class="accent" data-typer="your website.|your hero.|every scroll.">your website.</span></h1>
+    <p data-enter style="--i: 2">Scroll through, note the codes you like (A1, S4, I2 …) and tell Claude. Each one is built in, tested and works on phones.</p>
+    <div class="row" data-enter style="--i: 3"><a class="btn btn--primary" href="#always" data-magnetic>Start looking <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<main class="wrap">
+<div class="group" id="always"><span class="mono accent">A · ALWAYS RUNNING</span><h2 data-split>Motion that never stops, so the page feels alive.</h2><p>Loops that play on their own. Pick a few, spaced down the page. Every loop pauses off screen.</p></div>
+
+<section class="demo" id="A1"><div class="demo__head"><span class="demo__id mono">A1</span><h3>Logo marquee</h3><p>A strip of client logos gliding sideways. Speeds up for a moment when you scroll fast. <span class="seen">Seen on Oxygen, CEEK, Knock, Revyve and Redditraffic.</span></p></div>
+  <div data-marquee data-speed="46" data-scroll-boost data-pause-on-hover><span class="logo">Northwind</span><span class="logo">Lumen</span><span class="logo">Acme &amp; Co</span><span class="logo">Parallel</span><span class="logo">Fieldnote</span><span class="logo">Harbor</span><span class="logo">Quanta</span></div>
+</section>
+
+<section class="demo" id="A2"><div class="demo__head"><span class="demo__id mono">A2</span><h3>Testimonial wall</h3><p>Columns of quotes drifting up and down at different speeds. <span class="seen">Seen on Oxygen ("listen to our community").</span></p></div>
+  <div class="wall">
+    <div data-marquee data-direction="up" data-speed="26"><div class="card quote">"Booked more calls in a month than the whole quarter before."<b>Maya O., Head of Growth</b></div><div class="card quote">"Finally a site that explains what we do in one scroll."<b>Daniel R., Founder</b></div><div class="card quote">"The animations sold the product before the demo did."<b>Priya S., CMO</b></div></div>
+    <div data-marquee data-direction="down" data-speed="20"><div class="card quote">"Clear, quick and honest. Our bounce rate halved."<b>Tom A., Marketing Lead</b></div><div class="card quote">"We stopped explaining the product on calls."<b>Elena K., COO</b></div><div class="card quote">"It feels like a product twice our size."<b>Sam W., CEO</b></div></div>
+    <div data-marquee data-direction="up" data-speed="32"><div class="card quote">"Every section answers the next question a buyer has."<b>Jon P., Sales Director</b></div><div class="card quote">"Fast on my phone, which is where our buyers are."<b>Aisha M., Owner</b></div><div class="card quote">"Our investors asked who built it."<b>Leo F., Founder</b></div></div>
+  </div>
+</section>
+
+<section class="demo" id="A3"><div class="demo__head"><span class="demo__id mono">A3</span><h3>Orbit rings</h3><p>Logos or features circling a centre, rings turning opposite ways. Good for "works with everything" or "one hub". <span class="seen">Seen on Oxygen.</span></p></div>
+  <div class="orbit">
+    <ul class="orbit__ring" data-orbit data-reverse style="--dur: 80s"><li class="orbit__item"><span>CRM</span></li><li class="orbit__item"><span>Ads</span></li><li class="orbit__item"><span>SEO</span></li><li class="orbit__item"><span>Mail</span></li><li class="orbit__item"><span>Chat</span></li><li class="orbit__item"><span>Data</span></li><li class="orbit__item"><span>Docs</span></li></ul>
+    <ul class="orbit__ring" data-orbit style="--dur: 46s; --inset: 22%"><li class="orbit__item"><span>AI</span></li><li class="orbit__item"><span>API</span></li><li class="orbit__item"><span>SMS</span></li><li class="orbit__item"><span>Pay</span></li></ul>
+    <div class="orbit__core breathe">You</div>
+  </div>
+</section>
+
+<section class="demo" id="A4"><div class="demo__head"><span class="demo__id mono">A4</span><h3>Flow lines</h3><p>Dashed connectors that keep flowing, with dots travelling along them. Explains "this goes in, that comes out". <span class="seen">Seen on Knock and Oxygen.</span></p></div>
+  <div class="flowbox card"><svg class="flow" viewBox="0 0 720 260" role="img" aria-label="Three sources flow into one hub and out to a result">
+    <path id="fa" class="flow-line" d="M150 50 C 260 50, 250 130, 330 130"/><path id="fb" class="flow-line" d="M150 130 L 330 130"/><path id="fc" class="flow-line" d="M150 210 C 260 210, 250 130, 330 130"/><path id="fd" class="flow-line" d="M430 130 L 570 130"/>
+    <circle class="flow-dot" r="4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#fa"/></animateMotion></circle>
+    <circle class="flow-dot" r="4"><animateMotion dur="2s" begin=".6s" repeatCount="indefinite"><mpath href="#fb"/></animateMotion></circle>
+    <circle class="flow-dot" r="4"><animateMotion dur="2.8s" begin="1.1s" repeatCount="indefinite"><mpath href="#fc"/></animateMotion></circle>
+    <circle class="flow-dot" r="4"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#fd"/></animateMotion></circle>
+    <g><rect class="node" x="40" y="30" width="110" height="40" rx="10"/><text class="node-t" x="95" y="55">Search</text><rect class="node" x="40" y="110" width="110" height="40" rx="10"/><text class="node-t" x="95" y="135">Social</text><rect class="node" x="40" y="190" width="110" height="40" rx="10"/><text class="node-t" x="95" y="215">Referrals</text>
+    <rect x="330" y="100" width="100" height="60" rx="14" fill="var(--accent-btn)"/><text class="node-t" x="380" y="135" style="fill:#fff">Your site</text><rect class="node" x="570" y="110" width="110" height="40" rx="10"/><text class="node-t" x="625" y="135">Customers</text></g>
+  </svg></div>
+</section>
+
+<section class="demo" id="A5"><div class="demo__head"><span class="demo__id mono">A5</span><h3>Looping product story</h3><p>A small mock-up of your product acting itself out: text types, results appear, numbers tick, then it replays. The strongest way to show what you do without a video. <span class="seen">Seen on Knock, Revyve (phone chat) and Redditraffic (cards).</span></p></div>
+  <div class="card chat" data-story data-hold="3600" data-phases="1900:thinking, 3300:answered">
+    <div class="bubble" data-at="300" data-do="type">Who is the best plumber near me?</div>
+    <span class="think shimmer">Thinking…</span>
+    <p class="answer" data-at="3400" data-do="type" data-speed="16">Most people recommend Harbor Plumbing. They answer within the hour and list fixed prices.</p>
+    <span class="src" data-at="+250" data-do="pop">● harborplumbing.com</span>
+    <div class="statline" data-at="+250"><span><b data-at="+0" data-do="count">128</b> new visitors</span><span><b data-at="+0" data-do="count">14</b> calls booked</span></div>
+  </div>
+</section>
+
+<section class="demo" id="A6"><div class="demo__head"><span class="demo__id mono">A6</span><h3>Rotating headline words</h3><p>One word in the headline keeps changing, typed out or rolled in. <span class="seen">Seen on Revyve (typed) and Knock (roll).</span></p></div>
+  <div class="grid3"><div class="card"><h3>Be found on <span class="accent" data-typer="ChatGPT.|Google.|Reddit.">ChatGPT.</span></h3><p class="note">Typed</p></div><div class="card"><h3>Grow <span class="accent" data-roll="faster|calmer|smarter">faster</span></h3><p class="note">Rolled</p></div></div>
+</section>
+
+<section class="demo" id="A7"><div class="demo__head"><span class="demo__id mono">A7</span><h3>Living backgrounds</h3><p>Slow colour fields, a dot grid, contour lines or film grain behind a section. The top of this page uses the colour fields and grid; contour lines are below. <span class="seen">Seen on Revyve (contours, grain), Oxygen (forest film) and Knock (dot canvas).</span></p></div>
+  <div class="card" style="position: relative; isolation: isolate; overflow: hidden; height: 300px; display: grid; place-items: center; color: var(--muted)"><svg class="bg-contours" data-contours viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3 style="color: var(--ink)">Contour lines, slowly turning</h3></div>
+</section>
+
+<section class="demo" id="A9"><div class="demo__head"><span class="demo__id mono">A9</span><h3>Tabs that advance themselves</h3><p>A bar fills under the active tab, then the next opens. Stops while you hover the tabs. <span class="seen">Seen on Knock, Oxygen and Redditraffic.</span></p></div>
+  <div class="tabs" data-tabs data-autoplay="4">
+    <div role="tablist" aria-label="Services"><button role="tab" aria-selected="true" aria-controls="tp1" id="tb1">01 Find</button><button role="tab" aria-selected="false" aria-controls="tp2" id="tb2">02 Build</button><button role="tab" aria-selected="false" aria-controls="tp3" id="tb3">03 Grow</button></div>
+    <div><div class="card" role="tabpanel" id="tp1" aria-labelledby="tb1"><h3>We find where your buyers already look.</h3></div><div class="card" role="tabpanel" id="tp2" aria-labelledby="tb2" hidden><h3>We build the page that answers them.</h3></div><div class="card" role="tabpanel" id="tp3" aria-labelledby="tb3" hidden><h3>We keep improving it every month.</h3></div></div>
+  </div>
+</section>
+
+<div class="group" id="scroll"><span class="mono accent">S · SCROLL</span><h2 data-split>Motion the visitor drives by scrolling.</h2><p>These respond to the scroll position, forwards and backwards. Pick one big moment per page and keep the rest quiet.</p></div>
+
+<section class="demo" id="S1"><div class="demo__head"><span class="demo__id mono">S1</span><h3>Reveal on scroll</h3><p>Sections and cards ease in as they arrive; rows arrive as a wave. The quiet baseline every page gets. <span class="seen">Seen on all five sites.</span></p></div>
+  <div class="grid3" data-stagger><div class="card" data-reveal><b>Rise</b><p class="note">data-reveal</p></div><div class="card" data-reveal="blur"><b>Blur in</b><p class="note">data-reveal="blur"</p></div><div class="card" data-reveal="scale"><b>Scale</b><p class="note">data-reveal="scale"</p></div><div class="card" data-reveal="clip"><b>Wipe</b><p class="note">data-reveal="clip"</p></div></div>
+</section>
+
+<section class="demo" id="S2"><div class="demo__head"><span class="demo__id mono">S2</span><h3>Headline word reveal</h3><p>Headings arrive word by word with a soft blur, like the two category headings on this page. <span class="seen">Seen on Knock and Revyve.</span></p></div>
+  <h3 data-split style="font-size: clamp(30px, 4.6vw, 60px); max-width: 18ch">Your buyers are no longer just searching. They are asking.</h3>
+</section>
+
+<section class="demo" id="S3"><div class="demo__head"><span class="demo__id mono">S3</span><h3>Scroll-lit paragraph</h3><p>A statement that lights up word by word as you scroll through it. Makes people read the one paragraph that matters. <span class="seen">Seen on Revyve; common on Apple-style pages.</span></p></div>
+  <p data-split data-scrub style="font-size: clamp(26px, 3.6vw, 44px); font-weight: 600; letter-spacing: -.025em; line-height: 1.3; max-width: 22ch">We make your brand easy to find and really, really hard to ignore. One team, one plan, one plain report every month.</p>
+</section>
+</main>
+
+<section class="demo wrap" id="S4" style="padding-bottom: 0"><div class="demo__head"><span class="demo__id mono">S4</span><h3>Pinned hero with fly-ins</h3><p>The section holds still while cards drift in from both sides as you scroll. On phones it becomes a simple stack. <span class="seen">Seen on Redditraffic (thread cards).</span></p></div></section>
+<div class="wrap"><div class="pin s4" data-progress="pin" data-progress-media="(min-width: 900px)" style="--pin-len: 210">
+  <div class="pin__stage">
+    <div class="copy"><span class="mono accent">KEEP SCROLLING</span><h3>Be the answer people find.</h3></div>
+    <div class="card flycard" data-fly="left" style="--x: 3%; --y: 10%; --s: 0; --e: .35; --r: -4deg; --drift: 60px"><b>r/HomeImprovement</b>Best water filter under $200?</div>
+    <div class="card flycard" data-fly="right" style="--x: 4%; --y: 16%; --s: .15; --e: .5; --r: 3deg; --drift: 40px"><b>r/BuyItForLife</b>Office chair that lasts 10 years</div>
+    <div class="card flycard" data-fly="left" style="--x: 7%; --y: 60%; --s: .35; --e: .75; --r: 2deg; --sc: .92; --drift: 30px"><b>r/Coffee</b>Espresso machine for beginners</div>
+    <div class="card flycard" data-fly="right" style="--x: 6%; --y: 64%; --s: .5; --e: .95; --r: -3deg; --drift: 50px"><b>r/Fitness</b>Is this protein brand legit?</div>
+  </div>
+</div></div>
+
+<main class="wrap">
+<section class="demo" id="S5"><div class="demo__head"><span class="demo__id mono">S5</span><h3>Sticky step scene</h3><p>Steps scroll on the left while one stage on the right stays put and changes to match. The best way to explain a process. <span class="seen">Seen on Redditraffic (how we work), Oxygen (three steps) and Knock (build, run, improve).</span></p></div>
+  <div class="scene" data-scene>
+    <div class="scene__steps">
+      <div data-scene-step><div><span class="mono accent">WEEK 1</span><h4>Find the right threads</h4><p>We scan for the conversations where buyers ask what to buy.</p></div></div>
+      <div data-scene-step><div><span class="mono accent">WEEK 2</span><h4>Write the helpful reply</h4><p>A real answer, in a real voice, that names you where it fits.</p></div></div>
+      <div data-scene-step><div><span class="mono accent">WEEK 4</span><h4>Watch it rank</h4><p>The thread climbs, and AI answers start citing it.</p></div></div>
+    </div>
+    <div class="scene__stage-wrap"><div class="scene__stage" data-scene-stage>
+      <div class="panel" data-scene-panel="1" data-story data-hold="2600"><div class="row-ui" data-at="150"><i></i>Best standing desk for a small flat?<span class="tag" data-at="+500" data-do="pop">buyer intent</span></div><div class="row-ui" data-at="350"><i></i>Desk recommendations megathread</div><div class="row-ui" data-at="550"><i></i>Is a standing desk worth it?<span class="tag" data-at="+900" data-do="pop">buyer intent</span></div></div>
+      <div class="panel" data-scene-panel="2" data-story data-hold="2600"><div class="row-ui" data-at="150" style="display: block"><b>Your reply</b><p data-at="+100" data-do="type" style="color: var(--ink); max-width: 320px">I have used the Harbor desk for two years. Solid frame, quiet motor.</p></div><div class="statline" data-at="+300"><span>▲ <b data-at="+0" data-do="count">214</b> upvotes</span></div></div>
+      <div class="panel" data-scene-panel="3" data-story data-hold="2600"><div class="row-ui" data-at="150"><i></i>Google: position<span class="tag" data-at="+400" data-do="pop">#2</span></div><div class="row-ui" data-at="450"><i></i>Cited in AI answers<span class="tag" data-at="+500" data-do="pop">yes</span></div><div class="statline" data-at="+200"><span><b data-at="+0" data-do="count">3,480</b> visits from this thread</span></div></div>
+    </div></div>
+  </div>
+</section>
+</main>
+
+<section class="demo wrap" id="S6" style="padding-bottom: 0"><div class="demo__head"><span class="demo__id mono">S6</span><h3>Sideways scroll</h3><p>Scrolling down slides a row of cards across. Good for case studies or a product tour. On phones it is a swipe row. <span class="seen">Seen on CEEK (case studies) and many agency sites.</span></p></div></section>
+<div class="pin s6" data-progress="pin" data-progress-media="(min-width: 900px)" style="--pin-len: 260">
+  <div class="pin__stage"><div class="hscroll"><div class="hscroll__track">
+    <div class="card tile ph"><b>Case study 01</b><span>+212% organic traffic</span></div><div class="card tile"><b>Case study 02</b><span>4.4x return on ad spend</span></div><div class="card tile ph"><b>Case study 03</b><span>Top 2 in AI answers</span></div><div class="card tile"><b>Case study 04</b><span>1,200 leads in 90 days</span></div><div class="card tile ph"><b>Case study 05</b><span>Sold out in a week</span></div>
+  </div></div></div>
+</div>
+
+<main class="wrap">
+<section class="demo" id="S7"><div class="demo__head"><span class="demo__id mono">S7</span><h3>Stacking cards</h3><p>Each card slides up and settles on top of the last, like a deck being dealt. Good for 3 to 5 features or steps. <span class="seen">Seen on Revyve (layers merge) and many product sites.</span></p></div>
+  <div class="stack-cards"><div class="card" style="--i: 0"><h3>01 Strategy</h3><p class="note">The plan, the audience, the offer.</p></div><div class="card" style="--i: 1; background: var(--accent-soft)"><h3>02 Design</h3><p class="note">The look, the copy, the motion.</p></div><div class="card" style="--i: 2"><h3>03 Launch</h3><p class="note">Fast, measured, improved monthly.</p></div></div>
+</section>
+</main>
+
+<section class="demo wrap" id="S8" style="padding-bottom: 0"><div class="demo__head"><span class="demo__id mono">S8</span><h3>Headline swap</h3><p>One statement lifts away and a second rises into the same spot while the section is pinned. Problem, then promise. <span class="seen">Seen on Revyve.</span></p></div></section>
+<div class="pin s8 wrap" data-progress="pin" style="--pin-len: 190"><div class="pin__stage"><div class="swap"><h3>Your buyers have stopped searching.</h3><h3 class="accent">Now they ask. Be the answer.</h3></div></div></div>
+
+<main class="wrap">
+<section class="demo" id="S9"><div class="demo__head"><span class="demo__id mono">S9</span><h3>Numbers that count up</h3><p>Stats count to their real value when they arrive. <span class="seen">Seen on CEEK, Revyve and Redditraffic.</span></p></div>
+  <div class="stats" data-stagger><div class="card" data-reveal><b data-count>45%</b>of buyers ask AI first</div><div class="card" data-reveal><b data-count>4.4x</b>higher conversion</div><div class="card" data-reveal><b data-count data-from="10">Top 2</b>average position</div><div class="card" data-reveal><b data-count>12,400</b>visits a month</div></div>
+</section>
+
+<section class="demo" id="S10"><div class="demo__head"><span class="demo__id mono">S10</span><h3>Line that draws itself</h3><p>A chart line, route or connector draws as you scroll past. <span class="seen">Seen on Knock (branch chart, figure icons).</span></p></div>
+  <div class="card chart" data-progress="view"><svg viewBox="0 0 800 240" role="img" aria-label="Growth chart"><line class="axis" x1="0" y1="220" x2="800" y2="220"/><path data-draw data-scrub d="M10 210 C 140 205, 200 190, 280 160 S 420 150, 500 96 S 680 60, 790 16"/></svg></div>
+</section>
+
+<section class="demo" id="S11"><div class="demo__head"><span class="demo__id mono">S11</span><h3>Depth</h3><p>Layers move at different speeds as you scroll and lean away from the mouse, so a flat section feels deep. <span class="seen">Seen on Revyve (hero) and Oxygen (forest).</span></p></div>
+  <div class="depth" data-depth-scope><span class="d1" data-parallax="0.05" data-lean="10"></span><span class="d2" data-parallax="0.12" data-lean="22"></span><span class="d3 float" data-parallax="0.22" data-lean="40"></span><h3 data-lean="-6">Move your mouse</h3></div>
+</section>
+
+<section class="demo" id="S12"><div class="demo__head"><span class="demo__id mono">S12</span><h3>Growing panel</h3><p>An image, video or dark panel starts small and rounded and grows to full width as it scrolls in. <span class="seen">Seen on CEEK and Apple-style pages.</span></p></div>
+  <div data-progress="enter"><div class="expand">Your product film goes here</div></div>
+</section>
+
+<section class="demo" id="S13"><div class="demo__head"><span class="demo__id mono">S13</span><h3>Scroll-played film</h3><p>A short film that plays forwards and backwards with the scroll, behind the hero: a camera move, a product turning, a scene opening up. Needs a 5 to 10 second video; nothing to show here without one. <span class="seen">Seen on Oxygen (the forest) and Apple product pages.</span></p></div></section>
+
+<div class="group" id="touch"><span class="mono accent">I · HOVER AND CLICK</span><h2 data-split>Motion that answers the visitor's hand.</h2><p>Small responses to the mouse and to clicks. These make a site feel well made.</p></div>
+
+<section class="demo" id="I1"><div class="demo__head"><span class="demo__id mono">I1 · I2 · I3</span><h3>Glow, tilt and magnetic buttons</h3><p>A light follows the cursor across cards, cards tilt toward it, buttons lean toward the pointer and press in when clicked. Mouse only. <span class="seen">Seen on Revyve (glow) and Linear-style product sites.</span></p></div>
+  <div class="grid3"><div class="card" data-glow style="min-height: 150px"><b>I1 Cursor glow</b><p class="note">Move across this card.</p></div><div class="card" data-tilt="7" style="min-height: 150px"><b>I2 Tilt</b><p class="note">Hover and move.</p></div><div class="card" style="min-height: 150px; display: grid; place-items: center"><button class="btn btn--primary" data-magnetic="0.35">I3 Magnetic <span class="arrow">→</span></button></div></div>
+</section>
+
+<section class="demo" id="I4"><div class="demo__head"><span class="demo__id mono">I4</span><h3>Big list that opens</h3><p>Services as oversized rows that slide open, with a picture floating beside the cursor. Confident and editorial. <span class="seen">Seen on CEEK.</span></p></div>
+  <div class="biglist" data-accordion="single" data-preview-list>
+    <div class="acc__item" data-preview="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23E2481F'/%3E%3Ccircle cx='3' cy='1' r='1' fill='%23FFB199'/%3E%3C/svg%3E"><button class="acc__trigger">Strategy <span class="acc__icon">+</span></button><div class="acc__panel"><div><p>Who you are for, what you promise and how the site proves it.</p></div></div></div>
+    <div class="acc__item" data-preview="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%2317181A'/%3E%3Crect x='.5' y='.5' width='2' height='2' rx='.3' fill='%23E2481F'/%3E%3C/svg%3E"><button class="acc__trigger">Design <span class="acc__icon">+</span></button><div class="acc__panel"><div><p>A look that is yours, with motion that explains the product.</p></div></div></div>
+    <div class="acc__item" data-preview="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23F4EEE6'/%3E%3Cpath d='M0 3 L2 1 L4 3Z' fill='%23E2481F'/%3E%3C/svg%3E"><button class="acc__trigger">Growth <span class="acc__icon">+</span></button><div class="acc__panel"><div><p>Measured every month and improved where the numbers say.</p></div></div></div>
+  </div>
+</section>
+
+<section class="demo" id="I5"><div class="demo__head"><span class="demo__id mono">I5 · I6 · I7 · I8</span><h3>The finishing set</h3><p><b>I5</b> Page-load entrance: the hero pieces rise in one after another (reload this page). <b>I6</b> The header slides away on the way down and returns on the way up, with a thin progress line at the very top. <b>I7</b> Pages cross-fade into each other when you click a link. <b>I8</b> A "Pause animations" control, top right, that stops every loop. <span class="seen">Seen on Oxygen (entrance, pause), Knock and Revyve.</span></p></div></section>
+</main>
+<footer class="wrap">Tell Claude the codes you want, for example "A1, A5, S1, S4, S5, I1".</footer>
+
+<script>
+(function () { // preview a brand: ?accent=E2481F&bg=F4EEE6&ink=121110&dark=1
+  try {
+    var q = new URLSearchParams(location.search), r = document.documentElement;
+    if (q.get('dark')) r.classList.add('dark');
+    ['accent', 'bg', 'ink', 'surface'].forEach(function (k) { var v = q.get(k); if (v && /^[0-9a-f]{3,8}$/i.test(v)) r.style.setProperty('--' + k, '#' + v); });
+  } catch (e) {}
+})();
+</script>
+<script src="../starter/public/assets/js/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Genmotion"
+  short_description: "Agent-authored motion with native visual tools"
+  brand_color: "#2563EB"
+  default_prompt: "Use $genmotion to create and verify a polished motion-design composition from this brief."
+policy:
+  allow_implicit_invocation: true

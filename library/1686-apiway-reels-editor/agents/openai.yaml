@@ -1,0 +1,6 @@
+interface:
+  display_name: "Edit a reel"
+  short_description: "A finished reel from a phone recording: best take, no pauses, captions."
+  icon_small: "../../assets/logo.svg"
+  icon_large: "../../assets/logo.svg"
+  default_prompt: "Use $apiway-reels-editor: pick the best take."

@@ -1,0 +1,7 @@
+{
+ "_note": "Copy to <your music pack>/moods.json. One key per track folder (the same keys as scan.json). moods: your own tags, judged from title and genre; ad: yes = CC0 / public domain, safe for client ads; credit = CC BY, usable only where the credit line can be shown; no = own organic pages only (e.g. Content-ID registered or creator-only licences). sting: true keeps short stings out of bed picks unless you ask for 'sting'.",
+ "veena_morning": {"moods": ["indian", "carnatic", "calm", "morning", "heritage"], "ad": "yes"},
+ "quirky_detective": {"moods": ["sneaky", "comedy", "quirky", "mystery", "light"], "ad": "credit"},
+ "big_launch_edm": {"moods": ["edm", "hype", "uplifting", "energetic"], "ad": "no"},
+ "sad_trombone_sting": {"moods": ["sting", "comedy", "fail"], "ad": "yes", "sting": true}
+}

@@ -1,0 +1,14 @@
+# Production research
+
+| Source | Direction decision it informs |
+|---|---|
+| [Morisawa interview with UDON](https://note.morisawa.co.jp/n/nbfcb2c54ec9e) · [Vook interview with ぬヴェントス](https://vook.vc/n/3363) | Choose the type family as part of the video's world, then tune motion to the sensation and meaning of the words. Preserve readability in the delivered cut. |
+| [The VOCALOID Times interview with Yuna and MiU](https://vocaloid-times.com/articles/262) | Plan lyric graphic, illustration and video edit together. Reserve the space that an expressive illustration needs before finalizing text position. |
+| [海月とうみ's cover-MV production notes](https://note.com/kurage_toumi/n/n855d1672d742) · [大石そうじ's cover-MV making-of](https://www.youtube.com/watch?v=3zhAGxV0ZzQ) | Score who sings each line and plan graphics during the illustration handoff. Derive variation from the cover's mood and structure. |
+| [Land of the Lustrous opening and ending production interview](https://www.japandesign.ne.jp/interview/land-of-the-lustrous-2/) · [TRIGUN STAMPEDE opening making-of](https://cgworld.jp/article/trigun-stampede-op1.html) | Treat a title sequence as a cohesive graphic passage. Carry one central idea across cuts through size, direction, materials and timing. |
+| [Yuki Kamiya's anime opening direction interview](https://www.audio-technica.co.jp/always-listening/articles/kamiya-yuki-interview/) | Listen to the selected recording and the intention behind its lyrics before deciding which moments receive editorial weight. |
+| [Kato, Nakano and Goto on TextAlive lyric typography production](https://staff.aist.go.jp/m.goto/PAPER/SIGMUS201408kato.pdf) · [Lyric App Framework, CHI 2023](https://staff.aist.go.jp/m.goto/PAPER/CHI2023kato.pdf) | Keep timing, text units and spatial treatment independently editable. A timed lyric representation can drive creative graphics without replacing the reading track. |
+| [W3C JLREQ](https://www.w3.org/TR/jlreq/) · [W3C KLREQ](https://www.w3.org/TR/klreq/) · [Unicode UAX #29](https://www.unicode.org/reports/tr29/) · [WebVTT](https://www.w3.org/TR/webvtt1/) | Verify line-breaking, vertical punctuation, Hangul spacing and grapheme boundaries independently of motion. Use a timed-text format for captions that need to remain selectable. |
+| [JIZURA official editor and built-in demo](https://852wa.github.io/JIZURA/) · [Author tutorial](https://www.youtube.com/watch?v=iitSbL5In4k) | Compare the behavior of an upstream demo with the composed typography pass. Use the pinned engine's native facilities and inspect its documented differences between opaque, transparent and split output. |
+
+The example phrases, scenic layouts, and timing scores are original studies around the repository's existing cels. [Tested implementation and tool licenses](jizura.md)

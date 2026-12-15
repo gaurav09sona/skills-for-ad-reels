@@ -1,0 +1,83 @@
+{
+  "//": "Pattern B (multi-scene pipeline) dictionary template. Add to BOTH src/app/[lang]/dictionaries/en.json AND pt.json. The pill `from` and `to` strings MUST match keys in the component's SCENE_COORDS table (case-sensitive). Agent labels (USER/API/REDIS/etc.) stay in English across locales — they're glyphs.",
+
+  "myPipeline": {
+    "eyebrow": "How a real <something> pipeline runs",
+    "title": {
+      "line1": "First line of H2.",
+      "italic": "Italic punch line."
+    },
+    "lead": "1–2 sentence subhead that frames the pipeline. Mention how many scenes / what the user-visible outcome is.",
+
+    "agents": {
+      "//": "Glyph labels for every participant that appears in ANY scene. Component reads dict.<myPipeline>.agents.<key> to render the SVG <text> label. Keep in English.",
+      "app":   "APP",
+      "api":   "API",
+      "redis": "REDIS",
+      "db":    "DB"
+    },
+
+    "scenes": [
+      {
+        "id": "scene-1-slug",
+        "label": "01 · Scene 1 name",
+        "pills": [
+          { "from": "APP",   "to": "API",   "text": "first message in scene 1" },
+          { "from": "API",   "to": "REDIS", "text": "second message" },
+          { "from": "REDIS", "to": "API",   "text": "third message — response" },
+          { "from": "API",   "to": "DB",    "text": "fourth message" }
+        ]
+      },
+      {
+        "id": "scene-2-slug",
+        "label": "02 · Scene 2 name",
+        "pills": [
+          { "from": "API", "to": "...", "text": "..." }
+        ]
+      }
+    ],
+
+    "chat": {
+      "//": "The right-side narrative that builds across all scenes. Adapt fields to whatever your animation is showing (chat is RAG-specific; for an ETL pipeline you might have 'rowsProcessed', 'errors', etc.).",
+      "header":    "filename.ext · meta",
+      "userQuery": "the question / input that kicks the pipeline off",
+      "phaseLabels": {
+        "preparing":  "preparing",
+        "retrieving": "retrieving",
+        "generating": "generating",
+        "verifying":  "verifying"
+      },
+      "toolResult":  "intermediate-result badge text",
+      "answerLines": [
+        "First line of the final output.",
+        "Second line — gets streamed in during the generation scene.",
+        "Third line with [1] citation marker.",
+        "Fourth line [2]."
+      ],
+      "attribution": {
+        "label": "attribution",
+        "items": [
+          { "idx": "1", "weight": "60%" },
+          { "idx": "2", "weight": "40%" }
+        ]
+      },
+      "claims":   "audit summary — e.g. '3 atomic claims · 100% grounded'",
+      "saliency": "saliency: high · high",
+      "actions": {
+        "thumbsUp":    "👍",
+        "thumbsDown":  "👎",
+        "copy":        "copy",
+        "uncertainty": "uncertainty",
+        "explain":     "explain"
+      },
+      "stamp": "complete"
+    },
+
+    "metrics": [
+      { "label": "retrieval_ms", "value": "342" },
+      { "label": "llm_ms",       "value": "1,840" },
+      { "label": "total_ms",     "value": "2,212" },
+      { "label": "assurance",    "value": "high" }
+    ]
+  }
+}

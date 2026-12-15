@@ -1,0 +1,300 @@
+<!doctype html>
+<html><body>
+<script src="clips.js"></script><script src="sfx/sfx.js" onerror="window.SFX_DATA = {}"></script><script src="brand.js"></script><script src="direction.js"></script><script src="timeline.js"></script>
+<script>
+/* The score: a soft music bed plus small Foley-style UI sounds placed on the film's exact moments
+   (from timeline.js). Rendered offline and deterministic (seeded noise). build() returns a
+   16-bit stereo 48 kHz WAV as base64. The sound comes from BRAND.direction (direction.js). */
+const SR = 48000, DUR = TL.END
+const DIR = resolveDirection(BRAND) // archetype + seed → key, tempo, progression, pattern, timbre
+const MUSIC = { ...DIR.music, bpm: DIR.bpm, chords: DIR.chords, bloom: DIR.bloom, pat: DIR.pat }
+const scenes = TL.scenes, hook = scenes.find((s) => s.kind === 'hook'), end = scenes.find((s) => s.kind === 'end')
+const firstClip = scenes.find((s) => s.kind === 'clip')
+const endAt = end ? end.at : DUR
+let seed = 7
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+const hz = (m) => 440 * Math.pow(2, (m - 69) / 12)
+
+async function build() {
+  const ctx = new OfflineAudioContext(2, Math.ceil(SR * DUR), SR)
+  const master = ctx.createGain(); master.gain.value = 0.9
+  const comp = ctx.createDynamicsCompressor()
+  comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.18
+  master.connect(comp).connect(ctx.destination)
+  // A shared room: convolution reverb from a decaying noise impulse.
+  const verb = ctx.createConvolver()
+  const ir = ctx.createBuffer(2, SR * 2.2, SR)
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] = (rnd() * 2 - 1) * Math.pow(1 - i / d.length, 3.2) }
+  verb.buffer = ir
+  const wet = ctx.createGain(); wet.gain.value = 0.32
+  verb.connect(wet).connect(master)
+  const bus = (g, rev = 0.3) => { const n = ctx.createGain(); n.gain.value = g; n.connect(master); if (rev) { const s = ctx.createGain(); s.gain.value = rev; n.connect(s).connect(verb) } return n }
+  const noiseBuf = ctx.createBuffer(1, SR * 2, SR); { const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1 }
+  const env = (g, t, a, peak, d, end = 0.0001) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(end, t + a + d) }
+
+  /* ---------------- music: shaped by BRAND.direction (see direction.js) ---------------- */
+  const music = bus(MUSIC.level, 0.45)
+  music.gain.setValueAtTime(0.0001, 0); music.gain.exponentialRampToValueAtTime(MUSIC.level, 0.6)
+  music.gain.setValueAtTime(MUSIC.level, Math.max(0.7, DUR - 1.4)); music.gain.exponentialRampToValueAtTime(0.0001, DUR)
+  const BAR = 240 / MUSIC.bpm, BEAT = BAR / 4
+  const P = MUSIC.pad, A = MUSIC.arp, onAt = firstClip ? firstClip.at : 0
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = P.lp; lp.Q.value = 0.4; lp.connect(music)
+  const kick = (tt, peak = 0.3) => {
+    const o = ctx.createOscillator(); o.type = 'sine'
+    o.frequency.setValueAtTime(130, tt); o.frequency.exponentialRampToValueAtTime(45, tt + 0.09)
+    const g = ctx.createGain(); env(g, tt, 0.002, peak, 0.22); o.connect(g).connect(music); o.start(tt); o.stop(tt + 0.3)
+  }
+  const hat = (tt, peak) => {
+    const n = ctx.createBufferSource(); n.buffer = noiseBuf
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7000
+    const g = ctx.createGain(); env(g, tt, 0.003, peak, 0.05)
+    n.connect(hp).connect(g).connect(music); n.start(tt, rnd()); n.stop(tt + 0.1)
+  }
+  // ---- Arrangement: the bed follows the film instead of looping one bar. ----
+  // intro (before the product) → verse → break (the bar before the lift: drums out, riser) →
+  // lift (the differentiator: impact, denser arp an octave up, claps, 16th hats, other chord order, walking bass)
+  // → verse 2 (varied pattern) → end card (drums and arp stop; the tonic blooms). Every 4th bar fills.
+  const clips = scenes.filter((s) => s.kind === 'clip')
+  const liftS = scenes.find((s) => s.lift) || clips.reduce((a, s) => ((s.to - s.at) > ((a?.to ?? 0) - (a?.at ?? 0)) ? s : a), null)
+  const liftAt = liftS ? Math.round(liftS.at / BEAT) * BEAT : DUR, liftTo = liftS ? (liftS.liftTo ?? liftS.to) : DUR
+  const section = (t) => t >= endAt ? 'end' : t < onAt ? 'intro' : (t >= liftAt - BAR && t < liftAt) ? 'break' : (t >= liftAt && t < liftTo) ? 'lift' : t >= liftTo ? 'verse2' : 'verse'
+  const patA = MUSIC.pat, patB = patA.map((p, k) => (k % 2 ? patA[(k + 3) % patA.length] : p))
+  const patC = patA.map((p, k) => (p === null ? null : (p + (k % 4 === 3 ? 2 : 0))))
+  const chordsLift = MUSIC.chords.map((_, i) => MUSIC.chords[(i + 2) % MUSIC.chords.length])
+  const clap = (tt, peak = 0.09) => {
+    for (const dt of [0, 0.011, 0.023]) {
+      const n = ctx.createBufferSource(); n.buffer = noiseBuf
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = 0.9
+      const g = ctx.createGain(); env(g, tt + dt, 0.002, peak, 0.11)
+      n.connect(bp).connect(g).connect(music); n.start(tt + dt, rnd()); n.stop(tt + dt + 0.2)
+    }
+  }
+  const bass = (tt, m, len, peak = 0.11) => {
+    const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = hz(m)
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700
+    const g = ctx.createGain(); env(g, tt, 0.006, peak, len)
+    o.connect(f).connect(g).connect(music); o.start(tt); o.stop(tt + len + 0.1)
+  }
+  // Filter follows the sections: closed in the intro and break, open on the lift.
+  lp.frequency.setValueAtTime(P.lp * 0.7, 0)
+  if (liftS) {
+    lp.frequency.setValueAtTime(P.lp * 0.7, Math.max(0, liftAt - BAR)); lp.frequency.exponentialRampToValueAtTime(P.lp * 0.45, liftAt - 0.05)
+    lp.frequency.setValueAtTime(P.lp * 2.2, liftAt); lp.frequency.exponentialRampToValueAtTime(P.lp * 1.3, Math.min(DUR, liftTo + BAR))
+    // Riser into the lift, impact on it.
+    { const n = ctx.createBufferSource(); n.buffer = noiseBuf; n.loop = true
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2
+      bp.frequency.setValueAtTime(300, liftAt - BAR); bp.frequency.exponentialRampToValueAtTime(6000, liftAt)
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, liftAt - BAR); g.gain.exponentialRampToValueAtTime(0.09, liftAt - 0.02); g.gain.exponentialRampToValueAtTime(0.0001, liftAt + 0.05)
+      n.connect(bp).connect(g).connect(music); n.start(Math.max(0, liftAt - BAR)); n.stop(liftAt + 0.1) }
+    { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(90, liftAt); o.frequency.exponentialRampToValueAtTime(32, liftAt + 0.5)
+      const g = ctx.createGain(); env(g, liftAt, 0.003, 0.42, 0.7); o.connect(g).connect(music); o.start(liftAt); o.stop(liftAt + 0.8)
+      const n = ctx.createBufferSource(); n.buffer = noiseBuf; const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5000
+      const g2 = ctx.createGain(); env(g2, liftAt, 0.004, 0.07, 1.3); n.connect(hp).connect(g2).connect(music); n.start(liftAt, rnd()); n.stop(liftAt + 1.4) }
+  }
+  for (let b = 0; b * BAR < DUR; b++) {
+    const t = b * BAR, sec = section(t), fill = b % 4 === 3 && (sec === 'verse' || sec === 'verse2')
+    const chord = (sec === 'lift' ? chordsLift : MUSIC.chords)[b % MUSIC.chords.length]
+    // Pad: two detuned voices per note, slow swell; the lift adds a quiet octave above.
+    for (const m of chord) for (const det of sec === 'lift' ? [-6, 7, 1200] : [-6, 7]) {
+      const o = ctx.createOscillator(); o.type = P.wave; o.frequency.value = hz(m); o.detune.value = det
+      const pk = det === 1200 ? P.peak * 0.35 : P.peak
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(pk, t + P.attack); g.gain.setValueAtTime(pk, t + Math.max(P.attack, BAR - 0.2)); g.gain.exponentialRampToValueAtTime(0.0001, t + BAR + 0.5)
+      o.connect(g).connect(lp); o.start(t); o.stop(t + BAR + 0.6)
+    }
+    // Sub on the downbeat
+    { const o = ctx.createOscillator(); o.type = MUSIC.sub.wave; o.frequency.value = hz(chord[0] - 24)
+      const g = ctx.createGain(); env(g, t, 0.02, MUSIC.sub.peak, 1.4); o.connect(g).connect(music); o.start(t); o.stop(t + 1.6) }
+    // Walking bass in the verses and lift: root, root, fifth, octave (eighths on the lift).
+    if (sec === 'verse' || sec === 'verse2' || sec === 'lift') {
+      const walk = [0, 0, 7, 12], n = sec === 'lift' ? 8 : 4
+      for (let k = 0; k < n; k++) { const tt = t + (k * BAR) / n; if (tt < endAt) bass(tt, chord[0] - 12 + walk[k % 4], BAR / n * 0.8, sec === 'lift' ? 0.1 : 0.08) }
+    }
+    // Arpeggio: pattern per section, octave jumps on the lift, reversed on fill bars.
+    const pat = sec === 'lift' ? patB : sec === 'verse2' ? patC : fill ? [...patA].reverse() : patA
+    const step = BAR / pat.length
+    pat.forEach((p, k) => {
+      const tt = t + k * step + (k % 2 ? MUSIC.swing * step : 0)
+      if (p === null || !A.on || tt >= endAt) return
+      if (sec === 'intro' && k % 2) return
+      if (sec === 'break' && k >= pat.length / 2) return
+      const m = chord[p % chord.length] + 12 * A.octave + (k === pat.length - 2 ? 12 : 0) + (sec === 'lift' && k % 4 === 2 ? 12 : 0)
+      const o = ctx.createOscillator(); o.type = A.wave; o.frequency.value = hz(m)
+      const o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = hz(m) * 2
+      const accent = k === 0 ? 1.25 : k % 4 === 0 ? 1.08 : 0.9
+      const g = ctx.createGain(); env(g, tt, 0.004, A.peak * accent * (sec === 'lift' ? 1.15 : 1), A.decay)
+      const g2 = ctx.createGain(); g2.gain.value = 0.25
+      o.connect(g); o2.connect(g2).connect(g); g.connect(music)
+      o.start(tt); o2.start(tt); o.stop(tt + A.decay + 0.1); o2.stop(tt + A.decay + 0.1)
+    })
+    // Drums only while the product is on screen; none in the break; the lift always grooves.
+    for (let k = 0; k < 4; k++) {
+      const tt = t + k * BEAT, sk = section(tt)
+      if (sk === 'end' || sk === 'intro' || sk === 'break') continue
+      const kickMode = sk === 'lift' ? (MUSIC.kick === 'none' ? 'half' : 'four') : MUSIC.kick
+      if (kickMode === 'four' || (kickMode === 'half' && k % 2 === 0)) kick(tt, k === 0 ? 0.32 : 0.24)
+      if (fill && k === 3) { kick(tt + BEAT / 2, 0.2); for (let j = 0; j < 4; j++) hat(tt + (j * BEAT) / 4, 0.03 + j * 0.008) }
+      if (sk === 'lift') { if (k % 2) clap(tt); for (let j = 0; j < 4; j++) hat(tt + (j * BEAT) / 4, j % 2 ? 0.022 : 0.04) }
+      else if (MUSIC.hat === 'off') hat(tt + BEAT / 2, 0.05)
+      else if (MUSIC.hat === '16th') for (let j = 0; j < 4; j++) hat(tt + (j * BEAT) / 4 + (j % 2 ? MUSIC.swing * BEAT / 4 : 0), j % 2 ? 0.02 : 0.04)
+      if (sk === 'verse2' && k === 3 && MUSIC.hat === 'none') hat(tt + BEAT / 2, 0.035)
+    }
+  }
+  if (end) MUSIC.bloom.forEach((m, i) => {
+    const t = end.at + 0.35 + i * 0.06
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = hz(m)
+    const g = ctx.createGain(); env(g, t, 0.01, 0.06, 3.0)
+    o.connect(g).connect(lp); o.start(t); o.stop(t + 3.2)
+  })
+
+  /* ---------------- sound effects ---------------- */
+  // sparse (the premium finish, storytelling.md §11): effects almost aren't there. Only the hits that
+  // matter (each press, the CUES you chose, the logo landing), never loud. Glide cuts are silent: the
+  // music carries them. full (lively): the Foley below on every word, cut and sprite.
+  const SPARSE = DIR.sound.sfx === 'sparse'
+  const fx = bus(SPARSE ? 0.62 : 0.9, 0.22)
+  let pop = (t, f, peak = 0.35, len = 0.14) => {
+    const o = ctx.createOscillator(); o.type = 'sine'
+    o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.05)
+    const g = ctx.createGain(); env(g, t, 0.003, peak, len)
+    o.connect(g).connect(fx); o.start(t); o.stop(t + len + 0.05)
+    const n = ctx.createBufferSource(); n.buffer = noiseBuf
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3000; bp.Q.value = 1.2
+    const gn = ctx.createGain(); env(gn, t, 0.001, peak * 0.25, 0.02)
+    n.connect(bp).connect(gn).connect(fx); n.start(t, rnd()); n.stop(t + 0.05)
+  }
+  let whoosh = (t, d = 0.45, peak = 0.3, f0 = 300, f1 = 4000) => {
+    const n = ctx.createBufferSource(); n.buffer = noiseBuf
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9
+    bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + d)
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + d * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + d)
+    const pan = ctx.createStereoPanner(); pan.pan.setValueAtTime(-0.6, t); pan.pan.linearRampToValueAtTime(0.6, t + d)
+    n.connect(bp).connect(g).connect(pan).connect(fx); n.start(t, rnd()); n.stop(t + d + 0.05)
+  }
+  let sweep = (t, d = 0.2, peak = 0.12) => whoosh(t, d, peak, 2500, 9000)
+  let click = (t, peak = 0.32) => {
+    const n = ctx.createBufferSource(); n.buffer = noiseBuf
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2500
+    const g = ctx.createGain(); env(g, t, 0.001, peak, 0.025)
+    n.connect(hp).connect(g).connect(fx); n.start(t, rnd()); n.stop(t + 0.05)
+    const o = ctx.createOscillator(); o.frequency.value = 160
+    const go = ctx.createGain(); env(go, t, 0.001, peak * 0.6, 0.04)
+    o.connect(go).connect(fx); o.start(t); o.stop(t + 0.06)
+  }
+  let tick = (t, f = 2400, peak = 0.12) => {
+    const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = f
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 4
+    const g = ctx.createGain(); env(g, t, 0.001, peak, 0.03)
+    o.connect(bp).connect(g).connect(fx); o.start(t); o.stop(t + 0.05)
+  }
+  let ding = (t, f = hz(84), peak = 0.22) => {
+    for (const [r, a, d] of [[1, 1, 1.6], [2.76, 0.4, 0.9], [5.4, 0.18, 0.5]]) {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * r
+      const g = ctx.createGain(); env(g, t, 0.002, peak * a, d)
+      o.connect(g).connect(fx); o.start(t); o.stop(t + d + 0.1)
+    }
+  }
+  let boing = (t, f = 220, peak = 0.3) => {
+    const o = ctx.createOscillator(); o.type = 'sine'
+    o.frequency.setValueAtTime(f * 0.6, t); o.frequency.exponentialRampToValueAtTime(f * 1.6, t + 0.09); o.frequency.exponentialRampToValueAtTime(f, t + 0.3)
+    const vib = ctx.createOscillator(); vib.frequency.value = 18; const vg = ctx.createGain(); vg.gain.value = 14; vib.connect(vg).connect(o.frequency)
+    const g = ctx.createGain(); env(g, t, 0.005, peak, 0.42)
+    o.connect(g).connect(fx); o.start(t); vib.start(t); o.stop(t + 0.5); vib.stop(t + 0.5)
+  }
+  let run = (t, notes = [72, 76, 79, 84, 88, 91], gap = 0.06) => notes.forEach((m, i) => {
+    const tt = t + i * gap
+    const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = hz(m)
+    const g = ctx.createGain(); env(g, tt, 0.003, 0.08, 0.25); o.connect(g).connect(fx); o.start(tt); o.stop(tt + 0.3)
+  })
+  const fade = (t, d) => { // the headline dissolving: a falling, shimmering glissando
+    for (const [f, det] of [[hz(88), 0], [hz(83), 12], [hz(79), -9]]) {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.detune.value = det
+      o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.5, t + d)
+      const tr = ctx.createOscillator(); tr.frequency.value = 11; const tg = ctx.createGain(); tg.gain.value = 0.02
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + d)
+      tr.connect(tg).connect(g.gain)
+      o.connect(g).connect(fx); o.start(t); tr.start(t); o.stop(t + d + 0.05); tr.stop(t + d + 0.05)
+    }
+  }
+
+  // Recorded sounds (maxx: sfx/sfx.js from `toolkit.mjs sfx take`). Each role there replaces the synth
+  // wherever that role is used, at the call's own level (the sample peaks at the synth's peak), the
+  // sample's loudest moment (hit) landing where the synth's would. Pitched calls keep their rise.
+  const SAMPLE = { // role: [index of peak in the call's args, index of frequency or -1, reference frequency]
+    pop: [1, 0, hz(76)], tick: [1, 0, 2400], ding: [1, 0, hz(84)], boing: [1, 0, 220],
+    click: [0, -1], whoosh: [1, -1], sweep: [1, -1], run: [-1, -1],
+  }
+  const DEF_PEAK = { pop: 0.35, tick: 0.12, ding: 0.22, boing: 0.3, click: 0.32, whoosh: 0.3, sweep: 0.12, run: 0.2 }
+  const used = []
+  for (const [role, d] of Object.entries(window.SFX_DATA || {})) {
+    if (!SAMPLE[role]) continue
+    const bytes = Uint8Array.from(atob(d.wav), (c) => c.charCodeAt(0))
+    const buf = await ctx.decodeAudioData(bytes.buffer)
+    const [pk, fi, ref] = SAMPLE[role]
+    const play = (t, ...a) => {
+      const src = ctx.createBufferSource(); src.buffer = buf
+      const f = fi >= 0 ? a[fi] : null
+      src.playbackRate.value = f && ref ? Math.min(1.6, Math.max(0.6, f / ref)) : 1
+      const g = ctx.createGain(); g.gain.value = (pk >= 0 && a[pk] != null ? a[pk] : DEF_PEAK[role])
+      // a swell (whoosh, sweep) peaks mid-way through the synth's d; a hit lands on t
+      const land = role === 'whoosh' || role === 'sweep' ? t + (a[0] ?? 0.45) * 0.5 : t
+      src.connect(g).connect(fx); src.start(Math.max(0, land - (d.hit || 0) / src.playbackRate.value))
+    }
+    ;({ pop: () => (pop = play), tick: () => (tick = play), ding: () => (ding = play), boing: () => (boing = play), click: () => (click = play),
+      whoosh: () => (whoosh = play), sweep: () => (sweep = play), run: () => (run = (t) => play(t)) })[role]()
+    used.push(role)
+  }
+  if (used.length) console.log('sfx: recorded sounds for ' + used.join(', '))
+
+  // Hook: one pop per word, rising through the scale; a sweep as the highlighter draws.
+  if (hook && !SPARSE) {
+    const scale = DIR.keyNotes.map((m) => m - 12)
+    hook.words.forEach((t, i) => pop(t, hz(scale[i % scale.length]), i === hook.words.length - 1 ? 0.42 : 0.28))
+    if (hook.mark) sweep(hook.mark[0], 0.24)
+    if (hook.sub) pop(hook.subAt, hz(70), 0.18)
+    fade(hook.exit[0], hook.exit[1] - hook.exit[0] + 0.1)
+  }
+  // A whoosh into every cut that wipes (a glide is silent).
+  scenes.slice(1).forEach((s) => { if ((s.wipe || DIR.motion.wipe) !== 'glide') whoosh(s.at - 0.05, 0.46, SPARSE ? 0.16 : 0.28, 350, 5000) })
+  // Captions stay quiet by default: at most a soft tick.
+  if (BRAND.caption.sound) TL.captions.forEach(([a]) => tick(a + 0.05, 1900, 0.04))
+  // Every press in the takes clicks (a soft tap in sparse).
+  TL.clicks.forEach((t) => click(t, SPARSE ? 0.16 : 0.32))
+  // Product moments from timeline.js
+  for (const [t, kind, ...args] of TL.cues) {
+    if (kind === 'ticks') { const [n = 7, gap = 0.05] = args; for (let i = 0; i < n; i++) tick(t + i * gap, 1800 + i * 110, 0.05) }
+    else if (kind === 'boing') boing(t, args[0] ?? 262, 0.18)
+    else if (kind === 'run') run(t, args[0], args[1])
+    else if (kind === 'ding') ding(t, args[0] ? hz(args[0]) : undefined, 0.14)
+    else if (kind === 'pop') pop(t, args[0] ?? hz(76), 0.2)
+    else if (kind === 'whoosh') whoosh(t, args[0] ?? 0.4, 0.22)
+  }
+  // End card: sparse keeps one soft hit as the logo lands; the tonic bloom does the rest.
+  if (end && SPARSE) ding(end.logoAt + 0.04, hz(89), 0.09)
+  else if (end) {
+    boing(end.logoAt + 0.03, 175, 0.3)
+    sweep(end.reveal[0], 0.28)
+    Object.keys(BRAND.sprites || {}).slice(0, 8).forEach((_, i) => pop(end.spritesAt + i * 0.075, hz([72, 74, 76, 79, 81, 84, 86, 88][i]), 0.13, 0.1))
+    pop(end.tagAt, hz(77), 0.2)
+    ding(end.at + 1.35, hz(89), 0.12)
+  }
+
+  const buf = await ctx.startRendering()
+  // Normalise to -1 dBFS peak
+  let peak = 0
+  for (let ch = 0; ch < 2; ch++) for (const v of buf.getChannelData(ch)) peak = Math.max(peak, Math.abs(v))
+  const gain = 0.891 / (peak || 1)
+  const n = buf.length, out = new DataView(new ArrayBuffer(44 + n * 4))
+  const w = (o, s) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)))
+  w(0, 'RIFF'); out.setUint32(4, 36 + n * 4, true); w(8, 'WAVE'); w(12, 'fmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 2, true)
+  out.setUint32(24, SR, true); out.setUint32(28, SR * 4, true); out.setUint16(32, 4, true); out.setUint16(34, 16, true); w(36, 'data'); out.setUint32(40, n * 4, true)
+  const L = buf.getChannelData(0), R = buf.getChannelData(1)
+  for (let i = 0; i < n; i++) {
+    out.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i] * gain)) * 32767, true)
+    out.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R[i] * gain)) * 32767, true)
+  }
+  let s = ''; const bytes = new Uint8Array(out.buffer)
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+  return { b64: btoa(s), peak, gain }
+}
+window.build = build
+</script></body></html>
