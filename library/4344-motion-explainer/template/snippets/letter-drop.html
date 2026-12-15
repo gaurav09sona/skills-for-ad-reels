@@ -1,0 +1,81 @@
+<!--
+snippet: letter-drop
+What: a heavy word lands letter by letter. Each glyph falls at constant speed (no ease-in: it is already moving
+      when it enters), staggered left to right, dips one damped bounce below the baseline and locks hard. Vertical
+      motion blur scales with speed and a green / magenta chromatic split flashes while it is fast. The word is
+      fitted edge to edge.
+When: the first frame of a hard-hitting title, a one-word statement, the start of a type field. Not for calm
+      register films (briefing), not for more than one line.
+Params (o): word, size (px, 320), y (row top, default centred), wdth (125), wght (900), color, bg (host fill or
+      null), fit (target word width, default U.W - 16, 0 = natural), vFall (px/s, 13500), impact0 (0.023),
+      stagger (0.0138 s per letter), bounce (62 px), lobe (0.075 s), tilt (deg per letter, cycles),
+      fringe (true), fitMax (1.3: the most the fit may stretch a short word).
+Timing that worked: whole word locked by about 0.1 + 0.014 x letters. Cut away (to outline-field) at about 0.21.
+-->
+<style>
+/* @@CSS START */
+.ms-ld-row { position: absolute; left: 0; width: 100%; text-align: center; white-space: nowrap; }
+.ms-ld-word { display: inline-flex; transform-origin: 50% 50%; }
+.ms-ld-l { display: block; flex: none; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-ld">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-row" class="ms-ld-row vf"><div id="__P__-word" class="ms-ld-word"></div></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_letter_drop(tl, T, D, U, P, o) {
+  o = Object.assign({ word: "NEVER", size: 320, y: null, wdth: 125, wght: 900, color: "#0C0C11", bg: null, fit: U.W - 16,
+    vFall: 13500, impact0: 0.023, stagger: 0.0138, bounce: 62, lobe: 0.075, tilt: [-7, 5, -6, 6, -8], fringe: true, fitMax: 1.3 }, o || {});
+  const host = document.getElementById(P), row = document.getElementById(P + "-row"), word = document.getElementById(P + "-word");
+  const defs = document.getElementById(P + "-defs");
+  if (o.bg) host.style.background = o.bg;
+  const top = o.y === null ? U.H / 2 - o.size * 0.5 : o.y;
+  row.style.top = top + "px";
+  row.style.height = o.size + "px";
+  row.style.fontSize = o.size + "px";
+  row.style.lineHeight = o.size + "px";
+  row.style.color = o.color;
+  row.style.fontVariationSettings = '"wght" ' + o.wght + ', "wdth" ' + o.wdth;
+  const L = o.word.split("").map(function (ch, i) {
+    const el = document.createElement("span");
+    el.className = "ms-ld-l";
+    el.textContent = ch;
+    word.appendChild(el);
+    const f = MB.make(defs, P + "-mb" + i, { box: ["-50%", "-40%", "200%", "180%"], fringe: o.fringe });
+    el.style.filter = f.url;
+    return { el: el, f: f, tilt: o.tilt[i % o.tilt.length] };
+  });
+  const LOBE = o.lobe, BOUNCE = o.bounce;
+  // above the baseline at constant speed, one sine lobe below it, then locked
+  function yOff(u) {
+    if (u < 0) return Math.max(-1400, o.vFall * u);
+    if (u < LOBE) return BOUNCE * Math.sin((Math.PI * u) / LOBE);
+    return 0;
+  }
+  U.paint(T, D, function (lt) {
+    if (o.fit) {
+      const nat = word.offsetWidth;
+      word.style.transform = nat > 0 ? "scaleX(" + Math.min(o.fitMax, o.fit / nat).toFixed(4) + ")" : "none";
+    }
+    for (let i = 0; i < L.length; i++) {
+      const u = lt - (o.impact0 + o.stagger * i);
+      const y = yOff(u);
+      const v = (yOff(u + 0.004) - yOff(u - 0.004)) / 0.008;
+      const fallP = U.clamp(-u / 0.045, 0, 1);
+      const rot = u >= LOBE ? 0 : L[i].tilt * fallP + (y / BOUNCE) * 1.5 * (i % 2 ? 1 : -1);
+      // a letter whose bottom is still above the frame is not drawn yet (no blur smudge before it enters)
+      L[i].el.style.opacity = top + o.size * 0.85 + y < 0 ? "0" : "1";
+      L[i].el.style.transform = "translate(0px," + y.toFixed(2) + "px) rotate(" + rot.toFixed(2) + "deg)";
+      const sy = Math.min(46, Math.abs(v) * 0.0032);
+      MB.set(L[i].f, sy * 0.12, sy);
+      const c = U.clamp((Math.abs(v) - 2000) / 6000, 0, 1);
+      MB.fringe(L[i].f, 3.5 * c, 0.5 * c);
+    }
+  });
+}
+// @@JS END
+</script>

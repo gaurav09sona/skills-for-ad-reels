@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000; overflow: hidden; width: 1280px; height: 720px;
+      display: flex; justify-content: center; align-items: center;
+    }
+    canvas { display: block; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/textmode.js@latest/dist/textmode.umd.js"></script>
+</head>
+<body>
+  <script type="module">
+    import { config, draw } from './sketch.js';
+
+    const t = textmode.create({
+      width: config.width || 1280,
+      height: config.height || 720,
+      fontSize: config.fontSize || 14,
+      frameRate: config.frameRate || 60,
+    });
+
+    const fps = config.frameRate || 60;
+    let currentFrame = 0;
+
+    // Register draw callback with textmode.js so clearing/rendering works properly
+    t.draw(() => {
+      draw(t, currentFrame, fps);
+    });
+
+    // Stop the auto-loop — Remotion controls frame progression
+    t.noLoop();
+
+    window.addEventListener('message', (e) => {
+      if (e.data?.type === 'render-frame') {
+        currentFrame = e.data.frame;
+        try {
+          t.redraw();
+        } catch (err) {
+          console.error('sketch draw error:', err);
+        }
+        // Signal that this frame is painted
+        window.parent.postMessage(
+          { type: 'frame-rendered', frame: currentFrame },
+          '*'
+        );
+      }
+    });
+
+    // Signal that the bridge is ready
+    window.parent.postMessage({ type: 'bridge-ready' }, '*');
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Vintage",
+  "description": "Retro film effect",
+  "settings": {
+    "contrast": 0.85,
+    "saturation": 0.7,
+    "exposure": -0.5,
+    "highlights": -30,
+    "temperature": -200,
+    "tint": 50,
+    "vignette": 0.5,
+    "grain": 0.4
+  }
+}

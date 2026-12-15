@@ -1,0 +1,66 @@
+<!--
+snippet: push
+What: a screen change inside a card or window. The new panel pushes in from the side (or from below when the step
+      changes) while the old one is pushed out by the same distance, the whole viewport smears along the push and
+      sharpens as it lands, a small camera punch settles it, and the background grid kicks the other way
+      (parallax). Side pushes alternate direction so a run of changes zigzags.
+When: every product screen change in a walkthrough (panels = real captures in production). Start 0.05s before the
+      word so it lands on it. Not between unrelated scenes (use a whip, iris or cut there).
+Params (o): box ({ x, y, w, h, radius }), panels ([{ bg, text, color, img }]), pushes ([{ t, dir: 1 | -1 | "up" }], one
+      per panel change), shadow (true), grid (element id of a background grid to kick, or null).
+-->
+<style>
+/* @@CSS START */
+.ms-pu-box { position: absolute; overflow: hidden; background: #FFFFFF; }
+.ms-pu-mb, .ms-pu-pn { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.ms-pu-pan { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: "Jakarta", sans-serif; font-weight: 800; letter-spacing: -0.03em; opacity: 0; }
+.ms-pu-pan img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-pu">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-box" class="ms-pu-box"><div id="__P__-mb" class="ms-pu-mb"><div id="__P__-pn" class="ms-pu-pn"></div></div></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_push(tl, T, D, U, P, o) {
+  o = Object.assign({ box: { x: 700, y: 150, w: 900, h: 640, radius: 38 }, panels: [{ bg: "#FFFFFF", text: "Screen 1", color: "#0A0A0A" }, { bg: "#F4F5F7", text: "Screen 2", color: "#0A0A0A" }],
+    pushes: [{ t: 0.4, dir: 1 }], shadow: true, grid: null }, o || {});
+  const $ = (s) => document.getElementById(P + s);
+  const box = $("-box"), mb = $("-mb"), pn = $("-pn"), B = o.box;
+  box.style.left = B.x + "px"; box.style.top = B.y + "px"; box.style.width = B.w + "px"; box.style.height = B.h + "px"; box.style.borderRadius = (B.radius || 38) + "px";
+  if (o.shadow) box.style.boxShadow = "0 56px 130px rgba(0,0,0,0.40), 0 0 0 3px rgba(255,255,255,0.22)";
+  const f = MB.make($("-defs"), P + "-mb", { axis: "both" });
+  mb.style.filter = f.url;
+  const PN = o.panels.map(function (p) {
+    const d = document.createElement("div");
+    d.className = "ms-pu-pan"; d.style.background = p.bg || "#FFFFFF"; d.style.color = p.color || "#0A0A0A"; d.style.fontSize = Math.round(B.h * 0.14) + "px";
+    if (p.img) { const im = document.createElement("img"); im.src = p.img; im.alt = ""; d.appendChild(im); } else d.textContent = p.text || "";
+    pn.appendChild(d);
+    return d;
+  });
+  const xo = U.ease("expo.out");
+  const grid = o.grid ? document.getElementById(o.grid) : null;
+  U.paint(T, D, function (lt) {
+    // which push is live: the last one started
+    let k = -1;
+    for (let i = 0; i < o.pushes.length; i++) if (lt >= o.pushes[i].t) k = i;
+    PN.forEach(function (p, i) { p.style.opacity = "0"; p.style.transform = "none"; });
+    if (k < 0) { PN[0].style.opacity = "1"; MB.set(f, 0, 0); pn.style.transform = "none"; return; }
+    const ps = o.pushes[k], up = ps.dir === "up", d = up ? 1 : ps.dir, dist = up ? B.h : B.w;
+    const q = xo(U.seg(lt, ps.t, ps.t + 0.26)), nw = PN[k + 1], old = PN[k];
+    const off = dist * d * (1 - q), oo = -dist * d * q;
+    nw.style.opacity = "1";
+    nw.style.transform = up ? "translate(0px," + off.toFixed(2) + "px)" : "translate(" + off.toFixed(2) + "px,0px)";
+    if (lt < ps.t + 0.27) { old.style.opacity = "1"; old.style.transform = up ? "translate(0px," + oo.toFixed(2) + "px)" : "translate(" + oo.toFixed(2) + "px,0px)"; }
+    // smear along the push, sharp by +0.3s; camera punch from +0.08
+    const bl = 70 * (1 - xo(U.seg(lt, ps.t, ps.t + 0.3)));
+    MB.set(f, up ? 0 : bl, up ? bl : 0);
+    pn.style.transform = "scale(" + (1 + 0.055 * (1 - xo(U.seg(lt, ps.t + 0.08, ps.t + 0.44)))).toFixed(4) + ")";
+    if (grid) { const g = 44 * d * (1 - xo(U.seg(lt, ps.t, ps.t + 0.45))); grid.style.translate = up ? "0px " + g.toFixed(2) + "px" : g.toFixed(2) + "px 0px"; }
+  });
+}
+// @@JS END
+</script>

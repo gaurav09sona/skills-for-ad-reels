@@ -1,0 +1,98 @@
+<!--
+snippet: scene (the scene camera: how a whole scene arrives, lives and leaves)
+What: every scene of a build.mjs film sits in one of these. The camera wrapper carries the scene's background and
+      body, so the whole scene moves as one: it whips in (from any side, with a directional smear built from its
+      real speed), pushes in from below, or arrives on a hard cut with a punch-in; it breathes through the hold
+      (a slow push-in of 2 to 3 percent, never a dead frame); it whips or pushes out when the NEXT scene says so.
+      Scenes that arrive under a cover (iris, truchet, dive, burst) stay hidden until the cover has shut, then
+      the cover's hole reveals them. A flash arrival fires a full-frame flash and a camera shake.
+When: always; build.mjs writes one per scene. The incoming scene owns the transition (it covers the old one).
+Params (o): t0 (local s the scene's downbeat lands: the transition resolves here), t1 (local s the next scene's
+      downbeat, or null for the last scene), inKind ("cut" | "whip-left" | "whip-right" | "whip-up" | "whip-down" |
+      "push-up" | "cover" | "flash"), outKind (the next scene's inKind when it moves this one: whip-* or push-up,
+      else "none"), reveal (local s the camera becomes visible, for "cover"), bg (colour), push (1.025, the
+      hold push-in), punch (1.07, the cut punch-in), shake (px on a flash arrival, 0 = none), flash (colour),
+      k (blur per px/s, 0.003), max (120).
+Numbers: whips in 0.4s expo.out from 0.2s before the downbeat (the scene is within a few px of rest ON the beat),
+      out 0.24s power3.in ending on the downbeat; pushes 0.6s expo.inOut centred on the downbeat; the cut punch
+      1.07 to 1 over 0.4s expo.out; a flash 0.5 to 0 over 0.3s power2.out with a 29 / 23 Hz decaying shake.
+-->
+<style>
+/* @@CSS START */
+.ms-scn { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ms-scn-cam { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 50%; overflow: hidden; }
+.ms-scn-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ms-scn-body { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ms-scn-cover { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.ms-scn-flash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-scn">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-cam" class="ms-scn-cam">
+    <div id="__P__-bg" class="ms-scn-bg"></div>
+    <div id="__P__-body" class="ms-scn-body"><!--BODY--></div>
+  </div>
+  <div id="__P__-cover" class="ms-scn-cover"><div id="__P__-flash" class="ms-scn-flash"></div><!--COVER--></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_scene(tl, T, D, U, P, o) {
+  o = Object.assign({ t0: 0, t1: null, inKind: "cut", outKind: "none", reveal: 0, bg: "#0C0C11", push: 1.025, punch: 1.07, shake: 0, flash: "#FFFFFF",
+    k: 0.003, max: 120 }, o || {});
+  const $ = (s) => document.getElementById(P + s);
+  const cam = $("-cam"), bgEl = $("-bg"), fl = $("-flash");
+  bgEl.style.background = o.bg;
+  fl.style.background = o.flash;
+  const W = U.W, H = U.H;
+  const xo = U.ease("expo.out"), p3i = U.ease("power3.in"), xio = U.ease("expo.inOut"), sio = U.ease("sine.inOut"), p2o = U.ease("power2.out");
+  const f = MB.make($("-defs"), P + "-mb", { axis: "both" });
+  const END = o.t1 === null ? D : o.t1;
+  // [dx, dy] of the camera at local time lt: the arrival, then the departure
+  const FAR = { "whip-left": [1, 0], "whip-right": [-1, 0], "whip-up": [0, 1], "whip-down": [0, -1] };
+  function off(lt) {
+    let x = 0, y = 0;
+    const a = FAR[o.inKind];
+    if (a) {
+      const q = 1 - xo(U.seg(lt, o.t0 - 0.2, o.t0 + 0.2));
+      x += a[0] * (W * 1.1) * q; y += a[1] * (H * 1.1) * q;
+    } else if (o.inKind === "push-up") {
+      y += H * (1 - xio(U.seg(lt, o.t0 - 0.3, o.t0 + 0.3)));
+    }
+    if (o.t1 !== null) {
+      const b = FAR[o.outKind];
+      if (b) {
+        const q = p3i(U.seg(lt, o.t1 - 0.24, o.t1));
+        x -= b[0] * (W * 1.1) * q; y -= b[1] * (H * 1.1) * q;
+      } else if (o.outKind === "push-up") {
+        y -= H * xio(U.seg(lt, o.t1 - 0.3, o.t1 + 0.3));
+      }
+    }
+    return [x, y];
+  }
+  // decaying two-axis shake with a matching punch-in so the frame edge never shows
+  function shake(lt) {
+    if (!o.shake || o.inKind !== "flash") return [0, 0, 1];
+    const u = lt - o.t0, tau = 0.08 + o.shake * 0.002;
+    if (u < 0 || u > tau * 7) return [0, 0, 1];
+    const env = Math.exp(-u / tau);
+    return [o.shake * env * Math.cos(2 * Math.PI * 29 * u), 0.6 * o.shake * env * Math.cos(2 * Math.PI * 23 * u + 1), 1 + o.shake * 0.0024 * env];
+  }
+  U.paint(T, D, function (lt) {
+    // hidden under a cover until it has shut ("" = inherit: never "visible", which would show through a hidden clip)
+    cam.style.visibility = o.inKind === "cover" && lt < o.reveal ? "hidden" : "";
+    const p = off(lt), a = off(lt - 1 / 120), b = off(lt + 1 / 120);
+    const vx = (b[0] - a[0]) * 60, vy = (b[1] - a[1]) * 60;
+    let s = 1;
+    if (o.inKind === "cut" || o.inKind === "flash") s *= U.lerp(o.punch, 1, xo(U.seg(lt, o.t0, o.t0 + 0.4)));
+    s *= U.lerp(1, o.push, sio(U.seg(lt, o.t0, Math.max(o.t0 + 0.01, END))));
+    const sh = shake(lt);
+    cam.style.transform = "translate(" + (p[0] + sh[0]).toFixed(2) + "px," + (p[1] + sh[1]).toFixed(2) + "px) scale(" + (s * sh[2]).toFixed(4) + ")";
+    MB.apply(cam, f, MB.fromV(vx, o.k, o.max), MB.fromV(vy, o.k, o.max));
+    fl.style.opacity = o.inKind === "flash" && lt >= o.t0 ? (0.5 * (1 - p2o(U.seg(lt, o.t0, o.t0 + 0.3)))).toFixed(3) : "0";
+  });
+}
+// @@JS END
+</script>

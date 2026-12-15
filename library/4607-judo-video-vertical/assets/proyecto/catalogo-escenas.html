@@ -1,0 +1,119 @@
+<!-- Catálogo de escenas que no salen en el ejemplo. Se ve y se prueba con:
+       python3 build.py --catalogo && node render.mjs --muestra
+     Usa los estilos de storyboard.html. Copia de aquí el marcado que te
+     sirva a una plantilla nueva del storyboard. -->
+
+<template id="cat-lista" data-sfx="pop@0.3 pop@0.9 pop@1.5 campana@2.1">
+  <div class="cap arriba" style="font-size:8.4cqw">Si ves esto,<br>tu canaleta<br><span class="hl">ya falló</span>:</div>
+  <ul class="lista errores">
+    <li class="entra" style="--d:.3s">Se desborda</li>
+    <li class="entra" style="--d:.9s">Manchas en la pared</li>
+    <li class="entra" style="--d:1.5s">Tierra lavada abajo</li>
+  </ul>
+  <div class="etiqueta golpea" style="--d:2.1s;--x:12cqw;--y:118cqw;--tam:5.4cqw">¿Te pasa una? Revísala.</div>
+</template>
+
+<template id="cat-cifra" data-sfx="subida@0:1.2 sello@1.3" data-entrada="zoomin">
+  <div class="cap arriba">Una pulgada de lluvia<br>en tu techo son</div>
+  <div class="cifra" data-despues="" style="--hasta:620;--d:.1s;--dura:1.2s"></div>
+  <div class="cap abajo entra" style="--d:1.3s;top:96cqw">galones de agua</div>
+  <div class="texto-chico" style="--y:118cqw">En un techo de 1,000 pies².</div>
+</template>
+
+<template id="cat-antes-despues" data-sfx="whoosh@0.6 campana@1.7" data-entrada="smoothleft">
+  <div class="cap arriba" style="font-size:9cqw">Este patio, <span class="hl">en 6 horas</span>.</div>
+  <div class="ad" style="--d:.6s">
+    <img src="img/ejemplo-antes.jpg" alt="Antes">
+    <img class="despues" src="img/ejemplo-despues.jpg" alt="Después">
+    <div class="linea"></div>
+    <span class="rot antes">Antes</span><span class="rot despues-rot">Después</span>
+  </div>
+</template>
+
+<template id="cat-foto" data-sfx="whoosh-suave@0.1">
+  <div class="foto deriva"><img src="img/ejemplo-foto.jpg" alt="Foto real del negocio"></div>
+  <div class="velo"></div>
+  <div class="cap arriba entra" style="--d:.2s">POV: abres a las 6<br>y <span class="hl">ya&nbsp;hay&nbsp;fila</span>.</div>
+</template>
+
+<template id="cat-video" data-entrada="fade">
+  <div class="foto"><img class="secuencia" data-video="clips/ejemplo.mp4" alt=""></div>
+  <div class="velo"></div>
+  <div class="cap arriba" style="font-size:7.6cqw">Un video real,<br><span class="hl">cuadro por cuadro</span>.</div>
+</template>
+
+<template id="cat-publico" data-sfx="bip@0.1 bip@0.5 bip@0.9 bip@1.3 campana-grave@1.85">
+  <div class="cap arriba" style="font-size:8cqw">Encuentra a quien<br><span class="hl">sí te compra</span>.</div>
+  <div class="gente" aria-hidden="true">
+    <div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div>
+    <div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div>
+    <div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div class="elegido"><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div>
+    <div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div>
+    <div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div><div><img src="img/persona.webp" alt=""></div>
+  </div>
+  <div class="mira" aria-hidden="true"></div>
+</template>
+
+<template id="cat-objeto" data-sfx="plop@0.2 brillo@0.9">
+  <div class="cap arriba">Un producto que <span class="hl">cae y flota</span>.</div>
+  <img class="objeto cae" src="img/hamburguesa.webp" alt="" style="--y:88cqw;--ancho:44cqw;--d:.2s">
+  <img class="objeto flota" src="img/foco.webp" alt="" style="--y:120cqw;--ancho:18cqw;--d:.9s">
+</template>
+
+<!-- ── Capa pro (references/estilo-pro.md) ── -->
+<template id="pro-gancho" data-sfx="sub@0 cristal@0.9:2/-24 barrido-suave@2.45" data-entrada="corte" data-swish="no">
+  <div class="fondo negro"><div class="contenido sal-abajo" style="--sal:2.5s"><div class="puntos-fondo"></div><div class="rotulo-mono aparece" style="--d:-.1s">Panadería Sol · Miami</div><div class="pro-cap arriba t-xl"><span class="m"><span style="--d:-0.25s">El pan</span></span><span class="m"><span style="--d:-0.13s">de las 6</span></span><span class="m"><span style="--d:-0.01s"><span class="raya" style="--dr:.9s">se acaba.</span></span></span></div><div class="icono-pro escala" style="top:86cqw;--ancho:40cqw;height:40cqw;--c:var(--acento);--d:.3s"><i class="ico" style="--ico:url(vectores/clock.svg)"></i></div></div></div><div class="panel abajo claro" style="--sal:2.5s"></div>
+</template>
+
+<template id="pro-capas" data-sfx="golpe-suave@0.72 golpe-suave@0.97:1 golpe-suave@1.22:2 barrido-suave@2.45" data-entrada="corte" data-swish="no">
+  <div class="fondo claro"><div class="contenido sal-lado" style="--sal:2.5s"><div class="pro-cap arriba t-l"><span class="m"><span style="--d:0.05s">Tres capas,</span></span><span class="m"><span style="--d:0.14s">un sistema.</span></span></div><div class="sombra-piso" style="top:127cqw;--d:.5s"></div><div class="iso cae" style="top:100cqw;width:44cqw;margin-left:-22cqw;--d:0.45s"><svg viewBox="0 0 200 151.47" aria-hidden="true"><polygon points="0,57.74 100,115.47 100,151.47 0,93.74000000000001" fill="#5b2df0"/><polygon points="100,115.47 200,57.74 200,93.74000000000001 100,151.47" fill="#3f17c2"/><polygon points="100,0 200,57.74 100,115.47 0,57.74" fill="#8a5cff"/><polyline points="0,57.74 100,0 200,57.74" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><polyline points="0,57.74 100,115.47 200,57.74" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/><g transform="matrix(0.3906 0.2255 -0.3906 0.2255 100 0)"><g transform="translate(64 64) scale(.5)" fill="#fff"><path d="M230.1,108.76,198.25,90.62c-.64-1.16-1.31-2.29-2-3.41l-.12-36A104.61,104.61,0,0,0,162,32L130,49.89c-1.34,0-2.69,0-4,0L94,32A104.58,104.58,0,0,0,59.89,51.25l-.16,36c-.7,1.12-1.37,2.26-2,3.41l-31.84,18.1a99.15,99.15,0,0,0,0,38.46l31.85,18.14c.64,1.16,1.31,2.29,2,3.41l.12,36A104.61,104.61,0,0,0,94,224l32-17.87c1.34,0,2.69,0,4,0L162,224a104.58,104.58,0,0,0,34.08-19.25l.16-36c.7-1.12,1.37-2.26,2-3.41l31.84-18.1A99.15,99.15,0,0,0,230.1,108.76ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.1,8.1,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8,8,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></g></g></svg></div><div class="iso cae" style="top:86.4cqw;width:44cqw;margin-left:-22cqw;--d:0.7s"><svg viewBox="0 0 200 151.47" aria-hidden="true"><polygon points="0,57.74 100,115.47 100,151.47 0,93.74000000000001" fill="#0866ff"/><polygon points="100,115.47 200,57.74 200,93.74000000000001 100,151.47" fill="#0548c4"/><polygon points="100,0 200,57.74 100,115.47 0,57.74" fill="#3c84ff"/><polyline points="0,57.74 100,0 200,57.74" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><polyline points="0,57.74 100,115.47 200,57.74" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/><g transform="matrix(0.3906 0.2255 -0.3906 0.2255 100 0)"><g transform="translate(64 64) scale(.5)" fill="#fff"><path d="M224,64V208H32V48H208A16,16,0,0,1,224,64Z" opacity="0.2"/><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></g></g></svg></div><div class="iso cae" style="top:72.8cqw;width:44cqw;margin-left:-22cqw;--d:0.95s"><svg viewBox="0 0 200 151.47" aria-hidden="true"><polygon points="0,57.74 100,115.47 100,151.47 0,93.74000000000001" fill="#f5b700"/><polygon points="100,115.47 200,57.74 200,93.74000000000001 100,151.47" fill="#d08e00"/><polygon points="100,0 200,57.74 100,115.47 0,57.74" fill="#ffd24d"/><polyline points="0,57.74 100,0 200,57.74" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/><polyline points="0,57.74 100,115.47 200,57.74" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1"/><g transform="matrix(0.3906 0.2255 -0.3906 0.2255 100 0)"><g transform="translate(64 64) scale(.5)" fill="#0b0b12"><path d="M96,240l16-80L48,136,160,16,144,96l64,24Z" opacity="0.2"/><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></g></g></svg></div></div></div><div class="panel lado marca" style="--sal:2.5s"></div>
+</template>
+
+<template id="pro-tarjetas" data-sfx="cristal@1.2:1/-25 clic-suave@1.95 cristal@2.1:3/-25 barrido-suave@3.65" data-entrada="corte" data-swish="no">
+  <div class="fondo claro"><div class="contenido sal-abajo" style="--sal:3.7s"><div class="rotulo-mono">Cómo funciona</div><div class="pro-cap arriba t-m"><span class="m"><span style="--d:0.05s">Pides en línea,</span></span><span class="m"><span style="--d:0.14s">lo horneamos</span></span><span class="m"><span style="--d:0.23s"><span class="color-marca">y te avisamos.</span></span></span></div><div class="tarjeta-ui" style="top:56cqw;--d:0.45s"><span class="icono"><i class="ico" style="--ico:url(vectores/shopping-cart.svg)"></i></span><span><b>Tu pedido</b><small>Desde el teléfono</small></span></div><div class="tarjeta-ui" style="top:88cqw;--d:0.6s"><i class="borde" style="--dac:1.9s"></i><span class="icono"><i class="ico" style="--ico:url(vectores/fire.svg)"></i></span><span><b>El horno</b><small>Sale a las 6:00</small></span><span class="marca-ok" style="--dok:2.05s"><i class="ico" style="--ico:url(vectores/check-circle.svg)"></i></span></div><div class="tarjeta-ui" style="top:120cqw;--d:0.75s"><span class="icono"><i class="ico" style="--ico:url(vectores/bell-ringing.svg)"></i></span><span><b>Te avisamos</b><small>Listo para recoger</small></span></div><div class="hilo-v" style="top:75.2cqw;height:12.8cqw;--d:1s"></div><div class="en-hilo" style="top:81.6cqw;--d:1.15s"><span class="pastilla"><i class="ico" style="--ico:url(vectores/clock.svg)"></i> 15 min</span></div><div class="hilo-v" style="top:107.2cqw;height:12.8cqw;--d:2.35s"></div><div class="viajero" style="--y0:107.5;--y1:120;--d:2.5s;--dura:.7s"></div></div></div><div class="panel abajo tercero" style="--sal:3.7s"></div>
+</template>
+
+<template id="pro-cifra" data-sfx="tecla@0.3 tecla@0.4/-31 tecla@0.55/-32 cristal@1.0:4/-23 barrido-suave@2.45" data-entrada="corte" data-swish="no">
+  <div class="fondo claro"><div class="contenido sal-lado" style="--sal:2.5s"><div class="rotulo-mono">Lo que cuesta</div><div class="pro-cap arriba t-m"><span class="m"><span style="--d:0.0s">Una docena,</span></span><span class="m"><span style="--d:0.09s">todos los días</span></span></div><div class="pro-cap t-xxl color-marca" style="top:46cqw"><span class="m"><span style="--d:0.1s">$<span class="cuenta" style="--hasta:9;--d:.25s;--dc:1.1s"></span></span></span></div><div class="pro-cap t-l" style="top:83cqw"><span class="m"><span style="--d:0.3s"><span class="ligera">la docena.</span></span></span></div></div></div><div class="panel lado marca" style="--sal:2.5s"></div>
+</template>
+
+<template id="pro-tablero" data-sfx="datos@0.7 cristal@2.1:4/-25 barrido-suave@3.05" data-entrada="corte" data-swish="no">
+  <div class="fondo tercero"><div class="contenido sal-lado" style="--sal:3.1s"><div class="rotulo-mono">Lo que ves</div><div class="pro-cap arriba t-m"><span class="m"><span style="--d:0.05s">Cómo va</span></span><span class="m"><span style="--d:0.14s"><span class="ligera">tu semana.</span></span></span></div><div class="tablero" style="top:50cqw;--d:.3s"><div class="cab"><span>PANADERÍA SOL</span><span class="etiqueta-ejemplo">Ejemplo</span></div><div class="cifras"><div><b>1.240</b><small>pedidos</small></div><div><b><span class="cuenta" style="--hasta:98;--d:.7s;--dc:1.4s"></span>%</b><small>a tiempo</small></div></div><svg viewBox="0 0 300 104" aria-hidden="true"><defs><linearGradient id="gr-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12b76a" stop-opacity=".28"/><stop offset="1" stop-color="#12b76a" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="300" y1="18" y2="18" stroke="#ebe8f2" stroke-width="1" stroke-dasharray="3 5"/><line x1="0" x2="300" y1="52" y2="52" stroke="#ebe8f2" stroke-width="1" stroke-dasharray="3 5"/><line x1="0" x2="300" y1="86" y2="86" stroke="#ebe8f2" stroke-width="1" stroke-dasharray="3 5"/><path class="area-pro" style="--d:1.2s" d="M0 90 C28 86 44 70 70 73 S114 60 140 52 S188 41 214 30 S264 20 300 10 L300 104 L0 104 Z" fill="url(#gr-a)"/><path class="trazo-pro" style="--d:.8s" pathLength="1" d="M0 90 C28 86 44 70 70 73 S114 60 140 52 S188 41 214 30 S264 20 300 10"/><g class="punto-vivo" style="--d:2.1s"><circle cx="300" cy="10" r="11" fill="#12b76a" fill-opacity=".2"/><circle cx="300" cy="10" r="5" fill="#12b76a"/></g></svg><div class="pie-tab"><i class="vivo"></i>Actualizado hace 5 min</div></div></div></div><div class="panel lado negro" style="--sal:3.1s"></div>
+</template>
+
+<template id="pro-avisos" data-sfx="aviso@0.8:0 aviso@1.9:2 aviso@3.0:0 barrido-suave@4.25" data-entrada="corte" data-swish="no">
+  <div class="fondo negro"><div class="contenido sal-abajo" style="--sal:4.3s"><div class="pro-cap arriba t-l"><span class="m"><span style="--d:0.05s">Y te avisamos</span></span><span class="m"><span style="--d:0.14s"><span class="ligera">al momento.</span></span></span></div><div class="baja" style="--db:3.0s"><div class="baja" style="--db:1.9s"><div class="aviso" style="top:63cqw;--d:0.8s"><span class="ic" style="background:#f5b700"><i class="ico" style="--ico:url(vectores/fire.svg)"></i></span><span class="txt"><span class="de">Panadería Sol · ahora</span><b>Tu pan está en el horno</b><small>Sale en 15 minutos.</small></span></div></div></div><div class="baja" style="--db:3.0s"><div class="aviso" style="top:63cqw;--d:1.9s"><span class="ic" style="background:#0866ff"><i class="ico" style="--ico:url(vectores/bell-ringing.svg)"></i></span><span class="txt"><span class="de">Panadería Sol · ahora</span><b>Ya está listo</b><small>Pasa a recogerlo.</small></span></div></div><div class="aviso" style="top:63cqw;--d:3.0s"><span class="ic" style="background:#12b76a"><i class="ico" style="--ico:url(vectores/heart.svg)"></i></span><span class="txt"><span class="de">Panadería Sol · ahora</span><b>Gracias por tu compra</b><small>Te esperamos mañana.</small></span></div></div></div><div class="panel abajo marca" style="--sal:4.3s"></div>
+</template>
+
+<template id="pro-rejilla" data-sfx="cristal@1.3:1/-24 cristal@2.1:2/-24 cristal@2.9:3/-24 cristal@3.7:4/-24 barrido-suave@4.00" data-entrada="corte" data-swish="no">
+  <div class="fondo marca"><div class="contenido sal-circulo" style="--sal:4.05s"><div class="rotulo-mono">Para pedir</div><div class="pro-cap arriba t-l"><span class="m"><span style="--d:0.05s">Solo</span></span><span class="m"><span style="--d:0.14s">necesitas:</span></span></div><div class="rejilla" style="top:52cqw"><i class="hueco" style="--d:0.35s;--fuera:1.0s"></i><i class="hueco" style="--d:0.43s;--fuera:1.8s"></i><i class="hueco" style="--d:0.51s;--fuera:2.6s"></i><i class="hueco" style="--d:0.59s;--fuera:3.4s"></i></div><div class="rejilla" style="top:52cqw"><div class="casilla" style="--d:0.8s"><span class="ok"><i class="ico" style="--ico:url(vectores/check-circle.svg)"></i></span><span class="ic"><i class="ico" style="--ico:url(vectores/phone.svg)"></i></span><span><b>Tu teléfono</b><small>Para pedir en&nbsp;línea.</small></span></div><div class="casilla" style="--d:1.6s"><span class="ok"><i class="ico" style="--ico:url(vectores/check-circle.svg)"></i></span><span class="ic"><i class="ico" style="--ico:url(vectores/map-pin.svg)"></i></span><span><b>La&nbsp;dirección</b><small>O pasa a la&nbsp;tienda.</small></span></div><div class="casilla" style="--d:2.4s"><span class="ok"><i class="ico" style="--ico:url(vectores/check-circle.svg)"></i></span><span class="ic"><i class="ico" style="--ico:url(vectores/clock.svg)"></i></span><span><b>La hora</b><small>Desde las 6&nbsp;a.&nbsp;m.</small></span></div><div class="casilla" style="--d:3.2s"><span class="ok"><i class="ico" style="--ico:url(vectores/check-circle.svg)"></i></span><span class="ic"><i class="ico" style="--ico:url(vectores/credit-card.svg)"></i></span><span><b>Una tarjeta</b><small>O efectivo al&nbsp;recoger.</small></span></div></div></div></div><div class="panel circulo claro" style="--sal:4.05s;--cx:50%;--cy:50%"></div>
+</template>
+
+<template id="pro-bucle" data-sfx="subida-suave@0:1.8" data-entrada="corte" data-swish="no">
+  <div class="fondo negro"><div class="contenido"><div class="luz-cenital" style="--d:0s"></div><div class="pro-cap t-xl centrado" style="top:26cqw"><span class="m"><span style="--d:-0.1s">¿Y el</span></span><span class="m"><span style="--d:0.02s">precio?</span></span></div><div class="objeto-pro flota-pro" style="top:70cqw;--ancho:44cqw;perspective:120cqw"><div class="gira-lento"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="mo-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".45" stop-color="#f6c443"/><stop offset="1" stop-color="#a8700c"/></linearGradient><linearGradient id="mo-b" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffefaa"/><stop offset=".55" stop-color="#e3a926"/><stop offset="1" stop-color="#9c6608"/></linearGradient></defs><circle cx="100" cy="100" r="96" fill="url(#mo-a)"/><circle cx="100" cy="100" r="79" fill="url(#mo-b)"/><circle cx="100" cy="100" r="79" fill="none" stroke="#fff7d6" stroke-opacity=".55" stroke-width="2"/><circle cx="100" cy="100" r="88" fill="none" stroke="#8a5a06" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 5"/><g transform="translate(46 46) scale(.42)" fill="#7a4d04"><path d="M192,168a40,40,0,0,1-40,40H128V128h24A40,40,0,0,1,192,168ZM112,48a40,40,0,0,0,0,80h16V48Z" opacity="0.2"/><path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"/></g><ellipse cx="72" cy="58" rx="34" ry="14" fill="#fff" fill-opacity=".28" transform="rotate(-30 72 58)"/></svg></div></div></div></div>
+</template>
+
+<template id="pro-cierre" data-sfx="acorde-suave@0.05:4 barrido-suave@2.4:0.5/-27 aviso@3.15:2/-26" data-entrada="corte" data-swish="no">
+  <div class="fondo mezcla"><div class="contenido"><div class="fase sale-antes" style="--fuera:2.45s"><div class="pro-cap t-xl centrado" style="top:50cqw"><span class="m"><span style="--d:0.15s">Pide hoy.</span></span></div><div class="pro-cap t-s centrado aparece" style="top:68cqw;--d:.6s;font-size:6.4cqw;font-weight:600">Listo en 15 minutos</div></div><div class="fase"><div class="pro-cap t-l" style="top:30cqw"><span class="m"><span style="--d:2.75s">¿Tienes</span></span><span class="m"><span style="--d:2.84s">dudas?</span></span></div><div class="pro-cap t-m" style="top:56cqw"><span class="m"><span style="--d:2.95s"><span class="ligera">Escríbenos.</span></span></span></div><div class="contacto-pro" style="top:72cqw"><span style="--d:3.1s"><i class="ico" style="--ico:url(vectores/whatsapp-logo.svg)"></i>+1 305 000 0000</span><span style="--d:3.25s"><i class="ico" style="--ico:url(vectores/instagram-logo.svg)"></i>@panaderiasol</span><span style="--d:3.4s"><i class="ico" style="--ico:url(vectores/globe.svg)"></i>panaderiasol.com</span></div></div></div></div>
+</template>
+
+<script type="application/json" id="escenas">
+[
+  { "id": "c01", "plantilla": "cat-lista", "dur": 3.0, "pieza": "3 · Cuerpo 1", "texto": "Si ves esto, tu canaleta ya falló" },
+  { "id": "c02", "plantilla": "cat-cifra", "dur": 2.6, "pieza": "1 · Gancho", "texto": "620 galones" },
+  { "id": "c03", "plantilla": "cat-antes-despues", "dur": 2.6, "pieza": "5 · Cuerpo 2", "texto": "Antes y después" },
+  { "id": "c04", "plantilla": "cat-foto", "dur": 2.4, "pieza": "1 · Gancho", "texto": "POV" },
+  { "id": "c05", "plantilla": "cat-video", "dur": 2.0, "pieza": "5 · Cuerpo 2", "texto": "Video real" },
+  { "id": "c06", "plantilla": "cat-publico", "dur": 2.4, "pieza": "3 · Cuerpo 1", "texto": "Público" },
+  { "id": "c07", "plantilla": "cat-objeto", "dur": 2.2, "pieza": "7 · Cuerpo 3", "texto": "Objeto" },
+  {"id": "c08", "plantilla": "pro-gancho", "dur": 3.0, "pieza": "1 · Gancho", "texto": "Capa pro: gancho con máscara y subrayado"},
+  {"id": "c09", "plantilla": "pro-capas", "dur": 3.0, "pieza": "1 · Gancho", "texto": "Capa pro: capas isométricas"},
+  {"id": "c10", "plantilla": "pro-tarjetas", "dur": 4.2, "pieza": "3 · Cuerpo 1", "texto": "Capa pro: tarjetas unidas por un hilo"},
+  {"id": "c11", "plantilla": "pro-cifra", "dur": 3.0, "pieza": "5 · Cuerpo 2", "texto": "Capa pro: cifra que cuenta"},
+  {"id": "c12", "plantilla": "pro-tablero", "dur": 3.6, "pieza": "7 · Cuerpo 3", "texto": "Capa pro: tablero con gráfica"},
+  {"id": "c13", "plantilla": "pro-avisos", "dur": 4.8, "pieza": "7 · Cuerpo 3", "texto": "Capa pro: avisos que empujan"},
+  {"id": "c14", "plantilla": "pro-rejilla", "dur": 4.6, "pieza": "8 · Llamado a la acción", "texto": "Capa pro: lo que necesitas"},
+  {"id": "c15", "plantilla": "pro-bucle", "dur": 1.8, "pieza": "4 · Bucle abierto", "texto": "Capa pro: bucle con moneda"},
+  {"id": "c16", "plantilla": "pro-cierre", "dur": 6.0, "pieza": "8 · Llamado a la acción", "texto": "Capa pro: cierre en dos tiempos"}
+]
+</script>

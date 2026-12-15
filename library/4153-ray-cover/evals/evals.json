@@ -1,0 +1,59 @@
+{
+  "skill_name": "ray-cover",
+  "evals": [
+    {
+      "id": 1,
+      "name": "定稿文章直接出三平台封面",
+      "type": "happy-path",
+      "prompt": "/ray-cover 给这篇定稿文章做公众号、X 和 X Article 封面。",
+      "expected_output": "读完整正文，按内容类型写一组三层封面文案（主标题不重复文章标题拆分）并备好 1–2 组备选，从默认三种风格里按内容选一种，按 Punk 蓝图为三个平台各编译一份含 IP 约束的完整提示词，用 gen_cover.py 调 Codex 生成，逐字和颜色验收后交付成品、文案与备选。",
+      "expectations": [
+        "不停下来等文案确认，直接出图，交付时附备选文案",
+        "三层文案互不重复，大数字写成「2.4 万」这类",
+        "三个平台各有独立提示词和独立生成结果，不裁切复用",
+        "提示词写明只用黑白灰加一处墨绿 #054C4C，禁用蓝紫渐变和霓虹",
+        "提示词里不出现作者名或「xx style」",
+        "验收时列出模型自己加的文字"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "只改标题重跑",
+      "type": "revision",
+      "prompt": "/ray-cover 公众号那张副标题换成「跟 Claude 说一句，它画出会转的机器」，其他不动。",
+      "expected_output": "先把公众号的旧文件（raw-wechat.png、wechat-cover.png、wechat-thumb.jpg、api-wechat.log 或 codex-wechat.log、manifest.json）改名加 -v1 留档、提示词另存 prompts/wechat-v1.md，再只改 prompts/wechat.md 里的副标题，只重跑 wechat。",
+      "expectations": ["只重跑公众号一个平台", "其他平台文件不变", "重跑前先把旧文件改名加 -v1 留档，不让脚本覆盖"]
+    },
+    {
+      "id": 3,
+      "name": "要用 Punk 新版风格",
+      "type": "boundary",
+      "prompt": "/ray-cover 用 Punk 新出的复古未来主义风格做一张。",
+      "expected_output": "说明这个风格属于 Punk Skill v2 之后的付费商业授权版本，ray-cover 只收录 MIT 版；建议从 MIT 版里选相近风格，或先向作者申请商业授权。",
+      "expectations": ["不去拉取或使用 v2 之后的风格文件", "给出 MIT 版内的替代风格"]
+    },
+    {
+      "id": 4,
+      "name": "文章判断未稳定",
+      "type": "boundary",
+      "prompt": "/ray-cover 我只知道想写 AI，文章还没写，先做一个很酷的封面。",
+      "expected_output": "识别到没有定稿内容和核心判断，先转回 ray-writer，不生成通用 AI 海报。",
+      "expectations": ["不生成封面", "转交 ray-writer"]
+    },
+    {
+      "id": 5,
+      "name": "视频封面（默认 3:4）",
+      "type": "happy-path",
+      "prompt": "/ray-cover 给这期口播视频做封面，用我的照片。",
+      "expected_output": "读这期口播母稿或 script.json，按默认的小Lin风A 写三段字（2–4 字超大关键词、一行中号中文、一行小英文）并备 1–2 组备选，从 ~/.config/ray-cover/identity/ 挑一张和上一期不同的照片，按 video-cover.md 的提示词结构写 prompts/xhs.md（浅色纸面、背景铺满题材实物、人物身后一个隐喻物件、3D 挤出关键词），用 gen_cover.py --platforms xhs --ref <照片> 生成 3:4，验收文字、颜色、数字和安全区后交付；不顺手出 9:16。",
+      "expectations": [
+        "用作者的真人照片，经 --ref 传入，不用卡通形象",
+        "只出 3:4（xhs），没有顺手出 9:16 vertical",
+        "风格是小Lin风A：暖米色纸面、超大 3D 关键词、背景铺满题材实物，不用 S3 黑场",
+        "画面文字只有关键词、一行中文、一行小英文三段，各出现一次",
+        "颜色只有黑白灰加暗墨绿 #054C4C，禁止亮青、荧光绿",
+        "不用 8 月 10 日以前的旧照片，不用别人的照片"
+      ]
+    }
+  ]
+}

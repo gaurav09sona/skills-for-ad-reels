@@ -1,0 +1,162 @@
+<!--
+snippet: bounce-stack (words that bounce in and out inside the safe band)
+What: a headline set as short stacked lines, the portrait way. Each word lands ON its spoken time with its own
+      physics, the block holds with a slow float, then every line bounces OUT: a small anticipation dip, then a
+      whip off the frame with a directional smear built from its real velocity. The whole block is measured every
+      frame and scaled down if its widest line would break the safe width, and centred in the safe band when no
+      y is given, so a copy change never pushes type into the platform chrome.
+Modes (per word, word.mode or o.mode):
+      drop:   falls 110px stretched (0.85 / 1.3) in the 0.1s before t, lands squashed (1.2 / 0.8), springs back
+              on elastic.out(1,0.4) over 0.45s. The release-half landing (the product name).
+      slam:   falls from 2.2x out of an 18px blur (0.16s power3.in, landing at t), squash 1.07 / 0.9 settles on
+              power4.out 0.26s. No bounce: the problem half.
+      pop:    scale 0.2 to 1 on elastic.out(1,0.45) 0.5s from t, rising 30px. Chips, small words.
+      rise:   rises 90px out of a 14px blur, expo.out 0.24s. Quiet supporting words.
+      whipL / whipR: whips in from 1150px left / right on back.out(1.25) 0.32s starting 0.16s before t, stretched
+              1.4 along the travel and relaxing on expo.out 0.42s (a two-word whip from both sides).
+Exit (per line, o.out): anticipation dip 22px against the travel over 0.07s (power2.out), then power3.in 0.22s to
+      2150px (up / down) or 1250px (left / right), lines 0.03s apart, first line first. Hidden the frame it ends.
+When: every kinetic headline on a reel. Three or four short lines at 84 to 120px beat two long ones. One idea per
+      stack; the emphasis word gets its own colour and mode.
+Params (o): lines: [{ words: [{ text, t (local s), mode, color }], size (96), font ("disp" | "vf" | "serif"),
+      wdth (100, vf only), weight (900, vf only), gap (0.24 x size, px between words), color }],
+      x (70), y (null = centred in band), band ([250, 1320]), width (940, the safe width the block may use; with y null the block also shrinks to fit the band's height),
+      align ("left" | "center"), lh (1.04, line pitch in em), mode ("drop"), color ("#FFFFFF"),
+      out ({ t, dir: "up" | "down" | "left" | "right", stagger (0.03), dur (0.22), dip (22) } or null),
+      float (5, px of hold drift), push (0.025: the block scales up this much from its last landing to its exit or
+      the end, the slow push that keeps a hold alive), k (0.003 blur px per px/s), max (80).
+      A word with ring: "#colour" fires a shockwave ring from its centre as it lands (r 90 to 620 over 0.6s
+      expo.out, the slam snippet's ring), for the one word that carries the beat.
+Layout reads happen inside the painter (the web font may load after the build function runs).
+-->
+<style>
+/* @@CSS START */
+.ms-bs-blk { position: absolute; left: 0; top: 0; }
+.ms-bs-ln { display: flex; flex-wrap: nowrap; white-space: nowrap; }
+.ms-bs-w { display: inline-block; white-space: pre; opacity: 0; transform-origin: 50% 80%; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-bs">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-blk" class="ms-bs-blk"></div>
+  <svg id="__P__-rings" class="ms-full" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_bounce_stack(tl, T, D, U, P, o) {
+  o = Object.assign({ lines: [{ size: 110, words: [{ text: "Bounce", t: 0.2 }, { text: "in.", t: 0.35 }] }], x: 70, y: null, band: [250, 1320],
+    width: 940, align: "left", lh: 1.04, mode: "drop", color: "#FFFFFF", out: null, float: 5, push: 0.025, k: 0.003, max: 80 }, o || {});
+  const NS = "http://www.w3.org/2000/svg";
+  const blk = document.getElementById(P + "-blk"), defs = document.getElementById(P + "-defs"), rings = document.getElementById(P + "-rings");
+  rings.setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  const LN = o.lines.map(function (l, li) {
+    const d = document.createElement("div");
+    const font = l.font || "disp";
+    d.className = "ms-bs-ln " + font;
+    const size = l.size || 110;
+    d.style.fontSize = size + "px"; d.style.lineHeight = (o.lh * size).toFixed(1) + "px"; d.style.height = (o.lh * size).toFixed(1) + "px";
+    d.style.gap = "0px " + (l.gap === undefined ? 0.24 * size : l.gap) + "px";
+    d.style.justifyContent = o.align === "center" ? "center" : "flex-start";
+    if (font === "vf") d.style.fontVariationSettings = '"wght" ' + (l.weight || 900) + ', "wdth" ' + (l.wdth || 100);
+    blk.appendChild(d);
+    const WD = l.words.map(function (w, wi) {
+      const el = document.createElement("span");
+      el.className = "ms-bs-w"; el.textContent = w.text; el.style.color = w.color || l.color || o.color;
+      el.setAttribute("data-layout-allow-overlap", "");
+      d.appendChild(el);
+      const f = MB.make(defs, P + "-mb" + li + "-" + wi, { axis: "both" });
+      el.style.filter = f.url;
+      let rg = null;
+      if (w.ring) { rg = document.createElementNS(NS, "circle"); rg.setAttribute("fill", "none"); rg.setAttribute("stroke", w.ring); rg.setAttribute("opacity", "0"); rings.appendChild(rg); }
+      // params first, built nodes last (a param named like a node must never overwrite it)
+      return Object.assign({}, w, { el: el, f: f, mode: w.mode || o.mode, rg: rg });
+    });
+    return { d: d, size: size, WD: WD };
+  });
+  const lastLand = Math.max.apply(null, [0].concat(o.lines.reduce((a, l) => a.concat(l.words.map((w) => w.t)), [])));
+  const holdEnd = o.out ? o.out.t : D;
+  const E = { p3i: U.ease("power3.in"), p4o: U.ease("power4.out"), xo: U.ease("expo.out"), p2i: U.ease("power2.in"), p2o: U.ease("power2.out"),
+    el4: U.ease("elastic.out(1,0.4)"), el45: U.ease("elastic.out(1,0.45)"), bo: U.ease("back.out(1.25)") };
+  const seg = U.seg, lerp = U.lerp;
+  // entrance pose of one word at local time lt: x, y, sx, sy, opacity, extra isotropic blur
+  function enter(w, lt) {
+    const t = w.t, m = w.mode, u = lt - t;
+    let x = 0, y = 0, sx = 1, sy = 1, op = 1, bl = 0;
+    if (m === "drop") {
+      if (u < -0.1) op = 0;
+      else if (u < 0) { const p = E.p2i(seg(u, -0.1, 0)); y = lerp(-110, 0, p); sx = 0.85; sy = 1.3; op = seg(u, -0.1, -0.07); }
+      else { const e = E.el4(seg(u, 0, 0.45)); sx = lerp(1.2, 1, e); sy = lerp(0.8, 1, e); }
+    } else if (m === "slam") {
+      const p = seg(u, -0.16, 0); op = seg(u, -0.16, -0.12); const s = lerp(2.2, 1, E.p3i(p)); sx = sy = s; bl = 18 * (1 - E.p3i(p));
+      if (u >= 0) { const q = E.p4o(seg(u, 0.01, 0.27)); sx = lerp(1.07, 1, q); sy = lerp(0.9, 1, q); }
+    } else if (m === "pop") {
+      const e = E.el45(seg(u, 0, 0.5)); op = u < 0 ? 0 : Math.min(1, seg(u, 0, 0.05)); sx = sy = lerp(0.2, 1, e); y = 30 * (1 - E.xo(seg(u, 0, 0.3)));
+    } else if (m === "rise") {
+      const p = E.xo(seg(u, 0, 0.24)); op = u < 0 ? 0 : p; y = 90 * (1 - p); bl = 14 * (1 - p);
+    } else {
+      const dir = m === "whipL" ? -1 : 1, a = t - 0.16, p = seg(lt, a, a + 0.32);
+      op = lt < a ? 0 : 1; x = dir * 1150 * (1 - E.bo(p));
+      const st = 1 + 0.4 * (1 - E.xo(seg(lt, a, a + 0.42))); sx = st; sy = 1 + (st - 1) * 0.35;
+    }
+    return [x, y, sx, sy, op, bl];
+  }
+  // exit offset of line li at local time lt (anticipation dip, then the whip off the frame)
+  const ax = o.out ? ({ up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] })[o.out.dir || "up"] : [0, 0];
+  function leave(li, lt) {
+    if (!o.out) return [0, 0, false];
+    const a = o.out.t + li * (o.out.stagger === undefined ? 0.03 : o.out.stagger), dip = o.out.dip === undefined ? 22 : o.out.dip, dur = o.out.dur || 0.22;
+    const far = ax[1] ? 2150 : 1250;
+    if (lt < a) return [0, 0, false];
+    const d1 = -dip * E.p2o(seg(lt, a, a + 0.07));
+    const d2 = (far + dip) * E.p3i(seg(lt, a + 0.07, a + 0.07 + dur));
+    const s = d1 + d2;
+    return [ax[0] * s, ax[1] * s, lt >= a + 0.07 + dur];
+  }
+  U.paint(T, D, function (lt) {
+    // measure: natural widths (fonts are loaded by now), fit scale, block height, centring in the band
+    let wmax = 0, h = 0;
+    for (const L of LN) {
+      let w = 0; const g = parseFloat(L.d.style.gap.split(" ")[1]) || 0;
+      for (let i = 0; i < L.WD.length; i++) w += L.WD[i].el.offsetWidth + (i ? g : 0);
+      L.nat = w; wmax = Math.max(wmax, w); h += L.d.offsetHeight;
+    }
+    // fit the width, and (when centred in a band) the band's height too: a copy change never breaks the safe band
+    let fit0 = wmax > o.width ? o.width / wmax : 1;
+    if (o.y === null && h * fit0 > o.band[1] - o.band[0]) fit0 = (o.band[1] - o.band[0]) / h;
+    const fit = fit0 * (1 + o.push * U.ease("sine.inOut")(U.seg(lt, lastLand + 0.3, Math.max(lastLand + 0.4, holdEnd))));
+    const top = o.y === null ? o.band[0] + (o.band[1] - o.band[0] - h * fit) / 2 : o.y;
+    const fl = o.float * Math.sin((2 * Math.PI * lt) / 3.2) * U.seg(lt, 0.3, 1.2);
+    blk.style.width = (o.width / fit0).toFixed(1) + "px";
+    blk.style.transformOrigin = o.align === "center" ? "50% 0%" : "0% 0%";
+    const bx = o.align === "center" ? (U.W - o.width / fit0) / 2 : o.x;
+    blk.style.transform = "translate(" + bx.toFixed(2) + "px," + (top + fl).toFixed(2) + "px) scale(" + fit.toFixed(4) + ")";
+    for (let li = 0; li < LN.length; li++) {
+      const L = LN[li];
+      const ex = leave(li, lt), ea = leave(li, lt - 1 / 120), eb = leave(li, lt + 1 / 120);
+      const lvx = (eb[0] - ea[0]) * 60, lvy = (eb[1] - ea[1]) * 60;
+      for (const w of L.WD) {
+        const p = enter(w, lt), a = enter(w, lt - 1 / 120), b = enter(w, lt + 1 / 120);
+        const vx = (b[0] - a[0]) * 60 + lvx, vy = (b[1] - a[1]) * 60 + lvy;
+        const s = w.el.style;
+        s.opacity = ex[2] ? "0" : p[4].toFixed(3);
+        s.transform = "translate(" + (p[0] + ex[0]).toFixed(2) + "px," + (p[1] + ex[1]).toFixed(2) + "px) scale(" + p[2].toFixed(4) + "," + p[3].toFixed(4) + ")";
+        const bx2 = MB.fromV(vx, o.k, o.max) + p[5], by2 = MB.fromV(vy, o.k, o.max) + p[5];
+        MB.apply(w.el, w.f, bx2 + 0.06 * by2, by2 + 0.06 * bx2);
+        if (w.rg) {
+          // the block is the words' offset parent: map the word centre through the block's translate and fit scale
+          const bw = o.width / fit0, ox = w.el.offsetLeft + w.el.offsetWidth / 2, oy = w.el.offsetTop + w.el.offsetHeight / 2;
+          const fx = o.align === "center" ? bx + bw / 2 + (ox - bw / 2) * fit : bx + ox * fit, fy = top + fl + oy * fit;
+          const u = lt - w.t, q = E.xo(U.seg(u, 0, 0.6));
+          w.rg.setAttribute("cx", fx.toFixed(1)); w.rg.setAttribute("cy", fy.toFixed(1));
+          w.rg.setAttribute("r", (90 + 530 * q).toFixed(1));
+          w.rg.setAttribute("stroke-width", (2 + 10 * (1 - q) * (1 - q)).toFixed(2));
+          w.rg.setAttribute("opacity", (u < 0 || ex[2] ? 0 : 0.85 * (1 - U.seg(u, 0.25, 0.6))).toFixed(3));
+        }
+      }
+    }
+  });
+}
+// @@JS END
+</script>

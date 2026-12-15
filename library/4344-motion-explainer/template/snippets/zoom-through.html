@@ -1,0 +1,92 @@
+<!--
+snippet: zoom-through
+What: a camera that dives into one point of the frame (the full stop of a word) on an exponential zoom, so it
+      starts gentle and ends impossibly fast. Every letter smears radially by its speed relative to the anchor
+      (far letters smear, the anchor stays crisp). When the anchor fills the frame the scene has become that
+      colour: a flat flood hands straight into the next scene.
+When: into a lockup, into a colour world, out of a statement ("that is the point"). Any scene whose next scene
+      is the anchor's colour. Not twice in a film.
+Params (o): word, size (320), wdth (92), color, dot (anchor colour, "#F4472B"), bg, z0 (zoom start, local s,
+      0.3), rate (172), pow (2.4), drift (px/s while it holds, 0; try -900), k (0.003), hold (true: the
+      flood stays after the dive).
+      fit (max row width, 0.86 x frame width), cy (row centre y, null = frame centre), inFrom (px: whip in from the
+      side, 0 = none), inAt (0), inDur (0.32), inEase ("back.out(1.25)").
+Timing that worked: the dive takes about 0.2s from z0 (the dot covers a 1080p frame at q = 0.21).
+-->
+<style>
+/* @@CSS START */
+.ms-zt-cam { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
+.ms-zt-row { position: absolute; left: 0; top: 0; display: flex; align-items: flex-end; white-space: nowrap; }
+.ms-zt-ch { display: block; }
+.ms-zt-dot { display: block; flex: none; border-radius: 50%; }
+.ms-zt-flood { position: absolute; inset: 0; opacity: 0; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-zt">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-cam" class="ms-zt-cam"><div id="__P__-row" class="ms-zt-row vf"></div></div>
+  <div id="__P__-flood" class="ms-zt-flood"></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_zoom_through(tl, T, D, U, P, o) {
+  o = Object.assign({ word: "LINEAR", size: 320, wdth: 92, color: "#F2EFE6", dot: "#F4472B", bg: "#0C0C11", z0: 0.3, rate: 172, pow: 2.4, drift: 0, k: 0.003, hold: true,
+    fit: U.W * 0.86, cy: null, inFrom: 0, inAt: 0, inDur: 0.32, inEase: "back.out(1.25)" }, o || {});
+  const host = document.getElementById(P), cam = document.getElementById(P + "-cam"), row = document.getElementById(P + "-row");
+  const flood = document.getElementById(P + "-flood"), defs = document.getElementById(P + "-defs");
+  if (o.bg) host.style.background = o.bg;
+  flood.style.background = o.dot;
+  row.style.fontSize = o.size + "px"; row.style.lineHeight = o.size + "px"; row.style.color = o.color;
+  row.style.fontVariationSettings = '"wght" 900, "wdth" ' + o.wdth;
+  const L = o.word.split("").map(function (ch, i) {
+    const el = document.createElement("span");
+    el.className = "ms-zt-ch"; el.textContent = ch; el.style.height = o.size + "px";
+    row.appendChild(el);
+    const f = MB.make(defs, P + "-mb" + i, { box: ["-60%", "-40%", "220%", "180%"] });
+    el.style.filter = f.url;
+    return { el: el, f: f };
+  });
+  const dot = document.createElement("span");
+  dot.className = "ms-zt-dot";
+  const DR = Math.round(o.size * 0.17);
+  dot.style.width = DR + "px"; dot.style.height = DR + "px"; dot.style.background = o.dot;
+  dot.style.marginLeft = Math.round(o.size * 0.075) + "px"; dot.style.marginBottom = Math.round(o.size * 0.16) + "px";
+  row.appendChild(dot);
+  const fd = MB.make(defs, P + "-mbd", { axis: "dot" });
+  dot.style.filter = fd.url;
+  row.style.transformOrigin = "0 0";
+  const eIn = U.ease(o.inEase);
+  function entry(t) { return o.inFrom ? o.inFrom * (1 - eIn(U.seg(t, o.inAt, o.inAt + o.inDur))) : 0; }
+  function scaleAt(t) { const q = Math.max(0, t - o.z0); return Math.exp(o.rate * Math.pow(q, o.pow)); }
+  U.paint(T, D, function (lt) {
+    // layout (untransformed, read every frame): the row is centred, the anchor is the dot centre
+    // fitted to the safe width (fs), optionally whipped in from the side (entry), centred on cy
+    const fs = Math.min(1, o.fit / Math.max(1, row.offsetWidth));
+    const ex = entry(lt), ev = (entry(lt + 1 / 120) - entry(lt - 1 / 120)) * 60;
+    const rx = (U.W - row.offsetWidth * fs) / 2 + o.drift * Math.max(0, lt - o.inAt) + ex, ry = (o.cy === null ? U.H / 2 : o.cy) - (row.offsetHeight * fs) / 2;
+    row.style.transform = "translate(" + rx.toFixed(2) + "px," + ry.toFixed(2) + "px) scale(" + fs.toFixed(4) + ")";
+    row.style.opacity = o.inFrom && lt < o.inAt ? "0" : "1";
+    const ax = rx + (dot.offsetLeft + DR / 2) * fs, ay = ry + (dot.offsetTop + DR / 2) * fs;
+    const s = scaleAt(lt), ds = U.vel(scaleAt, lt, 0.003);
+    cam.style.transform = "translate(" + ax.toFixed(2) + "px," + ay.toFixed(2) + "px) scale(" + s.toFixed(5) + ") translate(" + (-ax).toFixed(2) + "px," + (-ay).toFixed(2) + "px)";
+    // radial smear: each letter moves at ds * (its distance from the anchor); blur is in local units (divide by s)
+    for (const l of L) {
+      const cx = rx + (l.el.offsetLeft + l.el.offsetWidth * 0.5) * fs;
+      const sx = Math.min(70, Math.abs(ds * (cx - ax)) * o.k + Math.abs(ev) * o.k), sy = Math.min(30, 0.08 * sx + ds * 20 * o.k);
+      MB.set(l.f, sx / s / fs, sy / s / fs);
+    }
+    const db = Math.min(22, ds * DR * 0.5 * o.k * 1.2);
+    MB.set(fd, db / s, db / s);
+    // flood once the dot covers the far corner, so the next scene starts on a clean field of its colour
+    const need = Math.hypot(Math.max(ax, U.W - ax), Math.max(ay, U.H - ay));
+    const covered = s * DR * fs * 0.5 >= need;
+    flood.style.opacity = covered && o.hold ? "1" : "0";
+    // "" (inherit), never "visible": an explicit visible overrides the host's hidden gate, and after any seek
+    // through the window the row showed (and was measured) over the scenes before it
+    cam.style.visibility = covered && o.hold ? "hidden" : "";
+  });
+}
+// @@JS END
+</script>

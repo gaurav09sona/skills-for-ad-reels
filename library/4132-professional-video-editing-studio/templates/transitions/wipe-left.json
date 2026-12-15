@@ -1,0 +1,6 @@
+{
+  "name": "Wipe Left",
+  "type": "wipe_left",
+  "duration": 0.8,
+  "description": "Wipe transition from left to right"
+}

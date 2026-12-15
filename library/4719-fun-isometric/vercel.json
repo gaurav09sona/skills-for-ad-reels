@@ -1,0 +1,4 @@
+{
+  "trailingSlash": false,
+  "rewrites": [{"source": "/fun-isometric", "destination": "/fun-isometric/index.html"}]
+}

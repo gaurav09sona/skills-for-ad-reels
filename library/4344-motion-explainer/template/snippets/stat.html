@@ -1,0 +1,115 @@
+<!--
+snippet: stat (a real number that counts up and lands like a slam)
+What: one figure from the source counts up from `from` to `value` on an expo.out curve, rising out of a blur; when it
+      lands it punches on the width axis (Archivo VF wdth, a damped wave), squashes, and fires a shockwave ring; the
+      label types on under it and a small SOURCE line fades in at the foot. Through the hold the number breathes
+      on the width axis and the block pushes in slowly. The block is fitted to the safe width every frame.
+When: one proof figure the site itself publishes (a price, a count, a rating, a limit). Never a made-up number:
+      build.mjs refuses a stat scene without a `source`. One figure per scene; two stats in a row feel like a report.
+Params (o): value, from (0), decimals (0), sep (","), prefix (""), suffix (""), at (count start, local s, 0.05),
+      dur (count length, 0.9), ease ("expo.out"), size (number px, 340), wdth (rest width, 100), color, accent (ring
+      and rule colour), label (text under it), labelSize (44), labelColor, source (text of the SOURCE line, or ""),
+      sourceColor, band ([top, bottom] px the block is centred in), width (safe width px).
+-->
+<style>
+/* @@CSS START */
+.ms-st2-blk { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 50%; }
+.ms-st2-row { display: flex; align-items: baseline; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ms-st2-num { display: block; }
+.ms-st2-aff { display: block; font-size: 0.56em; }
+.ms-st2-rule { height: 6px; border-radius: 3px; margin-top: 10px; transform-origin: 50% 50%; transform: scaleX(0); }
+.ms-st2-lab { margin-top: 26px; white-space: nowrap; font-family: "Inter", sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+.ms-st2-src { margin-top: 22px; white-space: nowrap; font-family: "JetBrains Mono", monospace; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; }
+.ms-st2-meas { position: absolute; left: 0; top: 0; visibility: hidden; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-st2">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-meas" class="ms-st2-meas vf"></div>
+  <div id="__P__-blk" class="ms-st2-blk">
+    <div id="__P__-row" class="ms-st2-row vf"><span id="__P__-pre" class="ms-st2-aff"></span><span id="__P__-num" class="ms-st2-num"></span><span id="__P__-suf" class="ms-st2-aff"></span></div>
+    <i id="__P__-rule" class="ms-st2-rule"></i>
+    <div id="__P__-lab" class="ms-st2-lab" data-layout-allow-overlap></div>
+    <div id="__P__-src" class="ms-st2-src"></div>
+  </div>
+  <svg id="__P__-svg" class="ms-full" xmlns="http://www.w3.org/2000/svg"><circle id="__P__-ring" cx="0" cy="0" r="0" fill="none" opacity="0"/></svg>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_stat(tl, T, D, U, P, o) {
+  o = Object.assign({ value: 100, from: 0, decimals: 0, sep: ",", prefix: "", suffix: "", at: 0.05, dur: 0.9, ease: "expo.out", size: 340, wdth: 100,
+    color: "#FFFFFF", accent: "#D4FF3B", label: "", labelSize: 44, labelColor: null, source: "", sourceColor: null, band: [0, U.H], width: U.W * 0.86 }, o || {});
+  const $ = (s) => document.getElementById(P + s);
+  const blk = $("-blk"), row = $("-row"), num = $("-num"), pre = $("-pre"), suf = $("-suf"), rule = $("-rule"), lab = $("-lab"), src = $("-src"), meas = $("-meas"), ring = $("-ring");
+  $("-svg").setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  row.style.fontSize = o.size + "px"; row.style.lineHeight = (o.size * 0.9).toFixed(0) + "px"; row.style.color = o.color;
+  meas.style.fontSize = o.size + "px";
+  pre.textContent = o.prefix; suf.textContent = o.suffix;
+  rule.style.background = o.accent; rule.style.width = (o.size * 0.9).toFixed(0) + "px";
+  lab.style.fontSize = o.labelSize + "px"; lab.style.color = o.labelColor || o.color;
+  src.style.fontSize = Math.max(18, Math.round(o.labelSize * 0.45)) + "px"; src.style.color = o.sourceColor || o.labelColor || o.color;
+  src.textContent = o.source ? "SOURCE: " + o.source : "";
+  ring.setAttribute("stroke", o.accent);
+  function fmt(v) {
+    const s = Math.abs(v).toFixed(o.decimals), parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, o.sep);
+    return (v < 0 ? "-" : "") + parts.join(".");
+  }
+  const FINAL = fmt(o.value);
+  meas.innerHTML = '<span style="font-size:0.56em">' + o.prefix + "</span>" + FINAL + '<span style="font-size:0.56em">' + o.suffix + "</span>";
+  const f = MB.make($("-defs"), P + "-mb", { axis: "y" });
+  row.style.filter = f.url;
+  const eC = U.ease(o.ease), xo = U.ease("expo.out"), sio = U.ease("sine.inOut"), p2o = U.ease("power2.out");
+  const LAND = o.at + o.dur;
+  const tA = document.createElement("span"), tB = document.createElement("span");
+  tB.style.visibility = "hidden"; lab.appendChild(tA); lab.appendChild(tB);
+  let lastN = -1;
+  function rise(lt) { return 80 * (1 - xo(U.seg(lt, o.at - 0.05, o.at + 0.3))); }
+  U.paint(T, D, function (lt) {
+    // the figure: count on the curve, snapping to its exact value on landing
+    const q = eC(U.seg(lt, o.at, LAND));
+    const v = lt >= LAND ? o.value : o.from + (o.value - o.from) * q;
+    const txt = lt >= LAND ? FINAL : fmt(v);
+    if (num.textContent !== txt) num.textContent = txt;
+    // width punch on landing, then a slow breath through the hold
+    const u = lt - LAND;
+    let w = o.wdth, sx = 1, sy = 1;
+    if (u >= 0) {
+      w = o.wdth + 24 * Math.exp(-u / 0.2) * Math.sin((2 * Math.PI * u) / 0.26) + 4 * Math.sin(2 * Math.PI * 0.6 * u) * U.seg(u, 0.4, 1.0);
+      const sq = u < 0.04 ? u / 0.04 : Math.exp(-(u - 0.04) / 0.08) * Math.cos(((u - 0.04) * 2 * Math.PI) / 0.2);
+      sx = 1 + 0.05 * sq; sy = 1 - 0.12 * sq;
+    }
+    row.style.fontVariationSettings = '"wght" 900, "wdth" ' + U.clamp(w, 62, 125).toFixed(2);
+    const y = rise(lt), vy = (rise(lt + 1 / 120) - rise(lt - 1 / 120)) * 60;
+    row.style.opacity = U.seg(lt, o.at - 0.05, o.at + 0.05).toFixed(3);
+    row.style.transform = "translate(0px," + y.toFixed(2) + "px) scale(" + sx.toFixed(4) + "," + sy.toFixed(4) + ")";
+    MB.set(f, 0, MB.fromV(vy, 0.003, 40) + 14 * (1 - U.seg(lt, o.at - 0.05, o.at + 0.25)));
+    rule.style.transform = "scaleX(" + xo(U.seg(lt, LAND - 0.1, LAND + 0.35)).toFixed(4) + ")";
+    // label types on as the figure lands; source line fades in after it
+    // the untyped rest stays in the layout (hidden), so a centred label never slides while it types
+    const n = Math.round(o.label.length * U.seg(lt, LAND - 0.15, LAND + 0.35));
+    if (n !== lastN) { lastN = n; tA.textContent = o.label.slice(0, n); tB.textContent = o.label.slice(n); }
+    src.style.opacity = (0.8 * U.seg(lt, LAND + 0.35, LAND + 0.6)).toFixed(3);
+    // fit and place the block (layout read every frame: the web font can land late)
+    const fit = Math.min(1, o.width / Math.max(1, meas.offsetWidth), o.width / Math.max(1, lab.offsetWidth));
+    const bh = blk.offsetHeight, bw = blk.offsetWidth;
+    const cy = (o.band[0] + o.band[1]) / 2;
+    const push = 1 + 0.03 * sio(U.seg(lt, LAND, Math.max(LAND + 0.1, D)));
+    // a long SOURCE line shrinks on its own (never the figure)
+    const sw = src.offsetWidth * fit * push;
+    src.style.transform = sw > o.width ? "scale(" + (o.width / sw).toFixed(4) + ")" : "none";
+    blk.style.transform = "translate(" + ((U.W - bw) / 2).toFixed(1) + "px," + (cy - bh / 2).toFixed(1) + "px) scale(" + (fit * push).toFixed(4) + ")";
+    // shockwave ring from the figure's centre
+    const rc = row.offsetTop + row.offsetHeight / 2;
+    const ry = cy - bh / 2 + (bh / 2 + (rc - bh / 2) * fit * push);
+    const rq = xo(U.seg(u, 0, 0.6));
+    ring.setAttribute("cx", (U.W / 2).toFixed(1)); ring.setAttribute("cy", ry.toFixed(1));
+    ring.setAttribute("r", (o.size * 0.5 + o.size * 1.6 * rq).toFixed(1));
+    ring.setAttribute("stroke-width", (2 + 12 * (1 - rq) * (1 - rq)).toFixed(2));
+    ring.setAttribute("opacity", (u < 0 ? 0 : 0.8 * (1 - U.seg(u, 0.25, 0.6))).toFixed(3));
+  });
+}
+// @@JS END
+</script>

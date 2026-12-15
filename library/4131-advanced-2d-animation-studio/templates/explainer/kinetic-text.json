@@ -1,0 +1,76 @@
+{
+  "id": "kinetic-text",
+  "name": "Kinetic Typography",
+  "description": "Text-focused animation with dynamic typography",
+  "category": "explainer",
+  "settings": {
+    "resolution": [1920, 1080],
+    "fps": 30,
+    "background_color": "#000000",
+    "color_palette": "dark-tech"
+  },
+  "scenes": [
+    {
+      "name": "Opening",
+      "duration": 3,
+      "layers": [
+        {
+          "type": "text",
+          "name": "Word 1",
+          "content": "SIMPLE",
+          "position": [960, 400],
+          "size": 120,
+          "color": "#00d4ff",
+          "animation": {"type": "zoom-in", "duration": 0.8},
+          "start_time": 0.2
+        },
+        {
+          "type": "text",
+          "name": "Word 2",
+          "content": "POWERFUL",
+          "position": [960, 550],
+          "size": 100,
+          "color": "#ff006e",
+          "animation": {"type": "zoom-in", "duration": 0.8},
+          "start_time": 0.8
+        }
+      ]
+    },
+    {
+      "name": "Explanation",
+      "duration": 20,
+      "layers": [
+        {
+          "type": "text",
+          "name": "Line 1",
+          "content": "Complex ideas",
+          "position": [960, 300],
+          "size": 48,
+          "color": "#ffffff",
+          "animation": {"type": "slide-up", "duration": 0.6},
+          "start_time": 0.5
+        },
+        {
+          "type": "text",
+          "name": "Line 2",
+          "content": "Made visual",
+          "position": [960, 400],
+          "size": 48,
+          "color": "#00d4ff",
+          "animation": {"type": "slide-up", "duration": 0.6},
+          "start_time": 1.0
+        },
+        {
+          "type": "text",
+          "name": "Line 3",
+          "content": "Easy to understand",
+          "position": [960, 500],
+          "size": 48,
+          "color": "#ff006e",
+          "animation": {"type": "slide-up", "duration": 0.6},
+          "start_time": 1.5
+        }
+      ]
+    }
+  ]
+}

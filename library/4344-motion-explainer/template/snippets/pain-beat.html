@@ -1,0 +1,109 @@
+<!--
+snippet: pain-beat
+What: the problem half, made physical. A stacked line that never settles (seeded 12 fps jitter, tilted off
+      balance), a word that gets squeezed (scaleX 0.52) then crushed to a sliver (0.045) while the next words
+      slam shut over the gap, hits that ACCELERATE into the alarm (each one punches the plate in a step, spikes
+      the jitter, shakes the camera harder and creeps a red tint in), then the alarm line slams in with an
+      elastic jelly and a flash.
+When: the line that names the pain, the last beat before the turn (the X, the iris). Coral / red / ink only; the
+      only lime is the crushed thing (the ideal being squeezed out). Never in the solution half.
+Params (o): line1, word (the squeezed word), rest (the words that close over it), alarm ("\n" breaks it in two, for
+      9:16), size (130), alarmSize
+      (200), x (150), y (300), squeeze, crush, hits ([local s, accelerating]), slam (local s), color, crushColor
+      (lime), alarmColor (coral), tint (red), bg, plate (background colour).
+-->
+<style>
+/* @@CSS START */
+.ms-pb-plate { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 60%; }
+.ms-pb-tint { position: absolute; inset: 0; opacity: 0; }
+.ms-pb-cam { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.ms-pb-jit { position: absolute; transform-origin: 0 0; }
+.ms-pb-ln { display: block; white-space: nowrap; }
+.ms-pb-w { display: inline-block; }
+.ms-pb-al { display: block; white-space: pre-line; opacity: 0; transform-origin: 45% 50%; line-height: 0.96; }
+.ms-pb-flash { position: absolute; inset: 0; opacity: 0; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-pb">
+  <div id="__P__-plate" class="ms-pb-plate"></div>
+  <div id="__P__-tint" class="ms-pb-tint"></div>
+  <div id="__P__-cam" class="ms-pb-cam">
+    <div id="__P__-jit" class="ms-pb-jit disp">
+      <div id="__P__-l1" class="ms-pb-ln" data-layout-allow-overlap></div>
+      <div class="ms-pb-ln"><span id="__P__-w" class="ms-pb-w" data-layout-allow-overlap></span> <span id="__P__-r" class="ms-pb-w" data-layout-allow-overlap></span></div>
+      <div id="__P__-al" class="ms-pb-al" data-layout-allow-overlap></div>
+    </div>
+  </div>
+  <div id="__P__-flash" class="ms-pb-flash"></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_pain_beat(tl, T, D, U, P, o) {
+  o = Object.assign({ line1: "Every week", word: "work", rest: "gets lost in", alarm: "busywork.", size: 130, alarmSize: 200, x: 150, y: 250,
+    squeeze: 0.15, crush: 0.45, hits: [0.55, 0.68, 0.78, 0.86, 0.92, 0.97], slam: 1.05, color: "#FFFFFF", crushColor: "#D4FF3B", alarmColor: "#FF5A47",
+    tint: "#FF2D20", bg: "#0A0A0A", plate: "radial-gradient(120% 90% at 60% 40%, #2A2622 0%, #14110F 55%, #0A0A0A 100%)" }, o || {});
+  const $ = (s) => document.getElementById(P + s);
+  const host = document.getElementById(P);
+  host.style.background = o.bg;
+  $("-plate").style.background = o.plate; $("-tint").style.background = o.tint; $("-flash").style.background = o.tint;
+  const jit = $("-jit"), w = $("-w"), r = $("-r"), al = $("-al");
+  jit.style.left = o.x + "px"; jit.style.top = o.y + "px"; jit.style.fontSize = o.size + "px"; jit.style.lineHeight = 1.02 * o.size + "px"; jit.style.color = o.color;
+  $("-l1").textContent = o.line1; w.textContent = o.word; r.textContent = o.rest;
+  w.style.transformOrigin = "0% 70%";
+  al.textContent = o.alarm; al.style.fontSize = o.alarmSize + "px"; al.style.color = o.alarmColor; al.style.marginTop = Math.round(o.size * 0.25) + "px";
+  const seg = U.seg, lerp = U.lerp;
+  const p4o = U.ease("power4.out"), p4i = U.ease("power4.in"), p3o = U.ease("power3.out"), p3i = U.ease("power3.in"), el = U.ease("elastic.out(1,0.45)"), p2o = U.ease("power2.out");
+  const H = o.hits, PS = [1.0, 1.04, 1.08, 1.12, 1.17, 1.22, 1.28];
+  const SH = [[o.squeeze, 8, 0.07], [o.crush, 12, 0.08], [o.slam, 16, 0.1]];
+  for (let i = 0; i < H.length; i++) SH.push([H[i], 5 + 2 * i, 0.06]);
+  function spike(t, t0, a, tau) { const u = t - t0; return u < 0 ? 0 : a * Math.exp(-u / tau); }
+  const WHITE = [255, 255, 255], hex = (c) => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }, LIME = hex(o.crushColor);
+  U.paint(T, D, function (t) {
+    // plate: punches in a step on every hit, a bigger one on the slam
+    let ps = 1;
+    for (let i = 0; i < H.length; i++) if (t >= H[i]) ps = lerp(PS[Math.min(i, PS.length - 1)], PS[Math.min(i + 1, PS.length - 1)], p4o(seg(t, H[i], H[i] + 0.1)));
+    if (t >= o.slam) ps = lerp(PS[Math.min(H.length, PS.length - 1)], 1.36, p4o(seg(t, o.slam, o.slam + 0.12)));
+    $("-plate").style.transform = "scale(" + ps.toFixed(4) + ")";
+    // red tint creeps in on the crush and every hit, peaks on the slam, eases back so the alarm reads
+    let ti = 0.03 * seg(t, o.crush, o.crush + 0.1);
+    for (const h of H) ti += 0.025 * seg(t, h, h + 0.06);
+    ti *= 1 - 0.45 * seg(t, o.slam + 0.1, o.slam + 0.5);
+    $("-tint").style.opacity = (ti + spike(t, o.slam, 0.1, 0.2)).toFixed(3);
+    // jitter that never settles: 12 fps seeded noise, amplitude growing into the slam, spiking on every hit
+    let a = 1 + 1.5 * seg(t, o.squeeze, o.crush) + 3.5 * seg(t, H[0], o.slam);
+    for (let i = 0; i < H.length; i++) a += spike(t, H[i], 3 + i, 0.07);
+    const tilt = -1 - 0.9 * p3o(seg(t, o.crush, o.crush + 0.2));
+    jit.style.transform = "translate(" + (a * U.nz(t, 401, 12)).toFixed(2) + "px," + (a * U.nz(t, 408, 12)).toFixed(2) + "px) rotate(" + tilt.toFixed(2) + "deg)";
+    // squeeze, then crush to a sliver while the rest slams shut over the gap (no spring back)
+    const WW = w.offsetWidth;
+    let sx = 1, sy = 1, rx = 0;
+    if (t >= o.squeeze) { const q = p4o(seg(t, o.squeeze, o.squeeze + 0.16)); sx = lerp(1, 0.52, q); sy = lerp(1, 1.12, q); rx = -WW * 0.48 * q; }
+    if (t >= o.crush - 0.1) { const q = p4i(seg(t, o.crush - 0.1, o.crush + 0.02)); sx = lerp(0.52, 0.045, q); sy = lerp(1.12, 1.22, q); rx = lerp(-WW * 0.48, -WW * 0.955, q); }
+    w.style.transform = "scale(" + sx.toFixed(4) + "," + sy.toFixed(4) + ")";
+    r.style.transform = "translate(" + rx.toFixed(2) + "px,0px)";
+    const c = seg(t, o.crush, o.crush + 0.05);
+    w.style.color = "rgb(" + [0, 1, 2].map((j) => Math.round(lerp(WHITE[j], LIME[j], c))).join(",") + ")";
+    // the alarm: slams from 2.4x out of a blur, then a jelly settle
+    const p = seg(t, o.slam - 0.14, o.slam);
+    let asx = lerp(2.4, 1, p3i(p)), asy = asx;
+    if (t >= o.slam) { const q = el(seg(t, o.slam + 0.01, o.slam + 0.46)); asx = lerp(1.12, 1, q); asy = lerp(0.88, 1, q); }
+    al.style.opacity = seg(t, o.slam - 0.14, o.slam - 0.09).toFixed(3);
+    al.style.transform = "scale(" + asx.toFixed(4) + "," + asy.toFixed(4) + ")";
+    const ab = 18 * (1 - p3i(p));
+    al.style.filter = ab > 0.1 ? "blur(" + ab.toFixed(2) + "px)" : "none";
+    // camera: decaying shakes with a matching punch-in so the frame edge never shows
+    let cx = 0, cy = 0, cs = 1;
+    for (let i = 0; i < SH.length; i++) {
+      const u = t - SH[i][0];
+      if (u < 0 || u > SH[i][2] * 7) continue;
+      const env = Math.exp(-u / SH[i][2]), A = SH[i][1];
+      cx += A * env * Math.cos(2 * Math.PI * 29 * u + i); cy += 0.6 * A * env * Math.cos(2 * Math.PI * 23 * u + 2 * i + 1); cs += A * 0.0024 * env;
+    }
+    $("-cam").style.transform = cs > 1.0001 ? "translate(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px) scale(" + cs.toFixed(4) + ")" : "none";
+    $("-flash").style.opacity = (t >= o.slam ? 0.3 * (1 - p2o(seg(t, o.slam, o.slam + 0.26))) : 0).toFixed(3);
+  });
+}
+// @@JS END
+</script>

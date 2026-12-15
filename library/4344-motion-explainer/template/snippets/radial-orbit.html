@@ -1,0 +1,156 @@
+<!--
+snippet: radial-orbit
+What: an opening that builds from nothing: a centre dot eases in with a thin ring, a blurred shockwave leaves
+      it, twelve rays spawn clockwise on an expo stagger, the burst whips round (six stamped copies = rotational
+      motion blur) while a mono text ring reveals round the orbit behind a sweeping mask and crawls, then the
+      whole thing swells in anticipation and collapses into the centre, leaving one small paper dot (the
+      handoff for a dot-based next scene).
+When: film openers, chapter openers, a logo sting, any "system boots" moment. The collapse-to-dot is a transition
+      into anything that starts from a dot (iris, ease-dots, shape-morph). Not over busy backgrounds.
+Params (o): cx / cy (centre), len (12 ray lengths, px), ray (colour), ring (thin ring colour), dot (hub colour),
+      endDot (final dot colour), bg, text (ring copy, repeated twice round), textColor, textSize (15),
+      textR (314), speed (1 = original 2.07s; 1.4 fits 1.48s), scale (1 = 1080p sizes).
+-->
+<style>
+/* @@CSS START */
+.ms-ro-txt { font-family: "JetBrains Mono", monospace; font-weight: 500; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-ro">
+  <svg id="__P__-svg" class="ms-full" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="__P__-r1f" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur id="__P__-r1g" stdDeviation="0.01"/></filter>
+      <filter id="__P__-r2f" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur id="__P__-r2g" stdDeviation="0.01"/></filter>
+      <filter id="__P__-r3f" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5"/></filter>
+      <filter id="__P__-bf" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur id="__P__-bg" stdDeviation="0.01"/></filter>
+      <filter id="__P__-tf" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur id="__P__-tg" stdDeviation="0.01"/></filter>
+      <path id="__P__-tp" d="M 0 -314 A 314 314 0 1 1 0 314 A 314 314 0 1 1 0 -314"/>
+      <mask id="__P__-tm" maskUnits="userSpaceOnUse" x="-560" y="-560" width="1120" height="1120">
+        <circle id="__P__-tmc" cx="0" cy="0" r="320" fill="none" stroke="#fff" stroke-width="80" transform="rotate(-90)"/>
+      </mask>
+    </defs>
+    <g id="__P__-g">
+      <circle id="__P__-r3" cx="0" cy="0" r="336" fill="none" stroke-width="3" opacity="0" filter="url(#__P__-r3f)"/>
+      <circle id="__P__-r2" cx="0" cy="0" r="30" fill="none" stroke-width="4" opacity="0" filter="url(#__P__-r2f)"/>
+      <circle id="__P__-r1" cx="0" cy="0" r="20" fill="none" stroke-width="2.5" opacity="0" filter="url(#__P__-r1f)"/>
+      <g id="__P__-trot" opacity="0"><g filter="url(#__P__-tf)"><g mask="url(#__P__-tm)">
+        <text id="__P__-txt0" class="ms-ro-txt" fill-opacity="0.66"><textPath href="#__P__-tp" startOffset="0"></textPath></text>
+        <text id="__P__-txt1" class="ms-ro-txt" fill-opacity="0.66" opacity="0"><textPath href="#__P__-tp" startOffset="0"></textPath></text>
+        <text id="__P__-txt2" class="ms-ro-txt" fill-opacity="0.66" opacity="0"><textPath href="#__P__-tp" startOffset="0"></textPath></text>
+        <text id="__P__-txt3" class="ms-ro-txt" fill-opacity="0.66" opacity="0"><textPath href="#__P__-tp" startOffset="0"></textPath></text>
+      </g></g></g>
+      <g id="__P__-bw" filter="url(#__P__-bf)"></g>
+      <circle id="__P__-dot" cx="0" cy="0" r="0"/>
+      <circle id="__P__-pd" cx="0" cy="0" r="9.5" opacity="0"/>
+    </g>
+  </svg>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_radial_orbit(tl, T, D, U, P, o) {
+  o = Object.assign({ cx: null, cy: null, len: [248, 183, 223, 173, 240, 191, 228, 174, 243, 183, 212, 177], ray: "#F4472B", ring: "#3E3E48",
+    dot: "#F4472B", endDot: "#F2EFE6", bg: "#0C0C11", text: "YOUR BRAND · YOUR SITE · IN MOTION · ", textColor: "#F2EFE6", textSize: 15, textR: 314, speed: 1, scale: 1 }, o || {});
+  const NS = "http://www.w3.org/2000/svg";
+  const q = (s) => document.getElementById(P + s);
+  const seg = U.seg, lerp = U.lerp;
+  const eP2i = U.ease("power2.in"), eP2io = U.ease("power2.inOut"), eExpo = U.ease("expo.out"), eP1o = U.ease("power1.out"), eP1i = U.ease("power1.in");
+  const host = document.getElementById(P);
+  if (o.bg) host.style.background = o.bg;
+  q("-svg").setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  q("-g").setAttribute("transform", "translate(" + (o.cx === null ? U.W / 2 : o.cx) + " " + (o.cy === null ? U.H / 2 : o.cy) + ") scale(" + o.scale + ")");
+  q("-r1").setAttribute("stroke", o.ring); q("-r2").setAttribute("stroke", o.ring); q("-r3").setAttribute("stroke", o.ring);
+  q("-dot").setAttribute("fill", o.dot); q("-pd").setAttribute("fill", o.endDot);
+  const LEN = o.len, N = LEN.length, TR = o.textR, MR = TR + 6, CIRC = 2 * Math.PI * MR;
+  q("-tp").setAttribute("d", "M 0 " + (-TR) + " A " + TR + " " + TR + " 0 1 1 0 " + TR + " A " + TR + " " + TR + " 0 1 1 0 " + (-TR));
+  const tmc = q("-tmc");
+  tmc.setAttribute("r", MR); tmc.setAttribute("stroke-dasharray", CIRC.toFixed(2) + " " + CIRC.toFixed(2)); tmc.setAttribute("stroke-dashoffset", CIRC.toFixed(2));
+  // six copies of the burst: copy 0 sharp, 1..5 are rotational blur stamps
+  const bw = q("-bw"), uses = [], rays = [];
+  for (let j = 0; j < 6; j++) {
+    const g = document.createElementNS(NS, "g");
+    bw.appendChild(g); uses.push(g);
+    const row = [];
+    for (let k = 0; k < N; k++) {
+      const l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", "0"); l.setAttribute("y1", "0"); l.setAttribute("stroke", o.ray); l.setAttribute("stroke-linecap", "round"); l.setAttribute("fill", "none");
+      g.appendChild(l); row.push(l);
+    }
+    rays.push(row);
+  }
+  // two copies exactly round the circle (mono advance 0.6em)
+  const ringStr = o.text + o.text;
+  const txts = [0, 1, 2, 3].map((j) => q("-txt" + j));
+  for (const t of txts) {
+    t.firstElementChild.textContent = ringStr;
+    t.setAttribute("font-size", o.textSize); t.setAttribute("fill", o.textColor);
+    t.style.letterSpacing = ((2 * Math.PI * TR) / ringStr.length - 0.6 * o.textSize).toFixed(3) + "px";
+  }
+  const r1 = q("-r1"), r1g = q("-r1g"), r2 = q("-r2"), r2g = q("-r2g"), r3 = q("-r3"), bgf = q("-bg"), dot = q("-dot"), pd = q("-pd"), trot = q("-trot"), tg = q("-tg");
+  // burst rotation (deg, clockwise): whip at 1.10, settle back, hold, spin-up into the collapse
+  function theta(t) {
+    const pk = seg(t, 1.1, 1.34);
+    return 51.85 * (1 - Math.pow(1 - pk, 2.3)) - 6.85 * eP2io(seg(t, 1.345, 1.55)) + 139 * eP2i(seg(t, 1.62, 2.0));
+  }
+  U.paint(T, D, function (lt) {
+    const t = lt * o.speed;
+    const p1 = eExpo(seg(t, 0.29, 0.89));
+    r1.setAttribute("r", (26 + 163 * p1).toFixed(2));
+    r1.setAttribute("opacity", (t < 0.29 ? 0 : seg(t, 0.29, 0.31) * (1 - seg(t, 0.6, 0.935))).toFixed(3));
+    r1.setAttribute("stroke-width", (2.5 + 3 * (1 - p1)).toFixed(2));
+    r1g.setAttribute("stdDeviation", (0.3 + 2.2 * (1 - p1)).toFixed(2));
+    const p2 = eExpo(seg(t, 0.625, 1.51));
+    r2.setAttribute("r", (30 + 605 * p2).toFixed(2));
+    r2.setAttribute("opacity", (t < 0.625 ? 0 : lerp(0.65, 1, seg(t, 0.625, 0.7)) * (1 - seg(t, 1.0, 1.43))).toFixed(3));
+    r2.setAttribute("stroke-width", (3 + 6 * (1 - p2)).toFixed(2));
+    r2g.setAttribute("stdDeviation", (1.5 + 11 * (1 - p2)).toFixed(2));
+    const p3 = eExpo(seg(t, 1.163, 1.87));
+    r3.setAttribute("r", (TR + 22 + 93 * p3).toFixed(2));
+    r3.setAttribute("opacity", (t < 1.14 ? 0 : 0.3 * seg(t, 1.14, 1.22) * (1 - seg(t, 1.33, 1.65))).toFixed(3));
+    // anticipation swell, then collapse into the centre
+    const s = 1 + 0.092 * seg(t, 1.6, 1.735);
+    const cf = t < 1.775 ? 1 : 1 - eP1i(seg(t, 1.775, 2.0));
+    const c = s * cf, gone = t >= 1.995;
+    let dr = t < 0.5 ? 37 * eP1o(seg(t, 0.29, 0.44)) : lerp(37, 30, eP2io(seg(t, 0.5, 0.63)));
+    dot.setAttribute("r", (gone ? 0 : dr * cf).toFixed(2));
+    // rays: expo spawn on a clockwise stagger; only the stroke width changes at the whip
+    let w = 9 + 22.3 * eP1o(seg(t, 1.1, 1.31)) - 3.3 * eP2io(seg(t, 1.34, 1.5));
+    w *= lerp(1, 0.8, seg(t, 1.767, 1.9));
+    for (let k = 0; k < N; k++) {
+      const s0 = 0.636 + k * 0.0138, g = eExpo(seg(t, s0, s0 + 0.5)), L = LEN[k] * g * c;
+      const a = (k * (360 / N) * Math.PI) / 180, hide = g <= 0 || gone || L < 0.5;
+      for (let j = 0; j < 6; j++) {
+        const ray = rays[j][k];
+        if (hide) { ray.setAttribute("visibility", "hidden"); continue; }
+        ray.setAttribute("visibility", "inherit");
+        ray.setAttribute("x2", (L * Math.sin(a)).toFixed(2)); ray.setAttribute("y2", (-L * Math.cos(a)).toFixed(2));
+        ray.setAttribute("stroke-width", w.toFixed(2));
+      }
+    }
+    // rotation blur: soft gaussian while the rays extend, a stamped arc plus gaussian while spinning
+    const th = theta(t), om = Math.abs((th - theta(Math.max(0, t - 0.01))) / 0.01), span = Math.min(om * 0.008, 5);
+    const spawnBlur = t < 0.64 ? 0 : 2 * (1 - seg(t, 0.8, 0.92));
+    bgf.setAttribute("stdDeviation", (0.01 + Math.max(spawnBlur, Math.min(om * 0.0065, 4.5))).toFixed(2));
+    for (let j = 0; j < 6; j++) {
+      if (span < 0.4) { uses[j].setAttribute("transform", "rotate(" + th.toFixed(3) + ")"); uses[j].setAttribute("opacity", j === 0 ? "1" : "0"); }
+      else { uses[j].setAttribute("transform", "rotate(" + (th + span * (0.3 - j / 5)).toFixed(3) + ")"); uses[j].setAttribute("opacity", "0.42"); }
+    }
+    // orbit text ring: starts at +18deg, crawls clockwise, swells with the burst, pulled into the collapse
+    const trd = 18 + 15 * Math.max(0, t - 1.12), tsc = s * (1 - 0.3 * eP1i(seg(t, 1.735, 1.85)));
+    trot.setAttribute("transform", "rotate(" + trd.toFixed(3) + ") scale(" + tsc.toFixed(4) + ")");
+    trot.setAttribute("opacity", (t < 1.12 ? 0 : lerp(0.6, 1, eP1o(seg(t, 1.12, 1.43))) * (1 - eP1i(seg(t, 1.79, 1.86)))).toFixed(3));
+    tg.setAttribute("stdDeviation", (0.01 + 0.8 * seg(t, 1.767, 1.8)).toFixed(2));
+    const smear = 0.014 * seg(t, 1.75, 1.8);
+    for (let j = 1; j < 4; j++) {
+      txts[j].setAttribute("transform", "scale(" + (1 + smear * j).toFixed(4) + ")");
+      txts[j].setAttribute("opacity", smear > 0 ? (0.6 - 0.12 * j).toFixed(2) : "0");
+    }
+    txts[0].setAttribute("opacity", smear > 0 ? "0.75" : "1");
+    tmc.setAttribute("stroke-dashoffset", (CIRC * (1 - (1 - Math.pow(1 - seg(t, 1.105, 1.45), 2.5)))).toFixed(2));
+    // the handoff dot warms through the collapsing burst
+    pd.setAttribute("opacity", seg(t, 1.905, 1.995).toFixed(3));
+  });
+}
+// @@JS END
+</script>

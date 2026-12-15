@@ -1,0 +1,15 @@
+{
+  "name": "YouTube 1080p",
+  "description": "Standard YouTube HD export preset",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "codec": "libx264",
+  "preset": "medium",
+  "crf": 20,
+  "bitrate": "8000k",
+  "audio_codec": "aac",
+  "audio_bitrate": "128k",
+  "pixel_format": "yuv420p",
+  "movflags": "+faststart"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "character-driven",
+  "name": "Character-Driven Explainer",
+  "description": "Animated character guides viewer through the topic",
+  "category": "explainer",
+  "settings": {
+    "resolution": [1920, 1080],
+    "fps": 30,
+    "background_color": "#1a1a2e",
+    "color_palette": "vibrant"
+  },
+  "scenes": [
+    {
+      "name": "Introduction",
+      "duration": 8,
+      "background_color": "#1a1a2e",
+      "layers": [
+        {
+          "type": "background",
+          "name": "Office",
+          "asset": "office_bg.png",
+          "position": [0, 0]
+        },
+        {
+          "type": "character",
+          "name": "Guide",
+          "asset": "presenter",
+          "position": [300, 500],
+          "properties": {"animation": "wave"},
+          "start_time": 0.5
+        },
+        {
+          "type": "text",
+          "name": "Title",
+          "content": "Welcome to the Guide",
+          "position": [960, 150],
+          "size": 56,
+          "color": "#ffffff",
+          "animation": {"type": "slide-down", "duration": 1.0},
+          "start_time": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Main Content",
+      "duration": 35,
+      "background_color": "#1a1a2e",
+      "layers": [
+        {
+          "type": "background",
+          "name": "Office",
+          "asset": "office_bg.png",
+          "position": [0, 0]
+        },
+        {
+          "type": "character",
+          "name": "Guide",
+          "asset": "presenter",
+          "position": [300, 500],
+          "properties": {"animation": "explain"},
+          "start_time": 0.0
+        },
+        {
+          "type": "image",
+          "name": "Diagram",
+          "asset": "concept_diagram.png",
+          "position": [1200, 400],
+          "scale": 0.8,
+          "animation": {"type": "zoom-in", "duration": 1.5},
+          "start_time": 2.0
+        },
+        {
+          "type": "text",
+          "name": "Bullet 1",
+          "content": "• Key concept one",
+          "position": [1200, 700],
+          "size": 28,
+          "color": "#4ecdc4",
+          "animation": {"type": "slide-left", "duration": 0.5},
+          "start_time": 5.0
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {"from": "scene-0", "to": "scene-1", "type": "crossfade", "duration": 1.5}
+  ]
+}

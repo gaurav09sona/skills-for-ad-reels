@@ -1,0 +1,5 @@
+interface:
+  display_name: "Video Upload"
+  short_description: "Prepares the upload pack for one finished video (title, description with chapters, tags, AI disclosure decision, audienc"
+policy:
+  allow_implicit_invocation: false

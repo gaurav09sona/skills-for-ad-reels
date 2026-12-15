@@ -1,0 +1,51 @@
+[
+ {
+  "id": "hook",
+  "t0": 0,
+  "t1": 2.4,
+  "mode": "face",
+  "desc": "Stat chip counts up to 10 minutes over the speaker"
+ },
+ {
+  "id": "dump",
+  "t0": 2.4,
+  "t1": 5.7,
+  "mode": "split",
+  "desc": "Phone note fills with tasks, one line at a time"
+ },
+ {
+  "id": "three",
+  "t0": 5.7,
+  "t1": 8.8,
+  "mode": "graphics",
+  "desc": "Three cards pop in, each title lands in blue then settles"
+ },
+ {
+  "id": "calendar",
+  "t0": 8.8,
+  "t1": 12.0,
+  "mode": "split",
+  "desc": "Week calendar: three time blocks drop onto the days"
+ },
+ {
+  "id": "ai",
+  "t0": 12.0,
+  "t1": 15.2,
+  "mode": "split",
+  "desc": "Composer types the request, send presses, plan card arrives"
+ },
+ {
+  "id": "system",
+  "t0": 15.2,
+  "t1": 16.6,
+  "mode": "face",
+  "desc": "Speaker full screen, no graphics"
+ },
+ {
+  "id": "cta",
+  "t0": 16.6,
+  "t1": 19.8,
+  "mode": "split",
+  "desc": "Comment bar types PLAN, send lights up, a DM arrives"
+ }
+]

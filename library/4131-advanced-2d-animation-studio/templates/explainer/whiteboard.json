@@ -1,0 +1,85 @@
+{
+  "id": "whiteboard",
+  "name": "Whiteboard Explainer",
+  "description": "Classic whiteboard drawing style with hand animation",
+  "category": "explainer",
+  "settings": {
+    "resolution": [1920, 1080],
+    "fps": 30,
+    "background_color": "#ffffff",
+    "color_palette": "minimalist"
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "duration": 5,
+      "background_color": "#ffffff",
+      "layers": [
+        {
+          "type": "text",
+          "name": "Question",
+          "content": "Ever wondered how...?",
+          "position": [960, 300],
+          "size": 64,
+          "color": "#2c3e50",
+          "animation": {"type": "typewriter", "duration": 2.0},
+          "start_time": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Explanation",
+      "duration": 30,
+      "background_color": "#ffffff",
+      "layers": [
+        {
+          "type": "drawing",
+          "name": "Diagram",
+          "asset": "diagram.svg",
+          "position": [480, 540],
+          "animation": {"type": "draw", "duration": 8.0},
+          "start_time": 1.0
+        },
+        {
+          "type": "character",
+          "name": "Presenter",
+          "asset": "professor",
+          "position": [1500, 800],
+          "properties": {"animation": "explain"},
+          "start_time": 0.0
+        },
+        {
+          "type": "text",
+          "name": "Key Point 1",
+          "content": "First, we break it down...",
+          "position": [960, 150],
+          "size": 36,
+          "color": "#2c3e50",
+          "animation": {"type": "fade-in", "duration": 1.0},
+          "start_time": 5.0
+        }
+      ]
+    },
+    {
+      "name": "Conclusion",
+      "duration": 5,
+      "background_color": "#ffffff",
+      "layers": [
+        {
+          "type": "text",
+          "name": "Summary",
+          "content": "And that's how it works!",
+          "position": [960, 540],
+          "size": 48,
+          "color": "#27ae60",
+          "animation": {"type": "zoom-in", "duration": 1.0},
+          "start_time": 0.5
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {"from": "scene-0", "to": "scene-1", "type": "crossfade", "duration": 1.0},
+    {"from": "scene-1", "to": "scene-2", "type": "fade-to-white", "duration": 1.0}
+  ]
+}

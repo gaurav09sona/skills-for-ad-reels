@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>3D — asiento del conductor</title>
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#082567}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+const W=1080,H=1920;
+const C={navy:'#082567',navy2:'#0B2D7A',azul:'#163F9B',cel:'#43B0E1',lima:'#8FCC44',nar:'#F8A51B',am:'#FFD12A',cre:'#F5F3EE'};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>cl((t-a)/(b-a));
+const ease=x=>x*x*(3-2*x), eout=x=>1-Math.pow(1-x,3);
+const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(W,H);renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(C.navy);
+const cam=new THREE.PerspectiveCamera(38,W/H,0.1,400);
+scene.add(new THREE.HemisphereLight('#ffffff','#2a3f7a',1.6));
+const key=new THREE.DirectionalLight('#fff2dc',2.2);key.position.set(6,10,4);scene.add(key);
+const rim=new THREE.DirectionalLight('#9fdcff',1.2);rim.position.set(-6,4,-8);scene.add(rim);
+const flat=c=>new THREE.MeshLambertMaterial({color:c,flatShading:true});
+
+// ---------- carretera ----------
+const road=new THREE.Mesh(new THREE.PlaneGeometry(9,400),flat(C.navy2));road.rotation.x=-Math.PI/2;road.position.z=-150;scene.add(road);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),flat('#061d52'));ground.rotation.x=-Math.PI/2;ground.position.set(0,-0.01,-150);scene.add(ground);
+const dashes=[];
+for(const x of [-1.5,1.5])for(let i=0;i<60;i++){const d=new THREE.Mesh(new THREE.PlaneGeometry(0.14,2.2),new THREE.MeshBasicMaterial({color:'#ffffff'}));d.rotation.x=-Math.PI/2;d.position.set(x,0.01,-i*6);d.userData.z0=-i*6;scene.add(d);dashes.push(d);}
+for(const x of [-4.3,4.3]){const e=new THREE.Mesh(new THREE.PlaneGeometry(0.18,400),new THREE.MeshBasicMaterial({color:C.cel}));e.rotation.x=-Math.PI/2;e.position.set(x,0.01,-150);scene.add(e);}
+function roadAt(dist){for(const d of dashes){let z=d.userData.z0+(dist%6);d.position.z=z>8?z-360:z;}}
+
+// ---------- auto procedural ----------
+function carGeoms(){
+  const prof=new THREE.Shape();// perfil lateral (x=largo, y=alto)
+  prof.moveTo(-2.1,0.35);prof.lineTo(2.1,0.35);prof.lineTo(2.15,0.62);prof.lineTo(1.7,0.9);prof.lineTo(-1.9,0.95);prof.lineTo(-2.15,0.7);prof.lineTo(-2.1,0.35);
+  const body=new THREE.ExtrudeGeometry(prof,{depth:1.8,bevelEnabled:true,bevelSize:0.06,bevelThickness:0.06,bevelSegments:1});body.translate(0,0,-0.9);
+  const cab=new THREE.Shape();cab.moveTo(-1.3,0.95);cab.lineTo(1.05,0.92);cab.lineTo(0.45,1.42);cab.lineTo(-0.95,1.44);cab.lineTo(-1.3,0.95);
+  const cabin=new THREE.ExtrudeGeometry(cab,{depth:1.5,bevelEnabled:false});cabin.translate(0,0,-0.75);
+  return {body,cabin};
+}
+const G=carGeoms();
+const wheelG=new THREE.CylinderGeometry(0.36,0.36,0.3,14);wheelG.rotateX(Math.PI/2);
+function makeCar(color,stripe){
+  const car=new THREE.Group();
+  const solid=new THREE.Group();car.add(solid);
+  const body=new THREE.Mesh(G.body,flat(color));solid.add(body);
+  const cabin=new THREE.Mesh(G.cabin,new THREE.MeshLambertMaterial({color:color,flatShading:true,transparent:true,opacity:1}));solid.add(cabin);
+  const glass=new THREE.MeshLambertMaterial({color:'#16224a',flatShading:true});const wins=new THREE.Group();solid.add(wins);
+  for(const z of [0.755,-0.755]){const w=new THREE.Mesh(new THREE.BoxGeometry(1.75,0.34,0.02),glass);w.position.set(-0.2,1.16,z);wins.add(w);}
+  const ws=new THREE.Mesh(new THREE.BoxGeometry(0.72,0.02,1.36),glass);ws.position.set(0.76,1.18,0);ws.rotation.z=-0.69;wins.add(ws);
+  const rw=new THREE.Mesh(new THREE.BoxGeometry(0.56,0.02,1.36),glass);rw.position.set(-1.13,1.2,0);rw.rotation.z=0.95;wins.add(rw);
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(1.25,0.06,1.42),flat(color));roof.position.set(-0.25,1.45,0);solid.add(roof);
+  const s1=new THREE.Mesh(new THREE.BoxGeometry(1.55,0.02,0.2),flat(stripe));s1.position.set(1.25,0.98,-0.16);solid.add(s1);
+  const s2=s1.clone();s2.position.z=0.18;solid.add(s2);
+  const wheels=[];for(const [x,z] of [[1.3,0.92],[1.3,-0.92],[-1.35,0.92],[-1.35,-0.92]]){const w=new THREE.Mesh(wheelG,flat('#1a1a22'));w.position.set(x,0.36,z);solid.add(w);wheels.push(w);}
+  const hl=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.12,0.4),new THREE.MeshBasicMaterial({color:'#fff7cc'}));hl.position.set(2.17,0.6,0.55);solid.add(hl);const hl2=hl.clone();hl2.position.z=-0.55;solid.add(hl2);
+  const bl=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.12,0.45),new THREE.MeshBasicMaterial({color:'#5a1010'}));bl.position.set(-2.17,0.62,0.55);solid.add(bl);const bl2=bl.clone();bl2.position.z=-0.55;solid.add(bl2);
+  // asientos (para la vista en corte)
+  const seats=[];for(const z of [0.38,-0.38]){const g=new THREE.Group();g.position.set(-0.25,0.95,z);
+    const a=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.16,0.5),flat('#2b3550'));a.position.y=0.08;g.add(a);
+    const b=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.6,0.5),flat('#2b3550'));b.position.set(-0.25,0.38,0);g.add(b);solid.add(g);seats.push(g);}
+  const wheel=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.035,8,20),flat('#11131a'));wheel.position.set(0.25,1.25,0.38);wheel.rotation.y=Math.PI/2;wheel.rotation.x=0.4;solid.add(wheel);
+  // malla y puntos (etapas de modelado)
+  const wireM=new THREE.LineBasicMaterial({color:C.cel,transparent:true});
+  const wire=new THREE.Group();car.add(wire);
+  for(const m of [body,cabin,...wheels]){const l=new THREE.LineSegments(new THREE.WireframeGeometry(m.geometry),wireM);l.position.copy(m.position);l.rotation.copy(m.rotation);wire.add(l);}
+  const ptsGeo=new THREE.BufferGeometry();{const arr=[];for(const g of [G.body,G.cabin]){const p=g.attributes.position;for(let i=0;i<p.count;i+=1)arr.push(p.getX(i),p.getY(i),p.getZ(i));}ptsGeo.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));}
+  const pts=new THREE.Points(ptsGeo,new THREE.PointsMaterial({color:C.am,size:0.14,transparent:true}));car.add(pts);
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:'#000000',transparent:true,opacity:0.35}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(2.5,1.25,1);shadow.position.y=0.02;car.add(shadow);
+  car.userData={wins,roof,solid,wire,wireM,pts,cabin,seats,wheels,bl:[bl,bl2],body};
+  return car;
+}
+// etapa de modelado: 0 puntos → 1 malla → 2 sólido
+function stage(car,s){const u=car.userData;
+  u.pts.visible=s<1.2;u.pts.material.opacity=cl(1.2-s);u.pts.material.size=0.09;
+  u.wire.visible=s>0.3&&s<2.4;u.wireM.opacity=s<1?cl((s-0.3)/0.4):cl((2.4-s)/0.4);
+  u.solid.visible=s>1.5;const k=cl((s-1.5)/0.5);u.solid.scale.set(1,Math.max(0.001,k),1);
+}
+const hero=makeCar(C.navy2==='x'?C.navy:'#163F9B',C.am);scene.add(hero);
+const followers=[makeCar('#43B0E1','#ffffff'),makeCar('#8FCC44','#082567'),makeCar('#F8A51B','#082567')];followers.forEach(f=>scene.add(f));
+const ghost=makeCar('#163F9B',C.am);scene.add(ghost);
+// línea de ruta (estrategia)
+const routePts=[];for(let i=0;i<=80;i++){const z=-i*2.2;routePts.push(new THREE.Vector3(Math.sin(i*0.12)*1.5,0.05,z));}
+const routeGeo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(routePts),400,0.22,6,false);
+const route=new THREE.Mesh(routeGeo,new THREE.MeshBasicMaterial({color:C.am}));scene.add(route);
+const marks=[];for(let i=1;i<=4;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,0.12,20),flat(i%2?C.lima:C.cel));const p=routePts[i*18];m.position.set(p.x,0.1,p.z);scene.add(m);marks.push(m);}
+// líneas de comunicación del convoy
+const linkM=new THREE.LineDashedMaterial({color:'#ffffff',dashSize:0.3,gapSize:0.2,transparent:true});
+const links=followers.map(()=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,1,8),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true}));scene.add(l);return l;});
+
+function hideAll(){[hero,ghost,...followers].forEach(c=>{c.visible=false;c.position.set(0,0,0);c.rotation.set(0,0,0);stage(c,3);c.userData.cabin.material.opacity=1;c.userData.roof.visible=true;c.userData.wins.visible=true;c.userData.seats.forEach(s=>s.children.forEach(m=>m.material.color.set('#2b3550')));c.userData.bl.forEach(b=>b.material.color.set('#5a1010'));});
+  route.visible=false;marks.forEach(m=>m.visible=false);links.forEach(l=>l.visible=false);}
+const look=(p,tg)=>{cam.position.set(...p);cam.lookAt(...tg);};
+const shake=(t,ts,amp=0.12)=>{let x=0,y=0;for(const s of ts){const d=t-s;if(d>=0&&d<0.35){const a=amp*Math.exp(-d*10);x+=a*Math.sin(d*80);y+=a*Math.cos(d*65);}}return [x,y];};
+const spin=(car,v,t)=>car.userData.wheels.forEach(w=>w.rotation.z=-t*v*2.8);
+
+function render(t){
+  hideAll();let speed=0;
+  // ---- 1) se construye el modelo (puntos → malla), cámara gira despacio
+  if(t<2.64){hero.visible=true;stage(hero,0.2+1.0*eout(seg(t,0.2,2.5)));hero.rotation.y=0.6+t*0.25;
+    look([0,2.8,8.6],[0,0.7,0]);roadAt(0);}
+  // ---- 2) malla → sólido, arranca a 80
+  else if(t<5.6){const lt=t-2.64;hero.visible=true;stage(hero,1.2+1.6*eout(seg(lt,0,1.2)));hero.rotation.y=Math.PI/2;
+    speed=eout(seg(lt,1.0,2.6));roadAt(lt*speed*35);spin(hero,speed*35,lt);
+    const s=shake(t,[2.64+2.4],0.05);look([5.6+s[0],1.6+s[1],6.8-lt*0.5],[0,0.8,-0.5]);}
+  // ---- 3) vista en corte: asiento del conductor y del pasajero
+  else if(t<9.16){const lt=t-5.6;hero.visible=true;hero.rotation.y=Math.PI/2;const u=hero.userData;u.cabin.material.opacity=0.18;u.roof.visible=false;u.wins.visible=false;
+    const drv=u.seats[0],pas=u.seats[1];const hiD=lt<1.8, k=0.5+0.5*Math.sin(lt*8);
+    drv.children.forEach(m=>m.material.color.set(hiD?C.am:'#2b3550'));pas.children.forEach(m=>m.material.color.set(!hiD?C.cel:'#2b3550'));
+    roadAt(t*30);spin(hero,30,t);
+    const a=ease(seg(lt,0,3.4));look([Math.sin(a*0.6)*1.2,6.2-a*1.2,2.6+a*0.6],[0,0.9,0]);}
+  // ---- 5) cambio de carril y frenazo (vista desde arriba-atrás)
+  else if(t>=12.7&&t<15.96){const lt=t-12.7;hero.visible=true;hero.rotation.y=Math.PI/2;
+    const lane=ease(seg(t,12.95,13.9));hero.position.x=-1.5+3*lane;hero.rotation.y=Math.PI/2-Math.sin(Math.PI*lane)*0.25;
+    const brake=t>14.5;speed=brake?Math.max(0.15,1-seg(t,14.5,15.4)):1;roadAt(lt*30*speed+(brake?0:0));spin(hero,30*speed,lt);
+    hero.userData.bl.forEach(b=>b.material.color.set(brake?'#ff3030':'#5a1010'));
+    const s=shake(t,[14.55],0.1);look([hero.position.x*0.5+s[0],5.5+s[1],8.5],[hero.position.x*0.6,0.5,-3]);}
+  // ---- 6) el pasajero, de cerca
+  else if(t>=15.96&&t<18.85){const lt=t-15.96;hero.visible=true;hero.rotation.y=Math.PI/2;const u=hero.userData;u.cabin.material.opacity=0.15;u.roof.visible=false;u.wins.visible=false;
+    u.seats[1].children.forEach(m=>m.material.color.set(C.cel));roadAt(t*30);spin(hero,30,t);
+    const k=0.5+0.5*Math.sin(lt*9);u.seats[1].children.forEach(m=>m.material.color.set(k>0.5?C.cel:'#2f86b3'));const a=ease(seg(lt,0,2.9));look([0.3,9.0-a*1.8,2.2-a*0.4],[-0.1,0.9,-0.3]);}
+  // ---- 7) acelerón, cambio de carril, frenazo, sin saber
+  else if(t>=18.85&&t<24.4){const lt=t-18.85;hero.visible=true;hero.rotation.y=Math.PI/2;
+    const lane=ease(seg(t,21.3,21.9));hero.position.x=1.5-3*lane;hero.rotation.y=Math.PI/2+Math.sin(Math.PI*lane)*0.3;
+    const acc=1+0.8*Math.exp(-Math.max(0,t-19.85)*3)*(t>19.85?1:0);const brk=t>22.5&&t<23.2?0.3:1;
+    roadAt(lt*32*acc*brk+lt*8);spin(hero,32*acc,lt);hero.userData.bl.forEach(b=>b.material.color.set(t>22.5&&t<23.4?'#ff3030':'#5a1010'));
+    const s=shake(t,[19.9,21.4,22.5],0.22);look([3.2+s[0],2.8+s[1],9.5],[hero.position.x*0.5,0.8,-2]);}
+  // ---- 9) estrategia: ruta que se dibuja con hitos
+  else if(t>=29.4&&t<33.8){const lt=t-29.4;hero.visible=true;hero.rotation.y=Math.PI/2;route.visible=true;
+    const f=eout(seg(lt,0.2,3.6));routeGeo.setDrawRange(0,Math.floor(routeGeo.index.count*f/6)*6);marks.forEach((m,i)=>{m.visible=f*80>(i+1)*18;m.scale.setScalar(m.visible?1.8:0.001);});
+    roadAt(lt*10);const a=ease(seg(lt,0,4.4));look([0,9+a*6,7],[0,0,-14-a*22]);}
+  // ---- 12) eficiente vs caos
+  else if(t>=39.95&&t<43.6){const lt=t-39.95;hero.visible=true;ghost.visible=true;hero.rotation.y=ghost.rotation.y=Math.PI/2;
+    hero.position.set(-1.5,0,0);ghost.position.set(1.5,0,Math.sin(lt*9)*0.6+Math.sin(lt*4.3)*0.8);ghost.rotation.y=Math.PI/2+Math.sin(lt*7)*0.25;
+    roadAt(lt*30);spin(hero,30,lt);spin(ghost,30,lt);ghost.userData.bl.forEach(b=>b.material.color.set(Math.sin(lt*7)>0.5?'#ff3030':'#5a1010'));
+    look([0,13,7.5],[0,0,-1.2]);}
+  // ---- 15–17) convoy: el que guía comunica, todos avanzan
+  else if(t>=52.0&&t<63.05){const lt=t-52.0;hero.visible=true;hero.rotation.y=Math.PI/2;
+    const form=[[-2.3,7.5],[2.3,7.5],[0,15]];followers.forEach((f,i)=>{f.visible=true;f.rotation.y=Math.PI/2;const k=eout(seg(lt,0.2+i*0.3,1.2+i*0.3));
+      f.position.set(form[i][0],0,form[i][1]+ (1-k)*14 + Math.sin(lt*2+i)*0.15);spin(f,30,lt);});
+    hero.position.set(0,0,0);spin(hero,30,lt);
+    const sp=t<54.7?18:t<57.9?34:30;roadAt(lt*sp);
+    if(t<57.9){const A=new THREE.Vector3(0,1.6,0);links.forEach((l,i)=>{l.visible=lt>1.6;const B=followers[i].position.clone();B.y=1.6;const len=A.distanceTo(B);l.scale.set(1,len,1);l.position.copy(A).add(B).multiplyScalar(0.5);l.lookAt(B);l.rotateX(Math.PI/2);l.material.opacity=0.55+0.45*Math.sin(lt*10+i);});}
+    if(t<54.7){const a=ease(seg(t,52,54.7));look([10-a*2,11,28],[0,0,7]);}
+    else if(t<57.9){const s=shake(t,[54.75],0.08);const a=seg(t,54.7,57.9);look([4+s[0],3.2+s[1],30-a*4],[0,0.8,4]);}
+    else{const a=ease(seg(t,57.9,63.0));look([4-a*4,3.2+a*27,26-a*2],[0,0.8-a*0.8,4-a*8]);}}
+  else{roadAt(t*30);hero.visible=true;look([3,2,6],[0,0.7,0]);}
+  renderer.render(scene,cam);
+}
+window.OPENER={W,H,DURATION:63.05,seek:t=>render(t),ready:true};render(0);
+</script></body></html>

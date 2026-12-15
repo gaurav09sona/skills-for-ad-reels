@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        padding: 12px;
+        font-family: "adobe-clean", sans-serif;
+        color: var(--uxp-host-text-color, #d8d8d8);
+      }
+      h3 { margin: 0 0 4px 0; font-size: 13px; }
+      p.hint { margin: 0 0 12px 0; font-size: 11px; opacity: 0.7; line-height: 1.4; }
+      .row { display: flex; gap: 8px; margin-bottom: 10px; }
+      sp-button { flex: 1; }
+      #status {
+        font-size: 11px;
+        white-space: pre-wrap;
+        line-height: 1.5;
+        max-height: 220px;
+        overflow-y: auto;
+        border-top: 1px solid rgba(128, 128, 128, 0.35);
+        padding-top: 8px;
+        margin-top: 4px;
+      }
+      .ok { color: #4caf50; }
+      .err { color: #e57373; }
+    </style>
+  </head>
+  <body>
+    <h3>My UXP Panel</h3>
+    <p class="hint">Starter panel. Wire your logic in main.js.</p>
+    <div class="row">
+      <sp-button id="run" variant="cta">Run</sp-button>
+    </div>
+    <div id="status">Ready.</div>
+    <script src="main.js"></script>
+  </body>
+</html>

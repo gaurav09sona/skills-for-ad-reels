@@ -1,0 +1,160 @@
+<!--
+snippet: versus-card
+What: the old way against the new way, decided on screen. A divider draws out of a VS badge that squash-slams
+      with a shockwave; the old side's header scramble-decodes in coral while its rows slide in at 70% opacity
+      with a jitter that decays but never quite stops; the new side's header wipes in clean; on each spoken
+      benefit a chip pops out of its dot (elastic) and strikes out its paired old row, which recedes. On the win
+      beat the old column blurs back, the chips fill lime from their dots, the new header pops, the VS turns
+      lime and leans toward the winner, and a glint sweeps down the chips.
+When: problem vs solution, before vs after, "instead of". One per film, in the release half, ON the words.
+Params (o): left, right (headers), rows: [{ old: [lines], neu: text }], tCard, chips ([local s per row]), win, glint
+      (local s or null), cx (divider x, U.W / 2), top (header y, 230), gap (row pitch, 170), colW (430),
+      coral, lime, ink.
+-->
+<style>
+/* @@CSS START */
+.ms-vs-col { position: absolute; transform-origin: 50% 40%; }
+.ms-vs-hd { position: absolute; left: 0; width: 100%; text-align: center; font-family: "Inter", sans-serif; font-size: 34px; font-weight: 800; letter-spacing: 0.12em; line-height: 34px; white-space: nowrap; text-transform: uppercase; }
+.ms-vs-hr { display: inline-block; overflow: hidden; vertical-align: top; transform-origin: 85% 50%; padding-left: 0.12em; }
+.ms-vs-hri { display: inline-block; }
+.ms-vs-lr { position: absolute; left: 0; width: 100%; height: 140px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+.ms-vs-lp { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 92px; padding: 14px 32px; border-radius: 46px; border: 3px solid rgba(255,90,71,0.45); background: rgba(255,90,71,0.07); font-family: "Inter", sans-serif; font-size: 36px; font-weight: 700; line-height: 1.14; }
+.ms-vs-tl { position: relative; display: block; white-space: nowrap; }
+.ms-vs-sk { position: absolute; left: -8px; right: -8px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; display: block; transform-origin: 0 50%; transform: scaleX(0); }
+.ms-vs-dv { position: absolute; width: 2px; display: block; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.32) 18%, rgba(255,255,255,0.32) 82%, rgba(255,255,255,0) 100%); transform-origin: 50% 50%; }
+.ms-vs-vs { position: absolute; width: 96px; height: 96px; border-radius: 50%; border: 3px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 38px; color: #FFFFFF; opacity: 0; font-variation-settings: "wght" 900, "wdth" 112; }
+.ms-vs-cw { position: absolute; left: 0; width: 100%; height: 140px; display: flex; align-items: center; justify-content: center; }
+.ms-vs-chip { position: relative; height: 92px; padding: 0 30px; border-radius: 46px; border: 3px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.07); font-family: "Inter", sans-serif; font-size: 36px; font-weight: 700; display: flex; align-items: center; gap: 16px; opacity: 0; color: #FFFFFF; transform-origin: 42px 50%; overflow: hidden; isolation: isolate; white-space: nowrap; }
+.ms-vs-cf { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: block; border-radius: 43px; transform-origin: 39px 50%; transform: scaleX(0); }
+.ms-vs-chip i, .ms-vs-chip .ms-vs-ct { position: relative; }
+.ms-vs-chip i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+.ms-vs-cg { position: absolute; top: -10px; bottom: -10px; left: 0; width: 64px; display: block; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%); transform: translateX(-200px) skewX(-20deg); }
+.ms-vs-glow { position: absolute; opacity: 0; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-vs">
+  <div id="__P__-glow" class="ms-vs-glow"></div>
+  <i id="__P__-dv" class="ms-vs-dv"></i>
+  <div id="__P__-vl" class="ms-vs-col"><div id="__P__-hl" class="ms-vs-hd"></div></div>
+  <div id="__P__-vr" class="ms-vs-col"><div id="__P__-hdr" class="ms-vs-hd"><span id="__P__-hr" class="ms-vs-hr"><span id="__P__-hri" class="ms-vs-hri"></span></span></div></div>
+  <div id="__P__-vs" class="ms-vs-vs vf">VS</div>
+  <svg id="__P__-svg" class="ms-full" xmlns="http://www.w3.org/2000/svg"><circle id="__P__-vsw" cx="0" cy="0" r="48" fill="none" stroke="#FFFFFF" opacity="0"/></svg>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_versus_card(tl, T, D, U, P, o) {
+  o = Object.assign({ left: "THE OLD WAY", right: "THE NEW WAY", rows: [{ old: ["Takes hours"], neu: "Done in minutes" }, { old: ["Hard to schedule"], neu: "Any time" }, { old: ["No record of", "what happened"], neu: "Every step logged" }],
+    tCard: 0.1, chips: [0.45, 0.7, 0.95], win: 1.3, glint: 1.6, cx: null, top: 230, gap: 170, colW: 560, coral: "#FF5A47", lime: "#D4FF3B", ink: "#0A0A0A", bg: "#0A0A0A" }, o || {});
+  const $ = (s) => document.getElementById(P + s);
+  const host = document.getElementById(P);
+  if (o.bg) host.style.background = o.bg;
+  const CX = o.cx === null ? U.W / 2 : o.cx, N = o.rows.length, CW = o.colW, OFF = CW / 2 + 70;
+  $("-svg").setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  const vl = $("-vl"), vr = $("-vr"), hl = $("-hl"), hr = $("-hr"), hri = $("-hri"), vs = $("-vs"), vsw = $("-vsw"), dv = $("-dv"), glow = $("-glow");
+  const H = o.top + 110 + N * o.gap;
+  [[vl, CX - OFF - CW / 2], [vr, CX + OFF - CW / 2]].forEach(function (a) { a[0].style.left = a[1] + "px"; a[0].style.top = o.top + "px"; a[0].style.width = CW + "px"; a[0].style.height = (H - o.top) + "px"; });
+  hl.style.color = o.coral; hri.textContent = o.right; $("-hdr").style.color = o.lime;
+  dv.style.left = (CX - 1) + "px"; dv.style.top = (o.top + 60) + "px"; dv.style.height = (N * o.gap + 20) + "px";
+  const VY = o.top + 80 + (N * o.gap) / 2;
+  vs.style.left = (CX - 48) + "px"; vs.style.top = (VY - 48) + "px"; vs.style.background = o.bg;
+  vsw.setAttribute("cx", CX); vsw.setAttribute("cy", VY);
+  glow.style.left = (CX + 20) + "px"; glow.style.top = (o.top - 20) + "px"; glow.style.width = (CW + 180) + "px"; glow.style.height = (H - o.top + 60) + "px";
+  glow.style.background = "radial-gradient(ellipse at 50% 50%, rgba(212,255,59,0.2) 0%, rgba(212,255,59,0.07) 45%, rgba(212,255,59,0) 70%)";
+  const LR = [], CH = [];
+  o.rows.forEach(function (row, k) {
+    const lr = document.createElement("div"); lr.className = "ms-vs-lr"; lr.style.top = (90 + o.gap * k) + "px";
+    const lp = document.createElement("div"); lp.className = "ms-vs-lp"; lp.style.color = o.coral;
+    const sk = row.old.map(function (ln) { const s = document.createElement("span"); s.className = "ms-vs-tl"; s.textContent = ln; const i = document.createElement("i"); i.className = "ms-vs-sk"; i.style.background = o.coral; s.appendChild(i); lp.appendChild(s); return i; });
+    lr.appendChild(lp); vl.appendChild(lr); LR.push({ el: lr, lp: lp, sk: sk });
+    const cw = document.createElement("div"); cw.className = "ms-vs-cw"; cw.style.top = (90 + o.gap * k) + "px";
+    const chip = document.createElement("div"); chip.className = "ms-vs-chip";
+    chip.innerHTML = '<b class="ms-vs-cf"></b><i></i><span class="ms-vs-ct"></span><b class="ms-vs-cg" data-layout-allow-overflow></b>';
+    chip.querySelector(".ms-vs-ct").textContent = row.neu;
+    chip.querySelector(".ms-vs-cf").style.background = o.lime;
+    cw.appendChild(chip); vr.appendChild(cw);
+    CH.push({ w: cw, el: chip, cf: chip.querySelector(".ms-vs-cf"), dot: chip.querySelector("i"), cg: chip.querySelector(".ms-vs-cg") });
+  });
+  const seg = U.seg, lerp = U.lerp;
+  const xo = U.ease("expo.out"), p2o = U.ease("power2.out"), p2i = U.ease("power2.in"), p3o = U.ease("power3.out"), p2io = U.ease("power2.inOut");
+  const el4 = U.ease("elastic.out(1,0.4)"), el42 = U.ease("elastic.out(1,0.42)"), el5 = U.ease("elastic.out(1,0.5)");
+  const GL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#/+";
+  const hexa = (c) => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const LIME = hexa(o.lime), INK = hexa(o.ink), WHITE = [255, 255, 255];
+  const mixc = (a, b, p) => "rgb(" + [0, 1, 2].map((j) => Math.round(lerp(a[j], b[j], p))).join(",") + ")";
+  function dec(txt, t, s, per, seed) {
+    const u = t - s;
+    if (u < 0) return "";
+    if (u >= 0.09 + txt.length * per) return txt;
+    const f = Math.floor(t * 30);
+    let out = "";
+    for (let i = 0; i < txt.length; i++) { if (u < i * 0.012) break; const ch = txt[i]; out += ch === "-" || ch === " " || u >= 0.09 + i * per ? ch : GL[U.hash(f + seed, i) % GL.length]; }
+    return out;
+  }
+  let hlLast = null;
+  // a chip or an old row wider than its column shrinks its type (fixed = padding, borders, dot)
+  const fitEl = (el, fixed) => { el.style.fontSize = "36px"; const w = el.offsetWidth, room = CW - 24; if (w > room) el.style.fontSize = Math.max(18, Math.floor((36 * (room - fixed)) / Math.max(1, w - fixed))) + "px"; };
+  U.paint(T, D, function (t) {
+    // layout is read every frame: the web font can land late
+    for (let k = 0; k < N; k++) { fitEl(CH[k].el, 100); fitEl(LR[k].lp, 70); }
+    const tc = o.tCard, win = o.win;
+    // divider, VS squash slam and its shockwave
+    dv.style.transform = "scaleY(" + xo(seg(t, tc, tc + 0.3)).toFixed(4) + ")";
+    const vp = seg(t, tc - 0.09, tc);
+    let vsx = lerp(2.3, 1, p2i(vp)), vsy = vsx;
+    if (t >= tc) { const e = el4(seg(t, tc + 0.01, tc + 0.61)); vsx = lerp(1.3, 1, e); vsy = lerp(0.7, 1, e); }
+    const lean = 10 * p3o(seg(t, win, win + 0.35));
+    vs.style.opacity = vp.toFixed(3);
+    vs.style.transform = "translate(" + lean.toFixed(2) + "px,0px) scale(" + vsx.toFixed(4) + "," + vsy.toFixed(4) + ")";
+    vs.style.borderColor = mixc(WHITE, LIME, seg(t, win, win + 0.35));
+    const vq = xo(seg(t, tc, tc + 0.5));
+    vsw.setAttribute("r", (48 + 200 * vq).toFixed(1)); vsw.setAttribute("stroke-width", (1.5 + 8 * (1 - vq) * (1 - vq)).toFixed(2));
+    vsw.setAttribute("opacity", (t < tc ? 0 : 0.8 * (1 - seg(t, tc + 0.12, tc + 0.5))).toFixed(3));
+    // headers: the old one scramble-decodes in coral, the new one wipes in clean and pops on the win
+    const ht = dec(o.left, t, tc, 0.035, 29);
+    if (ht !== hlLast) { hl.textContent = ht; hlLast = ht; }
+    hl.style.opacity = (t < tc ? 0 : xo(seg(t, tc, tc + 0.22)) * (1 - 0.55 * p2o(seg(t, win, win + 0.45)))).toFixed(3);
+    hl.style.transform = "translate(0px," + (22 * (1 - xo(seg(t, tc, tc + 0.22)))).toFixed(2) + "px)";
+    const wp = xo(seg(t, tc + 0.04, tc + 0.36));
+    $("-hdr").style.opacity = t >= tc + 0.04 ? "1" : "0";
+    let hs = 1;
+    if (t >= win - 0.01) hs = t < win + 0.04 ? lerp(1, 1.15, p2o(seg(t, win - 0.01, win + 0.04))) : lerp(1.15, 1, el4(seg(t, win + 0.05, win + 0.65)));
+    hr.style.transform = "translate(" + (-101 * (1 - wp)).toFixed(2) + "%,0px) scale(" + hs.toFixed(4) + ")";
+    hri.style.transform = "translate(" + (101 * (1 - wp)).toFixed(2) + "%,0px)";
+    // the old column recedes on the win; the new side glows
+    const rc = p2o(seg(t, win, win + 0.45));
+    vl.style.opacity = (1 - 0.3 * rc).toFixed(3);
+    vl.style.transform = "scale(" + (1 - 0.06 * rc).toFixed(4) + ")";
+    vl.style.filter = rc > 0.01 ? "blur(" + (3 * rc).toFixed(2) + "px)" : "none";
+    glow.style.opacity = p2o(seg(t, win, win + 0.4)).toFixed(3);
+    for (let k = 0; k < N; k++) {
+      // old rows: slide in with a decaying jitter, struck out as their chip lands, then recede
+      const u = t - (tc + 0.16 * (k + 1)), ts = o.chips[k], s = LR[k].el.style;
+      const st = p2o(seg(t, ts, ts + 0.16));
+      for (const e of LR[k].sk) e.style.transform = "scaleX(" + st.toFixed(4) + ")";
+      if (u < 0) { s.opacity = "0"; } else {
+        const dead = p2o(seg(t, ts + 0.16, ts + 0.46)), amp = t < ts ? 3 * Math.exp(-u / 0.3) + 0.7 : 0, f = Math.floor(t * 30);
+        const jx = amp * ((U.hash(f, 11 + k) % 1000) / 500 - 1), jy = amp * ((U.hash(f, 37 + k) % 1000) / 500 - 1);
+        s.opacity = (0.7 * seg(u, 0, 0.06) * (1 - 0.5 * dead)).toFixed(3);
+        s.transform = "translate(" + (-70 * (1 - xo(seg(u, 0, 0.3))) + jx - 12 * dead).toFixed(2) + "px," + jy.toFixed(2) + "px) scale(" + (1 - 0.04 * dead).toFixed(4) + ")";
+      }
+      // chips: pop out of their dot on the word, fill lime from the dot on the win
+      const c = CH[k], cp = seg(t, ts, ts + 0.8), tf = win + 0.06 * k;
+      c.el.style.opacity = seg(t, ts, ts + 0.05).toFixed(3);
+      c.el.style.transform = "scale(" + (t < ts ? 0.2 : lerp(0.2, 1, el42(cp))).toFixed(4) + ")";
+      const fp = xo(seg(t, tf, tf + 0.25)), won = seg(t, tf, tf + 0.1);
+      c.cf.style.transform = "scaleX(" + fp.toFixed(4) + ")";
+      c.el.style.color = mixc(WHITE, INK, won);
+      c.el.style.borderColor = won > 0 ? o.lime : "rgba(255,255,255,0.35)";
+      c.dot.style.background = mixc(LIME, INK, won);
+      c.dot.style.transform = "scale(" + lerp(2.4, 1, p3o(seg(t, ts, ts + 0.4))).toFixed(4) + ")";
+      let ws = 1;
+      if (t >= tf) ws = t < tf + 0.07 ? lerp(1, 1.08, p2o(seg(t, tf, tf + 0.07))) : lerp(1.08, 1.03, el5(seg(t, tf + 0.08, tf + 0.58)));
+      c.w.style.transform = "scale(" + ws.toFixed(4) + ")";
+      if (o.glint !== null) c.cg.style.transform = "translateX(" + lerp(-110, c.el.offsetWidth + 30, p2io(seg(t, o.glint + 0.09 * k, o.glint + 0.09 * k + 0.34))).toFixed(1) + "px) skewX(-20deg)";
+    }
+  });
+}
+// @@JS END
+</script>

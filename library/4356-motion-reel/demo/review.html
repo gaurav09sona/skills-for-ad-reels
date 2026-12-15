@@ -1,0 +1,310 @@
+<!doctype html>
+<html><head><script>if(localStorage.ptheme!=='light')document.documentElement.classList.add('dark')</script><meta charset="utf-8"><title>Reel review</title>
+<style>
+  :root{--bg:#f2f2f4;--panel:#fff;--raised:#ebebee;--hover:#e2e2e6;--line:#dcdce1;--fg:#1b1b1f;--mute:#76767f;--accent:#5b4cf2;--accent2:#7a6dff;--stage:#e6e6ea;
+    --k-split:#4a7be0;--k-graphics:#e0952a;--k-broll:#3aa56e;--k-face:#8d8d96;--ring:rgba(91,76,242,.35)}
+  html.dark{--bg:#0f0f11;--panel:#18181b;--raised:#222226;--hover:#2b2b30;--line:#2a2a2f;--fg:#ececef;--mute:#8a8a93;--stage:#0b0b0d;--ring:rgba(122,109,255,.45)}
+  *{box-sizing:border-box}
+  body{margin:0;font:13px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:var(--bg);color:var(--fg);height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+  [hidden]{display:none!important}
+  svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:6px 8px}
+  button:hover:not(:disabled){background:var(--hover)}
+  button:disabled{opacity:.3;cursor:default}
+  .ib{width:32px;height:32px;padding:0;justify-content:center;color:var(--mute);border-radius:8px;display:inline-flex;align-items:center}
+  .ib:hover{color:var(--fg)}
+  .ib.on{color:var(--accent2);background:var(--raised)}
+  .primary{background:var(--accent);color:#fff;font-weight:600;padding:7px 12px}
+  .primary:hover:not(:disabled){background:var(--accent2)}
+  select{font:inherit;color:var(--fg);background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:5px 8px;max-width:360px}
+  textarea{font:inherit;color:var(--fg);background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;resize:none;height:76px;outline:none}
+  textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+
+  /* top bar */
+  header{height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .tabs{display:flex;gap:2px;background:var(--raised);padding:3px;border-radius:10px}
+  .tabs button{padding:5px 12px;color:var(--mute);font-weight:500}
+  .tabs button.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+  html.dark .tabs button.on{background:var(--hover)}
+  .mid{flex:1;display:flex;justify-content:center;min-width:0}
+  .right{display:flex;align-items:center;gap:4px}
+
+  .app{flex:1;min-height:0;display:flex}
+  main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .pane{flex:1;min-height:0;display:flex;flex-direction:column}
+
+  /* storyboard: stage + transport + filmstrip */
+  #stage{flex:1;min-height:0;position:relative;display:flex;justify-content:center;align-items:center;gap:10px;padding:18px 64px 10px;background:var(--stage)}
+  .fw{position:relative;flex:none}
+  .fw img{width:100%;height:100%;display:block;border-radius:10px;user-select:none;-webkit-user-drag:none;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  .fw .fl{position:absolute;left:8px;top:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);padding:2px 7px;border-radius:6px}
+  #stage.mark .fw{cursor:crosshair}
+  .arrow{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;justify-content:center;padding:0;background:var(--panel);box-shadow:0 2px 12px rgba(0,0,0,.3);z-index:3}
+  .arrow svg{width:20px;height:20px}
+  #prev{left:12px}#next{right:12px}
+  .pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer;z-index:2}
+  .pin.new{background:#111}
+  .pin.flash{animation:fl .8s 2}
+  @keyframes fl{50%{transform:scale(1.6)}}
+  #pop{position:absolute;z-index:5;width:260px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:10px}
+  #pop::before{content:'';position:absolute;top:14px;border:8px solid transparent}
+  #pop.r::before{left:-16px;border-right-color:var(--panel)}
+  #pop.l::before{right:-16px;border-left-color:var(--panel)}
+  #pop .row{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
+
+  #transport{flex:none;display:flex;align-items:center;gap:14px;padding:8px 14px;border-top:1px solid var(--line);background:var(--panel)}
+  #info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  #info .l1{display:flex;align-items:center;gap:10px;font-weight:600}
+  #info .l2{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kind{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:var(--mute)}
+  .kind i{width:8px;height:8px;border-radius:2px;display:inline-block}
+  .ctrl{display:flex;align-items:center;gap:2px}
+  .ctrl .count{min-width:64px;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
+  #markBtn.on{background:var(--accent);color:#fff}
+
+  #film{flex:none;display:flex;align-items:stretch;gap:6px;padding:10px 8px 12px;background:var(--panel);border-top:1px solid var(--line)}
+  #film .sb{width:28px;padding:0;justify-content:center;color:var(--mute)}
+  #reel{flex:1;display:flex;gap:8px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:3px 2px}
+  #reel::-webkit-scrollbar{display:none}
+  .th{flex:none;width:76px;display:flex;flex-direction:column;gap:5px;cursor:pointer;border-radius:9px;padding:3px;position:relative}
+  .th img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:7px;display:block;background:#000;outline:2px solid transparent;outline-offset:1px}
+  .th .bar{height:4px;border-radius:2px}
+  .th .num{position:absolute;left:8px;top:7px;font-size:10px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);border-radius:5px;padding:0 5px}
+  .th .cc{position:absolute;right:7px;top:6px;font-size:10px;font-weight:700;color:#fff;background:var(--accent);border-radius:8px;padding:0 6px}
+  .th:hover img{outline-color:var(--line)}
+  .th.on img{outline-color:var(--accent2)}
+  .legend{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 6px 0 12px;border-left:1px solid var(--line);white-space:nowrap}
+  @media (max-width:1000px){.legend{display:none}}
+
+  /* video */
+  #paneV{background:var(--stage)}
+  video{flex:1;min-height:0;width:100%;background:#000}
+  .vbar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);background:var(--panel);color:var(--mute)}
+
+  /* comments pane */
+  aside{width:320px;flex:none;display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line)}
+  aside .h{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 8px;font-weight:600}
+  aside .h span{color:var(--mute);font-weight:400;font-size:12px}
+  #list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px 10px}
+  .empty{color:var(--mute);text-align:center;padding:30px 10px}
+  .c{background:var(--raised);border:1px solid transparent;border-radius:10px;padding:8px 10px;cursor:pointer;position:relative}
+  .c:hover{border-color:var(--line)}
+  .c.cur{border-color:var(--accent)}
+  .c .tag{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--mute);margin-bottom:3px}
+  .c .tag i{width:7px;height:7px;border-radius:2px}
+  .c .pn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-style:normal}
+  .c .x{position:absolute;right:4px;top:4px;width:24px;height:24px;padding:0;justify-content:center;color:var(--mute);opacity:0}
+  .c:hover .x{opacity:1}
+  .c .x svg{width:13px;height:13px}
+  #form{padding:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+  #form .row{display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:12px}
+  #copy{margin:0 10px 12px;justify-content:center}
+</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+</svg>
+<header>
+  <div class="tabs">
+    <button id="tabS"><svg><use href="#i-film"/></svg>Storyboard</button>
+    <button id="tabV"><svg><use href="#i-play"/></svg>Video</button>
+  </div>
+  <div class="mid"><select id="sbv" title="Storyboard version"></select><select id="vsel" title="Rendered video"></select></div>
+  <div class="right">
+    <button class="ib" id="theme" title="Light / dark"><svg><use href="#i-sun"/></svg></button>
+    <button class="ib on" id="sideBtn" title="Show / hide comments (C)"><svg><use href="#i-side"/></svg></button>
+  </div>
+</header>
+
+<div class="app">
+<main>
+  <!-- Storyboard: big view of the current shot, filmstrip of all shots underneath -->
+  <div class="pane" id="paneS">
+    <div id="stage">
+      <button class="arrow" id="prev" title="Previous shot (←)"><svg><use href="#i-left"/></svg></button>
+      <button class="arrow" id="next" title="Next shot (→)"><svg><use href="#i-right"/></svg></button>
+    </div>
+    <div id="transport">
+      <div id="info"></div>
+      <div class="ctrl">
+        <button class="ib" id="tprev" title="Previous shot (←)"><svg><use href="#i-left"/></svg></button>
+        <span class="count" id="count"></span>
+        <button class="ib" id="tnext" title="Next shot (→)"><svg><use href="#i-right"/></svg></button>
+      </div>
+      <button id="markBtn" title="Click a spot on a frame to pin a comment (M)"><svg><use href="#i-pen"/></svg>Mark up</button>
+    </div>
+    <div id="film">
+      <button class="sb" id="fl" title="Scroll left"><svg><use href="#i-left"/></svg></button>
+      <div id="reel"></div>
+      <button class="sb" id="fr" title="Scroll right"><svg><use href="#i-right"/></svg></button>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+
+  <div class="pane" id="paneV" hidden>
+    <video id="v" controls></video>
+    <div class="vbar">Click the comment box to note the current moment.
+      <label class="ib" title="Open another video file" style="margin-left:auto;cursor:pointer"><svg><use href="#i-up"/></svg><input type="file" accept="video/*" id="file" hidden></label>
+    </div>
+  </div>
+</main>
+
+<aside id="side">
+  <div class="h">Comments <span id="ctx"></span></div>
+  <div id="list"></div>
+  <div id="form">
+    <div class="row"><span id="at"></span><span>⌘↵ to add</span></div>
+    <textarea id="txt" placeholder="What should change?"></textarea>
+    <div style="display:flex;justify-content:flex-end"><button class="primary" id="save">Add comment</button></div>
+  </div>
+  <button class="primary" id="copy"><svg><use href="#i-copy"/></svg>Copy all comments</button>
+</aside>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), v=$('v');
+const LABEL={split:'Split',graphics:'Full-screen graphics',broll:'Full-screen B-roll',face:'You, full screen'};
+const LEG={split:'Split (graphics top, you bottom)',graphics:'Full-screen graphics',broll:'Full-screen B-roll',face:'You, full screen'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>{s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const fmt1=s=>Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0');
+const kc=k=>`var(--k-${k})`;  // shot kinds: split | graphics | broll | face
+let tab='S', key='', vkey='', comments=[], sb=null, shots=[], cur=0, marking=false, draft=null, pendingT=0;
+// comments are saved per storyboard version / per video, same keys as before
+const load=()=>{try{comments=JSON.parse(localStorage[key]||'[]')}catch{comments=[]}};
+const store=()=>{try{localStorage[key]=JSON.stringify(comments)}catch{}};
+const pinNo=c=>comments.filter(x=>x.shot===c.shot&&x.x!=null&&x.id<=c.id).length;
+
+// ---------- tabs
+let sideOn=localStorage.pside!=='0';
+function setTab(m){tab=m;['S','V'].forEach(k=>{$('tab'+k).classList.toggle('on',m===k);$('pane'+k).hidden=m!==k});
+  $('sbv').hidden=m!=='S';$('vsel').hidden=m!=='V';setMark(false);
+  $('side').hidden=!sideOn;
+  if(m!=='V')v.pause();
+  if(m==='S'&&sb){key='review:storyboard/'+sb.version;load();renderAll()}
+  if(m==='V'){key=vkey;load();renderList()}}
+$('tabS').onclick=()=>setTab('S');$('tabV').onclick=()=>setTab('V');
+function toggleSide(){sideOn=!sideOn;localStorage.pside=sideOn?'1':'0';$('sideBtn').classList.toggle('on',sideOn);$('side').hidden=!sideOn}
+$('sideBtn').onclick=toggleSide;$('sideBtn').classList.toggle('on',sideOn);
+
+// ---------- storyboard
+fetch('storyboard/index.json').then(r=>r.json()).then(idx=>{if(!idx.length){$('info').textContent='No storyboard yet.';return}
+  $('sbv').innerHTML=idx.map(o=>`<option value="${o.version}">Storyboard ${esc(o.version)} · ${esc(o.status)} · ${esc(o.updated)}</option>`).join('');loadSB(idx[0].version)});
+$('sbv').onchange=()=>loadSB($('sbv').value);
+function loadSB(ver){fetch(`storyboard/${ver}/storyboard.json`).then(r=>r.json()).then(d=>{
+  sb={...d,version:ver};shots=d.shots;cur=0;const m=d.mix;
+  $('legend').innerHTML=Object.keys(LEG).map(k=>`<span class="kind"><i style="background:${kc(k)}"></i>${LEG[k]}${m?` · ${m[k]}%`:''}</span>`).join('');
+  renderReel();if(tab==='S'){key='review:storyboard/'+ver;load();renderAll()}})}
+function renderReel(){
+  $('reel').innerHTML=shots.map((s,i)=>`<div class="th" data-i="${i}" title="Shot ${i+1}: ${esc(s.desc)}"><img loading="lazy" src="${s.img||s.imgs[1]}"><span class="num">${i+1}</span><span class="cc" hidden></span><div class="bar" style="background:${kc(s.kind)}"></div></div>`).join('');
+  $('reel').querySelectorAll('.th').forEach(t=>t.onclick=()=>openShot(+t.dataset.i))}
+function renderAll(){renderEdit();renderList();updateReel()}
+function updateReel(){$('reel').querySelectorAll('.th').forEach((t,i)=>{t.classList.toggle('on',i===cur);
+  const n=comments.filter(c=>c.shot===i+1).length,cc=t.querySelector('.cc');cc.hidden=!n;cc.textContent=n});
+  $('reel').querySelector('.th.on')?.scrollIntoView({inline:'nearest',block:'nearest'})}
+function openShot(i){if(!shots.length)return;cur=Math.max(0,Math.min(shots.length-1,i));closePop();renderAll()}
+function renderEdit(){
+  const s=shots[cur],st=$('stage');if(!s)return;
+  st.querySelectorAll('.fw').forEach(e=>e.remove());
+  (s.imgs||[s.img]).forEach((src,f)=>{const w=document.createElement('div');w.className='fw';w.dataset.f=f;
+    w.innerHTML=`<img src="${src}" draggable="false"><span class="fl">${['Start','Middle','End'][f]||''}</span>`;
+    w.onclick=e=>{if(!marking||e.target.classList.contains('pin'))return;const r=w.getBoundingClientRect();openPop(f,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)};
+    st.insertBefore(w,$('next'))});
+  fitFrames();
+  $('prev').disabled=$('tprev').disabled=cur===0;$('next').disabled=$('tnext').disabled=cur===shots.length-1;
+  $('count').textContent=`${cur+1} / ${shots.length}`;
+  $('info').innerHTML=`<div class="l1">Shot ${cur+1}<span class="kind"><i style="background:${kc(s.kind)}"></i>${LABEL[s.kind]}</span><span class="kind">${fmt1(s.t0)} to ${fmt1(s.t1)} · ${(s.t1-s.t0).toFixed(1)}s</span></div>
+    <div class="l2" title="${esc(s.desc)}">${esc(s.desc)}${s.words?` · “${esc(s.words)}”`:''}</div>`;
+  renderPins();
+}
+function renderPins(){
+  document.querySelectorAll('#stage .pin:not(.new)').forEach(p=>p.remove());
+  comments.filter(c=>c.shot===cur+1&&c.x!=null).forEach(c=>{const w=document.querySelector(`#stage .fw[data-f="${c.frame}"]`);if(!w)return;
+    const p=document.createElement('div');p.className='pin';p.dataset.id=c.id;p.textContent=pinNo(c);p.title=c.text;
+    p.style.left=c.x*100+'%';p.style.top=c.y*100+'%';
+    p.onclick=e=>{e.stopPropagation();document.querySelector(`#list .c[data-id="${c.id}"]`)?.scrollIntoView({block:'nearest'})};w.append(p)});
+}
+function fitFrames(){const st=$('stage'),fw=[...st.querySelectorAll('.fw')];if(!fw.length||!st.clientHeight)return;
+  const n=fw.length,W=st.clientWidth-128-10*(n-1),H=st.clientHeight-28,w=Math.max(40,Math.min(H*9/16,W/n));
+  fw.forEach(f=>{f.style.width=w+'px';f.style.height=w*16/9+'px'})}
+new ResizeObserver(()=>{if(tab==='S'){closePop();fitFrames()}}).observe($('stage'));
+$('prev').onclick=$('tprev').onclick=()=>openShot(cur-1);$('next').onclick=$('tnext').onclick=()=>openShot(cur+1);
+$('fl').onclick=()=>$('reel').scrollBy({left:-$('reel').clientWidth*.8});$('fr').onclick=()=>$('reel').scrollBy({left:$('reel').clientWidth*.8});
+
+// mark up: click a frame, pin + popover comment
+function setMark(on){marking=on;$('markBtn').classList.toggle('on',on);$('stage').classList.toggle('mark',on);if(!on)closePop()}
+$('markBtn').onclick=()=>setMark(!marking);
+function openPop(f,x,y){
+  closePop();draft={f,x,y};const w=document.querySelector(`#stage .fw[data-f="${f}"]`),st=$('stage');
+  const p=document.createElement('div');p.className='pin new';p.textContent='+';p.style.left=x*100+'%';p.style.top=y*100+'%';w.append(p);
+  const wr=w.getBoundingClientRect(),sr=st.getBoundingClientRect(),px=wr.left-sr.left+x*wr.width,py=wr.top-sr.top+y*wr.height;
+  const pop=document.createElement('div');pop.id='pop';const right=px+24+260<sr.width;
+  pop.className=right?'r':'l';pop.style.left=(right?px+24:px-24-260)+'px';pop.style.top=Math.max(0,Math.min(sr.height-160,py-22))+'px';
+  pop.innerHTML=`<textarea placeholder="Comment on this spot"></textarea><div class="row"><button data-a="c">Cancel</button><button class="primary" data-a="a">Add</button></div>`;
+  pop.onclick=e=>{e.stopPropagation();const a=e.target.closest('button')?.dataset.a;if(a==='c')closePop();if(a==='a')addPin()};
+  pop.querySelector('textarea').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))addPin();if(e.key==='Escape')closePop()};
+  st.append(pop);pop.querySelector('textarea').focus();
+}
+function addPin(){const t=$('pop')?.querySelector('textarea').value.trim();if(!t||!draft)return;
+  comments.push({id:Date.now(),shot:cur+1,frame:draft.f,x:+draft.x.toFixed(4),y:+draft.y.toFixed(4),text:t});store();closePop();renderPins();renderList();updateReel()}
+function closePop(){$('pop')?.remove();document.querySelectorAll('.pin.new').forEach(p=>p.remove());draft=null}
+
+// ---------- comments pane
+function renderList(){
+  const L=$('list');
+  if(tab==='V'){
+    comments.sort((a,b)=>a.t-b.t);
+    L.innerHTML=comments.length?comments.map((c,i)=>`<div class="c" data-i="${i}"><button class="x" title="Delete"><svg><use href="#i-x"/></svg></button><div class="tag">${fmt(c.t)}</div>${esc(c.text)}</div>`).join(''):'<div class="empty">No comments on this video yet.</div>';
+    L.querySelectorAll('.c').forEach(d=>d.onclick=e=>{const i=+d.dataset.i;if(e.target.closest('.x')){comments.splice(i,1);store();renderList();return}v.currentTime=comments[i].t});
+    $('ctx').textContent='';$('at').textContent=`At ${fmt(v.currentTime||0)}`;return}
+  comments.sort((a,b)=>a.shot-b.shot||a.id-b.id);
+  L.innerHTML=comments.length?comments.map(c=>{const s=shots[c.shot-1]||{};return `<div class="c${c.shot===cur+1?' cur':''}" data-id="${c.id}"><button class="x" title="Delete"><svg><use href="#i-x"/></svg></button>
+    <div class="tag"><i style="background:${kc(s.kind)}"></i>Shot ${c.shot}${c.x!=null?` <em class="pn">${pinNo(c)}</em>`:''}</div>${esc(c.text)}</div>`}).join(''):'<div class="empty">No comments yet. Add one below, or use Mark up to pin one on a frame.</div>';
+  L.querySelectorAll('.c').forEach(d=>d.onclick=e=>{const id=+d.dataset.id,c=comments.find(x=>x.id===id);
+    if(e.target.closest('.x')){comments=comments.filter(x=>x.id!==id);store();renderList();renderPins();updateReel();return}
+    openShot(c.shot-1);if(c.x!=null)setTimeout(()=>document.querySelector(`.pin[data-id="${id}"]`)?.classList.add('flash'),50)});
+  $('ctx').textContent=sb?`Storyboard ${sb.version}`:'';$('at').textContent=`On shot ${cur+1}`;
+  L.querySelector('.c.cur')?.scrollIntoView({block:'nearest'});
+}
+function addComment(){const t=$('txt').value.trim();if(!t)return;
+  if(tab==='V')comments.push({t:pendingT,text:t});else comments.push({id:Date.now(),shot:cur+1,frame:null,x:null,y:null,text:t});
+  $('txt').value='';store();renderList();if(tab==='S')updateReel()}
+$('save').onclick=addComment;
+$('txt').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))addComment()};
+$('txt').onfocus=()=>{if(tab==='V'){v.pause();pendingT=v.currentTime;$('at').textContent=`At ${fmt(pendingT)}`}};
+$('copy').onclick=async()=>{
+  let out;
+  if(tab==='V')out='Revision notes for '+key.slice(7)+'\n\n'+comments.map(c=>`${fmt(c.t)} - ${c.text}`).join('\n');
+  else out=`Revision notes for storyboard ${sb.version}\n\n`+comments.map(c=>{const s=shots[c.shot-1];
+    const where=c.x!=null?`, marker ${pinNo(c)} on frame ${c.frame+1} of ${(s.imgs||[s.img]).length} (${Math.round(c.x*100)}% across, ${Math.round(c.y*100)}% down)`:'';
+    return `Shot ${c.shot} (${fmt1(s.t0)}, ${LABEL[s.kind]}: ${s.desc})${where} - ${c.text}`}).join('\n');
+  await navigator.clipboard.writeText(out);const b=$('copy'),h=b.innerHTML;b.textContent='Copied!';setTimeout(()=>b.innerHTML=h,1500)};
+
+// ---------- video
+function pickVideo(src){v.src=src;vkey='review:'+src;if(tab==='V'){key=vkey;load();renderList()}}
+fetch('render/index.json').then(r=>r.json()).then(L=>{if(!L.length){$('vsel').innerHTML='<option>No renders yet</option>';return}$('vsel').innerHTML=L.map(o=>`<option value="${o.file}">${esc(o.label)}</option>`).join('');pickVideo(L[0].file)});
+$('vsel').onchange=()=>pickVideo($('vsel').value);
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;v.src=URL.createObjectURL(f);vkey=key='review:'+f.name;load();renderList()};
+
+// ---------- keys + theme
+document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==='c')toggleSide();
+  if(tab!=='S')return;
+  if(e.key==='ArrowLeft')openShot(cur-1);if(e.key==='ArrowRight')openShot(cur+1);
+  if(e.key==='m')setMark(!marking);if(e.key==='Escape')setMark(false)});
+const setTheme=d=>{document.documentElement.classList.toggle('dark',d);localStorage.ptheme=d?'dark':'light';
+  $('theme').innerHTML=`<svg><use href="#i-${d?'sun':'moon'}"/></svg>`;$('theme').title=d?'Light mode':'Dark mode'};
+$('theme').onclick=()=>setTheme(!document.documentElement.classList.contains('dark'));setTheme(localStorage.ptheme!=='light');
+setTab('S');
+</script>
+</body></html>

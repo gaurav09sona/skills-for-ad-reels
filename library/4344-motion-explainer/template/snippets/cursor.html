@@ -1,0 +1,70 @@
+<!--
+snippet: cursor (a pointer that glides to its target and clicks)
+What: an arrow pointer enters from off its first position, glides between tip positions on expo.inOut with a
+      directional smear from its real speed, and dips on every click (0.85 over 0.1s, then back). Its last move can
+      follow a box another painter publishes (U.shared[key]), so it lands exactly on a button whose width is only
+      known at render time.
+When: desktop product walkthroughs and CTA cards: one click per idea, ON the word or beat that names it. On a phone
+      capture use tap-ripple instead (a finger has no pointer).
+Params (o): moves ([{ t, x, y, dur (0.55), ease ("expo.inOut") }], tip positions in frame px; the first move is the
+      entry: the pointer fades in 0.12s before it and travels from from ([x, y]) to it), from ([x, y], default
+      bottom-right of the first move), clicks ([local s]), target ({ key, fx (0.72), fy (0.62) } or null: the last move
+      lands on that fraction of the published box), size (48), color ("#FFFFFF"), stroke ("#0A0A0A"), hideAt (local
+      s or null).
+-->
+<style>
+/* @@CSS START */
+.ms-cur-p { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 0 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+.ms-cur-p svg { display: block; overflow: visible; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-cur">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-p" class="ms-cur-p" data-layout-ignore><svg id="__P__-svg" viewBox="0 0 24 30"><path id="__P__-path" d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 17 L20 17 Z" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_cursor(tl, T, D, U, P, o) {
+  o = Object.assign({ moves: [{ t: 0.2, x: U.W / 2, y: U.H / 2 }], from: null, clicks: [], target: null, size: 48, color: "#FFFFFF", stroke: "#0A0A0A", hideAt: null }, o || {});
+  const $ = (s) => document.getElementById(P + s);
+  const pEl = $("-p"), svg = $("-svg"), path = $("-path");
+  svg.setAttribute("width", o.size); svg.setAttribute("height", (o.size * 30 / 24).toFixed(1));
+  path.setAttribute("fill", o.color); path.setAttribute("stroke", o.stroke);
+  const f = MB.make($("-defs"), P + "-mb", { axis: "both" });
+  pEl.style.filter = "drop-shadow(0 6px 10px rgba(0,0,0,0.35))";
+  const E = {}; function ease(n) { return E[n] || (E[n] = U.ease(n)); }
+  const M = o.moves.map((m) => Object.assign({ dur: 0.55, ease: "expo.inOut" }, m));
+  const first = M[0], from = o.from || [first.x + 260, first.y + 320];
+  // tip position at local time lt (the target key overrides the last move's end point)
+  function pos(lt) {
+    let x = from[0], y = from[1];
+    for (let i = 0; i < M.length; i++) {
+      const m = M[i];
+      let tx = m.x, ty = m.y;
+      if (i === M.length - 1 && o.target && U.shared[o.target.key]) {
+        const b = U.shared[o.target.key];
+        tx = b.x + b.w * (o.target.fx === undefined ? 0.72 : o.target.fx); ty = b.y + b.h * (o.target.fy === undefined ? 0.62 : o.target.fy);
+      }
+      const p = ease(m.ease)(U.seg(lt, m.t - m.dur, m.t));
+      x = U.lerp(x, tx, p); y = U.lerp(y, ty, p);
+    }
+    return [x, y];
+  }
+  const p2i = U.ease("power2.in"), bo = U.ease("back.out(2)");
+  U.paint(T, D, function (lt) {
+    const t0 = first.t - first.dur;
+    const vis = lt >= t0 - 0.12 && (o.hideAt === null || lt < o.hideAt);
+    pEl.style.opacity = vis ? (U.seg(lt, t0 - 0.12, t0) * (o.hideAt === null ? 1 : 1 - U.seg(lt, o.hideAt - 0.12, o.hideAt))).toFixed(3) : "0";
+    const p = pos(lt), a = pos(lt - 1 / 120), b = pos(lt + 1 / 120);
+    let s = 1;
+    for (const c of o.clicks) { const u = lt - c; if (u >= 0 && u < 0.4) s = u < 0.1 ? U.lerp(1, 0.85, p2i(u / 0.1)) : U.lerp(0.85, 1, bo(U.seg(u, 0.1, 0.4))); }
+    // the tip of the arrow sits at (2, 2) in the 24 x 30 box
+    const k = o.size / 24;
+    pEl.style.transform = "translate(" + (p[0] - 2 * k).toFixed(2) + "px," + (p[1] - 2 * k).toFixed(2) + "px) scale(" + s.toFixed(4) + ")";
+    MB.apply(svg, f, MB.fromV((b[0] - a[0]) * 60, 0.003, 30), MB.fromV((b[1] - a[1]) * 60, 0.003, 30));
+  });
+}
+// @@JS END
+</script>

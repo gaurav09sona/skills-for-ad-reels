@@ -1,0 +1,4 @@
+interface:
+  display_name: "MCP Sprite Animation"
+  short_description: "Turn generated motion into transparent game sprites"
+  default_prompt: "Use $mcp-sprite-animation to create a character animation through MCP and export a transparent sprite pack."

@@ -1,0 +1,62 @@
+<!--
+snippet: rail-dot
+What: a segmented progress rail. On each step a lime dot launches from the segment's start, accelerates along it
+      (stretching with its speed, glowing), the fill races behind it to 92%, the dot pops and fades on arrival
+      while the fill eases home, and the segment itself jolts tall and springs back (elastic).
+When: steps, chapters, a checklist completing, any "we are here" rail. Pair with step-title. Keep it small (12 px
+      tall) and near the header.
+Params (o): n (segments), steps ([local s per segment]), x, y, w (430), h (12), gap (10), track, fill, dot, glow
+      (dot ring colour), dotSize (18).
+-->
+<style>
+/* @@CSS START */
+.ms-rd-segs { position: absolute; display: flex; }
+.ms-rd-seg { flex: 1; border-radius: 6px; overflow: hidden; display: block; transform-origin: 50% 50%; }
+.ms-rd-seg i { display: block; height: 100%; transform-origin: left; transform: scaleX(0); }
+.ms-rd-dot { position: absolute; left: 0; border-radius: 50%; opacity: 0; display: block; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-rd"><div id="__P__-segs" class="ms-rd-segs"></div><i id="__P__-dot" class="ms-rd-dot"></i></div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_rail_dot(tl, T, D, U, P, o) {
+  o = Object.assign({ n: 6, steps: [0.1, 0.6, 1.1], x: 1394, y: 173, w: 430, h: 12, gap: 10, track: "rgba(255,255,255,0.24)", fill: "#FFFFFF", dot: "#D4FF3B", glow: "#3E5AD7", dotSize: 18 }, o || {});
+  const segs = document.getElementById(P + "-segs"), dot = document.getElementById(P + "-dot");
+  segs.style.left = o.x + "px"; segs.style.top = o.y + "px"; segs.style.width = o.w + "px"; segs.style.height = o.h + "px"; segs.style.gap = o.gap + "px";
+  const SG = [];
+  for (let k = 0; k < o.n; k++) {
+    const b = document.createElement("b"); b.className = "ms-rd-seg"; b.style.background = o.track; b.style.height = o.h + "px";
+    const i = document.createElement("i"); i.style.background = o.fill; b.appendChild(i); segs.appendChild(b);
+    SG.push({ b: b, i: i });
+  }
+  const DS = o.dotSize;
+  dot.style.width = DS + "px"; dot.style.height = DS + "px"; dot.style.top = (o.y + o.h / 2 - DS / 2) + "px"; dot.style.background = o.dot;
+  dot.style.boxShadow = "0 0 0 2px " + o.glow + ", 0 0 16px 5px rgba(212,255,59,0.85)";
+  const segw = (o.w - o.gap * (o.n - 1)) / o.n;
+  const p2i = U.ease("power2.in"), p2o = U.ease("power2.out"), el = U.ease("elastic.out(1.2,0.3)");
+  U.paint(T, D, function (lt) {
+    let dk = -1, du = 0;
+    for (let k = 0; k < o.n; k++) {
+      const ts = o.steps[k];
+      if (ts === undefined || lt < ts) { SG[k].i.style.transform = "scaleX(0)"; SG[k].b.style.transform = "none"; continue; }
+      const f = lt < ts + 0.25 ? 0.92 * p2i(U.seg(lt, ts, ts + 0.24)) : U.lerp(0.92, 1, p2o(U.seg(lt, ts + 0.25, ts + 0.55)));
+      SG[k].i.style.transform = "scaleX(" + f.toFixed(4) + ")";
+      SG[k].b.style.transform = lt < ts + 0.24 ? "none" : "scaleY(" + U.lerp(2.4, 1, el(U.seg(lt, ts + 0.24, ts + 0.94))).toFixed(4) + ")";
+      if (lt - ts <= 0.5) { dk = k; du = lt - ts; }
+    }
+    if (dk < 0) { dot.style.opacity = "0"; return; }
+    // the dot races the fill with a velocity smear, pops on arrival, fades
+    const F = 0.24, w = segw, x0 = o.x + dk * (segw + o.gap), V = ((0.92 * 2) / F) * w;
+    let f, v;
+    if (du < F) { const p = du / F; f = 0.92 * p * p; v = V * p; }
+    else { const p = U.seg(du, F, F + 0.08); f = 0.92 + 0.08 * p2o(p); v = V * 0.35 * (1 - p); }
+    const pop = p2o(U.seg(du, F, 0.5)), fade = U.seg(du, F + 0.04, 0.5), st = Math.min(2.4, v / 260);
+    const sx = (1 + st) * (1 + 0.7 * pop), sy = (1 + 0.7 * pop) / Math.sqrt(1 + 0.3 * st);
+    dot.style.transform = "translate(" + (x0 + w * f - DS / 2).toFixed(1) + "px,0px) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")";
+    dot.style.opacity = (U.seg(du, 0, 0.03) * (1 - fade)).toFixed(3);
+  });
+}
+// @@JS END
+</script>

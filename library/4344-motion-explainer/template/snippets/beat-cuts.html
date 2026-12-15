@@ -1,0 +1,123 @@
+<!--
+snippet: beat-cuts
+What: hard background colour cuts on the beat, each panel with a word that enters in its own physics:
+      slam:  lands stretched wide (scaleX 1.18 -> 1, expo.out 0.12s) with a green / magenta split for 2 frames
+      accel: letters arrive spread apart, accelerating (x = spread (1 - p^2.5) over 0.077s), stop dead, the
+             squashed glyphs relax (2^(-u/0.03))
+      rise:  letters shoot up from below on one exponential settle (half-life 0.0155s, 0.018s apart) while the
+             word widens about the centre
+      decel: the word decelerates in from the left on a geometric decay (half-life 0.0226s), dot and last
+             letter leading
+      Every entry's motion blur comes from its own velocity.
+When: a list of three or four outcomes, verbs, benefits; anything that should feel like a drum fill. Put the cuts
+      ON the beat grid or ON the spoken words. Not for more than five panels in a row.
+Params (o): panels: [{ at, bg, word, color, entry, size, wdth, dot (colour or null), label, labelRight }],
+      spread (accel travel px, 0.49 x U.W), labelColor, labelY (label top, px; null = the CSS 156, which is the
+      top chrome on a 9:16 frame), labelSize (px; null = 15), fit (each word is scaled down to this share of the frame width, 0.88), cy (word centre y,
+      null = frame centre). Portrait: labelY 1190, labelSize 26 (under the
+      word, clear of the HUD and the caption band).
+-->
+<style>
+/* @@CSS START */
+.ms-bc-pan { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; opacity: 0; }
+.ms-bc-row { position: absolute; left: 0; top: 0; display: flex; align-items: flex-end; white-space: nowrap; transform-origin: 50% 50%; }
+.ms-bc-ch { display: block; }
+.ms-bc-dot { display: block; flex: none; border-radius: 50%; }
+.ms-bc-lab { position: absolute; top: 156px; height: 20px; font-size: 15px; line-height: 20px; letter-spacing: 0.12em; white-space: nowrap; color: rgba(242,239,230,0.55); }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-bc">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_beat_cuts(tl, T, D, U, P, o) {
+  o = Object.assign({ panels: [
+      { at: 0, bg: "#F4472B", word: "EASE", color: "#0C0C11", entry: "slam", size: 560, wdth: 125 },
+      { at: 7 / 30, bg: "#0C0C11", word: "IN", color: "#F2EFE6", entry: "accel", size: 560, wdth: 121, dot: "#F4472B", label: "ACCELERATE +" },
+      { at: 14 / 30, bg: "#ECE8DC", word: "EASE", color: "#2232F5", entry: "rise", size: 700, wdth: 62 },
+      { at: 21 / 30, bg: "#2232F5", word: "OUT", color: "#F2EFE6", entry: "decel", size: 520, wdth: 118, dot: "#F4472B", label: "+ DECELERATE", labelRight: true }],
+    spread: null, labelColor: null, labelY: null, labelSize: null, fit: 0.88, cy: null }, o || {});
+  const host = document.getElementById(P), defs = document.getElementById(P + "-defs");
+  const LN2 = Math.LN2, xo = U.ease("expo.out"), SPREAD = o.spread || U.W * 0.49;
+  const PAN = o.panels.map(function (pn, k) {
+    const pan = document.createElement("div");
+    pan.className = "ms-bc-pan"; pan.style.background = pn.bg;
+    const row = document.createElement("div");
+    row.className = "ms-bc-row vf";
+    const size = pn.size || 520;
+    row.style.fontSize = size + "px"; row.style.lineHeight = size + "px"; row.style.color = pn.color;
+    row.style.fontVariationSettings = '"wght" 900, "wdth" ' + (pn.wdth || 110);
+    const parts = pn.word.split("").map(function (c) { const s = document.createElement("span"); s.className = "ms-bc-ch"; s.textContent = c; s.style.height = size + "px"; row.appendChild(s); return s; });
+    if (pn.dot) {
+      const d = document.createElement("span"), dd = Math.round(size * 0.205);
+      d.className = "ms-bc-dot"; d.style.width = dd + "px"; d.style.height = dd + "px"; d.style.background = pn.dot;
+      d.style.marginLeft = Math.round(size * 0.05) + "px"; d.style.marginBottom = Math.round(size * 0.14) + "px";
+      row.appendChild(d); parts.push(d);
+    }
+    pan.appendChild(row);
+    if (pn.label) {
+      const l = document.createElement("div");
+      l.className = "ms-bc-lab mono"; l.textContent = pn.label;
+      if (o.labelColor) l.style.color = o.labelColor;
+      if (o.labelY !== null) l.style.top = o.labelY + "px";
+      if (o.labelSize) { const lh = Math.round(o.labelSize * 1.25); l.style.fontSize = o.labelSize + "px"; l.style.lineHeight = l.style.height = lh + "px"; }
+      if (pn.labelRight) { l.style.right = "150px"; l.style.textAlign = "right"; } else l.style.left = "150px";
+      pan.appendChild(l);
+    }
+    host.appendChild(pan);
+    const f = MB.make(defs, P + "-f" + k, { box: ["-30%", "-40%", "160%", "180%"], fringe: pn.entry === "slam" });
+    row.style.filter = f.url;
+    const pf = parts.map((e, i) => { if (pn.entry !== "rise") return null; const g = MB.make(defs, P + "-f" + k + "p" + i, { axis: "y" }); e.style.filter = g.url; return g; });
+    return { pn: pn, pan: pan, row: row, parts: parts, f: f, pf: pf, end: k + 1 < o.panels.length ? o.panels[k + 1].at : D + 1 };
+  });
+  U.paint(T, D, function (lt) {
+    for (const P0 of PAN) {
+      const on = lt >= P0.pn.at && lt < P0.end;
+      P0.pan.style.opacity = on ? "1" : "0";
+      if (!on) continue;
+      const u = lt - P0.pn.at, row = P0.row, parts = P0.parts, e = P0.pn.entry;
+      // centred row (layout read every frame)
+      const bx0 = (U.W - row.offsetWidth) / 2, by0 = (o.cy === null ? U.H / 2 : o.cy) - row.offsetHeight / 2;
+      const fs = Math.min(1, (U.W * o.fit) / Math.max(1, row.offsetWidth));
+      if (e === "slam") {
+        const p = U.seg(u, 0, 0.12), sx = 1 + 0.18 * (1 - xo(p));
+        row.style.transform = "translate(" + bx0.toFixed(1) + "px," + by0.toFixed(1) + "px) scale(" + (sx * fs).toFixed(4) + "," + fs.toFixed(4) + ")";
+        MB.set(P0.f, 5 * (1 - p) * (1 - p), 0);
+        const c = 1 - U.seg(u, 0.03, 0.05);
+        MB.fringe(P0.f, 5 * c, 0.5 * c);
+      } else if (e === "accel") {
+        const LAND = 0.077, p = U.seg(u, 0, LAND), k = u < LAND ? 0 : Math.pow(2, -(u - LAND) / 0.03);
+        const sx = u < LAND ? 1 : 1 - 0.18 * k, sy = u < LAND ? 1 : 1 + 0.05 * k;
+        row.style.transform = "translate(" + bx0.toFixed(1) + "px," + by0.toFixed(1) + "px) scale(" + fs.toFixed(4) + ")";
+        for (let i = 0; i < parts.length; i++) {
+          const sp = SPREAD * (1 + 0.165 * i + (P0.pn.dot && i === parts.length - 1 ? 0.35 : 0));
+          parts[i].style.transform = "translate(" + (sp * (1 - Math.pow(p, 2.5))).toFixed(2) + "px,0px) scale(" + sx.toFixed(4) + "," + sy.toFixed(4) + ")";
+        }
+        const v = (SPREAD * 1.165 * 2.5 * Math.pow(p, 1.5)) / LAND;
+        MB.set(P0.f, u < LAND ? Math.max(6, Math.min(110, v * 0.0032)) : 0, 0);
+      } else if (e === "rise") {
+        const ex = 1 - 0.15 * Math.pow(2, -u / 0.022);
+        row.style.transform = "translate(" + bx0.toFixed(1) + "px," + by0.toFixed(1) + "px) scale(" + (ex * fs).toFixed(5) + "," + fs.toFixed(4) + ")";
+        for (let i = 0; i < parts.length; i++) {
+          const ui = u - 0.018 * i, off = Math.min(1150, 342 * Math.pow(2, -ui / 0.0155)), v = off * (LN2 / 0.0155);
+          parts[i].style.transform = "translate(0px," + off.toFixed(2) + "px)";
+          MB.set(P0.pf[i], 0, off >= 1150 ? 0 : Math.min(70, v * 0.003));
+        }
+      } else {
+        const k = Math.pow(2, -u / 0.0226);
+        let x = -830 * k; if (Math.abs(x) < 0.5) x = 0;
+        const lead = x === 0 ? 0 : k;
+        row.style.transform = "translate(" + (bx0 + x).toFixed(1) + "px," + by0.toFixed(1) + "px) scale(" + fs.toFixed(4) + ")";
+        const n = parts.length, lastL = P0.pn.dot ? n - 2 : n - 1;
+        for (let i = 0; i < n; i++) parts[i].style.transform = "translate(" + ((P0.pn.dot && i === n - 1 ? 125 : i === lastL ? 50 : 0) * lead).toFixed(2) + "px,0px)";
+        const bx = Math.min(80, 830 * k * (LN2 / 0.0226) * 0.002);
+        MB.set(P0.f, bx < 0.2 ? 0 : bx, 0);
+      }
+    }
+  });
+}
+// @@JS END
+</script>

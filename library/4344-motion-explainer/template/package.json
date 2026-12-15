@@ -1,0 +1,19 @@
+{
+  "name": "motion-explainer-project",
+  "private": true,
+  "type": "module",
+  "config": {
+    "hyperframes": "0.8.81"
+  },
+  "scripts": {
+    "hf": "npx --yes hyperframes@0.8.81",
+    "build": "node build.mjs",
+    "lint": "npx --yes hyperframes@0.8.81 lint .",
+    "check": "npx --yes hyperframes@0.8.81 check .",
+    "preview": "npx --yes hyperframes@0.8.81 preview",
+    "draft": "npx --yes hyperframes@0.8.81 render . --quality draft --output renders/draft.mp4"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.12.0"
+  }
+}

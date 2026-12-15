@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remotion Best Practices"
+  short_description: "Remotion設計・アニメーション・レンダー実装を堅牢化"
+  default_prompt: "Use $remotion-best-practices to build and verify a production-ready Remotion composition."

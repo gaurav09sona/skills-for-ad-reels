@@ -1,0 +1,182 @@
+<!--
+snippet: slam
+What: words that land ON their spoken syllable, each with its own impact physics, plus optional camera shake,
+      colour flash and a ring per word. Modes:
+      scale:   falls from 2.2x out of an 18px blur (0.16s power3.in, landing at t), then a hard squash settle
+               (scaleX 1.07 / scaleY 0.9 -> 1, 0.26s power4.out). Problem-half hits: no bounce.
+      elastic: from 2.4x (0.14s), then a jelly settle (1.12 / 0.88 -> 1, elastic.out(1,0.45) 0.45s). The alarm.
+      punch:   scale 1.55 -> 1 with opacity and a 12px blur, 0.22s expo.out from t. Sub lines, word by word.
+      snap:    rises 90px out of a 14px blur, 0.24s expo.out. Quiet builds.
+      drop:    drops 90px stretched (0.85 / 1.3) in the 0.1s before t, squashes wide on the word (1.2 / 0.8),
+               springs back (elastic.out(1,0.4) 0.45s), can flash a colour then settle to its own; a ring leaves
+               it. The solution-half name slam.
+      squash:  falls 110px tall and thin (0.82 / 1.35), lands flattened (1.03 / 0.72), jelly back
+               (elastic.out(1.1,0.38) 0.55s). Emphasis words in a headline.
+      Exits (optional, per word): a word with out (local s) leaves by its own physics, the entry numbers mirrored:
+      whip:    flies 2300px along outDir ([-1, 0] left by default; [0, -1] up) in 0.26s power3.in with a
+               directional velocity blur (K 0.003, capped at 95px). The out-half of every whip.
+      drop:    falls 1300px under gravity (power2.in, 0.42s), stretching tall (sy 1.35, sx 0.88) with a vertical
+               velocity blur.
+      pop:     swells to 1.15x (0.08s power2.out), then collapses to nothing (0.16s power3.in) with a blur.
+      scatter: blows away from outFrom ([x, y] frame px, the frame centre by default) 1100px with a spin of up to
+               35 degrees (0.34s power3.in) and a velocity blur: a click burst throwing the words off.
+      The directional blur needs mblur.js on the page (MB); without it the exit blurs isotropically.
+When: every kinetic headline. The mode is the tone: scale / elastic for pressure, drop / squash for release,
+      punch / snap for supporting words.
+Params (o): lines: [{ size, font ("disp" | "vf"), wdth, gap }], words: [{ text, line, t (land, local s), mode,
+      color, flash (colour the word lands in, optional), shake (px, optional), ring (true / false),
+      out (exit start, local s, optional), outMode (whip | drop | pop | scatter), outDir ([dx, dy]),
+      outFrom ([x, y]), outDur (s, optional) }],
+      bg, flashColor (full-frame flash colour, optional), flashAt ([[t, alpha, dur]]).
+-->
+<style>
+/* @@CSS START */
+.ms-sl-cam { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.ms-sl-lines { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.ms-sl-line { display: flex; justify-content: center; white-space: nowrap; }
+.ms-sl-w { display: inline-block; opacity: 0; transform-origin: 50% 70%; white-space: pre; }
+.ms-sl-flash { position: absolute; inset: 0; opacity: 0; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-sl">
+  <div id="__P__-cam" class="ms-sl-cam">
+    <div id="__P__-lines" class="ms-sl-lines"></div>
+    <svg id="__P__-rings" class="ms-full" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <div id="__P__-flash" class="ms-sl-flash"></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_slam(tl, T, D, U, P, o) {
+  o = Object.assign({ lines: [{ size: 200, font: "disp" }], words: [{ text: "Slam", line: 0, t: 0.2, mode: "scale" }], bg: null, flashColor: null, flashAt: [] }, o || {});
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (s) => document.getElementById(P + s);
+  const host = document.getElementById(P), cam = $("-cam"), lines = $("-lines"), rings = $("-rings"), flash = $("-flash");
+  if (o.bg) host.style.background = o.bg;
+  if (o.flashColor) flash.style.background = o.flashColor;
+  rings.setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  const LN = o.lines.map(function (l) {
+    const d = document.createElement("div");
+    d.className = "ms-sl-line " + (l.font === "vf" ? "vf" : "disp");
+    d.style.fontSize = l.size + "px"; d.style.lineHeight = (l.lh || 1.02) * l.size + "px"; d.style.gap = (l.gap === undefined ? 0.24 * l.size : l.gap) + "px";
+    if (l.font === "vf") d.style.fontVariationSettings = '"wght" 900, "wdth" ' + (l.wdth || 100);
+    lines.appendChild(d);
+    return d;
+  });
+  function hex(c) { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  const WD = o.words.map(function (w, i) {
+    const el = document.createElement("span");
+    el.className = "ms-sl-w"; el.textContent = w.text; el.setAttribute("data-layout-allow-overlap", ""); el.style.color = w.color || "#FFFFFF";
+    LN[w.line || 0].appendChild(el);
+    const ring = w.ring ? (function () { const c = document.createElementNS(NS, "circle"); c.setAttribute("fill", "none"); c.setAttribute("stroke", w.flash || w.color || "#FFFFFF"); c.setAttribute("opacity", "0"); rings.appendChild(c); return c; })() : null;
+    // the params first, the built nodes last (a word's ring: true must not overwrite the ring element)
+    return Object.assign({}, w, { el: el, ring: ring, c0: w.flash ? hex(w.flash) : null, c1: hex(w.color || "#FFFFFF") });
+  });
+  const E = { p3i: U.ease("power3.in"), p4o: U.ease("power4.out"), xo: U.ease("expo.out"), p2i: U.ease("power2.in"), el4: U.ease("elastic.out(1,0.4)"),
+    el45: U.ease("elastic.out(1,0.45)"), el38: U.ease("elastic.out(1.1,0.38)"), sio: U.ease("sine.inOut"), p2o: U.ease("power2.out") };
+  const seg = U.seg, lerp = U.lerp;
+  // exits: one directional blur filter per leaving word (only when mblur.js is on the page)
+  const OUTD = { whip: 0.26, drop: 0.42, pop: 0.24, scatter: 0.34 };
+  const hasMB = typeof MB !== "undefined";
+  let defs = null;
+  WD.forEach(function (w, i) {
+    if (w.out === undefined || w.out === null) return;
+    w.om = w.outMode || "whip"; w.od = w.outDur || OUTD[w.om] || 0.26;
+    if (hasMB && w.om !== "pop") {
+      if (!defs) defs = rings.appendChild(document.createElementNS(NS, "defs"));
+      w.mb = MB.make(defs, P + "-ob" + i, { axis: "both" });
+    }
+  });
+  // exit offset of word w at local time lt: [dx, dy, rot, sx, sy, opacity, blur x, blur y, iso blur]
+  function exitPose(w, lt) {
+    const u = seg(lt, w.out, w.out + w.od), m = w.om;
+    if (u >= 1) return [0, 0, 0, 1, 1, 0, 0, 0, 0];
+    if (m === "pop") {
+      const s = u < 0.33 ? lerp(1, 1.15, E.p2o(u / 0.33)) : lerp(1.15, 0, E.p3i((u - 0.33) / 0.67));
+      return [0, 0, 0, s, s, 1 - seg(u, 0.7, 1), 0, 0, 10 * seg(u, 0.4, 1)];
+    }
+    let dir = w.outDir || [-1, 0], dist = 2300, ease = E.p3i, rot = 0, sx = 1, sy = 1;
+    if (m === "drop") { dir = [0, 1]; dist = 1300; ease = E.p2i; sx = lerp(1, 0.88, u); sy = lerp(1, 1.35, u); }
+    if (m === "scatter") {
+      const f = w.outFrom || [U.W / 2, U.H / 2];
+      const cx = w.el.offsetLeft + w.el.offsetWidth / 2, cy = w.el.offsetTop + w.el.offsetHeight / 2;
+      let dx = cx - f[0], dy = cy - f[1];
+      const n = Math.hypot(dx, dy) || 1;
+      dir = n < 1 ? [0, -1] : [dx / n, dy / n]; dist = 1100; rot = 35 * (dir[0] >= 0 ? 1 : -1) * E.p3i(u); sx = sy = lerp(1, 0.7, u);
+    }
+    const n = Math.hypot(dir[0], dir[1]) || 1, ux = dir[0] / n, uy = dir[1] / n;
+    const d = dist * ease(u);
+    const v = U.vel(function (t) { return dist * ease(seg(t, w.out, w.out + w.od)); }, lt);
+    const bl = Math.min(95, Math.abs(v) * 0.003);
+    return [ux * d, uy * d, rot, sx, sy, u > 0.85 ? 1 - seg(u, 0.85, 1) : 1, bl * Math.abs(ux), bl * Math.abs(uy), 0];
+  }
+  function pose(w, lt) {
+    const t = w.t, m = w.mode || "scale";
+    let op = 1, sx = 1, sy = 1, y = 0, bl = 0;
+    if (m === "scale" || m === "elastic") {
+      const d = m === "scale" ? 0.16 : 0.14, s0 = m === "scale" ? 2.2 : 2.4, p = seg(lt, t - d, t);
+      op = seg(lt, t - d, t - d + 0.04); const s = lerp(s0, 1, E.p3i(p)); sx = sy = s; bl = 18 * (1 - E.p3i(p));
+      if (lt >= t) {
+        const q = m === "scale" ? E.p4o(seg(lt, t + 0.01, t + 0.27)) : E.el45(seg(lt, t + 0.01, t + 0.46));
+        sx = lerp(m === "scale" ? 1.07 : 1.12, 1, q); sy = lerp(m === "scale" ? 0.9 : 0.88, 1, q);
+      }
+    } else if (m === "punch") {
+      const p = E.xo(seg(lt, t, t + 0.22)); op = lt < t ? 0 : p; sx = sy = lerp(1.55, 1, p); bl = 12 * (1 - p);
+    } else if (m === "snap") {
+      const p = E.xo(seg(lt, t, t + 0.24)); op = lt < t ? 0 : p; y = 90 * (1 - p); bl = 14 * (1 - p);
+    } else if (m === "drop") {
+      const u = lt - t;
+      if (u < -0.1) op = 0;
+      else if (u < 0) { y = lerp(-90, 0, E.p2i(seg(u, -0.1, 0))); sx = 0.85; sy = 1.3; op = seg(u, -0.1, -0.07); bl = 10 * (1 - seg(u, -0.1, -0.02)); }
+      else { const e = E.el4(seg(u, 0, 0.45)); sx = lerp(1.2, 1, e); sy = lerp(0.8, 1, e); }
+    } else if (m === "squash") {
+      const u = lt - t;
+      if (u < -0.1) op = 0;
+      else if (u < 0) { const p = E.p2i(seg(u, -0.1, 0)); y = lerp(-110, 0, p); sx = lerp(0.82, 1.03, p); sy = lerp(1.35, 0.72, p); op = Math.min(1, seg(u, -0.1, -0.06)); bl = 10 * (1 - p); }
+      else { const e = E.el38(seg(u, 0.01, 0.56)); sx = lerp(1.03, 1, e); sy = lerp(0.72, 1, e); }
+    }
+    return { op: op, sx: sx, sy: sy, y: y, bl: bl };
+  }
+  U.paint(T, D, function (lt) {
+    let cx = 0, cy = 0, cs = 1;
+    for (let i = 0; i < WD.length; i++) {
+      const w = WD[i], p = pose(w, lt), s = w.el.style;
+      if (w.od && lt >= w.out) {
+        // leaving: the exit rides on the settled pose; directional blur through the word's own filter
+        const e = exitPose(w, lt);
+        s.opacity = (p.op * e[5]).toFixed(3);
+        s.transform = "translate(" + e[0].toFixed(2) + "px," + (p.y + e[1]).toFixed(2) + "px) rotate(" + e[2].toFixed(2) + "deg) scale(" + (p.sx * e[3]).toFixed(4) + "," + (p.sy * e[4]).toFixed(4) + ")";
+        if (w.mb) MB.apply(w.el, w.mb, e[6], e[7]);
+        else { const b = Math.max(e[8], e[6], e[7]) * (w.om === "pop" ? 1 : 0.35); s.filter = b > 0.1 ? "blur(" + b.toFixed(2) + "px)" : "none"; }
+      } else {
+        s.opacity = p.op.toFixed(3);
+        s.transform = "translate(0px," + p.y.toFixed(2) + "px) scale(" + p.sx.toFixed(4) + "," + p.sy.toFixed(4) + ")";
+        if (w.mb) { w.mb.fe.setAttribute("stdDeviation", "0 0"); }
+        s.filter = p.bl > 0.1 ? "blur(" + p.bl.toFixed(2) + "px)" : "none";
+      }
+      if (w.c0) { const c = E.sio(seg(lt, w.t + 0.02, w.t + 0.52)); s.color = "rgb(" + [0, 1, 2].map((j) => Math.round(lerp(w.c0[j], w.c1[j], c))).join(",") + ")"; }
+      // camera shake: decaying cos on two axes with a matching punch-in so the frame edge never shows
+      if (w.shake) {
+        const u = lt - w.t, tau = 0.08 + w.shake * 0.002;
+        if (u >= 0 && u < tau * 7) { const env = Math.exp(-u / tau); cx += w.shake * env * Math.cos(2 * Math.PI * 29 * u + i); cy += 0.6 * w.shake * env * Math.cos(2 * Math.PI * 23 * u + 2 * i + 1); cs += w.shake * 0.0024 * env; }
+      }
+      if (w.ring) {
+        const u = lt - w.t, q = E.xo(seg(u, 0, 0.6));
+        // the lines box is the offset parent and sits at the ring layer's origin
+        const lx = w.el.offsetLeft + w.el.offsetWidth / 2, ly = w.el.offsetTop + w.el.offsetHeight / 2;
+        w.ring.setAttribute("cx", lx.toFixed(1)); w.ring.setAttribute("cy", ly.toFixed(1));
+        w.ring.setAttribute("r", (90 + 530 * q).toFixed(1));
+        w.ring.setAttribute("stroke-width", (2 + 10 * (1 - q) * (1 - q)).toFixed(2));
+        w.ring.setAttribute("opacity", (u < 0 ? 0 : 0.85 * (1 - seg(u, 0.25, 0.6))).toFixed(3));
+      }
+    }
+    cam.style.transform = cs > 1.0001 ? "translate(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px) scale(" + cs.toFixed(4) + ")" : "none";
+    let fa = 0;
+    for (const f of o.flashAt) { const u = lt - f[0]; if (u >= 0) fa = Math.max(fa, f[1] * (1 - U.ease("power2.out")(seg(u, 0, f[2])))); }
+    flash.style.opacity = fa.toFixed(3);
+  });
+}
+// @@JS END
+</script>

@@ -1,0 +1,99 @@
+<!--
+snippet: outline-field
+What: a stacked type field. Rows of one repeated word, outline rows (transparent fill, text stroke) around solid
+      rows, alternate rows scrolling in opposite directions, a box-kernel horizontal smear sized to the scroll
+      speed, and an optional zoom punch-in on entry. Fast = a whip-energy wall of type; slow = an
+      ambient band that keeps a hold alive (section words drifting in the colour bands).
+When: after a slam (the word multiplies into a wall), behind a pain line at low opacity (pressure), as the
+      background of a colour world at 0.13 to 0.2 alpha (ambience). Not behind body text at full opacity.
+Params (o): word, rows (5), size (206), pitch (row spacing, 214), top (null = centred stack), speed (px/s, 2550)
+      or speeds (per row), dirs (per row, default alternating -1 / +1), solid (row indices drawn filled, [2]),
+      stroke (3.6), color, sep (px between repeats, 60), sepText ("" or "  ·  "), wdth (per row, cycles),
+      solidSpacing (8 px), punch (entry scale, 1.55; 1 = none), punchAt (0), punchDur (0.06), opacity (1), bg.
+Numbers that worked: a wall scrolls 2550 px/s with a 24-tap box smear; ambient bands 30 to 44 px/s, stroke 2px at
+      rgba(255,255,255,0.20) and 0.13 on the second row, 150px (9:16) / 140px (16:9).
+-->
+<style>
+/* @@CSS START */
+.ms-of-field { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.ms-of-row { position: absolute; left: 0; width: 100%; overflow: visible; }
+.ms-of-strip { position: absolute; left: 0; top: 0; display: block; white-space: nowrap; }
+.ms-of-w { display: inline-block; white-space: pre; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-of">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-field" class="ms-of-field vf" data-layout-ignore></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_outline_field(tl, T, D, U, P, o) {
+  o = Object.assign({ word: "NEVER", rows: 5, size: 206, pitch: 214, top: null, speed: 2550, speeds: null, dirs: null, solid: [2],
+    stroke: 3.6, color: "#0C0C11", sep: 60, sepText: "", wdth: [85.5, 118.3, 125, 118.3, 85.5], solidSpacing: 8,
+    punch: 1.55, punchAt: 0, punchDur: 0.06, opacity: 1, bg: null }, o || {});
+  const NS = "http://www.w3.org/2000/svg";
+  const host = document.getElementById(P), field = document.getElementById(P + "-field"), defs = document.getElementById(P + "-defs");
+  if (o.bg) host.style.background = o.bg;
+  field.style.opacity = o.opacity;
+  const top = o.top === null ? (U.H - (o.rows - 1) * o.pitch - o.size) / 2 : o.top;
+  const rows = [];
+  for (let r = 0; r < o.rows; r++) {
+    const speed = o.speeds ? o.speeds[r % o.speeds.length] : o.speed;
+    const dir = o.dirs ? o.dirs[r % o.dirs.length] : (r % 2 ? 1 : -1);
+    const solid = o.solid.indexOf(r) >= 0;
+    const phase = (r * 347) % 700;
+    const row = document.createElement("div");
+    row.className = "ms-of-row";
+    row.style.top = (top + r * o.pitch).toFixed(1) + "px";
+    row.style.height = o.size + "px";
+    const strip = document.createElement("div");
+    strip.className = "ms-of-strip";
+    const s = strip.style;
+    s.fontSize = o.size + "px"; s.lineHeight = o.size + "px"; s.height = o.size + "px";
+    s.fontVariationSettings = '"wght" 900, "wdth" ' + (solid ? 125 : o.wdth[r % o.wdth.length]);
+    if (solid) { s.color = o.color; s.letterSpacing = o.solidSpacing + "px"; }
+    else { s.color = "transparent"; s.webkitTextStroke = o.stroke + "px " + o.color; }
+    // enough repeats to cover the frame for the whole travel, measured against a condensed lower bound
+    const need = U.W + speed * D + phase + 200;
+    const n = Math.ceil(need / (o.size * 0.45 * o.word.length + o.sep)) + 2;
+    let h = "";
+    for (let k = 0; k < n; k++) h += '<span class="ms-of-w" style="margin-right:' + o.sep + 'px">' + o.word + o.sepText + "</span>";
+    strip.innerHTML = h;
+    // motion smear: a box kernel as long as the travel in about 1/100 s, plus a gaussian the zoom widens
+    const taps = Math.round(U.clamp(speed / 100, 1, 40));
+    let fe = null;
+    if (taps >= 3 || o.punch > 1) {
+      const f = document.createElementNS(NS, "filter");
+      f.setAttribute("id", P + "-mb" + r); f.setAttribute("x", "-2%"); f.setAttribute("y", "-10%"); f.setAttribute("width", "104%"); f.setAttribute("height", "120%");
+      f.setAttribute("color-interpolation-filters", "sRGB");
+      if (taps >= 3) {
+        const cm = document.createElementNS(NS, "feConvolveMatrix");
+        cm.setAttribute("order", taps + " 1"); cm.setAttribute("kernelMatrix", new Array(taps).fill(1).join(" ")); cm.setAttribute("divisor", taps);
+        cm.setAttribute("targetX", Math.floor(taps / 2)); cm.setAttribute("edgeMode", "none"); cm.setAttribute("preserveAlpha", "false");
+        f.appendChild(cm);
+      }
+      fe = document.createElementNS(NS, "feGaussianBlur");
+      fe.setAttribute("stdDeviation", "0 0");
+      f.appendChild(fe);
+      defs.appendChild(f);
+      strip.style.filter = "url(#" + P + "-mb" + r + ")";
+    }
+    row.appendChild(strip);
+    field.appendChild(row);
+    rows.push({ strip: strip, fe: fe, speed: speed, dir: dir, x0: dir < 0 ? -phase : -(phase + speed * D), solid: solid });
+  }
+  const eo = U.ease("expo.out");
+  U.paint(T, D, function (lt) {
+    const sc = 1 + (o.punch - 1) * (1 - eo(U.seg(lt, o.punchAt, o.punchAt + o.punchDur)));
+    field.style.transform = sc > 1.0001 ? "scale(" + sc.toFixed(4) + ")" : "none";
+    const zb = (sc - 1) * 30;
+    for (const R of rows) {
+      R.strip.style.transform = "translate(" + (R.x0 + R.dir * R.speed * lt).toFixed(1) + "px,0px)";
+      if (R.fe) R.fe.setAttribute("stdDeviation", ((R.solid ? 8 : 0.8) * (R.speed > 300 ? 1 : 0) + zb).toFixed(2) + " " + (zb * 0.5).toFixed(2));
+    }
+  });
+}
+// @@JS END
+</script>

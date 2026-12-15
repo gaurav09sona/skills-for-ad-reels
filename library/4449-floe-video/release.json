@@ -1,0 +1,9 @@
+{
+  "description": "Inspect media and use verified video transcode, remux and audio conversion paths; check device and model readiness before processing.",
+  "minimumAppVersion": "1.7.0",
+  "name": "Video Studio",
+  "releaseNotes": {
+    "zh-Hans": "1.0.1：先检查能力与资源，移除未接通编辑和模型功能的可用声明。",
+    "en": "1.0.1: Check capabilities and resources first; remove availability claims for unconnected editing and model paths."
+  }
+}

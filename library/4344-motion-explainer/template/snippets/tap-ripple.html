@@ -1,0 +1,63 @@
+<!--
+snippet: tap-ripple
+What: a finger tap without a finger. A ring pops onto the target (back.out(2.2) 0.12s), holds a beat, then
+      releases outward and fades while eight short rays (offset 22.5deg from the highlight burst's) and a thin
+      ring fly off it and a slower ripple spreads. Used on phone captures instead of a cursor.
+When: every tap on a phone capture, 0.4s before the screen it opens (the whip then lands on the word). On desktop
+      captures prefer a cursor click; the ripple still works as the click accent.
+Params (o): taps: [{ x, y, t }], color, fill (ring fill, "rgba(255,255,255,0.35)").
+-->
+<style>
+/* @@CSS START */
+.ms-tp-ring { position: absolute; width: 96px; height: 96px; border-radius: 50%; border: 6px solid; box-shadow: 0 0 0 10px rgba(10,10,10,0.08); opacity: 0; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-tp"><svg id="__P__-svg" class="ms-full" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_tap_ripple(tl, T, D, U, P, o) {
+  o = Object.assign({ taps: [{ x: 1150, y: 480, t: 0.2 }], color: "#3E5AD7", fill: "rgba(255,255,255,0.35)" }, o || {});
+  const NS = "http://www.w3.org/2000/svg", host = document.getElementById(P), svg = document.getElementById(P + "-svg");
+  svg.setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  function mk(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; }
+  const TP = o.taps.map(function (tp) {
+    const ring = document.createElement("div");
+    ring.className = "ms-tp-ring"; ring.style.left = (tp.x - 48) + "px"; ring.style.top = (tp.y - 48) + "px"; ring.style.borderColor = o.color; ring.style.background = o.fill;
+    host.appendChild(ring);
+    const g = mk("g", { display: "none", transform: "translate(" + tp.x + " " + tp.y + ")" }, svg);
+    const rays = []; for (let k = 0; k < 8; k++) rays.push(mk("line", { stroke: o.color, "stroke-linecap": "round" }, g));
+    return { t: tp.t, ring: ring, g: g, rays: rays, sw: mk("circle", { r: 0, fill: "none", stroke: o.color }, g), rp: mk("circle", { r: 0, fill: "none", stroke: o.color }, g) };
+  });
+  const bo = U.ease("back.out(2.2)"), p2i = U.ease("power2.in"), eX = U.ease("expo.out"), e3 = U.ease("power3.out"), e2 = U.ease("power2.out"), seg = U.seg;
+  U.paint(T, D, function (lt) {
+    for (const p of TP) {
+      // the ring: pops on, holds, releases outward
+      let s = 0.3, a = 0;
+      if (lt >= p.t) { const q = bo(seg(lt, p.t, p.t + 0.12)); s = U.lerp(0.3, 1, q); a = Math.min(1, seg(lt, p.t, p.t + 0.12) * 1.5); }
+      if (lt >= p.t + 0.2) { const q = p2i(seg(lt, p.t + 0.2, p.t + 0.38)); s = U.lerp(1, 1.5, q); a = 1 - q; }
+      p.ring.style.opacity = a.toFixed(3);
+      p.ring.style.transform = "scale(" + s.toFixed(4) + ")";
+      // burst from the tap: short rays, a thin ring, a slower ripple
+      const u = lt - (p.t + 0.1), DU = 0.4;
+      if (u < 0 || u > DU) { p.g.setAttribute("display", "none"); continue; }
+      p.g.setAttribute("display", "inline");
+      const ro = 56 + 40 * eX(seg(u, 0, 0.28)), ri = 56 + 40 * e3(seg(u, 0.04, 0.34)), w = 5 * (1 - 0.55 * seg(u, 0, 0.34));
+      for (let k = 0; k < 8; k++) {
+        const ln = p.rays[k];
+        if (ro - ri < 1) { ln.setAttribute("display", "none"); continue; }
+        const an = ((k * 45 + 22.5) * Math.PI) / 180, ca = Math.cos(an), sa = Math.sin(an);
+        ln.setAttribute("display", "inline");
+        ln.setAttribute("x1", (ri * ca).toFixed(1)); ln.setAttribute("y1", (ri * sa).toFixed(1)); ln.setAttribute("x2", (ro * ca).toFixed(1)); ln.setAttribute("y2", (ro * sa).toFixed(1));
+        ln.setAttribute("stroke-width", w.toFixed(2));
+      }
+      const q = eX(seg(u, 0, DU));
+      p.sw.setAttribute("r", (46 + 44 * q).toFixed(1)); p.sw.setAttribute("stroke-width", (0.8 + 3.2 * (1 - q)).toFixed(2)); p.sw.setAttribute("opacity", (0.85 * (1 - seg(u, 0.06, DU))).toFixed(3));
+      const q2 = e2(seg(u, 0.05, DU));
+      p.rp.setAttribute("r", (48 + 90 * q2).toFixed(1)); p.rp.setAttribute("stroke-width", (0.8 + 5 * (1 - q2)).toFixed(2)); p.rp.setAttribute("opacity", (u < 0.05 ? 0 : 0.5 * (1 - q2)).toFixed(3));
+    }
+  });
+}
+// @@JS END
+</script>

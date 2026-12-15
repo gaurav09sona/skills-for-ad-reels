@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* the page's own folder, so its relative files still load while the address bar shows a card's share link */
+document.write('<base href="' + location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '').replace(/"/g, '%22') + '">');</script>
+<title>OG Video Preview: make your link previews move</title>
+<meta name="description" content="An open-source agent skill that turns any og:image into a looping og:video. Tested on 104 real OG images with no hand tuning.">
+<link rel="canonical" href="{{BASE}}">
+<!-- the preview of this page: made by the skill itself from the approved still (site/og/build.sh) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OG Video Preview">
+<meta property="og:title" content="OG Video Preview: make your link previews move">
+<meta property="og:description" content="An open-source agent skill that turns any og:image into a looping og:video. Tested on 104 real OG images.">
+<meta property="og:url" content="{{BASE}}">
+<meta property="og:image" content="{{BASE}}og/og-v6.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Make your link previews move: a still og:image on the left, an arrow, and the og:video made from it on the right">
+<meta property="og:video" content="{{BASE}}og/og-v6.mp4">
+<meta property="og:video:secure_url" content="{{BASE}}og/og-v6.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{BASE}}og/og-v6.jpg">
+<meta name="twitter:image:alt" content="Make your link previews move: a still og:image on the left, an arrow, and the og:video made from it on the right">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="site.webmanifest">
+<link rel="alternate" type="text/markdown" href="index.md" title="This page in Markdown">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Summary for AI agents">
+<meta name="twitter:title" content="OG Video Preview: make your link previews move">
+<meta name="twitter:description" content="An open-source agent skill that turns any og:image into a looping og:video. Tested on 104 real OG images.">
+<!-- structured-data -->
+<link rel="preload" href="fonts/familjen-grotesk-latin-v11.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fragment-mono-latin-v6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-serif-v1.9.0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/joespeaking.webp" fetchpriority="high">
+<link rel="preload" as="image" href="media/promo-poster.webp" fetchpriority="high">
+<style>
+@font-face { font-family: 'Familjen Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/familjen-grotesk-latin-v11.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/geist-serif-v1.9.0.woff2') format('woff2'); }
+@font-face { font-family: 'Fragment Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/fragment-mono-latin-v6.woff2') format('woff2'); }
+:root {
+  color-scheme: dark;
+  --ink: oklch(0.145 0.006 60); --raised: oklch(0.195 0.007 60); --raised-2: oklch(0.235 0.008 60);
+  --text: oklch(0.97 0.004 60); --text-2: oklch(0.84 0.008 60); --text-3: oklch(0.72 0.01 60);
+  --amber: oklch(0.82 0.15 78); --amber-soft: oklch(0.82 0.15 78 / 0.12); --amber-line: oklch(0.82 0.15 78 / 0.35);
+  --live: oklch(0.66 0.21 28);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow: 0 0 0 0.5px oklch(1 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.3), 0 12px 32px oklch(0 0 0 / 0.32), 0 40px 100px oklch(0 0 0 / 0.45);
+  --sans: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif; --display: 'Geist Serif', ui-serif, Georgia, serif; --mono: 'Fragment Mono', ui-monospace, monospace;
+  --gutter: clamp(16px, 4vw, 56px);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+body { background: var(--ink); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none; text-rendering: optimizeLegibility; overflow-x: hidden; }
+::selection { background: var(--amber); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+img, video { display: block; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button, summary { -webkit-user-select: none; user-select: none; }
+.amber { color: var(--amber); }
+.nw { white-space: nowrap; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); }
+/* headlines in Geist Serif (Vercel, OFL; a display face in one weight); everything smaller stays in Familjen Grotesk */
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(34px, 5vw, 72px); line-height: 1.04; }
+.media { border-radius: clamp(10px, 1.4vw, 16px); overflow: hidden; background: var(--raised); box-shadow: var(--shadow); position: relative; }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; }
+.media::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.1); pointer-events: none; }
+section { padding-top: clamp(96px, 12vw, 160px); }
+.head { display: grid; gap: 14px; margin-bottom: clamp(28px, 4vw, 44px); }
+.sub { font-family: var(--mono); font-size: 14px; color: var(--text-3); }
+.in { animation: rise 600ms var(--ease) both; animation-delay: calc(var(--d, 0) * 80ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+.top { display: flex; justify-content: space-between; align-items: center; height: 72px; font-family: var(--mono); font-size: 14px; }
+.top .name { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+.top a { color: var(--text-3); padding: 10px 0 10px 12px; transition: color 160ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .top a:hover { color: var(--text); } }
+
+/* hero: the headline, and beside it the skill at work on one real card after another */
+.heroband { position: relative; isolation: isolate; }
+.heroband > .tex { inset: -40px 0 -60px; opacity: 0.55;
+  mask-image: radial-gradient(75% 85% at 30% 50%, #000 10%, transparent 75%); -webkit-mask-image: radial-gradient(75% 85% at 30% 50%, #000 10%, transparent 75%); }
+.hero { position: relative; z-index: 1; padding-top: clamp(24px, 5vh, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(28px, 4vw, 64px); align-items: center; }
+.hero h1 { font-size: clamp(40px, 4.9vw, 76px); line-height: 1.02; }
+.hero h1 .w { display: inline-block; }
+.hero h1 .l { display: inline-block; will-change: transform; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3vw, 36px); align-items: center; container-type: inline-size; }
+.btn { min-height: 40px; padding: 0 14px; border-radius: 10px; background: oklch(0.82 0.15 78 / 0.16); font-family: var(--mono); font-size: 14px; color: var(--amber);
+  display: inline-flex; align-items: center; gap: 8px; flex: none; transition-property: background-color, transform; transition-duration: 160ms; transition-timing-function: var(--ease); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: oklch(0.82 0.15 78 / 0.26); } }
+.btn:active { transform: scale(0.98); }
+/* how to get it: one box, two ways in. "Ask your AI agent" is the default: one sentence someone who has never opened a
+   terminal pastes into Claude Code or Codex, and it installs the skill and runs it. Terminal holds the bare command.
+   The box reads as an agent's composer: a prompt mark, the sentence, a caret, and Copy where Send would be.
+   Both panes share one grid cell, so switching never changes the box's height */
+.get { width: min(100%, 35rem); padding: 6px; border-radius: 18px; background: var(--raised); text-align: start; container-type: inline-size;
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.09), 0 1px 2px oklch(0 0 0 / 0.3), 0 16px 40px oklch(0 0 0 / 0.28); }
+.tabs { display: flex; gap: 2px; padding: 0 0 6px; }
+.tabs button { position: relative; min-height: 32px; padding: 0 12px; border-radius: 9px; font-size: 14px; color: var(--text-3);
+  transition-property: color, background-color; transition-duration: 160ms; transition-timing-function: var(--ease); }
+.tabs button::after { content: ''; position: absolute; inset: -6px -1px 0; }  /* a taller hit area, up to the box's edge */
+@media (hover: hover) and (pointer: fine) { .tabs button:hover { color: var(--text); } }
+.tabs button[aria-selected="true"] { background: var(--raised-2); color: var(--text); }
+.tabs button:active { transform: scale(0.98); }
+/* the composer: 12px radius inside the box's 6px padding, so 18 outside */
+.get .box { border-radius: 12px; background: var(--ink); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.06); padding: 14px 16px 10px; }
+.get .panes { display: grid; }
+.get .pane { grid-area: 1 / 1; min-width: 0; padding-inline-start: 20px; position: relative;
+  transition-property: opacity, visibility, translate; transition-duration: 220ms; transition-timing-function: var(--ease); }
+.get .pane::before { position: absolute; left: 0; top: 0; font-family: var(--mono); color: var(--amber); line-height: 1.5; font-size: 15px; }
+.get .pane[data-pane="ask"]::before { content: '\203A'; }
+.get .pane[data-pane="cmd"]::before { content: '$'; opacity: 0.7; font-size: 14px; }
+.get[data-on="cmd"] [data-pane="ask"], .get[data-on="ask"] [data-pane="cmd"] { opacity: 0; visibility: hidden; }
+.get[data-on="cmd"] .pane[data-pane="ask"], .get[data-on="ask"] .pane[data-pane="cmd"] { translate: 0 4px; }
+.get .pane p { font-size: 15px; line-height: 1.5; color: var(--text); text-wrap: pretty; overflow-wrap: break-word; }
+.get code { display: block; font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--amber); overflow-wrap: break-word;
+  padding-top: 1px; }
+.get .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 14px; }
+.get .note { grid-area: 1 / 1; font-size: 13px; color: var(--text-3); padding-inline-start: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition-property: opacity, visibility; transition-duration: 220ms; transition-timing-function: var(--ease); }
+.get .copy { grid-area: 1 / 2; min-height: 36px; padding: 0 14px 0 12px; font-family: var(--sans); font-size: 14px; font-weight: 600;
+  background: var(--amber); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .get .copy:hover { background: oklch(0.86 0.14 80); } }
+.get .copy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.get .copy .icon { position: relative; width: 16px; height: 16px; flex: none; }
+.get .copy .icon svg { position: absolute; inset: 0; transition-property: opacity, scale, filter; transition-duration: 240ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+.get .copy .i-ok { opacity: 0; scale: 0.25; filter: blur(4px); }
+.get .copy[data-done] .i-copy { opacity: 0; scale: 0.25; filter: blur(4px); }
+.get .copy[data-done] .i-ok { opacity: 1; scale: 1; filter: blur(0); }
+/* a phone: the command breaks after "add", and Copy spans the composer under the hint */
+@container (max-width: 440px) {
+  .get code .nw { display: block; }
+  .get .box { padding: 12px 12px 12px 14px; }
+  .get .foot { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .get .copy { grid-area: 2 / 1; justify-content: center; min-height: 44px; }
+}
+.btn.quiet { background: var(--raised-2); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .btn.quiet:hover { background: oklch(0.28 0.008 60); } }
+
+.stage { position: relative; aspect-ratio: 1200 / 630; }
+.stage .still { position: absolute; inset: 0; filter: grayscale(0.9) brightness(0.62); }
+.stage video { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.stage svg rect.box { fill: oklch(0.82 0.15 78 / 0.07); stroke: var(--amber); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.stage svg text { font-family: var(--mono); font-size: 19px; fill: oklch(0.145 0.006 60); }
+.stage svg rect.chip { fill: var(--amber); }
+.beam { position: absolute; top: -3%; bottom: -3%; width: 3px; left: 0; opacity: 0; border-radius: 3px; background: oklch(0.95 0.08 85); will-change: transform;
+  box-shadow: 0 0 18px 4px oklch(0.82 0.15 78 / 0.75), 0 0 60px 14px oklch(0.82 0.15 78 / 0.35); }
+.status { margin-top: 16px; display: flex; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 13px; color: var(--text-3); min-height: 20px; }
+.status a { color: var(--text); transition: color 160ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .status a:hover { color: var(--amber); } }
+.status b { color: var(--amber); font-weight: 400; }
+.status .k { white-space: nowrap; }
+
+/* the film */
+.filmband { padding-top: clamp(48px, 7vw, 96px); }  /* the film follows the hero directly, no heading */
+.film { position: relative; }
+.film .media { aspect-ratio: 16 / 9; }
+.film .sound { position: absolute; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); background: oklch(0.145 0.006 60 / 0.82); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .film .sound:hover { background: oklch(0.145 0.006 60 / 0.95); } }
+
+/* live sites */
+.live { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.site figcaption { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-family: var(--mono); font-size: 14px; color: var(--text-3); }
+.site a { color: var(--text); padding: 8px 0; transition: color 160ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .site a:hover { color: var(--amber); } }
+.site .on { display: inline-flex; align-items: center; gap: 8px; }
+.site .on i { width: 7px; height: 7px; border-radius: 50%; background: var(--live); }
+.site .media { aspect-ratio: 1200 / 630; }
+
+/* the eval cards: light tile videos play by themselves while on screen; a click opens the full one */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: clamp(10px, 1.2vw, 16px); }
+.tile { text-align: left; }
+.tile .rd { margin-left: 8px; font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--amber); letter-spacing: 0.04em; }
+.mosaic .media { aspect-ratio: 1956 / 780; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.mosaic video { width: 100%; height: 100%; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.tile .media { aspect-ratio: 1200 / 630; border-radius: 10px; box-shadow: 0 0 0 0.5px oklch(1 0 0 / 0.06), 0 6px 18px oklch(0 0 0 / 0.25); transition: transform 240ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .tile:hover .media { transform: translateY(-2px); } }
+.tile span { display: block; font-family: var(--mono); font-size: 12px; color: var(--text-3); margin-top: 8px; }
+.hint, .more { display: none; }
+.tile:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 12px; }
+
+dialog { margin: auto; border: 0; padding: 0; background: transparent; color: var(--text); width: min(1100px, calc(100vw - 2 * var(--gutter))); overflow: visible; }
+dialog::backdrop { background: oklch(0.1 0.005 60 / 0.86); }
+dialog .bar { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-family: var(--mono); font-size: 14px; gap: 12px; }
+dialog .bar a { color: var(--amber); padding: 8px 0; }
+dialog .nav { display: flex; gap: 8px; }
+dialog .media { aspect-ratio: 1200 / 630; }
+
+/* questions: numbered, one line each; the answer slides open under its question and focuses in */
+.qa { counter-reset: q; }
+/* two columns on wide screens: the heading stays in view on the left while the questions fill the right */
+@media (min-width: 900px) {
+  .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+  .faq .head { position: sticky; top: 48px; margin-bottom: 0; }
+}
+.faq .sub a { color: var(--amber); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .faq .sub a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.qa details { counter-increment: q; position: relative; border-top: 1px solid oklch(1 0 0 / 0.08); interpolate-size: allow-keywords; }
+.qa details:last-child { border-bottom: 1px solid oklch(1 0 0 / 0.08); }
+.qa summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 20px; padding: 22px 0;
+  font-size: clamp(18px, 1.6vw, 21px); font-weight: 550; letter-spacing: -0.01em; transition: color 160ms var(--ease); }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: counter(q, decimal-leading-zero); flex: none; width: 2.2em; font-family: var(--mono); font-size: 13px; font-weight: 400;
+  letter-spacing: 0; color: var(--text-3); font-variant-numeric: tabular-nums; transition: color 160ms var(--ease); }
+.qa summary span { flex: 1; min-width: 0; }
+.qa summary::after { content: '+'; flex: none; font-family: var(--mono); font-weight: 400; color: var(--amber); transition: transform 240ms var(--ease); }
+.qa details[open] summary::after { transform: rotate(45deg); }
+.qa details[open] summary, .qa details[open] summary::before { color: var(--amber); }  /* the open state stays amber on every device */
+@media (hover: hover) and (pointer: fine) { .qa summary:hover, .qa summary:hover::before { color: var(--amber); } }
+.qa summary:focus-visible { outline: 2px solid var(--amber-line); outline-offset: 4px; border-radius: 6px; }
+.qa details::details-content { block-size: 0; overflow: clip;
+  transition: block-size 360ms var(--ease), content-visibility 360ms allow-discrete; }
+.qa details[open]::details-content { block-size: auto; }
+.qa p { color: var(--text-2); font-size: 17px; line-height: 1.6; padding: 0 0 24px calc(2.2em * 13 / 17 + 20px); text-wrap: pretty;
+  transition: opacity 320ms var(--ease), translate 320ms var(--ease), filter 320ms var(--ease); }
+.qa details:not([open]) p { opacity: 0; translate: 0 6px; filter: blur(2px); }
+@starting-style { .qa details[open] p { opacity: 0; translate: 0 6px; filter: blur(2px); } }
+
+/* textures (textures.dev, MIT): Settle behind the hero, Watch behind the end; each rests while off screen */
+.tex { position: absolute; z-index: 0; pointer-events: none; }
+.tex .host { position: absolute; inset: 0; }
+.end { position: relative; isolation: isolate; text-align: center; padding-bottom: 40px; }
+.end > :not(.tex) { position: relative; z-index: 1; }
+.end > .tex { inset: 40px calc(-1 * var(--gutter)) 140px; opacity: 0.6;
+  mask-image: radial-gradient(60% 70% at 50% 45%, #000 10%, transparent 70%); -webkit-mask-image: radial-gradient(60% 70% at 50% 45%, #000 10%, transparent 70%); }
+.end h2 { font-size: clamp(40px, 7vw, 104px); line-height: 1.02; }
+.end .actions { justify-content: center; }
+footer { margin-top: clamp(80px, 10vw, 128px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 24px; font-family: var(--mono); font-size: 13px; color: var(--text-3); }
+footer a { padding: 8px 0; transition: color 160ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { footer a:hover { color: var(--text); } }
+footer .by { display: inline-flex; align-items: center; gap: 10px; }
+footer .face { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: oklch(0.3 0.01 60); flex: none;
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 0.12); }
+footer .face img { width: 100%; height: 100%; transform: scale(1.15); transform-origin: 50% 40%; }  /* 115%: no rim shows */
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .live { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .get code { font-size: 13px; }
+  /* the film runs edge to edge, unframed, so it reads apart from the framed preview card above it */
+  .film { margin-inline: calc(-1 * var(--gutter)); }
+  .film .media { border-radius: 0; box-shadow: none; }
+  .film .media::after { content: none; }
+  /* the gallery opens on twelve cards; the rest are one tap away */
+  .more:not([hidden]) { display: flex; margin: 24px auto 0; }
+  #eval[data-clamp] .grid > .tile:nth-child(n + 13) { display: none; }
+}
+@media (max-width: 600px) {
+  section { padding-top: 72px; }
+  #cards .sub, #eval .sub { font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+  /* the stage's element labels render near 6 px on a phone: keep the boxes, drop the chips */
+  .stage svg text, .stage svg rect.chip { display: none; }
+  /* a long domain gets its own row in the viewer, the buttons the row below */
+  dialog .bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  dialog .bar a { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+  dialog .nav { justify-content: flex-end; }
+}
+@media (pointer: coarse) {
+  .hint { display: block; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+  .btn { min-width: 44px; min-height: 44px; }
+  .top a, .site a, footer a, dialog .bar a { display: inline-flex; align-items: center; min-height: 44px; }
+  footer a { min-width: 44px; justify-content: center; }
+  .status a, .faq .sub a { position: relative; display: inline-block; }
+  .status a::before, .faq .sub a::before { content: ''; position: absolute; left: 50%; top: 50%;
+    width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+  .tile { -webkit-touch-callout: none; }
+  .tile:active .media { transform: scale(0.98); }
+  .top a:active, .site a:active, .status a:active, footer a:active, .qa summary:active, .qa summary:active::before { color: var(--amber); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .in { animation: none; }
+  .qa details::details-content, .qa p { transition: none; }
+  .tile .media { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="heroband">
+  <div class="tex" data-motion="ambient" aria-hidden="true"><div class="host" data-texture="settle" data-ink="oklch(0.82 0.15 78 / 0.32)" data-field="transparent"></div></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <header class="top in"><span class="name"><i class="dot"></i>og-video-preview</span>
+      <a href="https://github.com/hubeiqiao/og-video-preview" target="_blank" rel="noopener">GitHub ↗</a></header>
+    <div class="hero">
+      <div>
+        <h1 id="title">Make your link <span class="nw">previews <span class="amber" id="move">move.</span></span></h1>
+        <div class="actions in" style="--d:4">
+          <div class="get" data-on="ask">
+            <div class="tabs" role="tablist" aria-label="How to install"><button type="button" role="tab" aria-selected="true" data-tab="ask">Ask your AI agent</button><button type="button" role="tab" aria-selected="false" data-tab="cmd">Terminal</button></div>
+            <div class="box">
+              <div class="panes">
+                <div class="pane" data-pane="ask"><p>Install the og-video-preview skill with npx skills add <span class="nw">hubeiqiao/og-video-preview,</span> then use it to turn my site&rsquo;s og:image into a looping og:video and add the meta&nbsp;tags.</p></div>
+                <div class="pane" data-pane="cmd"><code>npx skills add <span class="nw">hubeiqiao/og-video-preview</span></code></div>
+              </div>
+              <div class="foot">
+                <span class="note" data-pane="ask">Paste it into Claude Code or Codex</span>
+                <span class="note" data-pane="cmd">Then ask your agent for an og:video</span>
+                <button class="btn copy" type="button"><span class="icon"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16V5.5A1.5 1.5 0 0 1 5.5 4H16"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="label">Copy</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="in" style="--d:3">
+        <div class="media stage" id="stage">
+          <img class="still" alt="" src="media/joespeaking.webp" width="1200" height="630" fetchpriority="high" decoding="async">
+          <video muted playsinline preload="auto" aria-hidden="true"></video>
+          <video muted playsinline preload="auto" aria-hidden="true"></video>
+          <svg viewBox="0 0 1200 630" aria-hidden="true"></svg>
+          <div class="beam"></div>
+        </div>
+        <div class="status" aria-live="polite"><span id="site"></span><span class="k" id="what"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="filmband">
+    <div class="film">
+      <div class="media"><video id="film" src="media/film.mp4" poster="media/promo-poster.webp" muted loop playsinline preload="none" aria-label="20-second film about OG Video Preview"></video></div>
+      <button class="btn sound" id="sound" aria-pressed="false">Sound on</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Live on real sites</h2></div>
+    <div class="live">
+      <figure class="site">
+        <div class="media"><video class="auto" muted loop playsinline preload="none" poster="media/joespeaking.webp"
+          data-src="media/joespeaking-og.mp4" aria-label="The link preview of joespeaking.com, moving"></video></div>
+        <figcaption><a href="https://joespeaking.com" target="_blank" rel="noopener">joespeaking.com ↗</a><span class="on"><i></i>og:video live</span></figcaption>
+      </figure>
+      <figure class="site">
+        <div class="media"><video class="auto" muted loop playsinline preload="none" data-poster="media/hubeiqiao.webp"
+          data-src="https://hubeiqiao.com/share/og-home-v4.mp4" aria-label="The link preview of hubeiqiao.com, moving"></video></div>
+        <figcaption><a href="https://hubeiqiao.com" target="_blank" rel="noopener">hubeiqiao.com ↗</a><span class="on"><i></i>og:video live</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cards">
+    <div class="head">
+      <h2>One site, <span class="amber nw">every card.</span></h2>
+      <p class="sub">joespeaking.com · 74 og:videos, one for every social card in five languages, all made with this skill</p>
+    </div>
+    <figure class="mosaic"><div class="media"><video class="auto" muted loop playsinline preload="none" poster="media/joespeaking-cards.webp"
+      data-src="media/joespeaking-cards.mp4" aria-label="Twelve of joespeaking.com's social cards, each playing its og:video"></video></div></figure>
+  </section>
+
+  <section id="eval">
+    <div class="head">
+      <h2 id="evalTitle">Real sites. <span class="amber nw">Zero hand-tuning.</span></h2>
+      <p class="sub" id="stats">Each card made by the skill from the site's own og:image.</p>
+      <p class="hint">Tap a card to play its video.</p>
+    </div>
+    <div id="groups"><!-- eval-grid --></div>
+    <button class="btn quiet more" id="more" type="button" aria-controls="groups" aria-expanded="false" hidden>Show all sites</button>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="head"><h2>Questions</h2>
+      <p class="sub">Still have one? <a href="https://github.com/hubeiqiao/og-video-preview/issues" target="_blank" rel="noopener">Ask on GitHub ↗</a></p></div>
+    <div class="qa"><!-- faq --></div>
+  </section>
+
+  <section class="end" id="end">
+    <div class="tex" data-motion="ambient" aria-hidden="true"><div class="host" data-texture="watch" data-ink="oklch(0.82 0.15 78 / 0.5)" data-field="transparent"></div></div>
+    <h2>One command. <span class="nw">Any <span class="amber">og:image.</span></span></h2>
+    <div class="actions">
+      <div class="get" data-on="ask">
+        <div class="tabs" role="tablist" aria-label="How to install"><button type="button" role="tab" aria-selected="true" data-tab="ask">Ask your AI agent</button><button type="button" role="tab" aria-selected="false" data-tab="cmd">Terminal</button></div>
+        <div class="box">
+          <div class="panes">
+            <div class="pane" data-pane="ask"><p>Install the og-video-preview skill with npx skills add <span class="nw">hubeiqiao/og-video-preview,</span> then use it to turn my site&rsquo;s og:image into a looping og:video and add the meta&nbsp;tags.</p></div>
+            <div class="pane" data-pane="cmd"><code>npx skills add <span class="nw">hubeiqiao/og-video-preview</span></code></div>
+          </div>
+          <div class="foot">
+            <span class="note" data-pane="ask">Paste it into Claude Code or Codex</span>
+            <span class="note" data-pane="cmd">Then ask your agent for an og:video</span>
+            <button class="btn copy" type="button"><span class="icon"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16V5.5A1.5 1.5 0 0 1 5.5 4H16"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="label">Copy</span></button>
+          </div>
+        </div>
+      </div>
+      <a class="btn quiet" href="https://github.com/hubeiqiao/og-video-preview" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <footer>
+      <a href="https://x.com/pfista/status/2113288415546638515" target="_blank" rel="noopener">Inspired by @pfista</a>
+      <a class="by" href="https://hubeiqiao.com" target="_blank" rel="noopener"><span class="face"><img src="media/joe.webp" alt="" width="28" height="28" loading="lazy" decoding="async"></span>Built by Joe Hu</a>
+      <a href="https://github.com/hubeiqiao/og-video-preview/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+    </footer>
+  </section>
+</div>
+
+</main>
+
+<dialog id="viewer" aria-label="OG video">
+  <div class="media"><video id="big" muted loop playsinline autoplay></video></div>
+  <div class="bar"><a id="link" target="_blank" rel="noopener"></a>
+    <div class="nav"><button class="btn quiet" id="copy-link" type="button" aria-live="polite">Copy link</button><button class="btn quiet" id="prev" aria-label="Previous card">←</button><button class="btn quiet" id="next" aria-label="Next card">→</button>
+    <button class="btn quiet" id="close" aria-label="Close">Close</button></div></div>
+</dialog>
+
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tiles = [...document.querySelectorAll('.tile[data-name]')];
+// The no-JS list follows sites.json; the viewer keeps its original results.json navigation order.
+const names = [...tiles].sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index)).map(b => b.dataset.name);
+const SITES = Object.fromEntries(tiles.map(b => [b.dataset.name, b.dataset.domain]));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// Paint the stills and type before starting decoders or mounting the texture runtime.
+// This also gives slow connections the first-screen images before video traffic competes with them.
+const painted = new Promise(resolve => {
+  if (performance.getEntriesByName('first-contentful-paint').length) return resolve();
+  if (!window.PerformanceObserver || !PerformanceObserver.supportedEntryTypes?.includes('paint')) {
+    return requestAnimationFrame(() => requestAnimationFrame(resolve));
+  }
+  const observer = new PerformanceObserver(list => {
+    if (!list.getEntries().some(e => e.name === 'first-contentful-paint')) return;
+    observer.disconnect(); resolve();
+  });
+  observer.observe({ type: 'paint', buffered: true });
+});
+
+// ---- the headline: words rise in; the letters of "move." ripple each time a card comes alive
+const title = document.getElementById('title');
+(function split(node) {
+  [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(part));
+        const w = document.createElement('span'); w.className = 'w';
+        [...part].forEach(ch => { const l = document.createElement('span'); l.className = 'l'; l.textContent = ch; w.appendChild(l); });
+        frag.appendChild(w);
+      });
+      n.replaceWith(frag);
+    } else walk(n);
+  });
+  function walk(n) { split(n); }
+})(title);
+const words = [...title.querySelectorAll('.w')], moveLetters = [...document.getElementById('move').querySelectorAll('.l')];
+if (!still) words.forEach((w, i) => w.animate([{ opacity: 0, transform: 'translateY(0.35em)' }, { opacity: 1, transform: 'none' }],
+  { duration: 700, delay: 120 + i * 70, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' }));
+function ripple() {
+  if (still) return;
+  moveLetters.forEach((l, i) => l.animate([{ transform: 'none' }, { transform: 'translateY(-0.16em) rotate(-4deg)' }, { transform: 'none' }],
+    { duration: 620, delay: i * 55, easing: 'cubic-bezier(0.22,1,0.36,1)' }));
+}
+
+// ---- the stage: one real card after another. Grey still, the elements the skill read (site/media/boxes.json),
+// a beam that turns it into its og:video. Two video elements take turns, so the next card loads while this one plays.
+const stage = document.getElementById('stage'), img = stage.querySelector('.still'), [va, vb] = stage.querySelectorAll('video'),
+  svg = stage.querySelector('svg'), beam = stage.querySelector('.beam'), siteEl = document.getElementById('site'), what = document.getElementById('what');
+const NS = 'http://www.w3.org/2000/svg';
+const own = [
+  { key: 'joespeaking', domain: 'joespeaking.com', still: 'media/joespeaking.webp', video: 'media/joespeaking-og.mp4' },
+  { key: 'hubeiqiao', domain: 'hubeiqiao.com', still: 'media/hubeiqiao.webp', video: 'https://hubeiqiao.com/share/og-home-v4.mp4' },
+];
+let playlist = own;
+let visible = true;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+const until = async () => { while (!visible || document.hidden) await wait(300); };
+const ready = (v, ms) => new Promise(r => { if (v.readyState >= 3) return r(true); const t = setTimeout(() => r(false), ms); v.addEventListener('canplay', () => { clearTimeout(t); r(true); }, { once: true }); });
+const preload = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(); i.src = src; });
+
+async function stageLoop(boxes) {
+  let k = 0, front = va, back = vb;
+  back.src = playlist[0].video;
+  for (;;) {
+    const c = playlist[k % playlist.length], n = playlist[(k + 1) % playlist.length]; k++;
+    await until();
+    await preload(c.still);
+    img.src = c.still; svg.replaceChildren();
+    [front, back] = [back, front];                     // the one that has been loading becomes the card
+    // a finished reveal keeps its last frame (fill: forwards) and would override the hidden clip below:
+    // cancel every animation first, so only this card's video can ever show, and only once the beam reveals it
+    [front, back].forEach(v => v.getAnimations().forEach(a => a.cancel()));
+    front.style.zIndex = 2; back.style.zIndex = 1;
+    front.style.clipPath = 'inset(0 100% 0 0)'; front.style.visibility = 'visible'; front.currentTime = 0; front.pause();
+    back.pause(); back.style.clipPath = 'inset(0 100% 0 0)'; back.style.visibility = 'hidden';  // it loads the next card unseen
+    siteEl.innerHTML = `<a href="https://${c.domain}" target="_blank" rel="noopener">${c.domain} ↗</a>`;
+    const list = boxes[c.key] || [];
+    what.textContent = 'reading the image';
+    const drawn = list.map(([kind, [x, y, w, h]], i) => {
+      const g = document.createElementNS(NS, 'g');
+      const r = document.createElementNS(NS, 'rect'); r.setAttribute('class', 'box');
+      Object.entries({ x, y, width: w, height: h, rx: 6 }).forEach(([a, v]) => r.setAttribute(a, v));
+      const cw = kind.length * 11.4 + 16, cy = y > 34 ? y - 30 : y + 4;
+      const ch = document.createElementNS(NS, 'rect'); ch.setAttribute('class', 'chip');
+      Object.entries({ x, y: cy, width: cw, height: 26, rx: 5 }).forEach(([a, v]) => ch.setAttribute(a, v));
+      const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x + 8); t.setAttribute('y', cy + 19); t.textContent = kind;
+      g.append(r, ch, t); svg.appendChild(g);
+      g.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: i * 70, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' });
+      return g;
+    });
+    await wait(list.length * 70 + 650);
+    what.innerHTML = `<b>${list.length}</b> ${list.length === 1 ? 'element' : 'elements'}`;
+    const ok = await ready(front, 3000);
+    back.src = n.video; back.load();                   // the next card starts loading now
+    if (!ok) { await wait(400); continue; }            // a card that will not load is skipped, not waited on
+    front.play().catch(() => {}); ripple();
+    const D = 850;
+    front.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: D, easing: 'cubic-bezier(0.66,0,0.34,1)', fill: 'forwards' });
+    beam.animate([{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(${stage.clientWidth}px)`, opacity: 1 }, { transform: `translateX(${stage.clientWidth}px)`, opacity: 0 }],
+      { duration: D + 150, easing: 'cubic-bezier(0.66,0,0.34,1)' });
+    drawn.forEach((g, i) => g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: 150 + i * 30, fill: 'forwards' }));
+    await wait(D);
+    what.innerHTML = `<b>${list.length}</b> ${list.length === 1 ? 'element' : 'elements'} &middot; playing`;
+    await wait(2900);
+  }
+}
+const json = u => fetch(u).then(r => r.json()).catch(() => null);
+// the hero plays only cards whose motion reads at a glance; the full 104 stay in the grid below
+const HERO = ['ycombinator', 'deno', 'github', 'v0', 'intercom', 'salesforce', 'granola', 'supabase', 'x', 'lovable', 'notion',
+  'tldraw', 'miro', 'chatbase', 'slack', 'cloudflare'].filter(n => SITES[n]);
+const shuffled = HERO.map(n => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map(([, n]) => ({ key: n, domain: SITES[n], still: `eval/${n}.jpg`, video: `eval/${n}.mp4` }));
+playlist = [...own, ...shuffled];
+painted.then(() => json('media/boxes.json')).then(boxes => {
+  if (still) { img.style.filter = 'none'; siteEl.textContent = own[0].domain; return; }  // reduced motion: the card, not its video
+  stageLoop(boxes || {});
+});
+
+// ---- everything else that moves plays only while on screen
+const visibleMedia = new WeakSet();
+const onScreen = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) {
+    if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster;
+    visibleMedia.add(v);
+    painted.then(() => {
+      if (!visibleMedia.has(v)) return;
+      if (!v.src && v.dataset.src) v.src = v.dataset.src;
+      if (!still) v.play().catch(() => {});
+    });
+  } else { visibleMedia.delete(v); v.pause(); }
+}), { rootMargin: '150px' });
+
+// the film plays by itself, muted; sound on request
+const film = document.getElementById('film'), sound = document.getElementById('sound');
+onScreen.observe(film);
+sound.addEventListener('click', () => {
+  film.muted = !film.muted;
+  if (!film.muted) { film.currentTime = 0; film.play(); }
+  sound.textContent = film.muted ? 'Sound on' : 'Sound off'; sound.setAttribute('aria-pressed', String(!film.muted));
+});
+document.querySelectorAll('video.auto').forEach(v => onScreen.observe(v));
+
+// every eval card, in a new random order: stills at rest, the light tile video (480 px, 30 fps) under the pointer, a click
+// (a tap on a phone) opens the full one
+const hover = matchMedia('(hover: hover)').matches;
+// Images are crawlable, lazy decoded stills. Only the hovered tile needs a decoder.
+const grid = document.querySelector('#groups .grid');
+// Native lazy loading can queue the original HTML order before the shuffle. Observe after reordering instead.
+const tileImages = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.src = e.target.dataset.src; tileImages.unobserve(e.target);
+}), { rootMargin: '300px' });
+let tileVideo;
+tiles.map(b => [Math.random(), b]).sort((a, b) => a[0] - b[0]).forEach(([, b]) => {
+  const i = names.indexOf(b.dataset.name);
+  b.addEventListener('click', e => { e.preventDefault(); open(i); });
+  if (hover && !still) {
+    b.addEventListener('pointerenter', () => {
+      if (!tileVideo) { tileVideo = document.createElement('video'); tileVideo.muted = true; tileVideo.loop = true; tileVideo.playsInline = true; tileVideo.setAttribute('aria-hidden', 'true'); tileVideo.style.cssText = 'position:absolute;inset:0'; }
+      tileVideo.pause(); tileVideo.src = `media/tiles/${b.dataset.name}.mp4`;
+      b.querySelector('.media').appendChild(tileVideo); tileVideo.play().catch(() => {});
+    });
+    b.addEventListener('pointerleave', () => {
+      if (!tileVideo || !b.contains(tileVideo)) return;
+      tileVideo.pause(); tileVideo.removeAttribute('src'); tileVideo.load(); tileVideo.remove();
+    });
+  }
+  grid.appendChild(b);
+  tileImages.observe(b.querySelector('img'));
+});
+
+// on phones and tablets the gallery opens on twelve cards (CSS hides the rest while #eval has data-clamp)
+const evalSec = document.getElementById('eval'), more = document.getElementById('more');
+if (tiles.length > 12) {
+  const label = () => { const open = more.getAttribute('aria-expanded') === 'true'; more.textContent = open ? 'Show fewer sites' : `Show all ${tiles.length} sites`; };
+  evalSec.dataset.clamp = ''; more.hidden = false; label();
+  more.addEventListener('click', () => {
+    const open = more.getAttribute('aria-expanded') !== 'true';
+    more.setAttribute('aria-expanded', String(open)); evalSec.toggleAttribute('data-clamp', !open); label();
+    if (!open) more.scrollIntoView({ block: 'center' });  // the page just got shorter: keep the button under the finger
+  });
+}
+
+// the viewer
+const dlg = document.getElementById('viewer'), big = document.getElementById('big'), link = document.getElementById('link');
+const copyLink = document.getElementById('copy-link');
+// while a card is open the address bar shows its share link (s/<name>/), whose own preview is that card's og:video;
+// closing the viewer puts back the address the page had
+const ROOT = document.baseURI, share = name => new URL(`s/${name}/`, ROOT).href;
+let at = 0, copyTimer, home = location.href;
+function open(i) {
+  at = (i + names.length) % names.length; const name = names[at];
+  clearTimeout(copyTimer); copyLink.textContent = 'Copy link';
+  big.poster = `eval/${name}.jpg`; big.src = `eval/${name}.mp4`; big.play().catch(() => {});
+  link.href = `https://${SITES[name]}`; link.textContent = `${SITES[name]} ↗`;
+  if (!dlg.open) { home = location.href; dlg.showModal(); }
+  history.replaceState(history.state, '', share(name));
+}
+document.getElementById('prev').onclick = () => open(at - 1);
+document.getElementById('next').onclick = () => open(at + 1);
+document.getElementById('close').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { big.pause(); big.removeAttribute('src'); big.load(); history.replaceState(history.state, '', home); });
+dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') open(at + 1); if (e.key === 'ArrowLeft') open(at - 1); });
+
+copyLink.onclick = async () => {
+  const name = names[at], url = share(name);
+  clearTimeout(copyTimer);
+  try {
+    await navigator.clipboard.writeText(url);
+    if (names[at] !== name) return;
+    copyLink.textContent = 'Copied';
+    copyTimer = setTimeout(() => { copyLink.textContent = 'Copy link'; }, 1800);
+  } catch { window.prompt('Copy this link:', url); }
+};
+
+// The grid and names are ready now, including cards hidden by the mobile gallery clamp.
+const card = new URLSearchParams(location.search).get('card') || new URLSearchParams(location.hash.slice(1)).get('card');
+const cardIndex = names.indexOf(card);
+if (cardIndex !== -1) {
+  history.replaceState(history.state, '', new URL('#eval', ROOT).href);  // closing it lands on the gallery, not on this link again
+  open(cardIndex);
+}
+
+// the install box: switch between the command and the sentence for an agent, and copy whichever is showing
+document.querySelectorAll('.get').forEach(g => {
+  const tabs = [...g.querySelectorAll('[role="tab"]')];
+  const pick = t => { g.dataset.on = t.dataset.tab; tabs.forEach(x => x.setAttribute('aria-selected', x === t)); };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); } });
+  });
+});
+document.querySelectorAll('.copy').forEach(b => {
+  const label = b.querySelector('.label'); let t;
+  b.addEventListener('click', async () => {
+    const g = b.closest('.get'), text = g.querySelector(`.pane[data-pane="${g.dataset.on}"]`).textContent.replace(/\s+/g, ' ').trim();  // the no-break space that keeps "meta tags" together pastes as a plain one
+    clearTimeout(t);
+    try { await navigator.clipboard.writeText(text); b.dataset.done = ''; label.textContent = 'Copied'; }
+    catch { label.textContent = 'Select it'; }
+    t = setTimeout(() => { delete b.dataset.done; label.textContent = 'Copy'; }, 1800);
+  });
+});
+
+// analytics (the same GA4 property as hubeiqiao.com), loaded after the page so it never slows the first screen
+window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); }
+gtag('js', new Date()); gtag('config', 'G-VQ547NMRXN');
+addEventListener('load', () => setTimeout(() => { const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-VQ547NMRXN'; document.head.appendChild(g); }, 2500));
+
+// the textures load after the page has painted; each one rests while off screen
+const later = window.requestIdleCallback || (f => setTimeout(f, 1200));
+addEventListener('load', () => painted.then(() => later(() => { const s = document.createElement('script'); s.src = 'textures.js'; document.body.appendChild(s); })));
+</script>
+</body>
+</html>

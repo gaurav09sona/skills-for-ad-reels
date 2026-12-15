@@ -1,0 +1,82 @@
+<!--
+snippet: iris
+What: soft-edged circular floods. Each layer is a circle that (optionally) pops as a crisp dot, then bursts out
+      to cover the frame with a blurred edge and a pale fringe riding just outside it. Layers stack (cream,
+      then red). An optional hole then opens in the flood from a point (a soft-edged mask), revealing
+      whatever sits under the host: the next scene.
+When: the release moment (problem to solution), into a section colour world, into the payoff. Put the host
+      ABOVE the next scene; the hole reveals it. Not as a generic between-every-scene wipe (it is the big one).
+Params (o): layers: [{ at, dur, color, cx, cy, pop (dot radius or 0), ease ("power2.in"), pow (use p^pow instead of
+      an ease), r0 (0), r1 (null = far corner), blur (edge px, 20), blurBuild (true: blur grows with the
+      radius), fringe (colour or null), fringeW (40) }], hole: { at, dur, cx, cy, ease, blur } or null, bg.
+-->
+<style>
+/* @@CSS START */
+.ms-ir-svg { overflow: visible; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-ir">
+  <svg id="__P__-svg" class="ms-full ms-ir-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs id="__P__-defs">
+      <filter id="__P__-hf" filterUnits="userSpaceOnUse" x="-400" y="-400" width="4000" height="4000"><feGaussianBlur id="__P__-hg" stdDeviation="26"/></filter>
+      <mask id="__P__-m" maskUnits="userSpaceOnUse" x="-400" y="-400" width="4000" height="4000">
+        <rect x="-400" y="-400" width="4000" height="4000" fill="#fff"/>
+        <circle id="__P__-hole" cx="0" cy="0" r="0" fill="#000" filter="url(#__P__-hf)"/>
+      </mask>
+    </defs>
+    <g id="__P__-g" mask="url(#__P__-m)"></g>
+  </svg>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_iris(tl, T, D, U, P, o) {
+  o = Object.assign({ layers: [{ at: 0, dur: 0.3, color: "#D4FF3B", pop: 0, ease: "power3.in", blur: 20, fringe: "#F4FFC4" }], hole: null, bg: null }, o || {});
+  const NS = "http://www.w3.org/2000/svg";
+  const host = document.getElementById(P), svg = document.getElementById(P + "-svg"), g = document.getElementById(P + "-g"), defs = document.getElementById(P + "-defs");
+  if (o.bg) host.style.background = o.bg;
+  svg.setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  function far(cx, cy) { return Math.hypot(Math.max(cx, U.W - cx), Math.max(cy, U.H - cy)); }
+  function mk(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; }
+  const L = o.layers.map(function (l, i) {
+    const L0 = Object.assign({ cx: U.W / 2, cy: U.H / 2, pop: 0, ease: "power2.in", pow: null, r0: 0, r1: null, blur: 20, blurBuild: true, fringe: null, fringeW: 40 }, l);
+    L0.R1 = L0.r1 === null ? far(L0.cx, L0.cy) + 3 * L0.blur + 40 : L0.r1;
+    L0.e = U.ease(L0.ease);
+    const f = mk("filter", { id: P + "-lf" + i, filterUnits: "userSpaceOnUse", x: -400, y: -400, width: U.W + 800, height: U.H + 800 }, defs);
+    L0.fe = mk("feGaussianBlur", { stdDeviation: 0 }, f);
+    const ff = mk("filter", { id: P + "-ff" + i, filterUnits: "userSpaceOnUse", x: -400, y: -400, width: U.W + 800, height: U.H + 800 }, defs);
+    mk("feGaussianBlur", { stdDeviation: 18 }, ff);
+    if (L0.fringe) L0.fr = mk("circle", { cx: L0.cx, cy: L0.cy, r: 0, fill: L0.fringe, opacity: 0, filter: "url(#" + P + "-ff" + i + ")" }, g);
+    L0.c = mk("circle", { cx: L0.cx, cy: L0.cy, r: 0, fill: L0.color, filter: "url(#" + P + "-lf" + i + ")" }, g);
+    return L0;
+  });
+  const hole = document.getElementById(P + "-hole"), hg = document.getElementById(P + "-hg");
+  const H0 = o.hole ? Object.assign({ cx: U.W / 2, cy: U.H / 2, ease: "power2.in", blur: 26 }, o.hole) : null;
+  if (H0) { hole.setAttribute("cx", H0.cx); hole.setAttribute("cy", H0.cy); hg.setAttribute("stdDeviation", H0.blur); H0.R1 = far(H0.cx, H0.cy) + 3 * H0.blur + 40; H0.e = U.ease(H0.ease); }
+  const pop = U.ease("back.out(3)");
+  U.paint(T, D, function (lt) {
+    for (const l of L) {
+      const popEnd = l.at + (l.pop ? 0.065 : 0);
+      let r = 0, grow = 0;
+      if (lt >= l.at) {
+        if (l.pop && lt < popEnd) r = l.pop * pop(U.seg(lt, l.at, popEnd));
+        else {
+          const p = U.seg(lt, popEnd, popEnd + l.dur);
+          grow = l.pow ? Math.pow(p, l.pow) : l.e(p);
+          r = U.lerp(l.pop || l.r0, l.R1, grow);
+        }
+      }
+      l.c.setAttribute("r", r.toFixed(1));
+      // the edge only softens while it grows, so a popped dot never sits as a smudge
+      l.fe.setAttribute("stdDeviation", (l.blurBuild ? l.blur * U.seg(grow, 0, 0.15) : l.blur).toFixed(2));
+      if (l.fr) {
+        l.fr.setAttribute("r", (r > 0 ? r + l.fringeW : 0).toFixed(1));
+        l.fr.setAttribute("opacity", (lt < popEnd ? 0 : 0.9 * (1 - U.seg(lt, popEnd + l.dur * 0.9, popEnd + l.dur + 0.14))).toFixed(3));
+      }
+    }
+    if (H0) hole.setAttribute("r", (lt < H0.at ? 0 : H0.R1 * H0.e(U.seg(lt, H0.at, H0.at + H0.dur))).toFixed(1));
+  });
+}
+// @@JS END
+</script>

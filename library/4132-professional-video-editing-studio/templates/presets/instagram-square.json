@@ -1,0 +1,14 @@
+{
+  "name": "Instagram Square",
+  "description": "Instagram square post preset (1:1)",
+  "width": 1080,
+  "height": 1080,
+  "fps": 30,
+  "codec": "libx264",
+  "preset": "medium",
+  "crf": 23,
+  "bitrate": "4000k",
+  "audio_codec": "aac",
+  "audio_bitrate": "128k",
+  "pixel_format": "yuv420p"
+}

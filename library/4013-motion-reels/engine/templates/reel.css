@@ -1,0 +1,46 @@
+/* Theme: "warm minimal". Change the look here only: colours, fonts, sizes. Blocks use the classes, never raw colours. */
+:root{
+  --paper:#F4EFE8;   /* warm off-white background */
+  --ink:#2B2622;     /* warm charcoal text and lines */
+  --accent:#9C6B4E;  /* oak / terracotta accent: italic words, current caption word */
+  --muted:#8C847C;   /* labels */
+  --stone:#D8CFC4;   /* thin rules, plan hatching */
+  --card:#FBF8F3;    /* scrims and cards */
+  --serif:'Cormorant Garamond';
+  --sans:'Jost';
+}
+html,body{margin:0;width:var(--W,1080px);height:var(--H,1920px);overflow:hidden;background:var(--paper)}
+#view{position:absolute;inset:0;overflow:hidden;background:var(--paper)}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;color:var(--ink)}
+#hud{position:absolute;inset:0;pointer-events:none}
+#paper{position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply}
+.abs{position:absolute}
+.nw{white-space:nowrap}
+/* headlines */
+.serif{font-family:var(--serif);font-weight:500;color:var(--ink);letter-spacing:-0.5px;line-height:1.05}
+.serif .it,.it{font-style:italic;color:var(--accent)}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block}
+.sans{font-family:var(--sans);font-weight:300;color:var(--ink);line-height:1.35}
+.lab{font-family:var(--sans);font-weight:500;font-size:24px;letter-spacing:6px;text-transform:uppercase;color:var(--muted)}
+.num{font-family:var(--serif);font-weight:600;color:var(--accent)}
+/* interior layers */
+.photo{background:var(--stone)}
+.ba-line{width:3px;background:var(--card);box-shadow:0 0 0 1px rgba(43,38,34,.25)}
+.chip{font-family:var(--sans);font-weight:500;font-size:22px;letter-spacing:5px;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--ink);padding:10px 18px;white-space:nowrap}
+.chip.on-photo{background:rgba(251,248,243,.88);border-color:transparent}
+.swatch .chipcol{border-radius:2px;box-shadow:0 10px 26px rgba(43,38,34,.12)}
+.swatch .name{font-family:var(--serif);font-weight:500;font-size:40px;color:var(--ink);margin-top:18px;line-height:1.05}
+.swatch .note{font-family:var(--sans);font-weight:400;font-size:22px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.scrim{background:var(--card);opacity:.92}
+#handle{font-family:'Jost',var(--sans);font-weight:500;font-size:24px;letter-spacing:6px;text-transform:uppercase;color:var(--muted)}
+/* captions */
+.cap{position:absolute;text-align:center;font-family:var(--sans);font-weight:500;font-size:56px;line-height:1.15;color:var(--ink);opacity:0}
+/* right-to-left (Arabic) reels: rtl() in the block. Arabic letters join, so no letter-spacing, no upper case, no italic;
+   taller line boxes for Naskh ascenders and descenders. */
+body.rtl{--serif:'Noto Naskh Arabic','Cormorant Garamond';--sans:'IBM Plex Sans Arabic','Jost'}
+body.rtl .serif{line-height:1.5;letter-spacing:0}
+body.rtl .it,body.rtl .serif .it{font-style:normal}
+body.rtl .w{padding:.3em 0 .35em;margin:-.3em 0 -.35em}
+body.rtl .lab,body.rtl .chip,body.rtl .swatch .note{letter-spacing:0;text-transform:none}
+body.rtl .cap{line-height:1.45}

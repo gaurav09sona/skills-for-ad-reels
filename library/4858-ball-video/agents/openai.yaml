@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ball Video"
+  short_description: "Plan and generate stylized AI video clips"
+  default_prompt: "Use $ball-video to turn this storyboard into model-ready image and video prompts, then produce or QA the clips."

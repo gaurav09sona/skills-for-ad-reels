@@ -1,0 +1,254 @@
+<!--
+snippet: starburst-lockup (the lockup end card)
+What: a 12-ray starburst spins in with rotational smear stamps, fires a chromatic shockwave ring and a spray of
+      confetti specks with motion streaks, softens into a glyph, slides and shrinks into the mark slot of the
+      lockup, while the name reveals right to left with wide tracking tightening, the tagline rises through a
+      hard mask, a rule draws, a meta row types on, an optional CTA pill pops with a shine, and the whole card
+      pushes in slowly through the hold.
+When: the resolved brand at the end, the product name the first time it is said. Once per film.
+Params (o): name, tag, meta ([{ t, a, b }] typed between a and b, local s), metaR (right-aligned meta), cta (text
+      or null), ctaAt (1.15), fs (name size, 200), tagSize (0.46 x fs), wdth (115), markScale (0.42), cx / cy
+      (burst centre, frame centre), y (lockup top, null = centred), bg ("#F4472B"), ink ("#0C0C11"), star (ray
+      colour, = ink), specks (colours; [] = no confetti), nSpecks (46), ctaBg / ctaInk, ringR (960), push (0.012), logo (image
+      path: the brand's own mark fades in over the star glyph as it lands in the slot, or null), metaSize (18; 24+ on a phone).
+Layers: specks canvas under the SVG star; everything text is DOM.
+-->
+<style>
+/* @@CSS START */
+.ms-sb-stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 55%; }
+.ms-sb-lock { position: absolute; left: 0; width: 100%; display: flex; justify-content: center; }
+.ms-sb-col { display: flex; flex-direction: column; align-items: stretch; }
+.ms-sb-row { display: flex; align-items: center; white-space: nowrap; }
+.ms-sb-slot { display: block; flex: none; }
+.ms-sb-name { display: flex; white-space: nowrap; }
+.ms-sb-ch { display: inline-block; opacity: 0; white-space: pre; }
+.ms-sb-tagmask { overflow: hidden; }
+.ms-sb-tag { display: block; white-space: nowrap; opacity: 0; }
+.ms-sb-rule { height: 2px; margin-top: 14px; transform-origin: 0 50%; transform: scaleX(0); }
+.ms-sb-meta { display: flex; justify-content: space-between; margin-top: 16px; font-size: 18px; font-weight: 600; letter-spacing: 0.12em; white-space: pre; opacity: 0.78; }
+.ms-sb-cta { position: relative; align-self: center; margin-top: 44px; padding: 0 48px; height: 96px; border-radius: 48px; display: flex; align-items: center; font-family: "Jakarta", sans-serif; font-weight: 800; font-size: 40px; overflow: hidden; opacity: 0; white-space: nowrap; }
+.ms-sb-shine { position: absolute; left: 0; top: -20px; width: 150px; height: 140px; display: block; }
+.ms-sb-shine em { display: block; width: 100%; height: 100%; transform: skewX(-20deg); background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%); }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-sb">
+  <div id="__P__-stage" class="ms-sb-stage">
+    <canvas id="__P__-cv" class="ms-full"></canvas>
+    <svg id="__P__-svg" class="ms-full" xmlns="http://www.w3.org/2000/svg">
+      <defs id="__P__-defs">
+        <filter id="__P__-ringblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+        <g id="__P__-shape"><circle id="__P__-core" cx="0" cy="0" r="9"/></g>
+      </defs>
+      <circle id="__P__-ringy" cx="0" cy="0" r="40" fill="none" stroke="#FFE178" stroke-opacity="0" stroke-width="6" filter="url(#__P__-ringblur)"/>
+      <circle id="__P__-ringm" cx="0" cy="0" r="30" fill="none" stroke="#FF46BE" stroke-opacity="0" stroke-width="6" filter="url(#__P__-ringblur)"/>
+      <circle id="__P__-ring" cx="0" cy="0" r="35" fill="none" stroke="#FFFFFF" stroke-opacity="0" stroke-width="6" filter="url(#__P__-ringblur)"/>
+      <g id="__P__-star"><use id="__P__-su4" href="#__P__-shape" opacity="0"/><use id="__P__-su3" href="#__P__-shape" opacity="0"/><use id="__P__-su2" href="#__P__-shape" opacity="0"/><use id="__P__-su1" href="#__P__-shape" opacity="0"/><use id="__P__-su0" href="#__P__-shape"/></g>
+    </svg>
+    <div id="__P__-lock" class="ms-sb-lock">
+      <div id="__P__-col" class="ms-sb-col">
+        <div class="ms-sb-row"><span id="__P__-slot" class="ms-sb-slot"></span><div id="__P__-name" class="ms-sb-name vf"></div></div>
+        <div id="__P__-tagmask" class="ms-sb-tagmask"><div id="__P__-tag" class="ms-sb-tag serif"></div></div>
+        <div id="__P__-rule" class="ms-sb-rule"></div>
+        <div id="__P__-meta" class="ms-sb-meta mono"><span id="__P__-ml"></span><span id="__P__-mr"></span></div>
+        <div id="__P__-cta" class="ms-sb-cta"><span id="__P__-ctat"></span><i class="ms-sb-shine" id="__P__-shine"><em></em></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_starburst_lockup(tl, T, D, U, P, o) {
+  o = Object.assign({ name: "BRAND", tag: "your tagline", meta: [{ t: "YOURSITE.COM", a: 0.65, b: 0.78 }],
+    metaR: "", cta: null, ctaAt: 1.15, fs: 200, tagSize: null, wdth: 115, markScale: 0.42, cx: null, cy: null, y: null,
+    bg: "#F4472B", ink: "#0C0C11", star: null, specks: ["#0C0C11", "#0C0C11", "#2232F5", "#F2EFE6"], nSpecks: 46, ctaBg: "#0C0C11", ctaInk: "#F2EFE6", ringR: 960, push: 0.012,
+    logo: null, metaSize: 18, fitW: null, maxW: null, grow: 1 }, o || {});
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (s) => document.getElementById(P + s);
+  const clamp = U.clamp, lerp = U.lerp, seg = U.seg;
+  const p2o = U.ease("power2.out"), p3o = U.ease("power3.out"), p2io = U.ease("power2.inOut"), xo = U.ease("expo.out"), bko = U.ease("back.out(1.6)");
+  const W = U.W, H = U.H, CX = o.cx === null ? W / 2 : o.cx, CY = o.cy === null ? H / 2 : o.cy;
+  const FS = o.fs, TS = o.tagSize || Math.round(FS * 0.46), K = FS / 225;
+  const host = document.getElementById(P);
+  host.style.background = o.bg;
+  const svg = $("-svg");
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  $("-shape").setAttribute("fill", o.star || o.ink);
+  // ---- lockup DOM: slot + name letters, tagline, rule, meta, cta
+  const slotW = Math.round(2 * 190 * o.markScale + FS * 0.12);
+  $("-slot").style.width = slotW + "px"; $("-slot").style.height = FS + "px";
+  const nameEl = $("-name");
+  nameEl.style.fontSize = FS + "px"; nameEl.style.lineHeight = FS + "px"; nameEl.style.height = FS + "px"; nameEl.style.color = o.ink;
+  nameEl.style.fontVariationSettings = '"wght" 900, "wdth" ' + o.wdth;
+  const NL = o.name.split("").map(function (ch) { const s = document.createElement("span"); s.className = "ms-sb-ch"; s.textContent = ch; nameEl.appendChild(s); return s; });
+  const N = NL.length;
+  const tag = $("-tag"), tagmask = $("-tagmask");
+  tag.textContent = o.tag; tag.style.fontSize = TS + "px"; tag.style.lineHeight = Math.round(TS * 1.25) + "px"; tag.style.color = o.ink;
+  tagmask.style.height = Math.round(TS * 1.25) + "px"; tagmask.style.paddingLeft = slotW + "px";
+  // the tag is a block as wide as the card, so a hidden probe measures its natural width (for fitW below)
+  const tagProbe = document.createElement("span"); tagProbe.className = tag.className; tagProbe.textContent = o.tag;
+  tagProbe.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;opacity:0;white-space:nowrap;display:inline-block;font-size:" + TS + "px";
+  tagmask.appendChild(tagProbe);
+  const rule = $("-rule"); rule.style.background = o.ink;
+  const meta = $("-meta"), ml = $("-ml"), mr = $("-mr"); meta.style.color = o.ink; mr.textContent = o.metaR; meta.style.fontSize = o.metaSize + "px";
+  if (!o.meta.length && !o.metaR) meta.style.display = "none";
+  const cta = $("-cta");
+  if (o.cta) { $("-ctat").textContent = o.cta; cta.style.background = o.ctaBg; cta.style.color = o.ctaInk; } else cta.style.display = "none";
+  const lock = $("-lock"), stage = $("-stage"), shine = $("-shine");
+  // logo: the brand's own mark takes over from the star glyph once it has landed in the slot
+  let logoEl = null;
+  if (o.logo) { logoEl = document.createElement("img"); logoEl.src = o.logo; logoEl.alt = ""; logoEl.style.position = "absolute"; logoEl.style.left = "0px"; logoEl.style.top = "0px";
+    logoEl.style.objectFit = "contain"; logoEl.style.opacity = "0"; stage.appendChild(logoEl); }
+  // ---- starburst rays (seeded)
+  const r = U.rng(3303), rays = [], shape = $("-shape"), core = $("-core");
+  for (let k = 0; k < 12; k++) {
+    const long = k === 0;
+    const ry = { ang: -88 + k * 30 + (r() - 0.5) * 9, L0: long ? 214 : 162 + r() * 30, L1: long ? 118 : 74 + r() * 42, w0: 30 + r() * 5, ph: r() * 6.28, dw: (r() - 0.5) * 6 };
+    ry.el = document.createElementNS(NS, "path");
+    ry.el.setAttribute("transform", "rotate(" + ry.ang.toFixed(2) + ")");
+    shape.insertBefore(ry.el, core);
+    rays.push(ry);
+  }
+  function rayPath(L, hb, rt) {
+    if (L < 1) return "";
+    rt = Math.min(rt, L * 0.5); hb = Math.min(hb, Math.max(rt, L * 0.5));
+    const lc = Math.max(L - rt, 0.01);
+    return "M0," + (-hb).toFixed(2) + " L" + lc.toFixed(2) + "," + (-rt).toFixed(2) + " A" + rt.toFixed(2) + "," + rt.toFixed(2) + " 0 0 1 " + lc.toFixed(2) + "," + rt.toFixed(2) + " L0," + hb.toFixed(2) + " Z";
+  }
+  const star = $("-star"), uses = [0, 1, 2, 3, 4].map((j) => $("-su" + j));
+  const sf = MB.make($("-defs"), P + "-smb", { box: ["-80%", "-40%", "260%", "180%"] });
+  const ring = $("-ring"), ringY = $("-ringy"), ringM = $("-ringm");
+  [ring, ringY, ringM].forEach(function (c) { c.setAttribute("cx", CX); c.setAttribute("cy", CY); });
+  // ---- letters: right-to-left reveal, wide tracking tightening (A and B scale with the name size)
+  const A0 = 2 * FS, B0 = 0.556 * FS;
+  const REV = NL.map((e, i) => 0.505 + 0.21 * Math.pow((N - 1 - i) / Math.max(1, N - 1), 1.4));
+  const LF = NL.map(function (e, i) { const f = MB.make($("-defs"), P + "-lb" + i, { box: ["-80%", "-40%", "260%", "180%"] }); return f; });
+  function offs(q, i) {
+    const A = q < 0.515 ? A0 : A0 * Math.exp(-(q - 0.515) / 0.085) * (1 - p2io(seg(q, 0.8, 1.0)));
+    const B = q < 0.55 ? B0 : B0 * Math.exp(-(q - 0.55) / 0.13) * (1 - p2io(seg(q, 0.8, 1.05)));
+    return A + B * (N - 1 - i);
+  }
+  // ---- specks (seeded canvas confetti with motion streaks)
+  const cv = $("-cv"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const rs = U.rng(8812), SP = [];
+  function rgbOf(hex) { const n = parseInt(hex.slice(1), 16); return ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255); }
+  const NSP = o.specks && o.specks.length ? o.nSpecks : 0;   // specks: [] turns the confetti off
+  for (let i = 0; i < NSP; i++) {
+    const th = rs() < 0.6 ? (100 + rs() * 150) * Math.PI / 180 : rs() * Math.PI * 2;
+    const c = o.specks[Math.floor(rs() * o.specks.length)];
+    SP.push({ th: th, R: 70 + Math.pow(rs(), 0.8) * 380, V: 25 + rs() * 110, d: 0.035 + rs() * 0.09, kind: Math.floor(rs() * 4), s: (3 + rs() * 4) * 1.6,
+      c: c, rgb: rgbOf(c), dvx: (rs() - 0.5) * 30, dvy: (rs() - 0.5) * 30 - 10, fo: 0.92 + rs() * 0.2, rot: rs() * 3 });
+  }
+  function speckAt(sp, q) { const p = p2o(seg(q, sp.d, sp.d + 0.5)), dt = Math.max(0, q - sp.d), rr = sp.R * p + sp.V * dt; return [CX + Math.cos(sp.th) * rr + sp.dvx * dt, CY + Math.sin(sp.th) * rr + sp.dvy * dt]; }
+  function drawSpeck(sp, x, y, a) {
+    ctx.globalAlpha = a;
+    if (sp.kind === 0) { ctx.fillStyle = sp.c; ctx.save(); ctx.translate(x, y); ctx.rotate(sp.rot); ctx.fillRect(-sp.s / 2, -sp.s / 2, sp.s, sp.s); ctx.restore(); }
+    else if (sp.kind === 1) { ctx.fillStyle = sp.c; ctx.beginPath(); ctx.arc(x, y, sp.s * 0.55, 0, 6.2832); ctx.fill(); }
+    else if (sp.kind === 2) { ctx.strokeStyle = sp.c; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, sp.s * 0.8, 0, 6.2832); ctx.stroke(); }
+    else { const z = 1.5 + sp.s * 0.2; ctx.fillStyle = sp.c; ctx.save(); ctx.translate(x, y); ctx.rotate(sp.rot); ctx.beginPath(); ctx.moveTo(0, -z * 1.15); ctx.lineTo(z, z * 0.6); ctx.lineTo(-z, z * 0.6); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  }
+  function offsIn(el, stop) { let x = 0, y = 0; while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
+  U.paint(T, D, function (q) {
+    // lockup placement (layout read every frame; the web font may land after the first paint)
+    const LY = o.y === null ? (H - FS * 1.1) / 2 : o.y;
+    lock.style.top = LY.toFixed(1) + "px";
+    // fitW: a narrow brand font leaves the name small. Grow the whole card (up to o.grow) until the name row fills
+    // fitW, and keep the grown card inside maxW by setting the tagline smaller, never the name.
+    let G = 1;
+    if (o.fitW) {
+      const rowW = slotW + nameEl.offsetWidth;
+      if (rowW > slotW) {
+        G = clamp(o.fitW / rowW, 1, o.grow);
+        const tagNat = tagProbe.offsetWidth, room = (o.maxW || o.fitW) / G - slotW;
+        const ts = tagNat > room && tagNat > 0 ? Math.max(TS * 0.55, (TS * room) / tagNat) : TS;
+        tag.style.fontSize = ts.toFixed(2) + "px"; tag.style.lineHeight = (ts * 1.25).toFixed(2) + "px"; tagmask.style.height = (ts * 1.25).toFixed(2) + "px";
+      }
+    }
+    const so = offsIn($("-slot"), stage), MX = so[0] + slotW / 2, MY = so[1] + FS / 2;
+    // shockwave ring: fat soft donut with a warm / magenta chromatic split
+    const rp = seg(q, 0.012, 0.3), rr = 35 + (o.ringR - 35) * (1 - (1 - rp) * (1 - rp));
+    const rw = (10 + 280 * rp * (1 - rp) * (1 - rp)).toFixed(2), ro = 1 - seg(rp, 0.55, 1);
+    ring.setAttribute("r", rr.toFixed(1)); ring.setAttribute("stroke-width", rw); ring.setAttribute("stroke-opacity", (0.3 * ro).toFixed(3));
+    ringY.setAttribute("r", (rr + 5).toFixed(1)); ringY.setAttribute("stroke-width", rw); ringY.setAttribute("stroke-opacity", (0.3 * ro).toFixed(3));
+    ringM.setAttribute("r", Math.max(1, rr - 5).toFixed(1)); ringM.setAttribute("stroke-width", rw); ringM.setAttribute("stroke-opacity", (0.25 * ro).toFixed(3));
+    // starburst geometry: grow on a clockwise stagger, wobble, morph into a softer glyph
+    const morph = p2io(seg(q, 0.5, 0.64)), hold = seg(q, 0.2, 0.3);
+    for (let k = 0; k < 12; k++) {
+      const ry = rays[k], g0 = k === 0 ? 0.015 : 0.03 + k * 0.013;
+      const L = lerp(ry.L0, ry.L1, morph) * p2o(seg(q, g0, g0 + 0.21)) * (1 + 0.035 * hold * Math.sin(q * 8 + ry.ph));
+      ry.el.setAttribute("d", rayPath(L, lerp(ry.w0 * 0.5, 12.5 + ry.dw * 0.4, morph), lerp(ry.w0 * 0.5, 14 + ry.dw * 0.4, morph)));
+    }
+    core.setAttribute("r", lerp(lerp(5, 40, p2o(seg(q, 0.04, 0.2))), 40, morph).toFixed(2));
+    // star path: centre -> mark slot, shrinking to the mark scale; spin with rotational smear stamps
+    function sPos(t) { const m = p2io(seg(t, 0.45, 0.68)); return [lerp(CX, MX, m), lerp(CY, MY, m), lerp(1, o.markScale, m)]; }
+    function sRot(t) { return -70 * (1 - xo(seg(t, 0, 0.35))) + 26 * t - 60 * p2io(seg(t, 0.48, 0.7)); }
+    const pos = sPos(q), pv = sPos(Math.max(0, q - 1 / 60)), rot = sRot(q), om = (rot - sRot(Math.max(0, q - 1 / 60))) * 60;
+    const vx = (pos[0] - pv[0]) * 60, vy = (pos[1] - pv[1]) * 60;
+    star.setAttribute("transform", "translate(" + pos[0].toFixed(2) + " " + pos[1].toFixed(2) + ") scale(" + pos[2].toFixed(4) + ")");
+    if (logoEl) {
+      const lx = Math.min(slotW - FS * 0.12, FS * 0.9), lq = seg(q, 0.62, 0.74);
+      logoEl.style.width = lx.toFixed(1) + "px"; logoEl.style.height = lx.toFixed(1) + "px";
+      logoEl.style.transform = "translate(" + (MX - lx / 2).toFixed(1) + "px," + (MY - lx / 2).toFixed(1) + "px) scale(" + U.lerp(0.6, 1, bko(lq)).toFixed(4) + ")";
+      logoEl.style.opacity = lq.toFixed(3);
+      star.setAttribute("opacity", (1 - lq).toFixed(3));
+    }
+    const sm = q < 0.4 ? clamp((Math.abs(om) - 30) / 150, 0, 1) * (1 - seg(q, 0.3, 0.4)) : clamp((Math.abs(om) - 250) / 900, 0, 1);
+    const al = [1, 0.42, 0.26, 0.15, 0.08];
+    for (let j = 0; j < 5; j++) {
+      uses[j].setAttribute("transform", "rotate(" + (rot - om * j * 0.0075).toFixed(2) + ")");
+      uses[j].setAttribute("opacity", j === 0 ? "1" : (al[j] * sm).toFixed(3));
+    }
+    const iso = q < 0.07 ? 4 * seg(q, 0.02, 0.07) : 4 * (1 - p2o(seg(q, 0.07, 0.3)));
+    const vsx = clamp(Math.abs(vx) * 0.0022, 0, 11), vsy = clamp(Math.abs(vy) * 0.0022, 0, 4);
+    const bx = Math.sqrt(vsx * vsx + iso * iso) / pos[2], by = Math.sqrt(vsy * vsy + iso * iso) / pos[2];
+    if (bx + by > 0.3) { star.setAttribute("filter", sf.url); MB.set(sf, bx, by); } else star.removeAttribute("filter");
+    // name: right-to-left reveal, tracking tightens, blur from the reveal and the slide speed
+    for (let i = 0; i < N; i++) {
+      const rv = REV[i], off = offs(q, i), vel = Math.abs(off - offs(Math.max(0, q - 1 / 60), i)) * 60;
+      const bl = 13 * K * (1 - p2o(seg(q, rv, rv + 0.09))), mb = clamp(vel * 0.004, 0, 12 * K);
+      NL[i].style.opacity = seg(q, rv, rv + 0.022).toFixed(3);
+      NL[i].style.transform = "translate(" + (-off).toFixed(2) + "px,0px)";
+      MB.apply(NL[i], LF[i], Math.max(bl, mb), bl * 0.15);
+    }
+    // tagline rises through a hard mask; rule draws; meta row types on
+    const tp = p3o(seg(q, 0.49, 0.62));
+    tag.style.opacity = q >= 0.49 ? "1" : "0";
+    tag.style.transform = "translate(0px," + (TS * 0.58 * (1 - tp)).toFixed(2) + "px)";
+    rule.style.transform = "scaleX(" + p3o(seg(q, 0.48, 0.83)).toFixed(4) + ")";
+    let mt = "";
+    for (const m of o.meta) mt += m.t.slice(0, Math.floor(m.t.length * seg(q, m.a, m.b) + 1e-6));
+    if (ml.textContent !== mt) ml.textContent = mt;
+    mr.style.opacity = (0.35 * seg(q, 0.86, 0.9) + 0.65 * seg(q, 1.05, 1.2)).toFixed(3);
+    // CTA pops, then a shine sweeps across it
+    if (o.cta) {
+      const cq = seg(q, o.ctaAt, o.ctaAt + 0.5);
+      cta.style.opacity = q < o.ctaAt ? "0" : Math.min(1, cq * 4).toFixed(3);
+      cta.style.transform = "scale(" + lerp(0.4, 1, bko(cq)).toFixed(4) + ")";
+      shine.style.transform = "translate(" + lerp(-320, cta.offsetWidth + 40, p2io(seg(q, o.ctaAt + 0.3, o.ctaAt + 0.85))).toFixed(1) + "px,0px)";
+    }
+    // slow push-in through the hold, on top of the fitW growth
+    stage.style.transform = "scale(" + (G * (1 + o.push * seg(q, 1.0, Math.max(1.01, D)))).toFixed(5) + ")";
+    // specks
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    for (const sp of SP) {
+      if (q < sp.d) continue;
+      const a = 1 - seg(q, sp.fo, sp.fo + 0.15);
+      if (a <= 0) continue;
+      const p0 = speckAt(sp, q), fast = 1 - seg(q, sp.d + 0.05, sp.d + 0.3);
+      if (fast > 0.02) {
+        const pq = speckAt(sp, Math.max(sp.d, q - 0.012));
+        const gr = ctx.createLinearGradient(pq[0], pq[1], p0[0], p0[1]);
+        gr.addColorStop(0, "rgba(" + sp.rgb + ",0)"); gr.addColorStop(1, "rgba(" + sp.rgb + "," + (a * fast * 0.85).toFixed(3) + ")");
+        ctx.globalAlpha = 1; ctx.strokeStyle = gr; ctx.lineWidth = sp.s * 0.9; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(pq[0], pq[1]); ctx.lineTo(p0[0], p0[1]); ctx.stroke();
+      }
+      drawSpeck(sp, p0[0], p0[1], a);
+    }
+    ctx.globalAlpha = 1;
+  });
+}
+// @@JS END
+</script>

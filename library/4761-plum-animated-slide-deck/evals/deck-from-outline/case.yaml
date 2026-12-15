@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: deck-from-outline
+expected_outcome: |
+  A slide script is written from the outline, and a deck folder is built with build_deck.py and checked
+  with --check (no console errors, no overflowing text). The deck has a title slide, roughly 6-10 slides
+  using several layouts, at least one custom scene in custom-scenes.js that follows the design notes
+  (for example a rotary dial or coiled cord), speaker notes, and the response explains how to publish
+  it on GitHub Pages.
+context:
+  scaffold_script: place-files.sh

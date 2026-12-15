@@ -1,0 +1,99 @@
+<!--
+snippet: cta (the call to action: a button that pops, gets clicked, and pulses on the beat)
+What: a pill button with the site's own CTA words pops in (back.out(1.6)), a shine sweeps across it, the URL types
+      on under it in mono; on the click the button dips and springs back, flashes brighter, fires eight short rays
+      and a ring from the click point, then a ring pulses out of the button on every beat until the end. The
+      button publishes its frame box to U.shared[P] so a cursor painter can land exactly on it.
+When: the end of every explainer (before or instead of the lockup). The words are the site's own CTA, verbatim.
+Params (o): text, url (""), cx / cy (button centre, frame px), h (button height, 120), size (label px, 46), padX (60),
+      bg (fill), ink (label colour), ring (burst and pulse colour), urlColor, urlSize (30), at (pop, local s),
+      click (local s or null), beat (seconds per beat for the pulse, 0 = no pulse), width (max button width px).
+-->
+<style>
+/* @@CSS START */
+.ms-cta-btn { position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden;
+  font-family: "Jakarta", sans-serif; font-weight: 800; letter-spacing: -0.02em; opacity: 0; transform-origin: 50% 50%; }
+.ms-cta-lab { position: relative; display: block; }
+.ms-cta-shine { position: absolute; left: 0; top: -20%; width: 34%; height: 140%; display: block; }
+.ms-cta-shine em { display: block; width: 100%; height: 100%; transform: skewX(-20deg); background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%); }
+.ms-cta-url { position: absolute; left: 0; width: 100%; text-align: center; white-space: pre; font-family: "JetBrains Mono", monospace; font-weight: 500; letter-spacing: 0.08em; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-cta">
+  <svg id="__P__-svg" class="ms-full" xmlns="http://www.w3.org/2000/svg"><g id="__P__-burst"></g></svg>
+  <div id="__P__-btn" class="ms-cta-btn"><span id="__P__-lab" class="ms-cta-lab"></span><i id="__P__-shine" class="ms-cta-shine" data-layout-allow-overflow><em></em></i></div>
+  <div id="__P__-url" class="ms-cta-url"></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_cta(tl, T, D, U, P, o) {
+  o = Object.assign({ text: "Get started", url: "", cx: U.W / 2, cy: U.H * 0.62, h: 120, size: 46, padX: 60, bg: "#D4FF3B", ink: "#0A0A0A", ring: "#D4FF3B",
+    urlColor: "#FFFFFF", urlSize: 30, at: 0.1, click: null, beat: 0, width: U.W * 0.86 }, o || {});
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (s) => document.getElementById(P + s);
+  const btn = $("-btn"), lab = $("-lab"), shine = $("-shine"), url = $("-url"), g = $("-burst");
+  $("-svg").setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  lab.textContent = o.text;
+  btn.style.height = o.h + "px"; btn.style.borderRadius = o.h / 2 + "px"; btn.style.padding = "0 " + o.padX + "px";
+  btn.style.fontSize = o.size + "px"; btn.style.background = o.bg; btn.style.color = o.ink;
+  url.style.fontSize = o.urlSize + "px"; url.style.color = o.urlColor;
+  url.style.top = (o.cy + o.h / 2 + 36).toFixed(0) + "px";
+  function mk(tag, a) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); g.appendChild(e); return e; }
+  const rays = []; for (let k = 0; k < 8; k++) rays.push(mk("line", { stroke: o.ring, "stroke-linecap": "round", opacity: 0 }));
+  const cring = mk("circle", { fill: "none", stroke: o.ring, r: 0, opacity: 0 });
+  const pulse = mk("rect", { fill: "none", stroke: o.ring, opacity: 0 });
+  const bo = U.ease("back.out(1.6)"), xo = U.ease("expo.out"), e3 = U.ease("power3.out"), p2io = U.ease("power2.inOut"), p2i = U.ease("power2.in"), p2o = U.ease("power2.out");
+  const hexRGB = (c) => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const BG = /^#[0-9a-f]{6}$/i.test(o.bg) ? hexRGB(o.bg) : null;
+  U.paint(T, D, function (lt) {
+    // size and place (layout read every frame)
+    const bw = Math.min(btn.offsetWidth, o.width), fit = Math.min(1, o.width / Math.max(1, btn.offsetWidth));
+    const x0 = o.cx - btn.offsetWidth / 2, y0 = o.cy - o.h / 2;
+    let s = lt < o.at ? 0.4 : U.lerp(0.4, 1, bo(U.seg(lt, o.at, o.at + 0.5)));
+    let bright = 0;
+    if (o.click !== null && lt >= o.click - 0.02) {
+      const u = lt - o.click;
+      s *= u < 0.1 ? U.lerp(1, 0.93, p2i(U.seg(u, 0, 0.1))) : U.lerp(0.93, 1, bo(U.seg(u, 0.1, 0.45)));
+      bright = u < 0 ? 0 : 0.35 * (1 - p2o(U.seg(u, 0, 0.4)));
+    }
+    btn.style.opacity = lt < o.at ? "0" : Math.min(1, U.seg(lt, o.at, o.at + 0.08)).toFixed(3);
+    btn.style.transform = "translate(" + x0.toFixed(1) + "px," + y0.toFixed(1) + "px) scale(" + (s * fit).toFixed(4) + ")";
+    if (BG) btn.style.background = bright > 0.001 ? "rgb(" + BG.map((c) => Math.round(c + (255 - c) * bright)).join(",") + ")" : o.bg;
+    shine.style.transform = "translate(" + U.lerp(-bw * 0.4, bw * 1.1, p2io(U.seg(lt, o.at + 0.3, o.at + 0.85))).toFixed(1) + "px,0px)";
+    U.shared[P] = { x: o.cx - (bw * fit) / 2, y: y0, w: bw * fit, h: o.h };
+    // URL types on under the button
+    const n = Math.round(o.url.length * U.seg(lt, o.at + 0.25, o.at + 0.25 + 0.03 * o.url.length));
+    const ut = o.url.slice(0, n);
+    if (url.textContent !== ut) url.textContent = ut;
+    // click burst: rays and a ring from the click point on the button's right third
+    const px = o.cx + (bw * fit) * 0.28, py = o.cy;
+    const u = o.click === null ? -1 : lt - o.click;
+    const on = u >= 0 && u <= 0.45;
+    const ro = 40 + 70 * xo(U.seg(u, 0, 0.28)), ri = 40 + 70 * e3(U.seg(u, 0.04, 0.34)), w = 6 * (1 - 0.55 * U.seg(u, 0, 0.34));
+    for (let k = 0; k < 8; k++) {
+      const a = ((k * 45 + 22.5) * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a), ln = rays[k];
+      ln.setAttribute("opacity", on && ro - ri > 1 ? "1" : "0");
+      ln.setAttribute("x1", (px + ri * ca).toFixed(1)); ln.setAttribute("y1", (py + ri * sa).toFixed(1));
+      ln.setAttribute("x2", (px + ro * ca).toFixed(1)); ln.setAttribute("y2", (py + ro * sa).toFixed(1));
+      ln.setAttribute("stroke-width", w.toFixed(2));
+    }
+    const q = xo(U.seg(u, 0, 0.45));
+    cring.setAttribute("cx", px.toFixed(1)); cring.setAttribute("cy", py.toFixed(1));
+    cring.setAttribute("r", (30 + 110 * q).toFixed(1)); cring.setAttribute("stroke-width", (1 + 4 * (1 - q)).toFixed(2));
+    cring.setAttribute("opacity", on ? (0.9 * (1 - U.seg(u, 0.08, 0.45))).toFixed(3) : "0");
+    // after the click, a ring pulses out of the button on every beat
+    let pa = 0, pg = 0;
+    if (o.beat > 0 && o.click !== null && lt > o.click + 0.3) {
+      const v = (lt - o.click - 0.3) % o.beat, pq = p2o(U.seg(v, 0, Math.min(0.6, o.beat)));
+      pa = 0.55 * (1 - pq); pg = 4 + 34 * pq;
+    }
+    pulse.setAttribute("x", (o.cx - (bw * fit) / 2 - pg).toFixed(1)); pulse.setAttribute("y", (y0 - pg).toFixed(1));
+    pulse.setAttribute("width", (bw * fit + 2 * pg).toFixed(1)); pulse.setAttribute("height", (o.h + 2 * pg).toFixed(1));
+    pulse.setAttribute("rx", (o.h / 2 + pg).toFixed(1)); pulse.setAttribute("stroke-width", "3");
+    pulse.setAttribute("opacity", pa.toFixed(3));
+  });
+}
+// @@JS END
+</script>

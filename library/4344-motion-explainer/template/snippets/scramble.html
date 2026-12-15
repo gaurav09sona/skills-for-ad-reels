@@ -1,0 +1,94 @@
+<!--
+snippet: scramble
+What: text that decodes out of seeded glyph noise, left to right, re-rolling the glyphs every 30 fps frame. Modes:
+      decode: characters appear one by one (0.012s apart) as noise, each resolving 0.09s + i x per after the
+              start (kickers, labels, eyebrows)
+      chip:   the full-length string scrambles and resolves 0.07s + 0.055s x i (step chips), for fixed boxes
+      glitch: a resolved string re-scrambles and resolves again from the start (0.05s + i x per), for a whip
+      out:    resolved characters are lost to noise left to right, then gone
+      stable: per-character boxes with the glyph drawn in ::after, so a proportional, centred line never jitters
+              in width while it decodes.
+When: every small label that arrives (kicker, eyebrow, step chip, chapter, caption readouts). Problem half: coral
+      and nervous (per 0.024 to 0.035). Solution half: fast and clean (per 0.012 to 0.02). Not on body copy or
+      anything longer than about 30 characters.
+Params (o): items: [{ text, t (local s), mode, per (0.024), seed, x, y, size, color, glyph (noise colour), font
+      ("mono" | "disp" | "inter"), weight, spacing (em), align ("left" | "center" | "right"), stable, chip
+      ({ bg, color } or null), out (local s or null), overlap (true: the item swaps in place with another, waive the overlap
+      audit) }], bg.
+-->
+<style>
+/* @@CSS START */
+.ms-sc-it { position: absolute; white-space: pre; line-height: 1.1; }
+.ms-sc-chip { display: inline-block; border-radius: 10px; padding: 9px 18px; }
+.ms-sc-c { position: relative; display: inline-block; color: transparent; }
+.ms-sc-c::after { content: attr(data-g); position: absolute; left: 0; right: 0; top: 0; text-align: center; color: var(--ms-sc-g, currentColor); }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-sc"></div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_scramble(tl, T, D, U, P, o) {
+  o = Object.assign({ items: [{ text: "A QUESTION FOR YOU", t: 0.1, mode: "decode" }], bg: null }, o || {});
+  const host = document.getElementById(P);
+  if (o.bg) host.style.background = o.bg;
+  const GL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+";
+  const FONTS = { mono: '"JetBrains Mono", monospace', disp: '"Jakarta", sans-serif', inter: '"Inter", sans-serif' };
+  const IT = o.items.map(function (it, n) {
+    const I = Object.assign({ mode: "decode", per: 0.024, seed: 11 + n * 7, x: 150, y: 150 + n * 80, size: 26, color: "#FF5A47", glyph: null, font: "inter", weight: 700,
+      spacing: 0.2, align: "left", stable: false, chip: null, out: null }, it);
+    const d = document.createElement("div");
+    d.className = "ms-sc-it";
+    if (I.overlap) d.setAttribute("data-layout-allow-overlap", "");
+    d.style.fontFamily = FONTS[I.font] || I.font; d.style.fontWeight = I.weight; d.style.fontSize = I.size + "px"; d.style.letterSpacing = I.spacing + "em";
+    d.style.top = I.y + "px";
+    if (I.align === "center") { d.style.left = "0px"; d.style.width = "100%"; d.style.textAlign = "center"; }
+    else if (I.align === "right") { d.style.right = (U.W - I.x) + "px"; d.style.textAlign = "right"; }
+    else d.style.left = I.x + "px";
+    let box = d;
+    if (I.chip) { box = document.createElement("span"); box.className = "ms-sc-chip"; box.style.background = I.chip.bg; d.appendChild(box); }
+    box.style.color = I.chip ? I.chip.color : I.color;
+    if (I.glyph) box.style.setProperty("--ms-sc-g", I.glyph);
+    I.box = box; I.d = d;
+    if (I.stable) I.cs = I.text.split("").map(function (c) { const s = document.createElement("span"); s.className = "ms-sc-c"; s.textContent = c === " " ? "\u00a0" : c; s.setAttribute("data-g", ""); box.appendChild(s); return s; });
+    host.appendChild(d);
+    I.last = null;
+    return I;
+  });
+  // one character's state at time t: [char to show, resolved?] (null = not shown yet)
+  function charAt(I, i, t, f) {
+    const ch = I.text[i], u = t - I.t, g = GL[U.hash(f + I.seed, i) % GL.length];
+    if (ch === " ") return [" ", true];
+    if (I.out !== null && t >= I.out) { const v = t - I.out; return v >= 0.05 + i * I.per + 0.12 ? null : v >= 0.05 + i * I.per ? [g, false] : [ch, true]; }
+    if (I.mode === "decode") { if (u < 0 || u < i * 0.012) return null; return u >= 0.09 + i * I.per ? [ch, true] : [g, false]; }
+    if (I.mode === "chip") { if (u < 0) return null; return u >= 0.07 + 0.055 * i || u >= 0.45 ? [ch, true] : [g, false]; }
+    if (I.mode === "glitch") { if (u < 0 || u >= 0.05 + I.text.length * I.per) return [ch, true]; return u >= 0.05 + i * I.per ? [ch, true] : [g, false]; }
+    return [ch, true];
+  }
+  U.paint(T, D, function (lt) {
+    const f = Math.floor(lt * 30 + 1e-6);
+    for (const I of IT) {
+      if (I.stable) {
+        for (let i = 0; i < I.cs.length; i++) {
+          const st = charAt(I, i, lt, f), s = I.cs[i];
+          const g = !st || st[1] ? "" : st[0], col = st && st[1] ? "inherit" : "transparent";
+          if (s.getAttribute("data-g") !== g) s.setAttribute("data-g", g);
+          s.style.color = col;
+        }
+        continue;
+      }
+      let out = "";
+      for (let i = 0; i < I.text.length; i++) {
+        const st = charAt(I, i, lt, f);
+        // null: not shown yet (decode, later characters wait too) or already lost (out, skip it)
+        if (!st) { if (I.out !== null && lt >= I.out) continue; break; }
+        out += st[0];
+      }
+      if (out !== I.last) { I.box.textContent = out; I.last = out; }
+      I.d.style.opacity = out.trim().length ? "1" : "0";
+    }
+  });
+}
+// @@JS END
+</script>

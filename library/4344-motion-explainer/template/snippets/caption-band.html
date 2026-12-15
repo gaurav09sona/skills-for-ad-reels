@@ -1,0 +1,63 @@
+<!--
+snippet: caption-band (word-by-word captions that own their band)
+What: burned-in captions for a reel. Each block sits centred on a dark bar just above the platform's bottom reserve,
+      pops up 14px as it arrives (0.14s power2.out), lights the spoken word in the accent colour from its start to
+      the next word's start, and swaps hard to the next block (no crossfade, blocks never overlap). The band it
+      occupies is reserved: the generator asserts that no scene content sits in it while a caption shows.
+When: every narrated reel. The chunking lives in the generator (build.mjs, captions()).
+Params (o): caps: [{ t0, t1, lines: [[{ text, t }]] }] (local s), bottom (420), left (60), width (880: the bar ends at x 940, clear of the like and share column), size (46),
+      font ("disp"), bg ("rgba(10,10,10,0.88)"), ink ("#FFFFFF"), lit ("#D4FF3B"), radius (18), waive (true: the caption
+      carries data-layout-allow-overlap; false = strict, so `hyperframes check` reports anything that touches it).
+-->
+<style>
+/* @@CSS START */
+.ms-cap-cap { position: absolute; display: flex; justify-content: center; opacity: 0; }
+.ms-cap-bar { display: inline-block; text-align: center; letter-spacing: -0.01em; line-height: 1.2; padding: 14px 28px 16px; }
+.ms-cap-w { white-space: pre; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-cap"></div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_caption_band(tl, T, D, U, P, o) {
+  o = Object.assign({ caps: [], bottom: 420, left: 60, width: 880, size: 46, font: "disp", bg: "rgba(10,10,10,0.88)", ink: "#FFFFFF", lit: "#D4FF3B", radius: 18, waive: true }, o || {});
+  const host = document.getElementById(P);
+  const CP = o.caps.map(function (c) {
+    const cap = document.createElement("div");
+    cap.className = "ms-cap-cap";
+    if (o.waive) cap.setAttribute("data-layout-allow-overlap", "");
+    cap.style.left = o.left + "px"; cap.style.width = o.width + "px"; cap.style.bottom = o.bottom + "px";
+    const bar = document.createElement("span");
+    bar.className = "ms-cap-bar " + o.font; bar.style.fontSize = o.size + "px"; bar.style.background = o.bg; bar.style.color = o.ink; bar.style.borderRadius = o.radius + "px";
+    const W = [];
+    c.lines.forEach(function (ln, li) {
+      if (li) bar.appendChild(document.createElement("br"));
+      ln.forEach(function (w, wi) {
+        if (wi) bar.appendChild(document.createTextNode(" "));
+        const s = document.createElement("span"); s.className = "ms-cap-w"; s.textContent = w.text; bar.appendChild(s);
+        W.push({ el: s, t: w.t, lit: false });
+      });
+    });
+    cap.appendChild(bar); host.appendChild(cap);
+    return { c: c, cap: cap, W: W };
+  });
+  const e2o = U.ease("power2.out");
+  U.paint(T, D, function (lt) {
+    for (const p of CP) {
+      const on = lt >= p.c.t0 && lt < p.c.t1;
+      if (!on) { p.cap.style.opacity = "0"; continue; }
+      const q = e2o(U.seg(lt, p.c.t0, p.c.t0 + 0.14));
+      p.cap.style.opacity = q.toFixed(3);
+      p.cap.style.transform = "translate(0px," + (14 * (1 - q)).toFixed(2) + "px)";
+      for (let i = 0; i < p.W.length; i++) {
+        const w = p.W[i], nx = i + 1 < p.W.length ? p.W[i + 1].t : 1e9;
+        const lit = lt >= Math.max(w.t, p.c.t0) && lt < nx;
+        if (lit !== w.lit) { w.el.style.color = lit ? o.lit : o.ink; w.lit = lit; }
+      }
+    }
+  });
+}
+// @@JS END
+</script>

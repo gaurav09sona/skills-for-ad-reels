@@ -1,0 +1,136 @@
+<!--
+snippet: shape-morph
+What: one point-sampled polygon that pops from a dot to a circle and morphs through a sequence of shapes
+      (circle, triangle, star, square), each morph overshooting and spinning into place on a damped spin, with
+      lagged outline echoes, rotational smear stamps while it spins fast, and twelve particles orbiting it
+      that morph on a clockwise sweep. Optional handoff: the shape scales past the frame, the particles fly out
+      ahead of its edge and a flat fill of its colour takes over (the next scene starts on that colour).
+When: "one thing becomes another" (a problem shape becomes the product, a section opener), a logo built from a
+      primitive, a transition into a flat colour world. Not for more than four shapes in a row.
+Params (o): shapes (from "circle" | "triangle" | "star" | "square"), at (morph start per step, local s), cx / cy,
+      r (circle radius, 150), color, echo (outline colour), bg, ringR (262), pSize (15), orbit (deg/s, 140),
+      sweep (0.09 s across the ring), fillAt (local s or null), labels (true: mono MORPH readout).
+Timing: the default at [0.3, 0.6, 0.9] fits a 1.6 s beat; for a slower 2 s beat use [0.45, 0.93, 1.4].
+      9:16: cy 1010, r 190, ringR 330, pSize 19, labels false.
+-->
+<style>
+/* @@CSS START */
+.ms-sm-lab { position: absolute; display: block; height: 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; line-height: 16px; white-space: pre; color: rgba(242,239,230,0.8); }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-sm">
+  <svg id="__P__-svg" class="ms-full" xmlns="http://www.w3.org/2000/svg">
+    <g id="__P__-ec"></g><g id="__P__-st"></g><path id="__P__-sh" d="M0 0Z"/><g id="__P__-pt"></g><rect id="__P__-fill" x="0" y="0" width="100%" height="100%" opacity="0"/>
+  </svg>
+  <div id="__P__-lab" class="ms-sm-lab mono"></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_shape_morph(tl, T, D, U, P, o) {
+  o = Object.assign({ shapes: ["circle", "triangle", "star", "square"], at: [0.3, 0.6, 0.9], cx: null, cy: null, r: 150, color: "#F2EFE6", echo: "#F4472B",
+    bg: "#2232F5", ringR: 262, pSize: 15, orbit: 140, sweep: 0.09, fillAt: null, labels: true }, o || {});
+  const NS = "http://www.w3.org/2000/svg", TAU = Math.PI * 2, DEG = Math.PI / 180;
+  const $ = (s) => document.getElementById(P + s);
+  const host = document.getElementById(P);
+  if (o.bg) host.style.background = o.bg;
+  const CX = o.cx === null ? U.W / 2 : o.cx, CY = o.cy === null ? U.H / 2 : o.cy;
+  $("-svg").setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  const sh = $("-sh"); sh.setAttribute("fill", o.color);
+  const fill = $("-fill"); fill.setAttribute("fill", o.color);
+  function mk(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; }
+  const ec = [0, 1, 2].map(() => mk("path", { d: "M0 0Z", fill: "none", stroke: o.echo, "stroke-width": 3.2, "stroke-linejoin": "round", opacity: 0 }, $("-ec")));
+  const st = [0, 1].map(() => mk("path", { d: "M0 0Z", fill: o.color, opacity: 0 }, $("-st")));
+  const pt = []; for (let i = 0; i < 12; i++) pt.push(mk("path", { d: "M0 0Z", fill: o.color }, $("-pt")));
+  // polar radius profile of a star-shaped polygon at NA equal angles, unit = the circle radius
+  function polyProfile(verts, NA, bulge) {
+    const Q = verts.map((v) => [Math.cos(v[0]) * v[1], Math.sin(v[0]) * v[1]]), out = new Float64Array(NA), nv = Q.length;
+    for (let k = 0; k < NA; k++) {
+      const phi = (k / NA) * TAU, dx = Math.cos(phi), dy = Math.sin(phi);
+      let r = 0;
+      for (let j = 0; j < nv; j++) {
+        const a = Q[j], b = Q[(j + 1) % nv], ex = b[0] - a[0], ey = b[1] - a[1], den = dx * ey - dy * ex;
+        if (Math.abs(den) < 1e-9) continue;
+        const tt = (a[0] * ey - a[1] * ex) / den, ss = (a[0] * dy - a[1] * dx) / den;
+        if (tt > 0 && ss >= -1e-9 && ss <= 1 + 1e-9) { r = tt; break; }
+      }
+      if (bulge) { const sec = TAU / bulge.n, u = (((phi % sec) + sec) % sec) / sec; r += bulge.b * Math.sin(Math.PI * u); }
+      out[k] = r;
+    }
+    return out;
+  }
+  function ngon(n, R, a0) { const v = []; for (let j = 0; j < n; j++) v.push([a0 + (j * TAU) / n, R]); return v; }
+  function starV(Ro, Ri) { const v = []; for (let j = 0; j < 10; j++) v.push([(j * TAU) / 10, j % 2 ? Ri : Ro]); return v; }
+  function profile(name, NA) {
+    if (name === "triangle") return polyProfile(ngon(3, 1.25, -Math.PI / 2), NA, { n: 3, b: 0.07 });
+    if (name === "star") return polyProfile(starV(1.334, 0.622).map((v) => [v[0] - Math.PI / 2, v[1]]), NA, null);
+    if (name === "square") return polyProfile(ngon(4, 0.916 * Math.SQRT2, Math.PI / 4), NA, null);
+    return new Float64Array(NA).fill(1);
+  }
+  const SPIN = { circle: 0, triangle: 120, star: 72, square: 90 };
+  const NA = 180, NP = 48;
+  const MP = o.shapes.map((s) => profile(s, NA)), PP = o.shapes.map((s) => profile(s, NP));
+  const RC = U.track([[0, 0], [0.03, 64], [0.06, 132], [0.09, 164], [0.12, 156], [0.15, 148], [0.18, 150]]);
+  const PM = U.track([[0, 0], [0.03, 0.3], [0.06, 0.8], [0.09, 1.12], [0.12, 1.04], [0.15, 0.99], [0.18, 1]]);
+  const ROTK = U.track([[0, -135], [0.04, -80], [0.08, -18], [0.11, 10], [0.14, 9], [0.17, 1], [0.2, 0]]);
+  const so = U.ease("sine.out"), bo = U.ease("back.out(2.2)"), sio = U.ease("power2.inOut");
+  const K = o.r / 150;
+  function weights(t, shift) { return o.at.map((a) => PM(t - a - (shift || 0))); }
+  function rotAt(t) { let r = 0; for (let k = 0; k < o.at.length; k++) r += ((ROTK(t - o.at[k]) + 135) / 135) * SPIN[o.shapes[k + 1]]; return r; }
+  function S(t) { return o.fillAt === null ? 1 : Math.exp(Math.log(9) * Math.pow(U.seg(t, o.fillAt, o.fillAt + 0.14), 2.2)); }
+  function poly(cx, cy, rad, prof, wts, rot, n) {
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    let d = "";
+    for (let k = 0; k < n; k++) {
+      let rr = prof[0][k];
+      for (let j = 0; j < wts.length; j++) rr = rr * (1 - wts[j]) + wts[j] * prof[j + 1][k];
+      const phi = (k / n) * TAU, x = rad * rr * Math.cos(phi), y = rad * rr * Math.sin(phi);
+      d += (k ? "L" : "M") + (cx + x * cr - y * sr).toFixed(1) + " " + (cy + x * sr + y * cr).toFixed(1);
+    }
+    return d + "Z";
+  }
+  const lab = $("-lab");
+  lab.style.left = Math.round(CX - 700 * K) + "px"; lab.style.top = Math.round(CY + 25) + "px";
+  const NAME = o.shapes.map((s) => s.toUpperCase());
+  U.paint(T, D, function (lt) {
+    const s = S(lt), filled = o.fillAt !== null && lt >= o.fillAt + 0.14;
+    const r = RC(lt) * K, w = weights(lt), rot = rotAt(lt) * DEG;
+    sh.setAttribute("d", r > 0.5 && !filled ? poly(CX, CY, r * s, MP, w, rot, NA) : "M0 0Z");
+    fill.setAttribute("opacity", filled ? "1" : "0");
+    // echoes: lagged poses, scaled up with lag, only while something is changing
+    let EV = U.seg(lt, 0.06, 0.1) * (1 - U.seg(lt, 0.25, 0.3));
+    for (const a of o.at) EV = Math.max(EV, U.seg(lt, a, a + 0.03) * (1 - U.seg(lt, a + 0.2, a + 0.28)));
+    for (let k = 0; k < 3; k++) {
+      const lq = Math.max(0, lt - 0.035 * (k + 1)), on = EV > 0 && RC(lq) > 0.5 && !filled;
+      ec[k].setAttribute("d", on ? poly(CX, CY, RC(lq) * K * (1 + 0.09 * (k + 1)) * s, MP, weights(lq), rotAt(lq) * DEG, NA) : "M0 0Z");
+      ec[k].setAttribute("opacity", (EV * [0.55, 0.35, 0.2][k]).toFixed(3));
+    }
+    // rotational smear stamps while the spin is fast
+    const om = Math.abs(rotAt(lt) - rotAt(lt - 1 / 60)) * 60, sm = U.clamp((om - 250) / 900, 0, 1);
+    for (let j = 0; j < 2; j++) {
+      st[j].setAttribute("d", sm > 0 && !filled ? poly(CX, CY, r * s, MP, w, (rotAt(lt) - om * (j + 1) * 0.006) * DEG, NA) : "M0 0Z");
+      st[j].setAttribute("opacity", ([0.35, 0.18][j] * sm).toFixed(3));
+    }
+    // particle ring: spawns clockwise from 12 o'clock, surges with the first spin, morphs on a clockwise sweep
+    const surge = 26 * sio(U.seg(lt, 0.1, 0.22));
+    for (let i = 0; i < 12; i++) {
+      const si = 0.02 + 0.008 * i;
+      if (lt < si || filled) { pt[i].setAttribute("d", "M0 0Z"); continue; }
+      const e = so(U.seg(lt - si, 0, 0.1)), ang = (-90 + 30 * i + o.orbit * lt + surge) * DEG;
+      let rr = U.lerp(Math.max(r - 10 * K, 0), o.ringR * K, e), sz = U.lerp(6, o.pSize, e) * K;
+      if (s > 1) { rr *= 1 + (s - 1) * 1.35; sz *= 1 + (s - 1) * 0.3; }
+      const pw = o.at.map((a) => bo(U.seg(lt, a + o.sweep * (i / 12), a + o.sweep * (i / 12) + 0.09)));
+      pt[i].setAttribute("d", poly(CX + Math.cos(ang) * rr, CY + Math.sin(ang) * rr, sz, PP, pw, rot + ang, NP));
+    }
+    if (o.labels) {
+      let k = 0; for (let j = 0; j < o.at.length; j++) if (lt >= o.at[j]) k = j + 1;
+      const from = NAME[Math.max(0, k - 1)], to = NAME[k];
+      const txt = "MORPH  " + from + " → " + to + "     ROT " + String(Math.round(((rotAt(lt) % 360) + 360) % 360)).padStart(3, "0") + ".0°";
+      if (lab.textContent !== txt) lab.textContent = txt;
+      lab.style.opacity = (U.seg(lt, 0.02, 0.12) * (filled ? 0 : 1)).toFixed(3);
+    }
+  });
+}
+// @@JS END
+</script>

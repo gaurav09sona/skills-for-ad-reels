@@ -1,0 +1,142 @@
+<!--
+snippet: hit-burst
+What: the crash. Optional red X strokes slash across the target (two strokes 0.07s apart, power4.in), then the hit:
+      a full-frame flash, a soft shockwave ring, a radial line burst whose heads fly out on expo.out while the
+      tails chase them on power2.inOut (so each ray is a travelling dash, not a spoke), confetti specks thrown
+      with drag and gravity and spin, and a heavy decaying camera shake with a matching punch-in.
+When: the end of the problem (the X through the problem line is a signature move), a "stop" moment, a stamp.
+      Coral / red / white in the problem half; lime and section colours as confetti when it is a win (relief).
+Params (o): cx / cy, t (hit, local s), x (true: draw the X first, ending at the hit), xw / xh (X box, 930 x 372),
+      xColor, xWidth (28), ray, ring, specks (colours), rays (16), n (44), rayMin / rayMax (330 / 590), vmin / vmax,
+      ringR (1150), shake (36), flash (colour or null), flashA (0.55), bg, target (text shown under the X, or ""),
+      box (a U.shared key: follow a published headline box instead of cx / cy / xw / xh), boxPad (1.1).
+-->
+<style>
+/* @@CSS START */
+.ms-hb-cam { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.ms-hb-target { position: absolute; left: 0; width: 100%; text-align: center; white-space: nowrap; }
+.ms-hb-flash { position: absolute; inset: 0; opacity: 0; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-hb">
+  <div id="__P__-cam" class="ms-hb-cam">
+    <div id="__P__-target" class="ms-hb-target disp"></div>
+    <svg id="__P__-svg" class="ms-full" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="__P__-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      <line id="__P__-x1" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke-linecap="round"/>
+      <line id="__P__-x2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke-linecap="round"/>
+      <circle id="__P__-ring" cx="0" cy="0" r="40" fill="none" opacity="0" filter="url(#__P__-soft)"/>
+      <g id="__P__-rays"></g><g id="__P__-sp"></g>
+    </svg>
+  </div>
+  <div id="__P__-flash" class="ms-hb-flash"></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_hit_burst(tl, T, D, U, P, o) {
+  o = Object.assign({ cx: null, cy: null, t: 0.3, x: true, xw: 930, xh: 372, xColor: "#FF2D20", xWidth: 28, ray: "#FF2D20", ring: "#FFFFFF",
+    specks: ["#FF2D20", "#FF5A47", "#FFFFFF", "#FF2D20", "#FF5A47"], rays: 16, n: 44, rayMin: 330, rayMax: 590, vmin: 700, vmax: 1900, ringR: 1150,
+    shake: 36, flash: "#FF2D20", flashA: 0.55, bg: "#0A0A0A", target: "", targetSize: 176, targetColor: "#FF5A47" }, o || {});
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (s) => document.getElementById(P + s);
+  const host = document.getElementById(P);
+  if (o.bg) host.style.background = o.bg;
+  let CX = o.cx === null ? U.W / 2 : o.cx, CY = o.cy === null ? U.H / 2 : o.cy;
+  const HIT = o.t;
+  $("-svg").setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  if (o.flash) $("-flash").style.background = o.flash;
+  const tg = $("-target");
+  if (o.target) { tg.textContent = o.target; tg.style.fontSize = o.targetSize + "px"; tg.style.lineHeight = o.targetSize + "px"; tg.style.top = (CY - o.targetSize * 0.55) + "px"; tg.style.color = o.targetColor; }
+  const x1 = $("-x1"), x2 = $("-x2");
+  [[x1, -1, -1, 1, 1], [x2, 1, -1, -1, 1]].forEach(function (a) {
+    a[0].setAttribute("x1", CX + a[1] * o.xw / 2); a[0].setAttribute("y1", CY + a[2] * o.xh / 2); a[0].setAttribute("x2", CX + a[3] * o.xw / 2); a[0].setAttribute("y2", CY + a[4] * o.xh / 2);
+    a[0].setAttribute("stroke", o.xColor); a[0].setAttribute("stroke-width", o.xWidth);
+    if (!o.x) a[0].setAttribute("visibility", "hidden");
+  });
+  const ring = $("-ring"); ring.setAttribute("cx", CX); ring.setAttribute("cy", CY); ring.setAttribute("stroke", o.ring);
+  const rr = U.rng(4417), RAYS = [];
+  for (let k = 0; k < o.rays; k++) {
+    const ln = document.createElementNS(NS, "line");
+    ln.setAttribute("stroke", o.ray); ln.setAttribute("stroke-linecap", "round");
+    $("-rays").appendChild(ln);
+    RAYS.push({ a: ((k * 360) / o.rays + (rr() - 0.5) * 9) * Math.PI / 180, L: o.rayMin + rr() * (o.rayMax - o.rayMin), w: 12 + rr() * 8, d: rr() * 0.03, el: ln });
+  }
+  const SP = [], rs = U.rng(9313);
+  for (let i = 0; i < o.n; i++) {
+    const kind = Math.floor(rs() * 3), col = o.specks[Math.floor(rs() * o.specks.length)], s = 9 + rs() * 12;
+    const el = document.createElementNS(NS, kind === 0 ? "rect" : "circle");
+    if (kind === 0) { el.setAttribute("x", (-s / 2).toFixed(1)); el.setAttribute("y", (-s / 2).toFixed(1)); el.setAttribute("width", s.toFixed(1)); el.setAttribute("height", s.toFixed(1)); el.setAttribute("fill", col); }
+    else if (kind === 1) { el.setAttribute("r", (s * 0.5).toFixed(1)); el.setAttribute("fill", col); }
+    else { el.setAttribute("r", (s * 0.6).toFixed(1)); el.setAttribute("fill", "none"); el.setAttribute("stroke", col); el.setAttribute("stroke-width", "3"); }
+    el.setAttribute("opacity", "0");
+    $("-sp").appendChild(el);
+    SP.push({ el: el, kind: kind, t0: HIT + rs() * 0.035, th: rs() * Math.PI * 2, V: o.vmin + rs() * (o.vmax - o.vmin), tau: 0.16 + rs() * 0.1, g: 700 + rs() * 500, fo: 0.3 + rs() * 0.35, rot0: rs() * 180, spin: (rs() - 0.5) * 1400 });
+  }
+  const eXo = U.ease("expo.out"), eP2io = U.ease("power2.inOut"), p4i = U.ease("power4.in"), p2o = U.ease("power2.out"), seg = U.seg;
+  const SH = [[HIT - 0.06, 10, 0.05], [HIT, o.shake, 0.14]];
+  // box: a key into U.shared written by a painter registered before this one (the headline publishes its frame box),
+  // so the X slashes exactly through the words wherever the fit put them
+  function follow() {
+    const b = o.box && U.shared[o.box];
+    if (!b) return;
+    CX = b.x + b.w / 2; CY = b.y + b.h / 2;
+    const xw = b.w * (o.boxPad || 1.1), xh = Math.max(b.h * 1.2, 80);
+    [[x1, -1, -1, 1, 1], [x2, 1, -1, -1, 1]].forEach(function (a) {
+      a[0].setAttribute("x1", (CX + a[1] * xw / 2).toFixed(1)); a[0].setAttribute("y1", (CY + a[2] * xh / 2).toFixed(1));
+      a[0].setAttribute("x2", (CX + a[3] * xw / 2).toFixed(1)); a[0].setAttribute("y2", (CY + a[4] * xh / 2).toFixed(1));
+    });
+    ring.setAttribute("cx", CX.toFixed(1)); ring.setAttribute("cy", CY.toFixed(1));
+  }
+  U.paint(T, D, function (t) {
+    follow();
+    // a round cap paints a dot at zero dash length: keep each stroke hidden until it starts drawing
+    x1.setAttribute("opacity", o.x && t >= HIT - 0.16 ? "1" : "0");
+    x2.setAttribute("opacity", o.x && t >= HIT - 0.09 ? "1" : "0");
+    if (o.x) {
+      x1.setAttribute("stroke-dashoffset", (1 - p4i(seg(t, HIT - 0.16, HIT - 0.06))).toFixed(4));
+      x2.setAttribute("stroke-dashoffset", (1 - p4i(seg(t, HIT - 0.09, HIT))).toFixed(4));
+    }
+    const u = t - HIT;
+    if (u < 0 || u > 0.45) ring.setAttribute("opacity", "0");
+    else {
+      const p = seg(u, 0, 0.42);
+      ring.setAttribute("r", (40 + o.ringR * (1 - (1 - p) * (1 - p))).toFixed(1));
+      ring.setAttribute("stroke-width", (6 + 150 * p * (1 - p) * (1 - p)).toFixed(2));
+      ring.setAttribute("opacity", (0.75 * (1 - seg(p, 0.45, 1))).toFixed(3));
+    }
+    // radial line burst: heads fly out, tails chase them, so each ray is a travelling dash
+    for (const ry of RAYS) {
+      const v = u - ry.d;
+      if (v < 0 || v > 0.5) { ry.el.setAttribute("visibility", "hidden"); continue; }
+      const head = 60 + (ry.L - 60) * eXo(seg(v, 0, 0.3)), tail = 60 + (ry.L * 0.97 - 60) * eP2io(seg(v, 0.07, 0.46));
+      if (head - tail < 2) { ry.el.setAttribute("visibility", "hidden"); continue; }
+      const ca = Math.cos(ry.a), sa = Math.sin(ry.a);
+      ry.el.setAttribute("visibility", "inherit");   // never "visible": it would show through a hidden clip
+      ry.el.setAttribute("x1", (CX + ca * tail).toFixed(1)); ry.el.setAttribute("y1", (CY + sa * tail).toFixed(1));
+      ry.el.setAttribute("x2", (CX + ca * head).toFixed(1)); ry.el.setAttribute("y2", (CY + sa * head).toFixed(1));
+      ry.el.setAttribute("stroke-width", (ry.w * (1 - 0.55 * seg(v, 0, 0.45))).toFixed(2));
+    }
+    // specks: thrown with drag (tau), then gravity, spinning, fading
+    for (const s of SP) {
+      const v = t - s.t0, a = v < 0 ? 0 : 1 - seg(v, s.fo, s.fo + 0.2);
+      if (a <= 0) { s.el.setAttribute("opacity", "0"); continue; }
+      const k = s.V * s.tau * (1 - Math.exp(-v / s.tau)), px = CX + Math.cos(s.th) * k, py = CY + Math.sin(s.th) * k + 0.5 * s.g * v * v;
+      s.el.setAttribute("opacity", a.toFixed(3));
+      if (s.kind === 0) s.el.setAttribute("transform", "translate(" + px.toFixed(1) + " " + py.toFixed(1) + ") rotate(" + (s.rot0 + s.spin * v).toFixed(1) + ")");
+      else { s.el.setAttribute("cx", px.toFixed(1)); s.el.setAttribute("cy", py.toFixed(1)); }
+    }
+    let cx = 0, cy = 0, cs = 1;
+    for (let i = 0; i < SH.length; i++) {
+      const w = t - SH[i][0];
+      if (w < 0 || w > SH[i][2] * 7) continue;
+      const env = Math.exp(-w / SH[i][2]), A = SH[i][1];
+      cx += A * env * Math.cos(2 * Math.PI * 29 * w + i); cy += 0.6 * A * env * Math.cos(2 * Math.PI * 23 * w + 2 * i + 1); cs += A * 0.0024 * env;
+    }
+    $("-cam").style.transform = cs > 1.0001 ? "translate(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px) scale(" + cs.toFixed(4) + ")" : "none";
+    $("-flash").style.opacity = (o.flash && u >= 0 ? o.flashA * (1 - p2o(seg(u, 0, 0.35))) : 0).toFixed(3);
+  });
+}
+// @@JS END
+</script>

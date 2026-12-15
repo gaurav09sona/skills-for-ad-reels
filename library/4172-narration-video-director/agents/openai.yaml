@@ -1,0 +1,4 @@
+interface:
+  display_name: "视频导演与动效设计"
+  short_description: "为口播解说与音乐主题短片设计画面、编排动作和声音，并核对实际成片"
+  default_prompt: "使用 $narration-video-director，根据我给的口播或音乐与主题设计短片，让画面传达这段内容独有的意思或感受。"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Art"
+  short_description: "Generate illustrations, technical diagrams, mermaid flowcharts, infographics, header images, thumbnails, comics, and Aurora pack icons using multiple rendering backends."

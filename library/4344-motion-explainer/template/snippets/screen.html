@@ -1,0 +1,166 @@
+<!--
+snippet: screen (real captures of the product in a browser window or a phone, with a camera per shot)
+What: the walkthrough device. A sequence of stills (desktop or phone captures) inside a browser window (a chrome bar
+      with three dots and the site's address), a phone (a bezel with an island) or a plain card, with a camera per
+      shot: a new still PUSHES in (side pushes alternate, a step change pushes up) with the old one pushed out, a
+      smear along the push that decays and a camera punch that settles; a new camera on the same still is a PAN
+      SNAP (expo.out, a short smear only for long travels) or, when the zoom changes, a PUSH-IN (expo.inOut, a blur
+      spike at mid travel) onto the measured target. Every hold breathes: alternate holds push in and pull back.
+      The screen rests sharp while it is being read; the world around it moves.
+      Overlays that must stay glued to the screen (highlight-burst, tap-ripple, cursor) go into the slot: a
+      full-frame box inside the window's transform, so frame coordinates stay attached through the drift and punch.
+When: every product walkthrough. Start each move 0.05s before the word or beat that names it.
+Params (o): card ({ x, y, w, h, r }: the image area in frame px), frame ("browser" | "phone" | "plain"), url (address
+      bar text), base ({ w, h }: the capture's CSS size, 1440 x 900 desktop or 390 x 844 phone), show (0, local s the
+      window appears: it rises 60px out of a blur), shots ([{ t, img, cam: [S, cx, cy] (cx / cy in capture CSS px;
+      default [1, base.w / 2, 0] = the top), push ("side" | "up") }]), drift (true), dark (false: a light browser
+      bar), statusBg (the phone status bar colour: the site's top colour), shadow, bg ("#FFFFFF").
+Geometry (build.mjs has the same maths as screenZoom / screenPoint): K = card.w / base.w; a camera [S, cx, cy] puts
+      capture point (cx, cy) at the card centre, clamped so the still always fills the card; frame point of capture
+      point (px, py) = card.x + w / 2 + S (px K - X), card.y + h / 2 + S (py K - Y), where (X, Y) is the clamped
+      centre in card px.
+-->
+<style>
+/* @@CSS START */
+.ms-scr-box { position: absolute; transform-origin: 50% 50%; }
+.ms-scr-bar { position: absolute; left: 0; top: 0; width: 100%; display: flex; align-items: center; }
+.ms-scr-dots { display: flex; gap: 10px; margin-left: 22px; }
+.ms-scr-dots i { display: block; width: 14px; height: 14px; border-radius: 50%; }
+.ms-scr-url { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 60%; min-width: 34%; padding: 0 24px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; font-family: "Inter", sans-serif; font-weight: 500; }
+.ms-scr-clip { position: absolute; left: 0; overflow: hidden; }
+.ms-scr-mb { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ms-scr-im { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; }
+.ms-scr-im img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.ms-scr-sk { position: absolute; left: 6%; right: 6%; height: 5.5%; border-radius: 16px; background: #EEF0F3; }
+.ms-scr-bezel { position: absolute; pointer-events: none; }
+.ms-scr-isl { position: absolute; left: 50%; width: 120px; height: 34px; margin-left: -60px; border-radius: 17px; background: #0B0B0C; }
+.ms-scr-slot { position: absolute; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-scr">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-box" class="ms-scr-box">
+    <div id="__P__-bar" class="ms-scr-bar"><span class="ms-scr-dots"><i></i><i></i><i></i></span><span id="__P__-url" class="ms-scr-url"></span></div>
+    <div id="__P__-clip" class="ms-scr-clip"><div id="__P__-mb" class="ms-scr-mb"></div></div>
+    <div id="__P__-bezel" class="ms-scr-bezel"><i id="__P__-isl" class="ms-scr-isl"></i></div>
+    <div id="__P__-slot" class="ms-scr-slot"></div>
+  </div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_screen(tl, T, D, U, P, o) {
+  o = Object.assign({ card: { x: 310, y: 170, w: 1300, h: 812, r: 18 }, frame: "browser", url: "", base: { w: 1440, h: 900 }, show: 0,
+    shots: [{ t: 0, img: null }], drift: true, dark: false, statusBg: "#FFFFFF", shadow: "0 50px 120px rgba(0,0,0,0.38), 0 0 0 2px rgba(255,255,255,0.10)", bg: "#FFFFFF" }, o || {});
+  const $ = (s) => document.getElementById(P + s);
+  const C = o.card, W = C.w, H = C.h, K = W / o.base.w, IH = o.base.h * K;
+  const box = $("-box"), bar = $("-bar"), url = $("-url"), clip = $("-clip"), mb = $("-mb"), bezel = $("-bezel"), isl = $("-isl"), slot = $("-slot");
+  const r = C.r === undefined ? 18 : C.r;
+  // window geometry: a browser bar sits above the image area; a phone gets a bezel around it
+  const BAR = o.frame === "browser" ? Math.round(Math.max(40, W * 0.034)) : o.frame === "phone" ? Math.round(W * 0.115) : 0;
+  const BZ = o.frame === "phone" ? Math.round(Math.max(10, W * 0.028)) : 0;
+  const BX = C.x - BZ, BY = C.y - BAR - BZ;
+  box.style.left = BX + "px"; box.style.top = BY + "px"; box.style.width = W + 2 * BZ + "px"; box.style.height = H + BAR + 2 * BZ + "px";
+  clip.style.left = BZ + "px"; clip.style.top = BAR + BZ + "px"; clip.style.width = W + "px"; clip.style.height = H + "px"; clip.style.background = o.bg;
+  if (o.frame === "browser") {
+    box.style.borderRadius = r + "px"; box.style.boxShadow = o.shadow; box.style.background = o.dark ? "#1C1C1F" : "#ECECEE";
+    clip.style.borderRadius = "0 0 " + r + "px " + r + "px";
+    bar.style.height = BAR + "px";
+    const dc = ["#FF5F57", "#FEBC2E", "#28C840"];
+    bar.querySelectorAll("i").forEach(function (d, i) { d.style.background = dc[i]; d.style.width = d.style.height = Math.round(BAR * 0.3) + "px"; });
+    url.textContent = o.url; url.style.fontSize = Math.round(BAR * 0.36) + "px";
+    url.style.background = o.dark ? "#2C2C31" : "#FFFFFF"; url.style.color = o.dark ? "#C9C9CF" : "#55555C";
+    bezel.style.display = "none";
+  } else if (o.frame === "phone") {
+    // the status bar strip (the island lives in it), in the page's own top colour
+    bar.style.height = BAR + "px"; bar.style.top = BZ + "px"; bar.style.left = BZ + "px"; bar.style.width = W + "px"; bar.style.background = o.statusBg;
+    bar.querySelector(".ms-scr-dots").style.display = "none"; url.style.display = "none";
+    const R = Math.max(r, Math.round(W * 0.1));
+    bar.style.borderRadius = R + "px " + R + "px 0 0";
+    clip.style.borderRadius = "0 0 " + R + "px " + R + "px";
+    box.style.borderRadius = R + BZ + "px"; box.style.background = "#0B0B0C"; box.style.boxShadow = o.shadow;
+    bezel.style.left = "0px"; bezel.style.top = "0px"; bezel.style.width = "100%"; bezel.style.height = "100%";
+    bezel.style.borderRadius = R + BZ + "px"; bezel.style.boxShadow = "inset 0 0 0 2px #2A2A2E";
+    isl.style.top = BZ + Math.round((BAR - W * 0.075) / 2) + "px"; isl.style.width = Math.round(W * 0.28) + "px"; isl.style.marginLeft = -Math.round(W * 0.14) + "px";
+    isl.style.height = Math.round(W * 0.075) + "px"; isl.style.borderRadius = Math.round(W * 0.0375) + "px";
+  } else {
+    bar.style.display = "none"; bezel.style.display = "none";
+    clip.style.borderRadius = r + "px"; box.style.borderRadius = r + "px"; box.style.boxShadow = o.shadow;
+  }
+  slot.style.left = -BX + "px"; slot.style.top = -BY + "px"; slot.style.width = U.W + "px"; slot.style.height = U.H + "px";
+  const f = MB.make($("-defs"), P + "-mb", { axis: "both" });
+  mb.style.filter = f.url;
+  function zoom(cam) {
+    const S = cam[0], hw = W / (2 * S), hh = H / (2 * S);
+    const tx = U.clamp(cam[1] * K, hw, Math.max(hw, W - hw)), ty = U.clamp(cam[2] * K, hh, Math.max(hh, IH - hh));
+    return [S, -(tx - W / 2), -(ty - H / 2)];
+  }
+  // one element per distinct still (two <img> with one source trip duplicate media discovery)
+  const EL = {}, SH = [];
+  let side = 1;
+  o.shots.forEach(function (s, i) {
+    const key = s.img || "__sk" + (s.sk || 0);
+    if (!EL[key]) {
+      const d = document.createElement("div"); d.className = "ms-scr-im"; d.style.width = W + "px"; d.style.height = IH + "px";
+      if (s.img) { const im = document.createElement("img"); im.src = s.img; im.alt = ""; d.appendChild(im); }
+      else { d.style.background = "#FFFFFF"; [4, 11, 18, 25, 32, 39, 46, 53, 60, 67, 74, 81, 88].forEach(function (y, j) { const k = document.createElement("i"); k.className = "ms-scr-sk"; k.style.top = y + "%"; if ((j + (s.sk || 0)) % 3 === 2) k.style.right = "38%"; d.appendChild(k); }); }
+      mb.appendChild(d); EL[key] = d;
+    }
+    const cz = zoom(s.cam || [1, o.base.w / 2, 0]);
+    let kind = "first", dir = 0;
+    if (i) {
+      const pv = SH[i - 1];
+      if (key !== pv.key) { kind = "push"; if (s.push === "up") dir = 0; else { dir = side; side = -side; } }
+      else if (Math.abs(cz[0] - pv.cz[0]) > 1e-3) kind = "zoom";
+      else if (Math.abs(cz[1] - pv.cz[1]) > 0.5 || Math.abs(cz[2] - pv.cz[2]) > 0.5) kind = "pan";
+      else kind = "same";
+    }
+    SH.push({ t: i ? s.t : o.show, key: key, el: EL[key], cz: cz, kind: kind, dir: dir });
+  });
+  // hold drift: alternate push in (to 1 + min(0.035, 0.012 x hold + 0.006), y -8) and pull back out (1, 0)
+  let ds = 1, dy = 0;
+  SH.forEach(function (s, i) {
+    const he = i + 1 < SH.length ? SH[i + 1].t - 0.12 : D;
+    s.d0 = [ds, dy];
+    if (ds > 1.001) { ds = 1; dy = 0; } else { ds = 1 + Math.min(0.035, 0.012 * (he - s.t) + 0.006); dy = -8; }
+    s.d1 = [ds, dy]; s.he = he;
+  });
+  const xo = U.ease("expo.out"), xio = U.ease("expo.inOut"), sio = U.ease("sine.inOut");
+  function place(el, cz, ox, oy) {
+    el.style.transform = "translate(" + (ox + W / 2).toFixed(2) + "px," + (oy + H / 2).toFixed(2) + "px) scale(" + cz[0].toFixed(4) + ") translate(" + (cz[1] - W / 2).toFixed(2) + "px," + (cz[2] - H / 2).toFixed(2) + "px)";
+  }
+  U.paint(T, D, function (lt) {
+    if (lt < o.show) { box.style.opacity = "0"; return; }
+    // the window rises into place out of a blur
+    const sp = xo(U.seg(lt, o.show, o.show + 0.45));
+    box.style.opacity = Math.min(1, U.seg(lt, o.show, o.show + 0.08)).toFixed(3);
+    let k = 0;
+    for (let i = 1; i < SH.length; i++) if (lt >= SH[i].t - 0.05) k = i;
+    const s = SH[k], u = lt - (s.t - 0.05);
+    for (const key in EL) EL[key].style.opacity = "0";
+    let bx = 0, by = 18 * (1 - sp), punch = 1;
+    if (s.kind === "push" && u < 0.27) {
+      const pv = SH[k - 1], e = xo(U.seg(u, 0, 0.26));
+      const vx = s.dir ? s.dir * W : 0, vy = s.dir ? 0 : H;
+      s.el.style.opacity = "1"; place(s.el, s.cz, vx * (1 - e), vy * (1 - e));
+      pv.el.style.opacity = "1"; place(pv.el, pv.cz, -vx * e, -vy * e);
+      const sm = 70 * (1 - xo(U.seg(u, 0, 0.3)));
+      if (s.dir) bx = sm; else by += sm;
+    } else if ((s.kind === "pan" || s.kind === "zoom") && k > 0) {
+      const pv = SH[k - 1], dur = s.kind === "zoom" ? 0.45 : 0.3, e = (s.kind === "zoom" ? xio : xo)(U.seg(u, 0, dur));
+      const cz = [U.lerp(pv.cz[0], s.cz[0], e), U.lerp(pv.cz[1], s.cz[1], e), U.lerp(pv.cz[2], s.cz[2], e)];
+      s.el.style.opacity = "1"; place(s.el, cz, 0, 0);
+      if (s.kind === "pan") { const dist = Math.hypot(s.cz[1] - pv.cz[1], s.cz[2] - pv.cz[2]); if (dist >= 120) by += Math.min(20, dist * 0.05) * (1 - xo(U.seg(u, 0, 0.22))); }
+      else { const q = U.seg(u, 0, dur); bx = 6 * Math.sin(Math.PI * q); by += 6 * Math.sin(Math.PI * q); }
+    } else { s.el.style.opacity = "1"; place(s.el, s.cz, 0, 0); }
+    for (let i = 1; i <= k; i++) if (SH[i].kind === "push") { const v = lt - (SH[i].t - 0.05) - 0.08; if (v >= 0 && v < 0.36) punch = U.lerp(1.055, 1, xo(v / 0.36)); }
+    let sc = 1, y = 60 * (1 - sp);
+    if (o.drift) { const q = sio(U.seg(lt, s.t, Math.max(s.t + 0.01, s.he))); sc = U.lerp(s.d0[0], s.d1[0], q); y += U.lerp(s.d0[1], s.d1[1], q); }
+    box.style.transform = "translate(0px," + y.toFixed(2) + "px) scale(" + (sc * punch).toFixed(4) + ")";
+    MB.apply(mb, f, bx, by);
+  });
+}
+// @@JS END
+</script>

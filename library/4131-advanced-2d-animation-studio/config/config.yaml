@@ -1,0 +1,385 @@
+# Advanced 2D Animation Studio Configuration
+
+# Rendering defaults
+defaults:
+  resolution: "1920x1080"
+  fps: 30
+  quality: "high"
+  codec: "h264"
+  pixel_format: "yuv420p"
+
+# Character rigs
+characters:
+  path: "assets/characters/"
+  default: "professor"
+  auto_lip_sync: true
+  default_scale: 1.0
+
+# Templates
+templates:
+  path: "templates/"
+  cache_compiled: true
+  auto_reload: false
+
+# Audio settings
+audio:
+  tts_engine: "pyttsx3"  # or "gtts"
+  voice: "en-US"
+  sample_rate: 48000
+  channels: 2
+  background_music_volume: 0.15
+  sfx_volume: 0.5
+  voiceover_volume: 1.0
+  normalize_audio: true
+
+# Export profiles for different platforms
+export_profiles:
+  youtube-4k:
+    resolution: "3840x2160"
+    width: 3840
+    height: 2160
+    bitrate: "45000k"
+    fps: 60
+    codec: "libx264"
+    preset: "slow"
+    crf: 18
+    audio_bitrate: "192k"
+    format: "mp4"
+
+  youtube-1080p:
+    resolution: "1920x1080"
+    width: 1920
+    height: 1080
+    bitrate: "8000k"
+    fps: 30
+    codec: "libx264"
+    preset: "medium"
+    crf: 20
+    audio_bitrate: "128k"
+    format: "mp4"
+
+  youtube-720p:
+    resolution: "1280x720"
+    width: 1280
+    height: 720
+    bitrate: "5000k"
+    fps: 30
+    codec: "libx264"
+    preset: "fast"
+    crf: 22
+    audio_bitrate: "128k"
+    format: "mp4"
+
+  tiktok:
+    resolution: "1080x1920"
+    width: 1080
+    height: 1920
+    bitrate: "4000k"
+    fps: 30
+    codec: "libx264"
+    preset: "medium"
+    crf: 23
+    audio_bitrate: "128k"
+    format: "mp4"
+    max_duration: 60
+
+  instagram-reel:
+    resolution: "1080x1920"
+    width: 1080
+    height: 1920
+    bitrate: "4000k"
+    fps: 30
+    codec: "libx264"
+    preset: "medium"
+    crf: 23
+    audio_bitrate: "128k"
+    format: "mp4"
+    max_duration: 90
+
+  instagram-square:
+    resolution: "1080x1080"
+    width: 1080
+    height: 1080
+    bitrate: "4000k"
+    fps: 30
+    codec: "libx264"
+    preset: "medium"
+    crf: 23
+    audio_bitrate: "128k"
+    format: "mp4"
+
+  instagram-story:
+    resolution: "1080x1920"
+    width: 1080
+    height: 1920
+    bitrate: "4000k"
+    fps: 30
+    codec: "libx264"
+    preset: "medium"
+    crf: 23
+    audio_bitrate: "128k"
+    format: "mp4"
+    max_duration: 15
+
+  linkedin:
+    resolution: "1920x1080"
+    width: 1920
+    height: 1080
+    bitrate: "10000k"
+    fps: 30
+    codec: "libx264"
+    preset: "slow"
+    crf: 18
+    audio_bitrate: "192k"
+    format: "mp4"
+
+  presentation:
+    resolution: "1920x1080"
+    width: 1920
+    height: 1080
+    bitrate: "10000k"
+    fps: 30
+    codec: "libx264"
+    preset: "slow"
+    crf: 18
+    audio_bitrate: "192k"
+    format: "mp4"
+
+  twitter:
+    resolution: "1280x720"
+    width: 1280
+    height: 720
+    bitrate: "5000k"
+    fps: 30
+    codec: "libx264"
+    preset: "medium"
+    crf: 22
+    audio_bitrate: "128k"
+    format: "mp4"
+    max_duration: 140
+
+# Color palettes for different styles
+color_palettes:
+  vibrant:
+    primary: "#ff6b6b"
+    secondary: "#4ecdc4"
+    accent: "#ffe66d"
+    background: "#1a1a2e"
+    text: "#ffffff"
+    highlight: "#ff9f1c"
+
+  professional:
+    primary: "#2c3e50"
+    secondary: "#3498db"
+    accent: "#e74c3c"
+    background: "#ecf0f1"
+    text: "#2c3e50"
+    highlight: "#f39c12"
+
+  minimalist:
+    primary: "#000000"
+    secondary: "#666666"
+    accent: "#cccccc"
+    background: "#ffffff"
+    text: "#000000"
+    highlight: "#999999"
+
+  dark-tech:
+    primary: "#00d4ff"
+    secondary: "#0099cc"
+    accent: "#ff006e"
+    background: "#0a0a0f"
+    text: "#ffffff"
+    highlight: "#ffff00"
+
+  warm:
+    primary: "#d4a574"
+    secondary: "#e8c58d"
+    accent: "#c97b4a"
+    background: "#fdf6e3"
+    text: "#3d2b1f"
+    highlight: "#b85c38"
+
+  pastel:
+    primary: "#ffb3ba"
+    secondary: "#baffc9"
+    accent: "#bae1ff"
+    background: "#ffffba"
+    text: "#4a4a4a"
+    highlight: "#ffdfba"
+
+# Animation presets
+animation_presets:
+  fade-in:
+    type: "opacity"
+    from: 0
+    to: 1
+    easing: "ease-in"
+    duration: 0.5
+
+  fade-out:
+    type: "opacity"
+    from: 1
+    to: 0
+    easing: "ease-out"
+    duration: 0.5
+
+  slide-up:
+    type: "position"
+    from: [0, 50]
+    to: [0, 0]
+    easing: "ease-out"
+    duration: 0.6
+
+  slide-down:
+    type: "position"
+    from: [0, -50]
+    to: [0, 0]
+    easing: "ease-out"
+    duration: 0.6
+
+  zoom-in:
+    type: "scale"
+    from: 0.5
+    to: 1.0
+    easing: "ease-out"
+    duration: 0.4
+
+  typewriter:
+    type: "text-reveal"
+    char_delay: 0.03
+    easing: "linear"
+
+  draw:
+    type: "stroke-dashoffset"
+    from: 1
+    to: 0
+    easing: "ease-in-out"
+    duration: 2.0
+
+  bounce:
+    type: "position"
+    keyframes:
+      - [0, 0]
+      - [0, -20]
+      - [0, 10]
+      - [0, -5]
+      - [0, 0]
+    easing: "ease-out"
+    duration: 0.8
+
+  shake:
+    type: "position"
+    keyframes:
+      - [0, 0]
+      - [-10, 0]
+      - [10, 0]
+      - [-10, 0]
+      - [10, 0]
+      - [0, 0]
+    easing: "linear"
+    duration: 0.5
+
+  pulse:
+    type: "scale"
+    keyframes:
+      - 1.0
+      - 1.1
+      - 1.0
+      - 1.1
+      - 1.0
+    easing: "ease-in-out"
+    duration: 1.0
+
+# Transition presets
+transitions:
+  crossfade:
+    type: "crossfade"
+    duration: 1.0
+
+  fade-to-black:
+    type: "fade"
+    color: "#000000"
+    duration: 1.0
+
+  fade-to-white:
+    type: "fade"
+    color: "#ffffff"
+    duration: 1.0
+
+  wipe-left:
+    type: "wipe"
+    direction: "left"
+    duration: 0.8
+
+  wipe-right:
+    type: "wipe"
+    direction: "right"
+    duration: 0.8
+
+  wipe-up:
+    type: "wipe"
+    direction: "up"
+    duration: 0.8
+
+  wipe-down:
+    type: "wipe"
+    direction: "down"
+    duration: 0.8
+
+  slide-left:
+    type: "slide"
+    direction: "left"
+    duration: 0.6
+
+  slide-right:
+    type: "slide"
+    direction: "right"
+    duration: 0.6
+
+  zoom-blur:
+    type: "zoom-blur"
+    duration: 1.2
+
+  glitch:
+    type: "glitch"
+    intensity: 0.3
+    duration: 0.5
+
+  morph:
+    type: "morph"
+    duration: 1.5
+
+# Rendering quality presets
+quality_presets:
+  draft:
+    resolution_scale: 0.5
+    fps: 15
+    samples: 1
+    antialiasing: false
+
+  preview:
+    resolution_scale: 0.75
+    fps: 24
+    samples: 4
+    antialiasing: true
+
+  high:
+    resolution_scale: 1.0
+    fps: 30
+    samples: 16
+    antialiasing: true
+
+  ultra:
+    resolution_scale: 1.0
+    fps: 60
+    samples: 32
+    antialiasing: true
+
+# Batch rendering settings
+batch:
+  max_parallel: 2
+  timeout_per_scene: 300
+  retry_failed: true
+  max_retries: 2
+  continue_on_error: false

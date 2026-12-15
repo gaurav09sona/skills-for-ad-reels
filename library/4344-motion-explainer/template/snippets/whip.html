@@ -1,0 +1,70 @@
+<!--
+snippet: whip
+What: a word (plus an optional full-stop dot) whips in along one axis, lands with an overshoot settle and a
+      squash that relaxes, holds (optionally drifting), then whips out along the same or the other axis. The
+      directional blur is computed from the real velocity every frame, so it peaks mid-whip and is gone the
+      frame the word lands.
+When: every cut between two type moments; a word that must land ON its syllable (start the whip 0.16s before the
+      word onset). Not on product screens that must be read (whip the container, then hold sharp).
+Params (o): word, size (320), wdth (92), wght (900), color, dot (colour or null), bg, x / y (word box top-left,
+      null = centred), inAxis ("x" | "y"), inFrom (px offset at the start, 1150), inAt (0), inDur (0.32),
+      inEase ("back.out(1.25)"), stretch (1.4 along the axis at the start, 1 = none), drift (px/s during the
+      hold, 0; try -900 for a restless drift), outAt (null = no exit), outDur (0.22), outEase ("power3.in"), outAxis ("x"),
+      outDist (-1250; y exits use -1500), k (blur per px/s, 0.003), max (95), fit (max width, 0.86 x frame width).
+-->
+<style>
+/* @@CSS START */
+.ms-wh-mv { position: absolute; left: 0; top: 0; display: flex; align-items: flex-end; white-space: nowrap; }
+.ms-wh-word { display: block; }
+.ms-wh-dot { display: block; flex: none; border-radius: 50%; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-wh">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-mv" class="ms-wh-mv"><span id="__P__-word" class="ms-wh-word vf"></span><span id="__P__-dot" class="ms-wh-dot"></span></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_whip(tl, T, D, U, P, o) {
+  o = Object.assign({ word: "LINEAR", size: 320, wdth: 92, wght: 900, color: "#F2EFE6", dot: null, bg: null, x: null, y: null,
+    inAxis: "x", inFrom: 1150, inAt: 0, inDur: 0.32, inEase: "back.out(1.25)", stretch: 1.4, drift: 0,
+    outAt: null, outDur: 0.22, outEase: "power3.in", outAxis: "x", outDist: -1250, k: 0.003, max: 95, fit: U.W * 0.86 }, o || {});
+  const host = document.getElementById(P), mv = document.getElementById(P + "-mv"), word = document.getElementById(P + "-word"), dot = document.getElementById(P + "-dot");
+  if (o.bg) host.style.background = o.bg;
+  word.textContent = o.word;
+  const s = word.style;
+  s.fontSize = o.size + "px"; s.lineHeight = o.size + "px"; s.height = o.size + "px"; s.color = o.color;
+  s.fontVariationSettings = '"wght" ' + o.wght + ', "wdth" ' + o.wdth;
+  if (o.dot) {
+    const d = Math.round(o.size * 0.17);
+    dot.style.width = d + "px"; dot.style.height = d + "px"; dot.style.background = o.dot;
+    dot.style.marginLeft = Math.round(o.size * 0.075) + "px"; dot.style.marginBottom = Math.round(o.size * 0.16) + "px";
+  } else dot.style.display = "none";
+  const f = MB.make(document.getElementById(P + "-defs"), P + "-mb", { axis: "both" });
+  mv.style.filter = f.url;
+  const eIn = U.ease(o.inEase), eOut = U.ease(o.outEase), eX = U.ease("expo.out");
+  function pos(lt) {
+    const pin = o.inFrom * (1 - eIn(U.seg(lt, o.inAt, o.inAt + o.inDur)));
+    const pout = o.outAt === null ? 0 : o.outDist * eOut(U.seg(lt, o.outAt, o.outAt + o.outDur));
+    const dr = o.drift * Math.max(0, lt - o.inAt);
+    return [(o.inAxis === "x" ? pin : 0) + (o.outAxis === "x" ? pout : 0) + dr, (o.inAxis === "y" ? pin : 0) + (o.outAxis === "y" ? pout : 0)];
+  }
+  U.paint(T, D, function (lt) {
+    // layout box read every frame (never cached: the first paint can run before the web font loads)
+    const base = [o.x === null ? (U.W - mv.offsetWidth) / 2 : o.x, o.y === null ? (U.H - mv.offsetHeight) / 2 : o.y];
+    const vis = lt >= o.inAt && (o.outAt === null || lt < o.outAt + o.outDur);
+    mv.style.opacity = vis ? "1" : "0";
+    const p = pos(lt), a = pos(lt - 1 / 120), b = pos(lt + 1 / 120);
+    const vx = (b[0] - a[0]) * 60, vy = (b[1] - a[1]) * 60;
+    const st = 1 + (o.stretch - 1) * (1 - eX(U.seg(lt, o.inAt, o.inAt + 0.42)));
+    const sx = o.inAxis === "x" ? st : 1 + (st - 1) * 0.35, sy = o.inAxis === "y" ? st : 1 + (st - 1) * 0.35;
+    const fs = Math.min(1, o.fit / Math.max(1, mv.offsetWidth));
+    mv.style.transform = "translate(" + (base[0] + p[0]).toFixed(2) + "px," + (base[1] + p[1]).toFixed(2) + "px) scale(" + (sx * fs).toFixed(4) + "," + (sy * fs).toFixed(4) + ")";
+    const bx = MB.fromV(vx, o.k, o.max), by = MB.fromV(vy, o.k, o.max);
+    MB.set(f, bx + 0.08 * by, by + 0.08 * bx);
+  });
+}
+// @@JS END
+</script>

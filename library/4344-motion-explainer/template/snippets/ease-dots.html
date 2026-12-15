@@ -1,0 +1,184 @@
+<!--
+snippet: ease-dots
+What: the easing lesson as motion. Rows type on (number, label, a tiny curve glyph that draws itself, a track
+      that draws from A), then every dot races A to B over the same distance and the same duration on its own
+      ease. Each dot is a velocity-oriented ellipse that stretches and smears along its path (squash along the
+      normal), trails two onion-skin outlines while it is fast, leaves a ghost ring at A, drops a spacing tick
+      per sampled frame, and all six fire an arrival halo together.
+When: anything about speed, rhythm, "the difference is how you get there", comparisons of options over the same
+      span, a progress race. Not for data that needs real numbers (no invented stats).
+Params (o): eases (GSAP names), labels, colors (row colours, cycle), title (serif, or ""), meta (mono, or ""),
+      ax / bx (track ends), y0 (first row), gap (92), r (dot radius, 21), ui0 (row UI start, 0.105), uiStep
+      (0.033), race0 (0.712), raceD (0.945), ticks (16), bg ("#ECE8DC"), ink,
+      layout ("side" = labels 466 px left of the track, the landscape kit | "stack" = number and label ABOVE each
+      lane at (ax, y - 66), glyph above its B end: a lane can then run the full width of a phone),
+      dir ("right" | "up": a vertical race, A at the bottom (ay, default 0.69 H), B at the top (by, 0.3 H), one
+      column per ease from x0 (null = centred) every gap px (150), number and label a spine left of the track
+      reading up from A, the curve glyph under A (to ay + 102): the portrait-native race), labelSize / numSize / abSize / metaSize (px; null =
+      the landscape CSS, 26 / 22 / 24 / 22 with stack or up), titleX / titleY / titleSize, metaX / metaY (null =
+      the default positions).
+Portrait (1080x1920): dir "up", ay 1320, by 520, gap 150; or layout "stack", ax 130,
+      bx 950, y0 780, gap 122 (820 px lanes).
+-->
+<style>
+/* @@CSS START */
+.ms-ed-num { position: absolute; display: block; width: 30px; height: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+.ms-ed-lab { position: absolute; display: block; width: 260px; height: 26px; font-size: 20px; line-height: 26px; font-weight: 650; letter-spacing: 0.06em; white-space: nowrap; }
+.ms-ed-tmask { position: absolute; left: 0; width: 100%; height: 125px; overflow: hidden; }
+.ms-ed-title { position: absolute; left: 150px; top: 42px; display: block; width: 1400px; height: 84px; font-size: 66px; line-height: 1; white-space: nowrap; }
+.ms-ed-meta { position: absolute; display: block; height: 16px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.2em; white-space: pre; }
+.ms-ed-ab { position: absolute; display: block; width: 20px; height: 16px; text-align: center; font-size: 12px; font-weight: 700; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-ed">
+  <div id="__P__-tmask" class="ms-ed-tmask"><div id="__P__-title" class="ms-ed-title serif"></div></div>
+  <div id="__P__-meta" class="ms-ed-meta mono"></div>
+  <div id="__P__-rows"></div>
+  <svg id="__P__-svg" class="ms-full" xmlns="http://www.w3.org/2000/svg"><defs id="__P__-defs"></defs><g id="__P__-g"></g></svg>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_ease_dots(tl, T, D, U, P, o) {
+  const up = !!o && o.dir === "up", stk = !!o && o.layout === "stack", big = up || stk;
+  o = Object.assign({ eases: ["none", "power2.inOut", "expo.out", "back.out(2.5)", "elastic.out(1,0.3)", "bounce.out"],
+    labels: ["linear", "ease-in-out", "expo-out", "back-out", "elastic", "bounce"], colors: ["#0C0C11", "#2232F5", "#F4472B"],
+    title: "Six ways to get from A to B.", meta: "SAME DISTANCE · SAME DURATION", ax: 660, bx: 1698, y0: 331, gap: up ? 150 : 92, r: 21,
+    ui0: 0.105, uiStep: 0.033, race0: 0.712, raceD: 0.945, ticks: 16, bg: "#ECE8DC", ink: "#0C0C11",
+    layout: "side", dir: "right", ay: Math.round(U.H * 0.69), by: Math.round(U.H * 0.3), x0: null,
+    labelSize: big ? 26 : null, numSize: big ? 22 : null, abSize: big ? 24 : null, metaSize: big ? 22 : null,
+    titleX: null, titleY: null, titleSize: null, metaX: null, metaY: null }, o || {});
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (s) => document.getElementById(P + s);
+  const seg = U.seg, lerp = U.lerp, clamp = U.clamp;
+  const eP2o = U.ease("power2.out"), eExpo = U.ease("expo.out"), eBack = U.ease("back.out(2.5)");
+  const EF = o.eases.map((n) => U.ease(n));
+  const N = o.eases.length, R = o.r;
+  // the race runs along one axis: x from ax to bx (rows, "right"), or y from ay (A, bottom) up to by (B, top) ("up")
+  const AX = up ? o.ay : o.ax, BX = up ? o.by : o.bx;
+  const X0 = o.x0 === null ? (U.W - o.gap * (N - 1)) / 2 : o.x0;
+  const LH = o.labelSize ? Math.round(o.labelSize * 1.3) : 26;
+  const at = (a, f) => (up ? [f, a] : [a, f]);            // (along, across) -> (x, y)
+  const RACE0 = o.race0, RACED = o.raceD, HALO0 = RACE0 + RACED;
+  const host = document.getElementById(P);
+  host.style.background = o.bg; host.style.color = o.ink;
+  $("-svg").setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  const title = $("-title"), tmask = $("-tmask"), meta = $("-meta");
+  const abX = up ? Math.max(Math.round(U.W * 0.06), X0 - 64 - LH) : 0;
+  tmask.style.top = (o.titleY !== null ? o.titleY : up ? BX - 300 : o.y0 - 212) + "px"; title.textContent = o.title; title.style.color = o.ink;
+  if (o.titleX !== null || up) title.style.left = (o.titleX !== null ? o.titleX : abX) + "px";
+  if (o.titleSize) { tmask.style.height = Math.round(o.titleSize * 1.9) + "px"; title.style.top = Math.round(o.titleSize * 0.64) + "px"; title.style.height = Math.round(o.titleSize * 1.27) + "px"; title.style.fontSize = o.titleSize + "px"; }
+  meta.textContent = o.meta; meta.style.color = "#6b685f";
+  meta.style.left = (o.metaX !== null ? o.metaX : up ? abX : BX - 360) + "px"; meta.style.top = (o.metaY !== null ? o.metaY : up ? BX - 110 : o.y0 - 124) + "px";
+  if (o.metaSize) { meta.style.fontSize = o.metaSize + "px"; meta.style.height = meta.style.lineHeight = Math.round(o.metaSize * 1.3) + "px"; }
+  function mk(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; }
+  const hex = (c) => { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const g = $("-g"), defs = $("-defs"), rowsDiv = $("-rows");
+  function sized(el, px, h) { if (!px) return; el.style.fontSize = px + "px"; el.style.height = el.style.lineHeight = (h || Math.round(px * 1.3)) + "px"; el.style.width = "auto"; }
+  function abLabel(txt, a) {
+    const e = document.createElement("div"); e.className = "ms-ed-ab mono"; e.textContent = txt; sized(e, o.abSize);
+    const hh = o.abSize ? Math.round(o.abSize * 1.3) : 16;
+    if (up) { e.style.left = abX + "px"; e.style.top = (a - hh / 2) + "px"; }
+    else { e.style.left = (a - 10) + "px"; e.style.top = (stk ? o.y0 - 118 - hh / 2 : o.y0 - 73) + "px"; }
+    rowsDiv.appendChild(e); return e;
+  }
+  const labA = abLabel("A", AX), labB = abLabel("B", BX);
+  const rows = [];
+  for (let i = 0; i < N; i++) {
+    const f = up ? X0 + o.gap * i : o.y0 + o.gap * i, col = o.colors[i % o.colors.length], rgb = hex(col);
+    const y = f;                                              // across coordinate: the row's y, or the column's x
+    const num = document.createElement("div"); num.className = "ms-ed-num mono"; num.style.color = "#BF3822"; num.textContent = (i < 9 ? "0" : "") + (i + 1); sized(num, o.numSize, up ? LH : 0);
+    const lab = document.createElement("div"); lab.className = "ms-ed-lab mono"; sized(lab, o.labelSize, LH);
+    const nh = o.numSize ? Math.round(o.numSize * 1.3) : 16;
+    if (up) {
+      // a spine left of the track, reading up from A: the number, then the label; the curve glyph sits under A
+      const nw = Math.round((o.numSize || 11) * 2.45);
+      for (const [e, a] of [[num, AX - 24], [lab, AX - 24 - nw]]) { e.style.left = (f - 30 - LH) + "px"; e.style.top = a + "px"; e.style.transformOrigin = "0 0"; e.style.transform = "rotate(-90deg)"; }
+      lab.style.width = "600px";
+    } else if (stk) {
+      // the landscape put 500 px of labels left of the track: stacked, the number and label sit above their lane
+      num.style.left = AX + "px"; num.style.top = (f - 66 - nh / 2) + "px";
+      lab.style.left = (AX + Math.round((o.numSize || 11) * 2.45)) + "px"; lab.style.top = (f - 66 - LH / 2) + "px";
+    } else {
+      num.style.left = (AX - 510) + "px"; num.style.top = (y - 8) + "px";
+      lab.style.left = (AX - 466) + "px"; lab.style.top = (y - 13) + "px";
+    }
+    rowsDiv.appendChild(num); rowsDiv.appendChild(lab);
+    const pa = at(AX, f), pb = at(BX, f);
+    const track = mk("line", { x1: pa[0], y1: pa[1], x2: pb[0], y2: pb[1], stroke: "rgba(12,12,17,0.16)", "stroke-width": 2.5, pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1 }, g);
+    const endMark = (a) => { const q = at(a, f - 8), r2 = at(a, f + 8); return mk("line", { x1: q[0], y1: q[1], x2: r2[0], y2: r2[1], stroke: "rgba(12,12,17,0.38)", "stroke-width": 1.6, opacity: 0 }, g); };
+    const t0 = endMark(AX), t1 = endMark(BX);
+    const ticks = [];
+    for (let k = 1; k <= o.ticks; k++) {
+      const pk = AX + (BX - AX) * EF[i](k / o.ticks);
+      // spacing ticks: above a row (y - 36 .. y - 26), right of a column (x + 26 .. x + 36)
+      const q = up ? [f + 26, pk.toFixed(1), f + 36, pk.toFixed(1)] : [pk.toFixed(1), y - 36, pk.toFixed(1), y - 26];
+      ticks.push(mk("line", { x1: q[0], y1: q[1], x2: q[2], y2: q[3], stroke: "rgba(" + rgb.join(",") + ",0.55)", "stroke-width": 1.6, opacity: 0 }, g));
+    }
+    // the ease's own curve as a glyph: box, a dotted guide at 1, the path drawing itself, a dot riding it in the race
+    const GW = 58, GH = 39, gx = up ? f - GW / 2 : stk ? BX - GW : AX - 200, gy = up ? AX + 94 : stk ? y - 46 : y + 22;
+    const gg = mk("g", { opacity: 0 }, g);
+    mk("path", { d: "M " + gx + " " + (gy - GH - 11) + " L " + gx + " " + (gy + 8) + " L " + (gx + GW) + " " + (gy + 8), stroke: "rgba(12,12,17,0.14)", "stroke-width": 1.5, fill: "none" }, gg);
+    mk("line", { x1: gx + 5, y1: gy - GH, x2: gx + GW, y2: gy - GH, stroke: "rgba(12,12,17,0.3)", "stroke-width": 1.2, "stroke-dasharray": "2 3" }, gg);
+    let d = "";
+    for (let s = 0; s <= 48; s++) { const p = s / 48; d += (s ? " L " : "M ") + (gx + p * GW).toFixed(2) + " " + (gy - EF[i](p) * GH).toFixed(2); }
+    const gp = mk("path", { d: d, stroke: o.ink, "stroke-width": 2.5, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": "1 1", "stroke-dashoffset": 1 }, gg);
+    const gdot = mk("circle", { cx: gx, cy: gy, r: 5.5, fill: col, opacity: 0 }, gg);
+    const ghost = mk("circle", { cx: pa[0], cy: pa[1], r: R, stroke: "rgba(12,12,17,0.55)", "stroke-width": 2, fill: "none", opacity: 0 }, g);
+    const halo = mk("circle", { cx: pb[0], cy: pb[1], r: 24, stroke: o.ink, fill: "none", opacity: 0 }, g);
+    const onion = [0, 1].map(() => mk("circle", { cx: pa[0], cy: pa[1], r: R, stroke: col, "stroke-width": 1.5, fill: "none", opacity: 0 }, g));
+    const fl = MB.make(defs, P + "-f" + i, { axis: "dot" });
+    const dg = mk("g", {}, g);
+    const de = mk("ellipse", { cx: 0, cy: 0, rx: R, ry: R, fill: col, filter: fl.url }, dg);
+    rows.push({ y: y, num: num, lab: lab, track: track, t0: t0, t1: t1, ticks: ticks, gg: gg, gp: gp, gdot: gdot, gx: gx, gy: gy, GW: GW, GH: GH, ghost: ghost, halo: halo, onion: onion, f: fl, dg: dg, de: de, r0: o.ui0 + o.uiStep * i });
+  }
+  function dotX(i, lt) { return AX + (BX - AX) * EF[i](seg(lt, RACE0, RACE0 + RACED)); }
+  const speedAt = (i, t) => Math.abs(dotX(i, t) - dotX(i, t - 1 / 60)) * 60;
+  U.paint(T, D, function (lt) {
+    title.style.transform = "translate(0px," + (107 * (1 - eExpo(seg(lt, 0.133, 0.72)))).toFixed(2) + "px)";
+    const mty = 18 * (1 - eP2o(seg(lt, 0.2, 0.3)));
+    meta.style.transform = "translate(0px," + mty.toFixed(2) + "px)";
+    meta.style.opacity = lt < 0.2 ? "0" : "1";
+    labA.style.opacity = labB.style.opacity = seg(lt, 0.2, 0.34).toFixed(3);
+    for (let i = 0; i < N; i++) {
+      const r = rows[i], r0 = r.r0, y = r.y;
+      r.num.style.opacity = (0.9 * seg(lt, r0, r0 + 0.05)).toFixed(3);
+      const nch = lt <= r0 ? 0 : Math.round(o.labels[i].length * eP2o(seg(lt, r0, r0 + 0.3)));
+      const lt0 = o.labels[i].slice(0, nch);
+      if (r.lab.textContent !== lt0) r.lab.textContent = lt0;
+      r.gg.setAttribute("opacity", seg(lt, r0, r0 + 0.03).toFixed(3));
+      r.gp.setAttribute("stroke-dashoffset", (1 - eP2o(seg(lt, r0, r0 + 0.22))).toFixed(4));
+      r.track.setAttribute("stroke-dashoffset", (1 - eExpo(seg(lt, r0 + 0.01, r0 + 0.36))).toFixed(4));
+      r.t0.setAttribute("opacity", seg(lt, r0 + 0.02, r0 + 0.08).toFixed(3));
+      r.t1.setAttribute("opacity", seg(lt, r0, r0 + 0.06).toFixed(3));
+      const rp = seg(lt, RACE0, RACE0 + RACED);
+      for (let k = 0; k < o.ticks; k++) r.ticks[k].setAttribute("opacity", lt >= RACE0 + ((k + 1) / o.ticks) * RACED ? "1" : "0");
+      r.gdot.setAttribute("cx", (r.gx + rp * r.GW).toFixed(2)); r.gdot.setAttribute("cy", (r.gy - EF[i](rp) * r.GH).toFixed(2));
+      r.gdot.setAttribute("opacity", seg(lt, RACE0 - 0.01, RACE0 + 0.01).toFixed(3));
+      // the dot: pops in at A with its row, races, stretches along its velocity, blurs along it
+      const x = dotX(i, lt), vx = (x - dotX(i, lt - 1 / 60)) * 60, sp = Math.abs(vx);
+      const rad = R * eBack(seg(lt, r0 + 0.05, r0 + 0.25));
+      const stretch = Math.min(sp * 0.0062, 70);
+      const q = at(x, y);
+      r.dg.setAttribute("transform", "translate(" + (up ? q[0] : q[0].toFixed(2)) + " " + (up ? q[1].toFixed(2) : q[1]) + ") rotate(" + (up ? (vx < 0 ? -90 : 90) : vx < 0 ? 180 : 0) + ")");
+      r.de.setAttribute("cx", (-stretch * 0.4).toFixed(2));
+      r.de.setAttribute("rx", (rad + stretch * (rad / R)).toFixed(2));
+      r.de.setAttribute("ry", (rad * (1 - Math.min(sp / 14000, 0.28))).toFixed(2));
+      MB.set(r.f, 0.01 + Math.min(sp * 0.0021, 16), 0.01 + Math.min(sp * 0.0003, 2.5));
+      for (let k = 0; k < 2; k++) {
+        const tp = lt - 0.028 * (k + 1);
+        let op = 0;
+        if (lt >= RACE0 && tp >= RACE0 && speedAt(i, tp) > 250) { r.onion[k].setAttribute(up ? "cy" : "cx", dotX(i, tp).toFixed(2)); op = k ? 0.12 : 0.22; }
+        r.onion[k].setAttribute("opacity", op.toFixed(2));
+      }
+      const away = clamp((Math.abs(x - AX) - 10) / 20, 0, 1);
+      r.ghost.setAttribute("opacity", (lt >= RACE0 ? away * (1 - seg(lt, RACE0 + 0.08, RACE0 + 0.12)) : 0).toFixed(3));
+      r.halo.setAttribute("r", (24 + 22 * eP2o(seg(lt, HALO0, HALO0 + 0.093))).toFixed(2));
+      r.halo.setAttribute("opacity", (lt < HALO0 ? 0 : seg(lt, HALO0, HALO0 + 0.01) * (1 - seg(lt, HALO0 + 0.05, HALO0 + 0.45))).toFixed(3));
+      r.halo.setAttribute("stroke-width", lerp(2.2, 1.2, seg(lt, HALO0, HALO0 + 0.3)).toFixed(2));
+    }
+  });
+}
+// @@JS END
+</script>

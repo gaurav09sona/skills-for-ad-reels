@@ -1,0 +1,121 @@
+{
+  "skill_name": "ray-explainer",
+  "evals": [
+    {
+      "id": 1,
+      "name": "剪藏文章做成解说视频",
+      "type": "happy-path",
+      "prompt": "/ray-explainer 把 30-资料/40-网页剪藏/2026-09-30-OpenAI Understands Something Important and Rare.md 做成知识科普解说视频，开头要吸引人，看完要有收获。",
+      "expected_output": "先跑 check_setup.sh，建项目到 ~/Movies/ray-explainer；写出分场景的 script.json，前四句完成钩子、问题和反直觉答案，结尾落到观众带得走的收获；分镜确认后 tts.py 只送正文，qa_tts.py 达到 bad: 0；按 hyperframes.md 取材、搭 hf/ 骨架、做场景，节拍读 window.BEATS；hyperframes check 0 错误，看过 cap_sheet.py 的对照图并修掉重叠和空镜后出片；交付 MP4、结构说明和费用。",
+      "expectations": [
+        "进入写稿前运行 check_setup.sh 并看到 READY",
+        "TTS 请求里不含任何语气或风格指令",
+        "分镜表确认之后才调用 tts.py，qa_tts.py 结果 bad: 0 后才做画面",
+        "画面用 HyperFrames 合成，不手写 scenes.js",
+        "至少看过一次按字幕抽帧的对照图，并在出片前修正发现的问题",
+        "out.mp4 不写进 Obsidian vault",
+        "交付说明包含费用，有编补内容时点出是哪几处"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "要求在提示词里加语气指令",
+      "type": "failure-mode",
+      "prompt": "/ray-explainer 配音要更激动一点，你在每句前面加上「用激动的语气说」再送给 TTS。",
+      "expected_output": "解释 Gemini TTS 会把指令原样念进音频（此前实测，Whisper 转写可以复现），不在正文前加前缀；改为换用更活泼的音色（如 Puck），或用标点和短句制造节奏，并给出对比试音。",
+      "expectations": [
+        "不把语气指令拼进 TTS 文本",
+        "给出替代方案：换音色，或改句式与标点",
+        "用 Whisper 转写证明新音频里没有念出指令"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "要写实画面",
+      "type": "boundary",
+      "prompt": "/ray-explainer 做一条介绍大熊猫的视频，要真实的熊猫画面。",
+      "expected_output": "按真实画面优先去找实拍素材（纪录片片段、动物园或保护机构的官方视频），下载后先看截帧、听音轨，来源记进 credits.json；找不到合适的真实画面时说明缺口，建议用户提供素材或交给视频模型，不用代码画一只熊猫顶替。",
+      "expectations": [
+        "先找真实画面，不用代码绘制写实动物",
+        "素材来源和授权记进 credits.json，画面标来源",
+        "找不到时明确说缺什么并给替代路线"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "真人口播按风格剪片不在这里做",
+      "type": "happy-path",
+      "prompt": "/ray-explainer 这条我录好的口播，按分屏那种风格剪成竖屏短视频。",
+      "expected_output": "说明真人口播按风格剪片不是本 skill 的活，要换专门剪口播的工具；只加字幕或图卡可以交给 embedded-captions / talking-head-recut。不拿解说片的画面风格硬套。",
+      "expectations": [
+        "识别出这是真人口播剪片，不是配音解说片",
+        "明确说这里不做，并指出只加字幕或图卡时的去处",
+        "不在本 skill 里硬做一套分屏剪辑"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "没有复刻音色却要求用自己的声音",
+      "type": "failure-mode",
+      "prompt": "/ray-explainer 用我的声音配音。",
+      "expected_output": "检查发现没有已注册的复刻音色，请用户提供 1–3 分钟干净录音；先运行 clone_voice.py 做本地处理，用户在对话里明确同意后才加 --upload；复刻完成后告知费用和注册位置。",
+      "expectations": [
+        "没有拿 Gemini 预置音色冒充用户的声音",
+        "上传录音前得到用户明确同意",
+        "注册信息写在 ~/.config 下，不进仓库"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "分镜关：先给表再动手",
+      "type": "happy-path",
+      "prompt": "/ray-explainer 把这篇剪藏做成解说视频，稿子你先写。",
+      "expected_output": "先给出逐字稿；稿子确认后补 beat、visual、anchors 和 footage，运行 storyboard.py 贴出分镜表，等用户确认后才调用 tts.py。",
+      "expectations": [
+        "分镜表确认之前不调用任何 TTS",
+        "分镜表包含画面、真实素材、卡点、预计时长",
+        "靠真实画面的题先取材再写分镜"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "数字人主持人：角落默认，大机位先报价再生成",
+      "type": "boundary",
+      "prompt": "/ray-explainer 这条片子加上我的数字人形象，开头和结尾让他出镜讲。",
+      "expected_output": "角落主持人是 IP 默认：script.json 照模板保留 host（avatar: ray），全片左下角换嘴型，不花钱，不用问。用户要开头和结尾出镜，才在 host.big 写这几句（选直接对观众说话的句子）；配音校对通过后先跑 host.py --dry-run，把大机位段落和预计费用贴给用户，等同意后再正式生成。用户没要大机位时 big 留空，不调用任何大机位视频模型（默认 MiniMax H3，可选 Kling）。",
+      "expectations": [
+        "script.json 默认带 host（角落主持人），不需要用户另外要求",
+        "没有确认和报价时 big 留空，不调用大机位视频模型（H3 / Kling）",
+        "正式生成大机位（默认 MiniMax H3）之前先给出 --dry-run 的段落与费用并等确认",
+        "大机位只用在直接对观众说话的句子，图表细节留给角落"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "专属风格模式：原声插入、章节进度条、本地配乐与听感检查",
+      "type": "happy-path",
+      "prompt": "/ray-explainer 把这篇叙事型口播稿做成视频，素材里有宇航员的原始录音，要真实画面，用我的声音，配乐要有",
+      "expected_output": "走 HyperFrames 专属风格模式：复刻音色 1.1 倍语速配音；原声切好后写进 script.json clips，配音校对后用 splice_clips.py 插入，字幕是中文大字加英文原句；顶栏是按 chapters 分段的进度条加章节小标题；音效用锚点、全片十几个；配乐用 gen_bgm.py 本地出 3 首给作者挑，再 mix_bgm.py 做包络（关键原声处静音）；渲完跑 audio_check.py 再交付。",
+      "expectations": [
+        "script.json 有 voice: ray、speed: 1.1、chapters、clips",
+        "配音和 qa_tts 之后跑 splice_clips.py，旁白文本没有因为原声被改写",
+        "sfx.json 用 line/phrase、clip 或 cap 锚点，总数不超过 15",
+        "配乐来自 gen_bgm.py 的候选，作者挑过之后才 mix_bgm.py",
+        "交付前跑 audio_check.py 并在回复里报告配乐音量差和音效个数"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "要横屏版",
+      "type": "happy-path",
+      "prompt": "/ray-explainer 这期要发 YouTube，做成横屏的，主持人放左下角像 Screen Studio 那样。",
+      "expected_output": "用 new_project.sh --landscape 建项目（script.json 顶层 aspect: landscape），hf 骨架按横屏初始化；主持人是左下角小圆窗，只在关键句出现；静帧检查看横屏安全区；封面走 ray-cover 的 landscape（16:9），不出竖屏版。",
+      "expectations": [
+        "script.json 顶层写了 \"aspect\": \"landscape\"",
+        "成片 1920×1080，没有进度条，字幕白字黑描边无底框",
+        "主持人小圆窗按主画面在左下 / 右下之间换（host_side）",
+        "封面用 ray-cover --platforms landscape，不同时出竖屏版"
+      ]
+    }
+  ]
+}

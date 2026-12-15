@@ -1,0 +1,72 @@
+# DECK
+title: The Plum Deck: A Sample
+author: Karen G. Strouse
+transition: walker
+design: Telephone-network motifs - poles and wires, a switchboard, copper becoming fiber, towers. Calm type over a lively world.
+
+## SLIDE
+layout: title
+kicker: Sample deck
+title: The Plum Deck
+subtitle: Every layout and scene, on one short tour
+byline: Karen G. Strouse
+scene: poles
+notes: The title slide sits on deep plum. The lineman climbs the nearest pole and pauses at the top.
+
+## SLIDE
+layout: section
+num: I
+title: Layouts
+scene: switchboard
+notes: Section slides divide a talk into parts.
+
+## SLIDE
+layout: bullets
+num: I.A
+title: Points appear one by one
+- Text lives in HTML, so it stays sharp and screen readers can read it
+- The animation runs on a canvas behind the text
+- Arrow keys, a click, or a swipe move between slides
+- Press N for speaker notes, M to stop the motion
+scene: exchange
+notes: Bullet slides leave the right side for a scene.
+
+## SLIDE
+layout: chart
+title: Charts draw themselves
+body: Values come straight from the slide script.
+chart: unit=% | caption=Sample data, for illustration only. | 2019: 12 | 2020: 18 | 2021: 9 | 2022: -4 | 2023: 15
+notes: Bars grow in and sway slightly; negative values hang below the line in slate.
+
+## SLIDE
+layout: timeline
+title: A timeline the lineman walks
+timeline: Step 1 | Write the slide script
+timeline: Step 2 | Build the deck
+timeline: Step 3 | Check every slide
+timeline: Step 4 | Publish on GitHub Pages
+notes: The line draws itself and the walker follows it to the last item.
+
+## SLIDE
+layout: compare
+title: Two columns for comparisons
+left: What the script holds | Slide text; Speaker notes; Image placements; Design notes
+right: What the skill adds | Layout; Animated scenes; Navigation; Accessibility
+scene: fiber
+region: band
+notes: Compare slides put a scene in a band along the bottom.
+
+## SLIDE
+layout: statement
+statement: One idea per slide, set large enough to read from the back of the room.
+source: A design rule this deck follows
+scene: fiber
+notes: Statement slides use the full stage; scenes are drawn softly behind the text.
+
+## SLIDE
+layout: quote
+quote: The animation should carry the story, not compete with it.
+attrib: Design note for this skill
+scene: network
+dark: yes
+notes: Quote slides can be dark or light.

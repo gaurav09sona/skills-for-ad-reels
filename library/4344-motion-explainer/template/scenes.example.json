@@ -1,0 +1,22 @@
+{
+  "_note": "An example brief. Every word below is a placeholder: replace it with the site's own words (brand.json, capture/extracted/visible-text.txt). Never invent a number, price or testimonial. references/scene-types.md lists every field.",
+  "format": "9:16",
+  "length": 30,
+  "fps": 30,
+  "look": "poster-bold",
+  "brand": { "name": "Your Product", "url": "example.com", "logo": null, "colors": {}, "font": {} },
+  "audio": { "music": null, "sfx": true, "narration": null },
+  "captions": false,
+  "scenes": [
+    { "type": "type-wall", "word": "STUCK?", "beats": 4 },
+    { "type": "headline", "lines": ["Still doing it", "the !slow! way?"], "strike": true, "field": "SLOW", "beats": 8 },
+    { "type": "headline", "lines": ["Meet", "*Your Product.*"], "kicker": "the answer", "beats": 4 },
+    { "type": "beat-cuts", "words": ["Plan", "Build", "Ship."], "beats": 4 },
+    { "type": "screen", "title": "See it live", "shots": [{ "shot": "hero", "highlight": "cta-1", "tap": "cta-1" }, { "shot": "hero", "zoom": "h1" }], "beats": 12 },
+    { "type": "versus", "left": "Before", "right": "Your Product", "rows": [{ "old": "Hours of admin", "new": "Done for you" }, { "old": "Five tools", "new": "One place" }], "beats": 5 },
+    { "type": "title", "lines": ["Built for", "your team"], "beats": 4 },
+    { "type": "whip-word", "word": "NOW", "beats": 3 },
+    { "type": "cta", "lines": ["Try it", "*today.*"], "button": "Get started", "beats": 8 },
+    { "type": "lockup", "tagline": "Your one-line promise.", "beats": 8 }
+  ]
+}

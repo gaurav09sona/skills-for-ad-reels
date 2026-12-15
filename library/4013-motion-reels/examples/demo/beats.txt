@@ -1,0 +1,12 @@
+# Demo reel: no voice. One line = one beat. *word* = accent italic in the headline (stripped from the timing).
+A small room, re-planned. [+0.4]
+First, the plan.
+Walls,
+then the window,
+then the door. [+1.0]
+Before. [+0.8]
+And after. [+1.6]
+Three materials do the work.
+Oak.
+Linen.
+Travertine. [+1.8]

@@ -1,0 +1,26 @@
+{
+  "name": "video-to-cantonese-audio",
+  "version": "1.0.0",
+  "description": "Extract audio from English video, translate to colloquial Hong Kong Cantonese, synthesize duration-matched voiceover via MiniMax TTS, and generate SRT/VTT subtitles and merged video.",
+  "main": "harness.mjs",
+  "type": "module",
+  "bin": {
+    "video-to-cantonese-audio": "./harness.mjs"
+  },
+  "scripts": {
+    "start": "node harness.mjs"
+  },
+  "keywords": [
+    "cantonese",
+    "video-translation",
+    "minimax-tts",
+    "gemini",
+    "subtitles",
+    "srt",
+    "vtt",
+    "ffmpeg",
+    "voiceover"
+  ],
+  "author": "Jeff Lee",
+  "license": "MIT"
+}

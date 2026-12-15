@@ -1,0 +1,110 @@
+<!--
+snippet: device-push (phone in hand, then a push into the screen card)
+What: the whole phone whips up from below the frame (rotation 7 to -1.5deg, vertical smear from its speed),
+      overshoots, settles, then floats as if held: a slow sine drift and lean plus a seeded hand tremor. On the push
+      it straightens and scales exactly onto the screen card (the screen's top-left lands on the card's top-left,
+      its width on the card's width) while a short blur spike sells the speed; the bezel, its ring and the island
+      melt as it lands, and the device is gone before the walkthrough's first move. Because the geometry matches,
+      the swap to the card underneath is an invisible cut. The phone is clipped at the card's bottom edge so the
+      growing device never runs under the caption band.
+When: the first time a phone app appears in a section. Then the screen-card
+      snippet takes over at push + 0.78 with the same first still, top view.
+Params (o): img (screen still, a 390 x 844 CSS px capture at any scale; null = skeleton), card ({ x, y, w, h, r }),
+      dw (440, screen width at rest), bz (16, bezel), rest (-40, px the phone rests above the card top so its shadow
+      clears the clip), float (-14), at (0, local s the whip starts), push (null = no push), tremor (1.4 px),
+      bezel ("#0B0B0C"), ring ("#2A2A2E"), aspect (844 / 390), clipBottom (card.y + card.h).
+-->
+<style>
+/* @@CSS START */
+.ms-dp-clip { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; }
+.ms-dp-lift { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ms-dp-dev { position: absolute; transform-origin: 0 0; border-style: solid; border-width: 2px; }
+.ms-dp-scr { position: relative; overflow: hidden; background: #FFFFFF; box-shadow: 0 20px 40px rgba(10,14,30,0.28); }
+.ms-dp-scr img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+.ms-dp-isl { position: absolute; left: 50%; top: 12px; width: 118px; height: 34px; margin-left: -59px; border-radius: 17px; }
+.ms-dp-sk { position: absolute; left: 7%; right: 7%; height: 6%; border-radius: 14px; background: #EEF0F3; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-dp">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-clip" class="ms-dp-clip">
+    <div id="__P__-lift" class="ms-dp-lift" data-layout-allow-overflow>
+      <div id="__P__-dev" class="ms-dp-dev" data-layout-allow-overflow><div id="__P__-scr" class="ms-dp-scr"><i id="__P__-isl" class="ms-dp-isl"></i></div></div>
+    </div>
+  </div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_device_push(tl, T, D, U, P, o) {
+  o = Object.assign({ img: null, card: { x: 60, y: 330, w: 900, h: 990, r: 38 }, dw: 440, bz: 16, rest: -40, float: -14, at: 0, push: null,
+    tremor: 1.4, bezel: "#0B0B0C", ring: "#2A2A2E", aspect: 844 / 390, clipBottom: null }, o || {});
+  const $ = (s) => document.getElementById(P + s);
+  const C = o.card, clip = $("-clip"), lift = $("-lift"), dev = $("-dev"), scr = $("-scr"), isl = $("-isl");
+  const DW = o.dw, DH = DW * o.aspect, BZ = o.bz;
+  const DX = U.W / 2 - DW / 2 - BZ, DY = C.y;                     // the device's outer top-left at rest
+  const S = C.w / DW;                                              // the push scale: screen width onto card width
+  const TX = C.x - DX - BZ * S, TY = C.y - DY - BZ * S;            // screen top-left onto card top-left
+  clip.style.height = (o.clipBottom === null ? C.y + C.h : o.clipBottom) + "px";
+  lift.style.transformOrigin = (U.W / 2) + "px " + (DY + DH / 2 + BZ) + "px";
+  dev.style.left = DX + "px"; dev.style.top = DY + "px";
+  dev.style.width = (DW + 2 * BZ) + "px"; dev.style.height = (DH + 2 * BZ) + "px";
+  dev.style.padding = (BZ - 2) + "px"; dev.style.borderRadius = Math.round(DW * 0.16) + "px";
+  const R0 = Math.round(DW * 0.123);
+  scr.style.width = DW + "px"; scr.style.height = DH + "px"; scr.style.borderRadius = R0 + "px";
+  isl.style.background = o.bezel;
+  if (o.img) { const im = document.createElement("img"); im.src = o.img; im.alt = ""; scr.insertBefore(im, isl); }
+  else [9, 18, 27, 36, 45, 54, 63, 72, 81].forEach(function (y, i) { const s = document.createElement("i"); s.className = "ms-dp-sk"; s.style.top = y + "%"; if (i % 3 === 2) s.style.right = "40%"; scr.insertBefore(s, isl); });
+  function hex(c) { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  const bzc = hex(o.bezel), rgc = hex(o.ring);
+  const f = MB.make($("-defs"), P + "-mb", { axis: "both" });
+  lift.style.filter = f.url;
+  const xo = U.ease("expo.out"), sio = U.ease("sine.inOut"), xio = U.ease("expo.inOut"), p2io = U.ease("power2.inOut"), p1io = U.ease("power1.inOut"), p2i = U.ease("power2.in"), p2o = U.ease("power2.out");
+  const a = o.at, pu = o.push === null ? 1e9 : o.push;
+  // smooth seeded tremor: cosine-interpolated value noise at 3 Hz (the hand), never Math.random
+  function vnoise(t, seed) { const i = Math.floor(t), fr = t - i, w = (1 - Math.cos(fr * Math.PI)) / 2; return U.lerp(U.hash(i, seed) / 2147483648 - 1, U.hash(i + 1, seed) / 2147483648 - 1, w); }
+  // the float only runs when there is a hold between the settle and the push; the push then starts from wherever
+  // the lift actually is, so the screen always lands exactly on the card
+  const fl = pu > a + 0.8 ? o.float : 0, lean = pu > a + 0.8 ? -1.2 : 0;
+  function liftBase(lt) {
+    let y = 1060, r = 7;
+    if (lt >= a) { const p = xo(U.seg(lt, a, a + 0.28)); y = U.lerp(1060, o.rest - 32, p); r = U.lerp(7, -1.5, p); }
+    if (lt >= a + 0.29) { const p = sio(U.seg(lt, a + 0.29, a + 0.58)); y = U.lerp(o.rest - 32, o.rest, p); r = U.lerp(-1.5, 0, p); }
+    if (lt >= a + 0.59 && fl) { const p = sio(U.seg(lt, a + 0.59, pu)); y = U.lerp(o.rest, o.rest + fl, p); r = U.lerp(0, lean, p); }
+    if (lt >= pu) r = U.lerp(lean, 0, p2io(U.seg(lt, pu, pu + 0.3)));
+    return [y, r];
+  }
+  const yPush = pu < 1e8 ? liftBase(pu)[0] : 0;
+  function liftPose(lt) {
+    const L = liftBase(lt);
+    // the hand: tremor fades in after the settle and out into the push
+    const hw = U.seg(lt, a + 0.5, a + 0.9) * (1 - U.seg(lt, pu - 0.25, pu));
+    return [L[0] + o.tremor * hw * vnoise((lt - a) * 3, 11), L[1] + 0.25 * hw * vnoise((lt - a) * 2.4, 29)];
+  }
+  function devPose(lt) {
+    const p = xio(U.seg(lt, pu, pu + 0.5));
+    return [TX * p, (TY - yPush) * p, U.lerp(1, S, p)];
+  }
+  U.paint(T, D, function (lt) {
+    const on = lt >= a && lt < pu + 0.78;
+    dev.style.opacity = on ? (lt >= pu + 0.78 - 0.05 ? (1 - U.seg(lt, pu + 0.73, pu + 0.78)).toFixed(3) : "1") : "0";
+    const L = liftPose(lt), Lp = liftPose(lt - 1 / 120), Ln = liftPose(lt + 1 / 120);
+    lift.style.transform = "translate(0px," + L[0].toFixed(2) + "px) rotate(" + L[1].toFixed(3) + "deg)";
+    const d = devPose(lt);
+    dev.style.transform = "translate(" + d[0].toFixed(2) + "px," + d[1].toFixed(2) + "px) scale(" + d[2].toFixed(4) + ")";
+    // the screen corners shrink with the push so, scaled, they land exactly on the card's radius
+    scr.style.borderRadius = U.lerp(R0, (C.r || 38) / S, xio(U.seg(lt, pu, pu + 0.5))).toFixed(2) + "px";
+    // blur: the entrance smear from real speed, then the push spike "5 7" in and out
+    let by = MB.fromV((Ln[0] - Lp[0]) * 60, 0.003, 70), bx = 0;
+    if (lt >= pu + 0.06) { const q = lt < pu + 0.26 ? p2i(U.seg(lt, pu + 0.06, pu + 0.26)) : 1 - p2o(U.seg(lt, pu + 0.27, pu + 0.49)); bx += 5 * q; by += 7 * q; }
+    MB.apply(lift, f, bx, by);
+    // the bezel, ring and island melt as the push lands
+    const m = 1 - p1io(U.seg(lt, pu + 0.22, pu + 0.42));
+    dev.style.backgroundColor = "rgba(" + bzc.join(",") + "," + m.toFixed(3) + ")";
+    dev.style.borderColor = "rgba(" + rgc.join(",") + "," + m.toFixed(3) + ")";
+    isl.style.opacity = m.toFixed(3);
+  });
+}
+// @@JS END
+</script>

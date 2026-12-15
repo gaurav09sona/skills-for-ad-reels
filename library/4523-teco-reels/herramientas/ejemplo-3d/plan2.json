@@ -1,0 +1,273 @@
+{
+ "dir": "/mnt/user-data/uploads/T-ecogrouop/teco-videos/imagenes-3d/jpg",
+ "planos": [
+  {
+   "tipo": "3d",
+   "a": 0,
+   "b": 9.16,
+   "img": "3d"
+  },
+  {
+   "img": "11-simulador",
+   "a": 9.16,
+   "b": 12.7,
+   "zoom": [
+    1.45,
+    1.75
+   ],
+   "centro": [
+    [
+     0.3,
+     0.62
+    ],
+    [
+     0.24,
+     0.6
+    ]
+   ]
+  },
+  {
+   "tipo": "3d",
+   "a": 12.7,
+   "b": 24.4,
+   "img": "3d"
+  },
+  {
+   "img": "10-equipo",
+   "a": 24.4,
+   "b": 29.4,
+   "zoom": [
+    1.0,
+    1.3
+   ],
+   "centro": [
+    [
+     0.45,
+     0.55
+    ],
+    [
+     0.55,
+     0.45
+    ]
+   ]
+  },
+  {
+   "tipo": "3d",
+   "a": 29.4,
+   "b": 33.8,
+   "img": "3d"
+  },
+  {
+   "img": "05-aula-auto",
+   "a": 33.8,
+   "b": 37.5,
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "centro": [
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.62,
+     0.62
+    ]
+   ]
+  },
+  {
+   "img": "06-escultura",
+   "a": 37.5,
+   "b": 39.95,
+   "zoom": [
+    1.0,
+    1.25
+   ],
+   "centro": [
+    [
+     0.6,
+     0.5
+    ],
+    [
+     0.62,
+     0.5
+    ]
+   ]
+  },
+  {
+   "tipo": "3d",
+   "a": 39.95,
+   "b": 43.6,
+   "img": "3d"
+  },
+  {
+   "img": "10-equipo",
+   "a": 43.6,
+   "b": 48.2,
+   "zoom": [
+    1.5,
+    1.7
+   ],
+   "centro": [
+    [
+     0.68,
+     0.45
+    ],
+    [
+     0.72,
+     0.42
+    ]
+   ]
+  },
+  {
+   "img": "05-aula-auto",
+   "a": 48.2,
+   "b": 52.0,
+   "zoom": [
+    1.6,
+    1.8
+   ],
+   "centro": [
+    [
+     0.68,
+     0.65
+    ],
+    [
+     0.72,
+     0.62
+    ]
+   ]
+  },
+  {
+   "tipo": "3d",
+   "a": 52.0,
+   "b": 63.05,
+   "img": "3d"
+  }
+ ],
+ "subs": [
+  [
+   "Hace poco vi algo que me hizo pensar",
+   0.51,
+   2.4
+  ],
+  [
+   "Ir a 80 se siente muy distinto",
+   2.64,
+   5.6
+  ],
+  [
+   "en el asiento del conductor… que en el del pasajero",
+   5.6,
+   8.9
+  ],
+  [
+   "Cuando manejas, todo se siente bajo control",
+   9.16,
+   11.3
+  ],
+  [
+   "Ves el camino",
+   11.48,
+   12.7
+  ],
+  [
+   "sabes cuándo cambiar de carril y cuándo frenar",
+   12.89,
+   15.7
+  ],
+  [
+   "pero el pasajero no tiene esa información",
+   15.96,
+   18.85
+  ],
+  [
+   "Siente cada acelerón",
+   18.96,
+   20.7
+  ],
+  [
+   "cada cambio de carril, cada frenazo, sin saber lo que viene",
+   20.84,
+   24.4
+  ],
+  [
+   "Así es liderar",
+   24.64,
+   26.6
+  ],
+  [
+   "Cuando lideras, vas al volante",
+   26.96,
+   29.4
+  ],
+  [
+   "Ves la estrategia, los plazos y por qué todo va rápido",
+   29.68,
+   33.8
+  ],
+  [
+   "pero tu equipo vive esa velocidad desde el asiento del pasajero",
+   34.02,
+   37.5
+  ],
+  [
+   "Y si no te comunicas bien",
+   37.8,
+   39.95
+  ],
+  [
+   "lo que para ti es eficiente, para ellos es un caos",
+   40.08,
+   43.5
+  ],
+  [
+   "Los buenos líderes no solo piensan en la dirección",
+   44.11,
+   46.6
+  ],
+  [
+   "también se preguntan:",
+   46.79,
+   48.2
+  ],
+  [
+   "¿Mi gente entiende lo que está pasando?",
+   48.45,
+   52.0
+  ],
+  [
+   "¿Tienen el contexto para avanzar conmigo?",
+   52.17,
+   54.6
+  ],
+  [
+   "Porque liderar no es solo qué tan rápido vas",
+   55.04,
+   57.9
+  ],
+  [
+   "es asegurarte de que los que van contigo",
+   58.08,
+   61.1
+  ],
+  [
+   "también avancen",
+   61.25,
+   63.0
+  ]
+ ],
+ "gancho": {
+  "texto": "¿Vas al volante o de pasajero?",
+  "fin": 5.4
+ },
+ "cierre": {
+  "ini": 63.05,
+  "fin": 66.9,
+  "logo": "/home/claude/w/teco-logo.png",
+  "linea1": "¿Quieres construir?",
+  "linea1b": "Únete a T-ECO.",
+  "linea2": "t-ecogroup.net"
+ }
+}

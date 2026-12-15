@@ -1,0 +1,3 @@
+interface:
+  display_name: "Remotion"
+  short_description: "Programmatic video creation with React via Remotion — compositions, animations, motion graphics, rendered to MP4."

@@ -1,0 +1,104 @@
+<!--
+snippet: truchet
+What: a quarter-circle tile field (truchet) that grows in rings from a centre (each cell pops with a back.out
+      overshoot), then one or more waves run out from the centre: every tile snaps a 90 degree flip (with
+      rotational blur stamps) and its arcs flash to a second colour. Finally a clearing front sweeps out from
+      the centre: cells shrink to rounded squares, then dots on the grid, then fade (the dot-grid clear). With
+      a cell fill it doubles as a full-frame wipe; without, it is a pattern on ink.
+When: a system / structure beat, a section opener, a wipe that feels built not slid. The clear
+      is the handoff into anything with a dot grid. Not under text that must be read.
+Params (o): cx / cy (centre), ts (tile, 136), lw (arc width, 20), fill (cell colour or null), arc (arc colour),
+      arc2 (wave colour), ink (the dot colour the clear fades into), bg, seed, grow (seconds for the pop front to
+      cross the frame, 0.36), waves ([{ at, keep }], local s), clear ([c0, c1] local s, or null), clearEase (the
+      front's ease from -120 to FAR + 300 over [c0, c1]: "power2.in" for a wipe; "none" = a
+      constant 4500 px/s front, which on a 1080 x 1920 frame from (540, 860) is a 0.39 s window).
+-->
+<style>
+/* @@CSS START */
+.ms-tr-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-tr"><canvas id="__P__-cv" class="ms-tr-cv"></canvas></div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_truchet(tl, T, D, U, P, o) {
+  o = Object.assign({ cx: null, cy: null, ts: 136, lw: 20, fill: [224, 138, 46], arc: [255, 255, 255], arc2: [186, 102, 24], ink: [10, 10, 10], bg: null,
+    seed: 0x2a51, grow: 0.36, waves: [{ at: 0.45, keep: true }], clear: [0.95, 1.29], clearEase: "power2.in" }, o || {});
+  const host = document.getElementById(P), cv = document.getElementById(P + "-cv");
+  if (o.bg) host.style.background = o.bg;
+  const W = U.W, H = U.H, CX = o.cx === null ? W / 2 : o.cx, CY = o.cy === null ? H / 2 : o.cy;
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const TS = o.ts, HT = TS / 2, LW = o.lw, BL = [0.1, 0.18, 0.28, 0.42];
+  const FAR = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + TS;
+  const rnd = U.rng(o.seed), tiles = [];
+  const ni = Math.ceil(Math.max(CX, W - CX) / TS) + 1, nj = Math.ceil(Math.max(CY, H - CY) / TS) + 1;
+  for (let j = -nj; j <= nj; j++) for (let i = -ni; i <= ni; i++) {
+    const x = CX + i * TS, y = CY + j * TS;
+    tiles.push({ x: x, y: y, o: rnd() < 0.5 ? 0 : 1, d: Math.hypot(x - CX, y - CY), jit: rnd() });
+  }
+  const eg = U.ease("back.out(1.7)"), ef = U.ease("power2.inOut"), eR = U.ease("power1.in"), eC = U.ease(o.clearEase), e2 = U.ease("power2.in");
+  function rgba(a, b, k, al) { return "rgba(" + Math.round(U.lerp(a[0], b[0], k)) + "," + Math.round(U.lerp(a[1], b[1], k)) + "," + Math.round(U.lerp(a[2], b[2], k)) + "," + al.toFixed(3) + ")"; }
+  function arcs(rot) {
+    ctx.save(); ctx.rotate(rot);
+    ctx.beginPath(); ctx.arc(-HT, -HT, HT, -0.015, Math.PI / 2 + 0.015); ctx.stroke();
+    ctx.beginPath(); ctx.arc(HT, HT, HT, Math.PI - 0.015, Math.PI * 1.5 + 0.015); ctx.stroke();
+    ctx.restore();
+  }
+  const FILL = o.fill ? rgba(o.fill, o.fill, 0, 1) : null;
+  // wave state of one tile at time t: flip count (radians) and colour mix
+  function waveAt(q, t) {
+    let rot = q.o * Math.PI / 2, k = 0;
+    for (const w of o.waves) {
+      const a = w.at - 0.08 + q.d / 3600 + q.jit * 0.03;
+      rot += ef(U.seg(t, a, a + 0.1)) * Math.PI / 2;
+      k = Math.max(k, U.seg(t, a, a + 0.07) * (w.keep ? 1 : 1 - U.seg(t, a + 0.25, a + 0.35)));
+    }
+    return [rot, k];
+  }
+  U.paint(T, D, function (lt) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = "butt"; ctx.lineWidth = LW;
+    const R = U.lerp(-120, FAR + 300, eR(U.seg(lt, 0, o.grow)));
+    const C = o.clear ? U.lerp(-120, FAR + 300, eC(U.seg(lt, o.clear[0], o.clear[1]))) : -1e9;
+    const live = [];
+    // pass 1: cells (full, popping in, or shrinking into a dot on the grid)
+    for (const q of tiles) {
+      const g = eg(U.clamp((R - q.d) / 280, 0, 1));
+      if (g <= 0.002) continue;
+      const c = U.clamp((C - q.d) / 240, 0, 1);
+      if (c >= 1) continue;
+      ctx.setTransform(1, 0, 0, 1, q.x, q.y);
+      if (c <= 0) {
+        if (FILL) { ctx.scale(g, g); ctx.fillStyle = FILL; ctx.fillRect(-HT - 0.6, -HT - 0.6, TS + 1.2, TS + 1.2); }
+        live.push([q, g, 1]);
+      } else {
+        const c1 = ef(U.seg(c, 0, 0.6)), c2 = U.seg(c, 0.6, 1);
+        const base = o.fill || o.arc;
+        if (c2 <= 0) {
+          const s = U.lerp(TS + 1.2, 20, c1);
+          if (FILL) { ctx.fillStyle = FILL; ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, U.lerp(0, 10, c1)); ctx.fill(); }
+          if (c1 < 0.6) live.push([q, s / (TS + 1.2), 1 - c1 / 0.6]);
+          if (!FILL && c1 >= 0.6) { ctx.fillStyle = rgba(base, base, 0, 1); ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill(); }
+        } else {
+          ctx.fillStyle = rgba(base, o.ink, c2, U.lerp(1, 0.07, c2));
+          ctx.beginPath(); ctx.arc(0, 0, U.lerp(10, 1.6, e2(c2)), 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    // pass 2: arcs on top (no cell clips its neighbour's curve); flips carry rotational blur stamps
+    for (const it of live) {
+      const q = it[0], sc = it[1], al = it[2];
+      const now = waveAt(q, lt), prev = waveAt(q, lt - 1 / 30);
+      ctx.setTransform(1, 0, 0, 1, q.x, q.y); ctx.scale(sc, sc); ctx.globalAlpha = al;
+      ctx.lineWidth = LW * (0.3 + 0.7 * Math.min(1, sc * 1.2));
+      if (now[0] - prev[0] > 0.02) for (let n = 0; n < 4; n++) { ctx.strokeStyle = rgba(o.arc, o.arc2, now[1], BL[n]); arcs(prev[0] + ((now[0] - prev[0]) * n) / 4); }
+      ctx.strokeStyle = rgba(o.arc, o.arc2, now[1], 1); arcs(now[0]);
+    }
+    ctx.globalAlpha = 1; ctx.setTransform(1, 0, 0, 1, 0, 0);
+  });
+}
+// @@JS END
+</script>

@@ -1,0 +1,15 @@
+{
+  "name": "TikTok",
+  "description": "TikTok vertical video preset (9:16)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "codec": "libx264",
+  "preset": "medium",
+  "crf": 23,
+  "bitrate": "4000k",
+  "audio_codec": "aac",
+  "audio_bitrate": "128k",
+  "pixel_format": "yuv420p",
+  "max_duration": 60
+}

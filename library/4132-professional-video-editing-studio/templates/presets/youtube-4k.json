@@ -1,0 +1,15 @@
+{
+  "name": "YouTube 4K",
+  "description": "YouTube Ultra HD export preset",
+  "width": 3840,
+  "height": 2160,
+  "fps": 60,
+  "codec": "libx264",
+  "preset": "slow",
+  "crf": 18,
+  "bitrate": "45000k",
+  "audio_codec": "aac",
+  "audio_bitrate": "192k",
+  "pixel_format": "yuv420p",
+  "movflags": "+faststart"
+}

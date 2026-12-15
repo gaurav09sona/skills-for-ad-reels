@@ -1,0 +1,6 @@
+{
+  "name": "Crossfade",
+  "type": "crossfade",
+  "duration": 1.0,
+  "description": "Classic smooth crossfade between clips"
+}

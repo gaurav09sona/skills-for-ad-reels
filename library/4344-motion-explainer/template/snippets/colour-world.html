@@ -1,0 +1,77 @@
+<!--
+snippet: colour-world
+What: a whole section becomes one colour. A saturated section colour with a soft top light and a bottom shade, a white
+      dot grid drifting diagonally under everything (parallax), giant outlined copies of the section word drifting
+      in bands above and below the content (opposite directions, second row fainter), a label pill, and a white
+      card floating on the colour with a deep shadow and a slow push-in drift. The product screen goes in the card.
+When: the walkthrough of a product, one colour per feature or chapter, so the viewer always knows where they
+      are. Keep the card's content sharp; the world moves, the screen rests.
+Params (o): color, word (band text), role (label pill text or ""), pillInk (pill text colour, = color), card ({ x, y, w, h,
+      radius, img } or null; no img = a placeholder skeleton), bandSize (140), topBand (true), bottomBand (true),
+      speeds ([-34, 30, -44] px/s), grid (true), drift (true).
+-->
+<style>
+/* @@CSS START */
+.ms-cw-shade { position: absolute; inset: 0; background: radial-gradient(130% 55% at 50% -8%, rgba(255,255,255,0.12), rgba(255,255,255,0) 62%), linear-gradient(180deg, rgba(0,0,0,0) 52%, rgba(0,0,0,0.30) 100%); }
+.ms-cw-gw { position: absolute; left: -120px; top: -120px; right: -120px; bottom: -120px; }
+.ms-cw-grid { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.17) 1.7px, transparent 1.7px); background-size: 34px 34px; }
+.ms-cw-band { position: absolute; left: 0; width: 100%; overflow: hidden; }
+.ms-cw-row { position: absolute; left: 0; white-space: pre; line-height: 1; color: transparent; font-variation-settings: "wght" 900, "wdth" 125; }
+.ms-cw-pill { position: absolute; height: 58px; padding: 0 24px; border-radius: 14px; background: #FFFFFF; font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; display: flex; align-items: center; letter-spacing: 0.01em; white-space: nowrap; }
+.ms-cw-card { position: absolute; overflow: hidden; background: #FFFFFF; box-shadow: 0 56px 130px rgba(0,0,0,0.40), 0 0 0 3px rgba(255,255,255,0.22); transform-origin: 50% 50%; }
+.ms-cw-card img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+.ms-cw-sk { position: absolute; left: 6%; right: 6%; height: 7%; border-radius: 12px; background: #EEF0F3; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-cw">
+  <div id="__P__-gw" class="ms-cw-gw" data-layout-ignore><div class="ms-cw-grid"></div></div>
+  <div class="ms-cw-shade"></div>
+  <div id="__P__-bands" data-layout-ignore></div>
+  <div id="__P__-pill" class="ms-cw-pill"></div>
+  <div id="__P__-card" class="ms-cw-card"></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_colour_world(tl, T, D, U, P, o) {
+  o = Object.assign({ color: "#3E5AD7", word: "SECTION", role: "Section", pillInk: null, card: { x: 700, y: 150, w: 900, h: 640, radius: 38 },
+    bandSize: 140, topBand: true, bottomBand: true, speeds: [-34, 30, -44], grid: true, drift: true, pillX: 96, pillY: 86 }, o || {});
+  const $ = (s) => document.getElementById(P + s);
+  const host = document.getElementById(P);
+  host.style.background = o.color;
+  if (!o.grid) $("-gw").style.display = "none";
+  const bands = $("-bands"), rows = [];
+  const txt = (o.word + "  ·  ").repeat(8);
+  function band(top, h, n) {
+    const b = document.createElement("div"); b.className = "ms-cw-band"; b.setAttribute("data-layout-ignore", ""); b.style.top = top + "px"; b.style.height = h + "px";
+    for (let k = 0; k < n; k++) {
+      const r = document.createElement("div"); r.className = "ms-cw-row vf"; r.textContent = txt; r.setAttribute("data-layout-ignore", "");
+      const sz = k ? Math.round(o.bandSize * 0.9) : o.bandSize;
+      r.style.fontSize = sz + "px"; r.style.top = (k ? Math.round(o.bandSize * 1.1) : 0) + "px";
+      r.style.webkitTextStroke = "2px rgba(255,255,255," + (k ? 0.13 : 0.2) + ")";
+      b.appendChild(r); rows.push(r);
+    }
+    bands.appendChild(b);
+  }
+  if (o.topBand) band(-6, o.bandSize, 1);
+  if (o.bottomBand) band(U.H - Math.round(o.bandSize * 1.6), Math.round(o.bandSize * 2.1), 2);
+  const pill = $("-pill");
+  if (o.role) { pill.textContent = o.role; pill.style.color = o.pillInk || o.color; pill.style.left = o.pillX + "px"; pill.style.top = o.pillY + "px"; } else pill.style.display = "none";
+  const card = $("-card");
+  if (o.card) {
+    const c = o.card;
+    card.style.left = c.x + "px"; card.style.top = c.y + "px"; card.style.width = c.w + "px"; card.style.height = c.h + "px"; card.style.borderRadius = (c.radius || 38) + "px";
+    if (c.img) { const im = document.createElement("img"); im.src = c.img; im.alt = ""; card.appendChild(im); }
+    else [8, 20, 32, 44, 56, 68, 80].forEach(function (y, i) { const s = document.createElement("i"); s.className = "ms-cw-sk"; s.style.top = y + "%"; if (i % 3 === 2) s.style.right = "38%"; card.appendChild(s); });
+  } else card.style.display = "none";
+  const sio = U.ease("sine.inOut");
+  U.paint(T, D, function (lt) {
+    // parallax: the grid drifts diagonally, the bands drift in opposite directions, the card breathes in
+    $("-gw").style.transform = "translate(" + (-68 * lt / D).toFixed(2) + "px," + (-136 * lt / D).toFixed(2) + "px)";
+    rows.forEach(function (r, k) { const v = o.speeds[k % o.speeds.length]; r.style.transform = "translate(" + ((v < 0 ? 0 : -v * D - 60) + v * lt).toFixed(1) + "px,0px)"; });
+    if (o.card && o.drift) { const q = sio(U.seg(lt, 0, D)); card.style.transform = "translate(0px," + (-8 * q).toFixed(2) + "px) scale(" + (1 + 0.02 * q).toFixed(4) + ")"; }
+  });
+}
+// @@JS END
+</script>

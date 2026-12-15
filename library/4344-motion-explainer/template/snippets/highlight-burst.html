@@ -1,0 +1,83 @@
+<!--
+snippet: highlight-burst
+What: pointing at the thing the voice names. A rounded stroke draws itself round the target (expo.out, at most
+      0.25s), pops 3.5% and back, fires a small ray burst and a thin shockwave from its top-right corner, then a
+      focus halo leaves the box on arrival and breathes out again every 1.1s through the hold.
+When: every product-screen callout, ON the word that names it. Several per screen are fine; one at a time.
+      Never on the frame edge (keep the burst corner inside the card).
+Params (o): items: [{ x, y, w, h, t, end }], color, stroke (7), rx (20).
+-->
+<style>
+/* @@CSS START */
+.ms-hl-svg { overflow: visible; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-hl"><svg id="__P__-svg" class="ms-full ms-hl-svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_highlight_burst(tl, T, D, U, P, o) {
+  o = Object.assign({ items: [{ x: 760, y: 300, w: 780, h: 120, t: 0.2, end: 1.2 }], color: "#3E5AD7", stroke: 7, rx: 20 }, o || {});
+  const NS = "http://www.w3.org/2000/svg", svg = document.getElementById(P + "-svg");
+  svg.setAttribute("viewBox", "0 0 " + U.W + " " + U.H);
+  function mk(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; }
+  const IT = o.items.map(function (it) {
+    const per = 2 * (it.w + it.h), hd = Math.min(0.25, Math.max(0.12, (it.end || it.t + 1) - 0.16 - it.t));
+    const box = mk("rect", { x: it.x, y: it.y, width: it.w, height: it.h, rx: o.rx, fill: "none", stroke: o.color, "stroke-width": o.stroke, "stroke-dasharray": per, "stroke-dashoffset": per, opacity: 0 }, svg);
+    const hp = mk("rect", { x: it.x, y: it.y, width: it.w, height: it.h, rx: o.rx, fill: "none", stroke: o.color, "stroke-width": 4, opacity: 0 }, svg);
+    const g = mk("g", { display: "none" }, svg);
+    const rays = []; for (let k = 0; k < 8; k++) rays.push(mk("line", { stroke: o.color, "stroke-linecap": "round" }, g));
+    const sw = mk("circle", { r: 0, fill: "none", stroke: o.color }, g);
+    return Object.assign({ per: per, hd: hd, box: box, hp: hp, g: g, rays: rays, sw: sw, bt: it.t + hd * 0.5, pt: it.t + hd * 0.7, end: it.end || it.t + 1 }, it);
+  });
+  const eX = U.ease("expo.out"), e3 = U.ease("power3.out"), p2o = U.ease("power2.out"), seg = U.seg;
+  U.paint(T, D, function (lt) {
+    for (const h of IT) {
+      const live = lt >= h.t && lt < h.end;
+      // stroke draws on, pops about its centre, holds
+      h.box.setAttribute("opacity", live ? "1" : "0");
+      h.box.setAttribute("stroke-dashoffset", (h.per * (1 - eX(seg(lt, h.t, h.t + h.hd)))).toFixed(1));
+      const pt = h.t + h.hd * 0.6, pop = lt < pt ? 0 : lt < pt + 0.09 ? p2o(seg(lt, pt, pt + 0.09)) : 1 - p2o(seg(lt, pt + 0.09, pt + 0.18));
+      const s = 1 + 0.035 * pop, cx = h.x + h.w / 2, cy = h.y + h.h / 2;
+      h.box.setAttribute("transform", "translate(" + cx + " " + cy + ") scale(" + s.toFixed(4) + ") translate(" + (-cx) + " " + (-cy) + ")");
+      // ray burst + thin shockwave from the top-right corner
+      const u = lt - h.bt;
+      if (u < 0 || u > 0.5) h.g.setAttribute("display", "none");
+      else {
+        h.g.setAttribute("display", "inline");
+        h.g.setAttribute("transform", "translate(" + (h.x + h.w) + " " + h.y + ")");
+        const ro = 14 + 58 * eX(seg(u, 0, 0.28)), ri = 14 + 58 * e3(seg(u, 0.04, 0.34)), w = 6.5 * (1 - 0.55 * seg(u, 0, 0.34));
+        for (let k = 0; k < 8; k++) {
+          const ln = h.rays[k];
+          if (ro - ri < 1) { ln.setAttribute("display", "none"); continue; }
+          const a = (k * 45 * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
+          ln.setAttribute("display", "inline");
+          ln.setAttribute("x1", (ri * ca).toFixed(1)); ln.setAttribute("y1", (ri * sa).toFixed(1)); ln.setAttribute("x2", (ro * ca).toFixed(1)); ln.setAttribute("y2", (ro * sa).toFixed(1));
+          ln.setAttribute("stroke-width", w.toFixed(2));
+        }
+        const q = eX(seg(u, 0, 0.5));
+        h.sw.setAttribute("r", (6 + 96 * q).toFixed(1)); h.sw.setAttribute("stroke-width", (0.8 + 3.2 * (1 - q)).toFixed(2));
+        h.sw.setAttribute("opacity", (0.85 * (1 - seg(u, 0.06, 0.5))).toFixed(3));
+      }
+      // focus pulse: a halo leaves on arrival, then breathes out again every 1.1s through the hold
+      let on = false;
+      const v0 = lt - h.pt;
+      if (v0 >= 0 && lt < h.end) {
+        const k = Math.floor(v0 / 1.1), v = v0 - k * 1.1, Pd = k ? 0.6 : 0.45;
+        if (v <= Pd && h.pt + k * 1.1 + 0.1 < h.end) {
+          const q = eX(seg(v, 0, Pd)), g = 3 + (k ? 14 : 24) * q;
+          h.hp.setAttribute("x", (h.x - g).toFixed(1)); h.hp.setAttribute("y", (h.y - g).toFixed(1));
+          h.hp.setAttribute("width", (h.w + 2 * g).toFixed(1)); h.hp.setAttribute("height", (h.h + 2 * g).toFixed(1));
+          h.hp.setAttribute("rx", (o.rx + g).toFixed(1));
+          h.hp.setAttribute("stroke-width", (0.8 + (k ? 3 : 5) * (1 - q)).toFixed(2));
+          h.hp.setAttribute("opacity", ((k ? 0.5 : 0.85) * (1 - seg(v, 0.05, Pd))).toFixed(3));
+          on = true;
+        }
+      }
+      if (!on) h.hp.setAttribute("opacity", "0");
+    }
+  });
+}
+// @@JS END
+</script>

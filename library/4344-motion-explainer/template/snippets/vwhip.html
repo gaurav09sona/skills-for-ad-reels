@@ -1,0 +1,80 @@
+<!--
+snippet: vwhip (the vertical whip pass: the portrait scene change)
+What: a full-frame colour panel whips UP through the frame. It rises from below on an accelerating ease (the cover
+      snaps shut), two thin accent lips ride its leading edge, and a vertical smear built from its real velocity
+      stretches it while it moves. It holds (the next scene is shown underneath during the hold, and anything
+      injected into its slot, such as a width-wave section title, rides with it), then whips off the top with the
+      smear building, revealing the scene. A portrait frame is tall: vertical travel reads as a phone swipe, so
+      this replaces the side whip between sections.
+When: between two sections, into a colour world, into the payoff. The incoming section owns it. Hide the outgoing
+      scene only after `covered` (o.at + o.inDur); show the new one before `outAt`. Pass dir "down" to fall instead.
+Params (o): color, lips ([colour, colour] or []), at (0, local s the rise starts), inDur (0.26), inEase ("power3.in"),
+      outAt (null = the panel stays), outDur (0.23), outEase ("power3.in"), dir ("up" | "down"), k (0.003), max (120),
+      lipH ([26, 12]), radius (0; a rounded leading edge reads softer, 48 on the light looks).
+Slot: other snippets' HTML may be injected into `__P__-slot` (a full-frame box) and moves with the panel.
+-->
+<style>
+/* @@CSS START */
+.ms-vw-pan { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ms-vw-fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ms-vw-lip { position: absolute; left: 0; width: 100%; }
+.ms-vw-slot { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-vw">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+  <div id="__P__-pan" class="ms-vw-pan" data-layout-allow-overflow>
+    <i id="__P__-l0" class="ms-vw-lip"></i><i id="__P__-l1" class="ms-vw-lip"></i>
+    <div id="__P__-fill" class="ms-vw-fill"></div>
+    <div id="__P__-slot" class="ms-vw-slot"></div>
+  </div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_vwhip(tl, T, D, U, P, o) {
+  o = Object.assign({ color: "#3E5AD7", lips: ["#D4FF3B", "#FFFFFF"], at: 0, inDur: 0.26, inEase: "power3.in", outAt: null, outDur: 0.23,
+    outEase: "power3.in", dir: "up", k: 0.003, max: 120, lipH: [26, 12], radius: 0 }, o || {});
+  const $ = (s) => document.getElementById(P + s);
+  const pan = $("-pan"), fill = $("-fill");
+  fill.style.background = o.color;
+  const sgn = o.dir === "down" ? -1 : 1;              // up: enters from below, leaves off the top
+  if (o.radius) fill.style.borderRadius = sgn > 0 ? o.radius + "px " + o.radius + "px 0 0" : "0 0 " + o.radius + "px " + o.radius + "px";
+  const lips = [$("-l0"), $("-l1")];
+  lips.forEach(function (l, i) {
+    if (!o.lips[i]) { l.style.display = "none"; return; }
+    l.style.background = o.lips[i]; l.style.height = o.lipH[i] + "px";
+    if (o.radius) l.style.borderRadius = o.radius + "px";
+  });
+  const f = MB.make($("-defs"), P + "-mb", { axis: "y" });
+  const eIn = U.ease(o.inEase), eOut = U.ease(o.outEase);
+  const H = U.H;
+  function y(lt) {
+    const pin = U.seg(lt, o.at, o.at + o.inDur);
+    let v = sgn * (H + 60) * (1 - eIn(pin));
+    if (o.outAt !== null) v -= sgn * (H + 260) * eOut(U.seg(lt, o.outAt, o.outAt + o.outDur));
+    return v;
+  }
+  U.paint(T, D, function (lt) {
+    const gone = o.outAt !== null && lt >= o.outAt + o.outDur;
+    // "inherit", never "visible": a child set to visible shows through a clip the runtime has already hidden
+    pan.style.visibility = lt < o.at || gone ? "hidden" : "inherit";
+    const p = y(lt), vy = (y(lt + 1 / 120) - y(lt - 1 / 120)) * 60;
+    pan.style.transform = "translate(0px," + p.toFixed(2) + "px)";
+    // the lips lead on entry (above the rising edge) and trail on exit (below the leaving edge), lagging with speed
+    const lag = Math.min(60, Math.abs(vy) * 0.006);
+    const entering = o.outAt === null || lt < o.outAt;
+    let off = 0;
+    lips.forEach(function (l, i) {
+      const h = o.lipH[i];
+      const gap = (i + 1) * (6 + lag);
+      if (entering) l.style.top = (sgn > 0 ? -(off + h + gap) : H + off + gap) + "px";
+      else l.style.top = (sgn > 0 ? H + off + gap : -(off + h + gap)) + "px";
+      off += h;
+    });
+    MB.apply(pan, f, 0, MB.fromV(vy, o.k, o.max));
+  });
+}
+// @@JS END
+</script>

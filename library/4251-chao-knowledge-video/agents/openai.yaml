@@ -1,0 +1,4 @@
+interface:
+  display_name: "小超知识类视频 Skill"
+  short_description: "把 Markdown 知识稿件做成小超风格的有声 Remotion 技术讲解视频"
+  default_prompt: "用小超知识类视频 Skill 制作 xxx.md"

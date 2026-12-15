@@ -1,0 +1,165 @@
+<!--
+snippet: point-cloud
+What: depth without 3D libraries. A flat grid of points (the frame itself) tilts back into a receding floor with a
+      ripple, then its columns lift one by one and curl up onto a lathed form (a vase profile) that spins up on
+      an integrated angular speed. Own perspective projection (focal F), depth-faded alpha, a faint wireframe
+      between neighbours, velocity streaks per point when the spin is fast, a few red points, and a mono caption
+      that scramble-decodes with a live rotation readout.
+When: "under the hood", data, depth, the moment a flat idea becomes a thing. Keep it short (under 2s). Not for
+      literal data (the points are decoration, no invented numbers).
+Params (o): nx (32), ny (18), f (1400), color ("242,239,230" rgb), red ("236,96,84"), redShare (0.035), tilt (local s,
+      0.12), curl (0.34), spin (0.6), spinPeak (400 deg/s), vr / vh (form radius / half height, 345 / 330), wire
+      (true), caption (["VERTICES 576", "FOCAL 1400", "ROT.Y "] or null), capAt (0.4), bg,
+      cx / cy (projection centre, null = frame centre), capY (caption row top px, null = H - 168, which is the
+      bottom chrome on a 9:16 frame), capSize (caption px, null = 13), spin0 (local s the slow 100 deg/s turn
+      starts before the ramp, null = none; 0.8 reads well), reveal (null, or { at, dur, cx, cy, far, under, underAt, ease }:
+      the points appear behind a front growing from (cx, cy) exactly like the truchet snippet's clear, so a
+      truchet with clear [at, at + dur] on the same centre hands straight into the grid;
+      under = the alpha shown between the tiles before the front, 0.35 from underAt, far = the truchet's FAR
+      (null = its default for ts 136), ease = the truchet's clearEase ("power2.in"; "none" for a constant-speed front)).
+Timing: the defaults fit a 1.8 s beat. For a slower 3 s beat try tilt 0.54, curl 0.69, spin0 0.8, spin 1.2, capAt 0.77.
+-->
+<style>
+/* @@CSS START */
+.ms-pc-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ms-pc-caprow { position: absolute; left: 0; width: 100%; height: 30px; display: flex; justify-content: center; }
+.ms-pc-cap { display: flex; gap: 22px; padding: 8px 22px; color: rgba(242,239,230,0.85); font-size: 13px; font-weight: 500; line-height: 14px; letter-spacing: 0.16em; white-space: pre; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-pc">
+  <canvas id="__P__-cv" class="ms-pc-cv"></canvas>
+  <div id="__P__-caprow" class="ms-pc-caprow"><div id="__P__-cap" class="ms-pc-cap mono"></div></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_point_cloud(tl, T, D, U, P, o) {
+  o = Object.assign({ nx: 32, ny: 18, f: 1400, color: "242,239,230", red: "236,96,84", redShare: 0.035, tilt: 0.12, curl: 0.34, spin: 0.6, spinPeak: 400,
+    vr: 345, vh: 330, wire: true, caption: ["VERTICES 576", "FOCAL 1400", "ROT.Y "], capAt: 0.4, bg: "#0C0C11",
+    cx: null, cy: null, capY: null, capSize: null, spin0: null, reveal: null }, o || {});
+  const host = document.getElementById(P), cv = document.getElementById(P + "-cv");
+  if (o.bg) host.style.background = o.bg;
+  const W = U.W, H = U.H, CX = o.cx === null ? W / 2 : o.cx, CY = o.cy === null ? H / 2 : o.cy, NX = o.nx, NY = o.ny, F = o.f, DEG = Math.PI / 180;
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const caprow = document.getElementById(P + "-caprow"), cap = document.getElementById(P + "-cap");
+  caprow.style.top = (o.capY === null ? H - 168 : o.capY) + "px";
+  if (o.capSize) { cap.style.fontSize = o.capSize + "px"; cap.style.lineHeight = (o.capSize + 2) + "px"; cap.style.gap = Math.round(o.capSize * 1.36) + "px"; caprow.style.height = (o.capSize + 18) + "px"; }
+  const sstep = (p) => p * p * (3 - 2 * p);
+  const e2io = U.ease("power2.inOut"), e2o = U.ease("power2.out"), e3o = U.ease("power3.out");
+  // columns land on the form in this angular order: the two front / back slots first, then outward
+  const q4 = NX / 4, SLOT_ORDER = [3 * q4, q4];
+  for (let d = 1; d < q4; d++) SLOT_ORDER.push(3 * q4 - d, 3 * q4 + d, q4 - d, q4 + d);
+  SLOT_ORDER.push(2 * q4, 0);
+  const PROF = [[-0.97, 0.17], [-0.955, 0.32], [-0.93, 0.47], [-0.88, 0.61], [-0.8, 0.74], [-0.69, 0.85], [-0.55, 0.93], [-0.38, 0.98], [-0.2, 1.0],
+    [-0.02, 0.98], [0.16, 0.93], [0.34, 0.84], [0.5, 0.74], [0.65, 0.63], [0.78, 0.52], [0.88, 0.41], [0.94, 0.3], [0.97, 0.19]];
+  function prof(j) { const u = (j / (NY - 1)) * (PROF.length - 1), k = Math.min(PROF.length - 2, Math.floor(u)), f = u - k; return [U.lerp(PROF[k][0], PROF[k + 1][0], f), U.lerp(PROF[k][1], PROF[k + 1][1], f)]; }
+  const pts = [], rr = U.rng(909), GX = W / NX, GY = H / NY;
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) pts.push({ i: i, j: j, x: GX / 2 + GX * i, y: GY / 2 + GY * j, m: SLOT_ORDER[i], pr: prof(j), red: rr() < o.redShare });
+  const slot = []; pts.forEach(function (p, n) { slot[p.j * NX + p.m] = n; });
+  // rotation = integral of an angular speed curve, tabulated once at build time
+  const ROT = new Float32Array(Math.ceil((D + 1) * 1000));
+  (function () { let a = 0; for (let k = 0; k < ROT.length; k++) { const t = k / 1000; let w = 0; if (o.spin0 !== null && t > o.spin0) w = 100; if (t > o.spin) w = U.lerp(100, o.spinPeak, U.seg(t, o.spin, o.spin + 0.27)); if (t > o.spin + 0.27) w = U.lerp(o.spinPeak, 170, e2o(U.seg(t, o.spin + 0.27, o.spin + 0.42))); ROT[k] = a; a += w / 1000; } })();
+  function rotDeg(t) { const k = U.clamp(t * 1000, 0, ROT.length - 2), k0 = Math.floor(k); return U.lerp(ROT[k0], ROT[k0 + 1], k - k0); }
+  function planePos(p, t) {
+    const th = 56 * DEG * e3o(U.seg(t, o.tilt, o.tilt + 0.18)), X = p.x - CX, Y0 = p.y - CY;
+    const wave = 8 * Math.sin(X * 0.005 + Y0 * 0.006 - t * 11) * U.seg(t, o.tilt, o.tilt + 0.08);
+    return [X, Y0 * Math.cos(th) - wave, -Y0 * Math.sin(th)];
+  }
+  function formPos(p, ang) {
+    const pit = (30 - (18 * (p.pr[0] + 0.97)) / 1.94) * DEG, c = Math.cos(pit), s = Math.sin(pit);
+    const rad = p.pr[1] * o.vr, y = p.pr[0] * o.vh, X = rad * Math.cos(ang), Z0 = rad * Math.sin(ang);
+    return [X + 25, y * c - Z0 * s - 35, y * s + Z0 * c];
+  }
+  function curlP(p, t) { const s0 = o.curl + 0.19 * (p.i / (NX - 1)); return U.seg(t, s0, s0 + 0.16); }
+  function worldPos(p, t) {
+    const pc = curlP(p, t);
+    if (pc <= 0) return planePos(p, t);
+    const q = formPos(p, (2 * Math.PI * p.m) / NX + rotDeg(t) * DEG);
+    if (pc >= 1) return q;
+    const a = planePos(p, t), e = e2io(pc), lift = Math.sin(Math.PI * pc);
+    return [U.lerp(a[0], q[0], pc), U.lerp(a[1], q[1], e) - lift * 70, U.lerp(a[2], q[2], e) - lift * 50];
+  }
+  function shutter(t) { return t < o.spin ? 1 / 90 : U.lerp(1 / 90, 1 / 45, U.seg(t, o.spin, o.spin + 0.27)); }
+  const PX = new Float32Array(pts.length), PY = new Float32Array(pts.length), PA = new Float32Array(pts.length), PD = new Float32Array(pts.length), PS = new Int8Array(pts.length);
+  const GL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>";
+  // reveal: the truchet clear front (its ease from -120 to far + 300 over [at, at + dur]), points 30% visible on
+  // the front and full 77 px behind it, a dim grid between the tiles before it
+  const RV = o.reveal ? Object.assign({ at: 0, dur: 0.34, cx: CX, cy: CY, far: null, under: 0.35, underAt: null, ease: "power2.in" }, o.reveal) : null;
+  if (RV) {
+    if (RV.far === null) RV.far = Math.hypot(Math.max(RV.cx, W - RV.cx), Math.max(RV.cy, H - RV.cy)) + 136;
+    if (RV.underAt === null) RV.underAt = RV.at - 0.08;
+    const eC = U.ease(RV.ease);
+    RV.front = (t) => U.lerp(-120, RV.far + 300, eC(U.seg(t, RV.at, RV.at + RV.dur)));
+    pts.forEach(function (p) { p.rp = Math.hypot(p.x - RV.cx, p.y - RV.cy); });
+  }
+  U.paint(T, D, function (lt) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+    const vis0 = sstep(U.seg(lt, 0, 0.15)), sh = shutter(lt);
+    const C = RV ? RV.front(lt) : 0, und = RV ? RV.under * sstep(U.seg(lt, RV.underAt, RV.underAt + 0.1)) : 0;
+    for (let n = 0; n < pts.length; n++) {
+      const p = pts[n];
+      PS[n] = -1;
+      const vis = RV ? Math.max(und, U.clamp((C - p.rp) / 110 + 0.3, 0, 1)) : vis0;
+      if (RV && vis <= 0.004) continue;
+      const w = worldPos(p, lt);
+      if (F + w[2] < 60) continue;
+      const k = F / (F + w[2]), pc = curlP(p, lt);
+      PX[n] = CX + w[0] * k; PY[n] = CY + w[1] * k;
+      const depthA = U.clamp(0.95 - w[2] * 0.002, U.lerp(0.24, 0.45, pc), 1);
+      PA[n] = depthA * vis; PD[n] = depthA; PS[n] = pc <= 0 ? 0 : pc >= 1 ? 2 : 1;
+    }
+    if (o.wire) {
+      const wf = sstep(U.seg(lt, o.tilt, o.tilt + 0.1));
+      ctx.lineWidth = 1; ctx.strokeStyle = "rgb(" + o.color + ")";
+      const seg2 = function (a, b) {
+        if (a === undefined || b === undefined || PS[a] < 0 || PS[b] < 0 || PS[a] !== PS[b] || PS[a] === 1) return;
+        const dx = PX[a] - PX[b], dy = PY[a] - PY[b];
+        if (dx * dx + dy * dy > 160 * 160) return;
+        ctx.globalAlpha = 0.12 * wf * Math.min(PA[a], PA[b]);
+        ctx.beginPath(); ctx.moveTo(PX[a], PY[a]); ctx.lineTo(PX[b], PY[b]); ctx.stroke();
+      };
+      for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+        const n = j * NX + i;
+        if (PS[n] === 0) { if (i < NX - 1) seg2(n, n + 1); if (j < NY - 1) seg2(n, n + NX); }
+        const s0 = slot[n];
+        if (PS[s0] === 2) { seg2(s0, slot[j * NX + ((i + 1) % NX)]); if (j < NY - 1) seg2(s0, slot[n + NX]); }
+      }
+    }
+    for (let n = 0; n < pts.length; n++) {
+      if (PS[n] < 0) continue;
+      const p = pts[n], w = worldPos(p, lt), w0 = worldPos(p, lt - sh);
+      if (F + w0[2] < 60) continue;
+      const k = F / (F + w[2]), k0 = F / (F + w0[2]);
+      const sx = PX[n], sy = PY[n], px = CX + w0[0] * k0, py = CY + w0[1] * k0;
+      const sz = Math.min(14, (p.red ? 8 : 6) * Math.pow(k, 0.8) * U.lerp(0.7, 1.05, PD[n]));
+      const L = Math.hypot(sx - px, sy - py), a = PA[n] * (p.red ? 0.8 : 0.85), rgb = p.red ? o.red : o.color;
+      if (L < 0.8 * sz) {
+        ctx.fillStyle = "rgb(" + rgb + ")";
+        ctx.globalAlpha = a * 0.12; ctx.beginPath(); ctx.arc(sx, sy, sz, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(sx, sy, sz / 2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        // soft velocity streak: transparent tail, bright head, plus a faint haze pass
+        const aa = a * U.clamp((sz * 1.8) / (L + sz), 0.2, 1);
+        const gr = ctx.createLinearGradient(px, py, sx, sy);
+        gr.addColorStop(0, "rgba(" + rgb + ",0)"); gr.addColorStop(1, "rgba(" + rgb + ",1)");
+        ctx.strokeStyle = gr; ctx.lineCap = "round";
+        ctx.globalAlpha = aa * 0.15; ctx.lineWidth = sz * 1.8; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(sx, sy); ctx.stroke();
+        ctx.globalAlpha = aa; ctx.lineWidth = Math.max(2, sz * 0.6); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(sx, sy); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    // caption: seeded glyphs resolving left to right, the rotation readout live at the end
+    if (!o.caption || lt < o.capAt) { caprow.style.opacity = "0"; return; }
+    caprow.style.opacity = "1";
+    const r = ((rotDeg(lt) % 360) + 360) % 360;
+    const full = o.caption.map((c, i) => (i === o.caption.length - 1 && /ROT/.test(c) ? c + String(Math.round(r)).padStart(3, "0") + ".0" : c)).join("  ·  ");
+    const done = Math.floor(U.seg(lt, o.capAt, o.capAt + 0.18) * (full.length + 1)), fr = Math.floor(lt * 30);
+    let s = "";
+    for (let c = 0; c < full.length; c++) s += full[c] === " " || full[c] === "·" || c < done ? full[c] : GL[U.hash(fr, c + 17) % GL.length];
+    if (cap.textContent !== s) cap.textContent = s;
+  });
+}
+// @@JS END
+</script>

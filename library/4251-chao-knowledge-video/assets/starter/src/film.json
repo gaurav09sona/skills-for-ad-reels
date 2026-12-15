@@ -1,0 +1,53 @@
+{
+  "title": "前缀缓存",
+  "fps": 30,
+  "chapters": [
+    {
+      "title": "先算一次",
+      "beats": [
+        {
+          "id": 1,
+          "text": "第一次请求时，模型为前缀计算注意力的键和值。",
+          "label": "第一次请求",
+          "items": [
+            "系统提示",
+            "前缀的 K / V"
+          ],
+          "frames": 100,
+          "startFrame": 0,
+          "endFrame": 100
+        }
+      ]
+    },
+    {
+      "title": "复用前缀",
+      "beats": [
+        {
+          "id": 2,
+          "text": "第二次请求共享相同前缀，可以复用已经缓存的键和值。",
+          "label": "第二次请求",
+          "items": [
+            "相同前缀",
+            "读取 K / V"
+          ],
+          "frames": 110,
+          "startFrame": 100,
+          "endFrame": 210
+        },
+        {
+          "id": 3,
+          "text": "新增的内容仍然需要计算。",
+          "label": "本次追加",
+          "items": [
+            "已缓存的前缀",
+            "计算新内容"
+          ],
+          "frames": 75,
+          "startFrame": 210,
+          "endFrame": 285
+        }
+      ]
+    }
+  ],
+  "example": "prefix-cache"
+}

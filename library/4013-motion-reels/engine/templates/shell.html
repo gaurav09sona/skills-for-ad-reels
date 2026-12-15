@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="reel.css">
+</head><body>
+<div id="view">
+ <div id="world"></div>
+ <img id="paper" src="../assets/grain.png">
+ <div id="hud"><div id="handle" class="abs nw" dir="ltr"></div></div>
+</div>
+<script>/* frame size from window.FRAME (default 1080x1920) */
+(function(){ const F=window.FRAME||{w:1080,h:1920}; const r=document.documentElement.style; r.setProperty('--W',F.w+'px'); r.setProperty('--H',F.h+'px');
+ const p=document.getElementById('paper'); p.width=F.w; p.height=F.h; p.style.objectFit='cover'; })();</script>
+<script src="reel.js"></script>
+<script>/* handle sits at the top edge of the safe zone */ (function(){ const h=document.getElementById('handle'); h.style.left=SAFE.x0+'px'; h.style.top=SAFE.y0+'px'; })();</script>
+<script>document.write('<script src="'+window.BLOCKSRC+'"><\/script>');</script>
+</body></html>

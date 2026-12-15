@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animation Craft"
+  short_description: "Plan, prompt, and review animation videos"
+  default_prompt: "Use $animation-craft to plan or refine this animation video."

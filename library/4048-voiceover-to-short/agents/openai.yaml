@@ -1,0 +1,4 @@
+interface:
+  display_name: "Voiceover to Short"
+  short_description: "Attach a voiceover, get two QC-passed vertical Shorts - voice-only first, music second"
+  default_prompt: "Use $voiceover-to-short on the attached voiceover. Deliver out/final.mp4 (voice only) as soon as it passes QC, then out/final_v2_music.mp4."

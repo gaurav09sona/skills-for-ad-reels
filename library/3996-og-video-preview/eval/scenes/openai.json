@@ -1,0 +1,93 @@
+{
+ "note": "A sticker collage around the wordmark. Three marks are drawn by hand, so they draw themselves: the orange zigzag left to right, the green arrow upward, the blue zigzag downward. The chair sits on the orange scribble. The stickers on the right drift on their own paths: the strawberry, the sun and the green frog (the pixel hand lies over two dots, so it holds still).",
+ "units": [
+  {
+   "box": [
+    104,
+    386,
+    82,
+    110
+   ],
+   "role": "illustration",
+   "note": "the blue folding chair",
+   "ink": "#2c6fe0"
+  },
+  {
+   "box": [
+    350,
+    425,
+    115,
+    135
+   ],
+   "role": "scribble",
+   "ink": "#06b84a",
+   "dir": [
+    0,
+    -1
+   ],
+   "note": "the green arrow, drawn upward",
+   "tol": 170
+  },
+  {
+   "box": [
+    8,
+    402,
+    476,
+    228
+   ],
+   "role": "scribble",
+   "ink": "#f17a28",
+   "dir": [
+    1,
+    0
+   ],
+   "note": "the orange brush zigzag"
+  },
+  {
+   "box": [
+    1075,
+    380,
+    125,
+    250
+   ],
+   "role": "scribble",
+   "ink": "#0387ff",
+   "dir": [
+    0,
+    1
+   ],
+   "note": "the blue zigzag"
+  },
+  {
+   "box": [
+    928,
+    460,
+    162,
+    170
+   ],
+   "role": "float",
+   "note": "the strawberry"
+  },
+  {
+   "box": [
+    915,
+    0,
+    155,
+    140
+   ],
+   "role": "float",
+   "ink": "#f9d33c",
+   "note": "the yellow sun"
+  },
+  {
+   "box": [
+    850,
+    100,
+    105,
+    85
+   ],
+   "role": "float",
+   "note": "the green frog"
+  }
+ ]
+}

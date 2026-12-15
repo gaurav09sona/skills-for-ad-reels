@@ -1,0 +1,13 @@
+{
+  "name": "Cinematic",
+  "description": "Film-like color grading",
+  "settings": {
+    "contrast": 1.15,
+    "saturation": 0.9,
+    "highlights": -20,
+    "shadows": 10,
+    "temperature": -100,
+    "vignette": 0.3,
+    "grain": 0.15
+  }
+}

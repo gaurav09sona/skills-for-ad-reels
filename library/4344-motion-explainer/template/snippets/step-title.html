@@ -1,0 +1,64 @@
+<!--
+snippet: step-title
+What: the walkthrough's step header. On each step a STEP chip pops (back.out(3)) and scramble-decodes its label
+      in its fixed box, the new title whips in from the right with a horizontal smear that decays, and the old
+      title whips out left with a smear that builds, so the header reads as one continuous kinetic line.
+When: any numbered sequence (steps, stages, chapters) where the header must change ON the spoken step. Pair with
+      rail-dot for the progress segments.
+Params (o): steps: [{ t, title }], x (96), y (150), size (60), chip (STEP prefix, "STEP"), labels (one chip label per step,
+      replaces "STEP n"), chipBg, chipInk,
+      color (title), font ("disp").
+-->
+<style>
+/* @@CSS START */
+.ms-st-now { position: absolute; display: flex; align-items: center; gap: 22px; opacity: 0; white-space: nowrap; }
+.ms-st-b { display: block; min-width: 150px; text-align: center; font-family: "Inter", sans-serif; font-size: 24px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 9px 0; border-radius: 10px; white-space: pre; }
+.ms-st-tt { display: block; letter-spacing: -0.03em; white-space: nowrap; }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-host ms-st">
+  <svg class="ms-defs" width="0" height="0"><defs id="__P__-defs"></defs></svg>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_step_title(tl, T, D, U, P, o) {
+  o = Object.assign({ steps: [{ t: 0.1, title: "Pick a plan" }, { t: 0.7, title: "Invite the team" }], x: 96, y: 150, size: 60, chip: "STEP", chipBg: "#FFFFFF",
+    chipInk: "#3E5AD7", color: "#FFFFFF", font: "disp" }, o || {});
+  const host = document.getElementById(P), defs = document.getElementById(P + "-defs");
+  const GL = "ABCDEFGHJKMNPRSTUVWXYZ2345789#%&";
+  const ST = o.steps.map(function (s, k) {
+    const now = document.createElement("div");
+    now.className = "ms-st-now"; now.style.left = o.x + "px"; now.style.top = o.y + "px";
+    const b = document.createElement("b"); b.className = "ms-st-b"; b.style.background = o.chipBg; b.style.color = o.chipInk;
+    const tt = document.createElement("span"); tt.className = "ms-st-tt " + (o.font === "vf" ? "vf" : "disp"); tt.textContent = s.title; tt.style.fontSize = o.size + "px"; tt.style.color = o.color;
+    now.appendChild(b); now.appendChild(tt); host.appendChild(now);
+    const f = MB.make(defs, P + "-tb" + k, { axis: "x" });
+    tt.style.filter = f.url;
+    return { t: s.t, end: k + 1 < o.steps.length ? o.steps[k + 1].t : 1e9, now: now, b: b, tt: tt, f: f, label: (o.labels && o.labels[k]) || (o.chip + " " + (k + 1)), last: null, n: k + 1 };
+  });
+  const xo = U.ease("expo.out"), bo = U.ease("back.out(3)"), p3i = U.ease("power3.in"), p2i = U.ease("power2.in");
+  U.paint(T, D, function (lt) {
+    for (const s of ST) {
+      const ts = s.t, nx = s.end;
+      const on = lt >= ts && lt < nx + 0.13;
+      s.now.style.opacity = on ? "1" : "0";
+      if (!on) continue;
+      s.b.style.transform = "scale(" + U.lerp(0.6, 1, bo(U.seg(lt, ts, ts + 0.4))).toFixed(4) + ")";
+      // chip label: fixed box, scramble resolving left to right
+      const u = lt - ts;
+      let lab = s.label;
+      if (u < 0.45) { const r = U.rng(s.n * 7919 + Math.floor(u * 30) * 131 + 17); lab = ""; for (let j = 0; j < s.label.length; j++) { const g = GL[Math.floor(r() * GL.length)]; lab += s.label[j] === " " || u >= 0.07 + 0.055 * j ? s.label[j] : g; } }
+      if (lab !== s.last) { s.b.textContent = lab; s.last = lab; }
+      // title: whip in from the right (smear decays), whip out left on the next step (smear builds)
+      let x = 240 * (1 - xo(U.seg(lt, ts + 0.06, ts + 0.38))), op = lt < ts + 0.06 ? 0 : xo(U.seg(lt, ts + 0.06, ts + 0.38)), bx = 40 * (1 - xo(U.seg(lt, ts + 0.06, ts + 0.4)));
+      if (lt >= nx - 0.02) { const q = p3i(U.seg(lt, nx - 0.02, nx + 0.12)); x = -150 * q; op = 1 - q; bx = 26 * p2i(U.seg(lt, nx - 0.04, nx + 0.05)); }
+      s.tt.style.opacity = op.toFixed(3);
+      s.tt.style.transform = "translate(" + x.toFixed(2) + "px,0px)";
+      MB.set(s.f, bx, 0);
+    }
+  });
+}
+// @@JS END
+</script>

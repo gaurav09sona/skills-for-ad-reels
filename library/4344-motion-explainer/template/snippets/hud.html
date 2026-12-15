@@ -1,0 +1,119 @@
+<!--
+snippet: hud
+What: the showreel HUD overlay. Corner mono labels (brand + reel title), a chapter label that scramble-decodes on
+      every chapter change, a frame timecode, BPM beat squares and a BAR counter locked to the music grid, a
+      progress line, and colour modes that flip per scene (dark / light / red / blue) so it always reads.
+When: showreels, gallery / capability reels, "system" looks. Not on narrated explainers (it fights captions)
+      and not over product screens.
+Params (o): brand, title, end (film length, for the progress line), fps (timecode frames, 60 reads "pro"),
+      bpm, beat0 (first downbeat in the bed, seconds), keep (leading chapter chars never scrambled, default 5),
+      chapters: [{ T, chap, sub?, mode, modes?, chapT? }]  (mode: dark | light | red | blue; modes: [[local s, mode],
+      ...] flips inside a chapter on its colour cuts; sub replaces the title slot; chapT = when the decode starts,
+      default T), palette: override the colour table { name: [strong, dim] }.
+      Layout (all null = the landscape CSS): top (top row y, px), bottom (bottom row TOP y, px; the progress line
+      sits 20 px under it), right (bottom row right inset, px), side (row left / right inset, px), size (font px;
+      row height, gaps and beat squares scale with it), preset ("portrait" = top 172, bottom 1440, right 140,
+      side 60, size 22: the header strip at the top, the bottom row above the reels chrome and clear of the
+      action column).
+Timing: chapter decode 0.12s + 0.022s per char at 60 fps glyph steps; the beat square advances on every beat.
+Layers: put it in its own full-length clip with z-index above every scene.
+-->
+<style>
+/* @@CSS START */
+.ms-hud { position: absolute; inset: 0; pointer-events: none; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--hud-strong, #F2EFE6); }
+.ms-hud .ms-hud-row { position: absolute; left: 56px; right: 56px; height: 18px; display: flex; justify-content: space-between; align-items: center; white-space: nowrap; }
+.ms-hud .ms-hud-top { top: 52px; }
+.ms-hud .ms-hud-bot { bottom: 62px; }
+.ms-hud .ms-hud-l, .ms-hud .ms-hud-r { display: flex; align-items: center; gap: 44px; }
+.ms-hud b { font-weight: 800; color: var(--hud-strong, #F2EFE6); }
+.ms-hud .ms-hud-dim { color: var(--hud-dim, rgba(242,239,230,0.58)); }
+.ms-hud .ms-hud-beats { display: flex; gap: 5px; }
+.ms-hud .ms-hud-beats i { display: block; width: 10px; height: 10px; border: 1.5px solid var(--hud-strong, #F2EFE6); }
+.ms-hud .ms-hud-beats i.on { background: var(--hud-strong, #F2EFE6); }
+.ms-hud .ms-hud-prog { position: absolute; left: 0; right: 0; bottom: 32px; height: 2px; background: var(--hud-strong, #F2EFE6); transform-origin: 0 50%; transform: scaleX(0); }
+/* @@CSS END */
+</style>
+<!-- @@HTML START -->
+<div id="__P__" class="ms-hud">
+  <div class="ms-hud-row ms-hud-top">
+    <div class="ms-hud-l"><b id="__P__-brand">BRAND</b><span id="__P__-title" class="ms-hud-dim">TITLE</span></div>
+    <div class="ms-hud-r"><span id="__P__-chap">01</span></div>
+  </div>
+  <div class="ms-hud-row ms-hud-bot">
+    <div class="ms-hud-l"><span id="__P__-tc">00:00:00:00</span><span id="__P__-fps" class="ms-hud-dim">60 FPS</span></div>
+    <div class="ms-hud-r"><span id="__P__-bpm" class="ms-hud-dim">120 BPM</span><span id="__P__-beats" class="ms-hud-beats"><i></i><i></i><i></i><i></i></span><span id="__P__-bar">BAR 1.1</span></div>
+  </div>
+  <div id="__P__-prog" class="ms-hud-prog"></div>
+</div>
+<!-- @@HTML END -->
+<script>
+// @@JS START
+function ms_hud(tl, T, D, U, P, o) {
+  const PRE = { portrait: { top: 172, bottom: 1440, right: 140, side: 60, size: 22 } };
+  o = Object.assign({ brand: "BRAND", title: "MOTION · 2026", end: D, fps: 60, bpm: 120, beat0: 0, keep: 5, chapters: [{ T: T, chap: "01 · INTRO", mode: "dark" }],
+    top: null, bottom: null, right: null, side: null, size: null }, (o && PRE[o.preset]) || {}, o || {});
+  const MODES = Object.assign({
+    dark: ["#F2EFE6", "rgba(242,239,230,0.58)"],
+    light: ["#0C0C11", "rgba(12,12,17,0.62)"],
+    red: ["#0C0C11", "#0C0C11"],
+    blue: ["#F2EFE6", "#F2EFE6"]
+  }, o.palette || {});
+  const $ = (s) => document.getElementById(P + s);
+  const hud = document.getElementById(P), chap = $("-chap"), title = $("-title"), tc = $("-tc"), bar = $("-bar"), prog = $("-prog");
+  const beats = Array.prototype.slice.call($("-beats").querySelectorAll("i"));
+  // layout params (a portrait reel: rows out of the platform chrome, type at 22 px); null keeps the CSS
+  const rowT = hud.querySelector(".ms-hud-top"), rowB = hud.querySelector(".ms-hud-bot");
+  let rowH = 18;
+  if (o.size) {
+    rowH = Math.round(o.size * 1.36);
+    hud.style.fontSize = o.size + "px"; hud.style.letterSpacing = "0.16em";
+    [rowT, rowB].forEach(function (r) { r.style.height = rowH + "px"; });
+    hud.querySelectorAll(".ms-hud-l, .ms-hud-r").forEach(function (e) { e.style.gap = Math.round(o.size * 1.18) + "px"; });
+    beats.forEach(function (b) { b.style.width = b.style.height = Math.round(o.size * 0.72) + "px"; b.style.borderWidth = "2px"; });
+    prog.style.height = "3px";
+  }
+  if (o.side !== null) [rowT, rowB].forEach(function (r) { r.style.left = r.style.right = o.side + "px"; });
+  if (o.top !== null) rowT.style.top = o.top + "px";
+  if (o.bottom !== null) { rowB.style.bottom = "auto"; rowB.style.top = o.bottom + "px"; prog.style.bottom = "auto"; prog.style.top = (o.bottom + rowH + 20) + "px"; }
+  if (o.right !== null) rowB.style.right = o.right + "px";
+  $("-brand").textContent = o.brand;
+  $("-fps").textContent = o.fps + " FPS";
+  $("-bpm").textContent = o.bpm + " BPM";
+  const GL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/+";
+  const BEAT = 60 / o.bpm;
+  const pad = (n) => String(n).padStart(2, "0");
+  const CH = o.chapters.map(function (c, i) {
+    const prev = o.chapters[i - 1];
+    return { T: c.T, chap: c.chap, sub: c.sub || o.title, modes: c.modes || [[0, c.mode || "dark"]], chapT: c.chapT !== undefined ? c.chapT : (prev && prev.chap === c.chap ? null : c.T) };
+  });
+  for (let i = 0; i < CH.length; i++) if (CH[i].chapT === null) CH[i].chapT = CH[i - 1].chapT;
+  let last = {};
+  function put(el, key, s) { if (last[key] !== s) { el.textContent = s; last[key] = s; } }
+  U.paint(T, D, function (lt) {
+    const t = T + lt;
+    let sc = CH[0];
+    for (const c of CH) if (t >= c.T) sc = c;
+    let mode = sc.modes[0][1];
+    for (const mm of sc.modes) if (t - sc.T >= mm[0]) mode = mm[1];
+    const m = MODES[mode] || MODES.dark;
+    hud.style.setProperty("--hud-strong", m[0]);
+    hud.style.setProperty("--hud-dim", m[1]);
+    // chapter label: seeded glyph noise resolving left to right after each change (60 fps glyph steps)
+    const since = t - sc.chapT, f = Math.floor(t * 60);
+    let s = "";
+    for (let i = 0; i < sc.chap.length; i++) {
+      const ch = sc.chap[i];
+      s += (i < o.keep || ch === " " || ch === "·" || since >= 0.12 + i * 0.022) ? ch : GL[U.hash(f, i) % GL.length];
+    }
+    put(chap, "c", s);
+    put(title, "t", sc.sub);
+    const whole = Math.floor(t), ff = Math.min(o.fps - 1, Math.floor((t - whole) * o.fps));
+    put(tc, "tc", "00:00:" + pad(whole) + ":" + pad(ff));
+    const k = Math.floor((t - o.beat0) / BEAT), kk = Math.max(0, k), bi = ((kk % 4) + 4) % 4;
+    beats.forEach(function (b, i) { b.classList.toggle("on", k >= 0 && i === bi); });
+    put(bar, "b", "BAR " + (Math.floor(kk / 4) + 1) + "." + (bi + 1));
+    prog.style.transform = "scaleX(" + Math.min(1, t / o.end).toFixed(5) + ")";
+  });
+}
+// @@JS END
+</script>
