@@ -1,0 +1,94 @@
+{
+  "name": "codex-three-design-skills",
+  "title": "让Codex像设计师一样懂审美的三个skill",
+  "voice": "zh-CN-XiaoyiNeural",
+  "rate": "+8%",
+  "pitch": "+8Hz",
+  "speed": 1.32,
+  "beats": [
+    {
+      "id": 1,
+      "chapter": 0,
+      "stage": 0,
+      "narration": "做 AI 不是没有审美，是没有会审美的工具。",
+      "caption": "做 AI 不是没有审美"
+    },
+    {
+      "id": 2,
+      "chapter": 0,
+      "stage": 1,
+      "narration": "今天教你三个 Skill，让 Codex 像设计师一样懂审美。",
+      "caption": "三个 Skill 教会 Codex 审美"
+    },
+    {
+      "id": 3,
+      "chapter": 1,
+      "stage": 0,
+      "narration": "第一个，软奢风。柔光、暖色、磨砂质感，让画面高级但不刺眼。",
+      "caption": "Skill 1 软奢风"
+    },
+    {
+      "id": 4,
+      "chapter": 1,
+      "stage": 1,
+      "narration": "用 Codex 写产品页、画插图，直接调出软奢风，出来就是杂志感。",
+      "caption": "Codex 一键调出杂志感"
+    },
+    {
+      "id": 5,
+      "chapter": 2,
+      "stage": 0,
+      "narration": "第二个，Taste Skill。它会主动辛开烂大街的 AI 模板。",
+      "caption": "Skill 2 Taste Skill"
+    },
+    {
+      "id": 6,
+      "chapter": 2,
+      "stage": 1,
+      "narration": "你给一张参考图，它帮你挑配色、挑字体、挑构图，结果一眼就不像 AI 做的。",
+      "caption": "挑配色挑字体挑构图"
+    },
+    {
+      "id": 7,
+      "chapter": 3,
+      "stage": 0,
+      "narration": "第三个，极简编辑风。内置了瑞士排版、机械风等多种高级风格。",
+      "caption": "Skill 3 极简编辑风"
+    },
+    {
+      "id": 8,
+      "chapter": 3,
+      "stage": 1,
+      "narration": "留白、栅格、字号节奏，全部按设计师的标准来。",
+      "caption": "留白栅格字号全按设计标准"
+    },
+    {
+      "id": 9,
+      "chapter": 4,
+      "stage": 0,
+      "narration": "三个 Skill 接力，AI 也能做出让人愿意多看一眼的作品。",
+      "caption": "三个 Skill 接力"
+    },
+    {
+      "id": 10,
+      "chapter": 4,
+      "stage": 1,
+      "narration": "让 Codex 知道什么该留、什么该去，审美自然就有了。",
+      "caption": "让 Codex 懂审美"
+    },
+    {
+      "id": 11,
+      "chapter": 5,
+      "stage": 0,
+      "narration": "记住，AI 不是没审美，是你没给它用对工具。",
+      "caption": "AI 不是没审美"
+    },
+    {
+      "id": 12,
+      "chapter": 5,
+      "stage": 1,
+      "narration": "用 Codex 加这三个 Skill，下一条作品就能让人眼前一亮。",
+      "caption": "下一条作品眼前一亮"
+    }
+  ]
+}

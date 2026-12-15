@@ -1,0 +1,4 @@
+interface:
+  display_name: "TEDxSEU 播客剪辑"
+  short_description: "完成 TEDxSEU 长访谈播客的内容剪辑、降噪、包装与母带"
+  default_prompt: "Use $edit-tedxseu-podcasts to turn these TEDxSEU interview recordings into a reviewed, editable podcast release."

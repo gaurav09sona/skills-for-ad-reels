@@ -1,0 +1,4 @@
+interface:
+  display_name: "JIEKE AI Visual Tag Abstractor"
+  short_description: "Decompose visual elements and write cinematic scene prompts"
+  default_prompt: "Use $jieke-ai-visual-tag-abstractor to decompose visible elements or write a cinematic scene prompt from verified visual anchors."

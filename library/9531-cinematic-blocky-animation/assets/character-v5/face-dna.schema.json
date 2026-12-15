@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cinematic Blocky V5 Face DNA",
+  "type": "object",
+  "required": [
+    "id",
+    "family",
+    "headShape",
+    "headWidth",
+    "headHeight",
+    "headDepth",
+    "cornerRadius",
+    "foreheadHeight",
+    "cheekFullness",
+    "eyeShape",
+    "eyeWidth",
+    "eyeHeight",
+    "eyeSpacing",
+    "eyePositionY",
+    "eyeTilt",
+    "irisSize",
+    "pupilSize",
+    "pupilShape",
+    "eyeOutlineThickness",
+    "eyeHighlightStyle",
+    "eyelidShape",
+    "eyebrowShape",
+    "eyebrowThickness",
+    "eyebrowLength",
+    "eyebrowCurvature",
+    "eyebrowSpacing",
+    "mouthShape",
+    "mouthWidth",
+    "mouthPositionY",
+    "smileCurvature",
+    "noseStyle",
+    "facialHairStyle",
+    "cheekDetails",
+    "hairstyleId",
+    "hairlineShape",
+    "skinTone",
+    "body"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$"
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "headShape": {
+      "type": "string",
+      "enum": [
+        "soft_square",
+        "soft_heart",
+        "round_cheeks",
+        "strong_jaw",
+        "long_oval"
+      ]
+    },
+    "headWidth": {
+      "type": "number",
+      "minimum": 0.69,
+      "maximum": 1.12
+    },
+    "headHeight": {
+      "type": "number",
+      "minimum": 0.67,
+      "maximum": 1.08
+    },
+    "headDepth": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 0.93
+    },
+    "cornerRadius": {
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 0.24
+    },
+    "foreheadHeight": {
+      "type": "number",
+      "minimum": 0.28,
+      "maximum": 0.52
+    },
+    "cheekFullness": {
+      "type": "number",
+      "minimum": 0.48,
+      "maximum": 1.0
+    },
+    "eyeShape": {
+      "type": "string",
+      "enum": [
+        "round_large_pupil",
+        "round_small_pupil",
+        "large_oval",
+        "small_oval",
+        "tall_oval",
+        "wide_horizontal",
+        "black_dot",
+        "bold_cartoon",
+        "sparkling_round",
+        "half_lidded",
+        "sleepy_droop",
+        "sharp_angular",
+        "narrow_confident",
+        "happy_closed",
+        "asymmetric_squint",
+        "wink",
+        "wide_shocked",
+        "soft_elder"
+      ]
+    },
+    "eyeWidth": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.235
+    },
+    "eyeHeight": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.225
+    },
+    "eyeSpacing": {
+      "type": "number",
+      "minimum": 0.243,
+      "maximum": 0.38
+    },
+    "eyePositionY": {
+      "type": "number",
+      "minimum": 0.37,
+      "maximum": 0.5
+    },
+    "eyeTilt": {
+      "type": "number",
+      "minimum": -13,
+      "maximum": 13
+    },
+    "irisSize": {
+      "type": "number",
+      "minimum": 0.56,
+      "maximum": 0.98
+    },
+    "pupilSize": {
+      "type": "number",
+      "minimum": 0.35,
+      "maximum": 0.98
+    },
+    "pupilShape": {
+      "type": "string",
+      "enum": [
+        "round",
+        "oval",
+        "vertical",
+        "diamond"
+      ]
+    },
+    "eyeOutlineThickness": {
+      "type": "number",
+      "minimum": 0.004,
+      "maximum": 0.02
+    },
+    "eyeHighlightStyle": {
+      "type": "string",
+      "enum": [
+        "none",
+        "dot",
+        "double",
+        "star"
+      ]
+    },
+    "eyelidShape": {
+      "type": "string",
+      "enum": [
+        "gentle",
+        "hooded",
+        "angular"
+      ]
+    },
+    "eyebrowShape": {
+      "type": "string",
+      "enum": [
+        "thin_straight",
+        "thick_straight",
+        "thick_blocky",
+        "soft_curved",
+        "high_arch",
+        "short_rounded",
+        "long_tapered",
+        "angular",
+        "drooping",
+        "asymmetric",
+        "bushy_elder",
+        "minimal"
+      ]
+    },
+    "eyebrowThickness": {
+      "type": "number",
+      "minimum": 0.007,
+      "maximum": 0.029
+    },
+    "eyebrowLength": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.21
+    },
+    "eyebrowCurvature": {
+      "type": "number",
+      "minimum": -0.018,
+      "maximum": 0.06
+    },
+    "eyebrowSpacing": {
+      "type": "number",
+      "minimum": 0.24,
+      "maximum": 0.38
+    },
+    "mouthShape": {
+      "type": "string",
+      "enum": [
+        "flat_neutral",
+        "small_smile",
+        "wide_smile",
+        "asymmetric_smile",
+        "closed_grin",
+        "open_happy",
+        "open_laugh",
+        "tooth_grin",
+        "clenched",
+        "frown",
+        "wavy_worry",
+        "shock_o",
+        "angry_shout",
+        "crying",
+        "confused",
+        "smirk",
+        "pout",
+        "yawn",
+        "nervous",
+        "disgusted"
+      ]
+    },
+    "mouthWidth": {
+      "type": "number",
+      "minimum": 0.16,
+      "maximum": 0.33
+    },
+    "mouthPositionY": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 0.73
+    },
+    "smileCurvature": {
+      "type": "number",
+      "minimum": -0.02,
+      "maximum": 0.045
+    },
+    "noseStyle": {
+      "type": "string",
+      "enum": [
+        "tiny",
+        "none",
+        "button"
+      ]
+    },
+    "facialHairStyle": {
+      "type": "string",
+      "enum": [
+        "none",
+        "stubble",
+        "mustache",
+        "beard"
+      ]
+    },
+    "cheekDetails": {
+      "type": "string",
+      "enum": [
+        "none",
+        "dimples",
+        "blush",
+        "freckles",
+        "wrinkles",
+        "eye_bags"
+      ]
+    },
+    "hairstyleId": {
+      "type": "string",
+      "enum": [
+        "classic_side_part",
+        "messy_short",
+        "curly_top",
+        "rounded_afro",
+        "swept_quiff",
+        "undercut",
+        "wavy_fringe",
+        "blocky_spiky",
+        "classic_comb_over",
+        "fluffy_rounded",
+        "short_dreadlocks",
+        "curtain",
+        "flat_top",
+        "slicked_back",
+        "buzz_cut",
+        "textured_crop",
+        "receding_hairline",
+        "bald",
+        "elderly_side_hair",
+        "pompadour",
+        "short_layered",
+        "long_straight",
+        "long_wavy",
+        "short_bob",
+        "pixie",
+        "ponytail",
+        "twin_ponytails",
+        "braided",
+        "double_buns",
+        "high_bun",
+        "low_bun",
+        "shoulder_length",
+        "straight_bangs",
+        "side_swept_bangs",
+        "curly_hair",
+        "elderly_gray",
+        "hijab_wrap",
+        "hijab_shawl",
+        "hijab_hood"
+      ]
+    },
+    "hairlineShape": {
+      "type": "string",
+      "enum": [
+        "round",
+        "soft_side",
+        "widow",
+        "center",
+        "straight",
+        "receding"
+      ]
+    },
+    "skinTone": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "height",
+        "shoulders",
+        "limbLength",
+        "outfit",
+        "top",
+        "lower",
+        "hairColor",
+        "personality",
+        "stance"
+      ]
+    }
+  }
+}

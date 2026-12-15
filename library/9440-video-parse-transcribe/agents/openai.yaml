@@ -1,0 +1,4 @@
+interface:
+  display_name: "视频解析转文案"
+  short_description: "解析多平台视频并用 Whisper tiny 提取文案。"
+  default_prompt: "Use $video-parse-transcribe to parse a video link and output the corrected transcript only."

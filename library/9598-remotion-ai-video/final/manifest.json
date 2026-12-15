@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-08-07",
+  "files": [
+    {
+      "name": "codex-novel-horizontal.mp4",
+      "size": 29099487,
+      "sha256": "925265C7D4B3C16A34B146B332F099BBC04029DE2449DBA2047594EB802C1B4E",
+      "duration_sec": 129.024,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "character": "ian-style watercolor girl (presenter-minimax/*.png)",
+      "bgm_source": "default-tutorial-bgm.mp3 (loudnorm I=-30 LUFS)",
+      "mean_volume_db": -26.2,
+      "max_volume_db": -7.3,
+      "contact_sheet": "novel-contact.png"
+    },
+    {
+      "name": "codex-skill-guide-horizontal.mp4",
+      "size": 47094421,
+      "sha256": "F69A8628B5288B321A2DBA9CDFFA064B1292E21B02A404BF39503D55B7D8471B",
+      "duration_sec": 115.776,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "character": "ian-style watercolor girl (presenter-minimax/*.png)",
+      "bgm_source": "default-tutorial-bgm.mp3 (loudnorm I=-30 LUFS)",
+      "mean_volume_db": -25.3,
+      "max_volume_db": -6.2,
+      "contact_sheet": "guide-contact.png"
+    },
+    {
+      "name": "codex-three-design-skills-horizontal.mp4",
+      "size": 11422427,
+      "sha256": "1278b4506de48a90866e624f22940e4b92af1c3107454474e0eaba9ec27fda7c",
+      "duration_sec": 53.248,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "character": "ian-style watercolor girl (presenter-minimax/*.png)",
+      "bgm_source": "default-tutorial-bgm.mp3 (loudnorm I=-30 LUFS)",
+      "mean_volume_db": -25.3,
+      "max_volume_db": -7.0,
+      "contact_sheet": "three-design-skills-contact.png"
+    }
+  ]
+}

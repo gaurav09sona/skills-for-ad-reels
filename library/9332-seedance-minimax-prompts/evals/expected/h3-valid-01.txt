@@ -1,0 +1,3 @@
+integrated_multimodal_description: [Shot 1] a snow-covered field at dawn, a line of bare birch trees behind, lit by cold blue dawn light with a warm horizon glow, with a quiet mood. a red fox with a thick winter coat. the fox pauses at the field edge, sniffs the air, then trots across the snow leaving a trail of paw prints. The camera slow lateral tracking at low angle with a 135mm lens in a medium shot. Forbidden: no people in frame; no text overlays.
+overall_soundscape: soft wind over snow, distant bird calls, the crunch of paws on crust.
+non_diegetic_music: a sparse piano line at a slow tempo.

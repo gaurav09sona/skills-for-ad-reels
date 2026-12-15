@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/xxjrq/seedance-minimax-prompts/schemas/generation-request.schema.json",
+  "title": "GenerationRequest",
+  "description": "Final output of a model-specific prompt compiler: one concrete, provider-ready generation request. Mode enums are the union of both models; per-model mode validity is enforced by validators, never by inheriting one model's capabilities into another.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["model", "mode", "prompt", "duration_seconds", "evidence"],
+  "properties": {
+    "request_version": {
+      "type": "string",
+      "description": "Version of this request document, e.g. \"1.0\".",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "model": {
+      "type": "string",
+      "enum": ["seedance-2.5", "minimax-h3"]
+    },
+    "mode": {
+      "type": "string",
+      "description": "Generation mode. seedance-2.5: text-to-video, image-to-video, video-extension, video-edit. minimax-h3: text-to-video, first-frame, last-frame, first-last-frame, ref2va.",
+      "enum": [
+        "text-to-video",
+        "image-to-video",
+        "video-extension",
+        "video-edit",
+        "first-frame",
+        "last-frame",
+        "first-last-frame",
+        "ref2va"
+      ]
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Final compiled prompt text in the target model's grammar.",
+      "minLength": 1
+    },
+    "negative_prompt": {
+      "type": "string",
+      "description": "Optional negative prompt, only when the target model officially supports it."
+    },
+    "reference_manifest": {
+      "type": ["object", "null"],
+      "description": "Reference assets for this request, as normalized by the compiler (keyed by kind: images/videos/audio) or a document conforming to reference-manifest.schema.json."
+    },
+    "duration_seconds": {
+      "type": "number",
+      "description": "Requested clip duration. Must satisfy the target model's hard limits.",
+      "exclusiveMinimum": 0
+    },
+    "resolution_hints": {
+      "type": "object",
+      "description": "Non-binding resolution guidance; exact supported resolutions live in per-model capability files.",
+      "additionalProperties": false,
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "aspect_ratio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1", "4:3", "3:4"]
+        }
+      }
+    },
+    "provider": {
+      "description": "Execution provider: a provider name string, or a structured provider block. Third-party parameters belong here and must never leak into official capability data.",
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "name"],
+          "properties": {
+            "kind": {"type": "string", "enum": ["official", "third-party"]},
+            "name": {"type": "string", "minLength": 1},
+            "source_url": {"type": "string", "format": "uri"}
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Fact-check block carried over from the source spec by the compiler. checked_at is mandatory; compilers attach their own source_url and may downgrade evidence_level.",
+      "additionalProperties": false,
+      "required": ["checked_at"],
+      "properties": {
+        "evidence_level": {
+          "type": "string",
+          "enum": ["official-doc", "official-demo", "third-party", "unverified"]
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  }
+}

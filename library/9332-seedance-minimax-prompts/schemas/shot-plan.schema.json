@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/xxjrq/seedance-minimax-prompts/schemas/shot-plan.schema.json",
+  "title": "ShotPlan",
+  "description": "Ordered shot list for a video project. Each shot carries its own camera and continuity notes; asset references point into a reference manifest by id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["shots"],
+  "properties": {
+    "shot_plan_version": {
+      "type": "string",
+      "description": "Version of this shot plan document, e.g. \"1.0\".",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "project_ref": {
+      "type": "string",
+      "description": "Path or id of the VideoProjectSpec this plan belongs to."
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "duration_seconds", "order"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable shot identifier, e.g. \"shot-01\".",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "description": "What is visible and what happens in this shot.",
+            "minLength": 1
+          },
+          "camera": {
+            "type": "string",
+            "description": "Shot size, angle and movement for this shot."
+          },
+          "duration_seconds": {
+            "type": "number",
+            "description": "Shot duration. Sum of shot durations should match the project duration.",
+            "exclusiveMinimum": 0
+          },
+          "order": {
+            "type": "integer",
+            "description": "1-based position in the timeline.",
+            "minimum": 1
+          },
+          "reference_asset_ids": {
+            "type": "array",
+            "description": "Ids of reference-manifest assets this shot depends on.",
+            "items": {"type": "string"}
+          },
+          "continuity_notes": {
+            "type": "string",
+            "description": "What must stay consistent with adjacent shots, e.g. wardrobe, lighting direction, screen content."
+          }
+        }
+      }
+    }
+  }
+}

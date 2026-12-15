@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion by Zeco"
+  short_description: "Buat MOV transparan 1:1 tanpa suara"
+  default_prompt: "Gunakan $motion-by-zeco untuk membuat aset animasi acara dalam MOV transparan 1:1 tanpa suara."

@@ -1,0 +1,8 @@
+interface:
+  display_name: "姜文Skill"
+  short_description: "按七步流程生成姜文启发短剧/广告，强调三方博弈、台词金句、屋顶江湖；适配Codex/Claude Code/MiniMax/Kimi/GLM等模型"
+  brand_color: "#7F1D1D"
+  default_prompt: "用 $jiang-wen-director 按七步流程做一个姜文启发短剧/广告项目：先按 6 个 Agentic 问题确认弹道（题材/原型/三方/金句方向/收尾/合规壳），再出规范剧本与流程清单（必须含三方博弈+至少3条金句+屋顶/酒桌/火车/雨夜空间+反讽收尾），然后出镜头表与单元切分、站位图、彩色分镜故事版（每单元至少1处升格慢镜+1处突然静音）、严格3x3九宫格、Seedance_Prompt_逐单元；同时输出 manifests 和 adapters，适配 Codex、Claude Code、MiniMax、Kimi、GLM、Qwen、Gemini、即梦、Kling、Runway、Pika、Midjourney、ComfyUI、Replicate 和 OpenAI compatible；第六步即梦CLI生成视频和第七步自动剪辑先询问我是否需要。严禁直接照搬《让子弹飞》《邪不压正》《阳光灿烂的日子》等姜文作品的具体台词原句和具体桥段，只复用其结构。"
+
+policy:
+  allow_implicit_invocation: true

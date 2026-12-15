@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tutorial Video Rough Cut"
+  short_description: "Build editable rough cuts for step-by-step tutorials"
+  default_prompt: "Use $rough-cut-wiki-video to turn my pasted procedure or guide file and footage folder into an editable tutorial rough cut."

@@ -1,0 +1,42 @@
+{
+  "version": "3.0",
+  "camera": {
+    "default_style": "cinematic_stable",
+    "preferred_modes": [
+      "locked",
+      "dolly",
+      "follow-soft",
+      "reveal"
+    ],
+    "avoid": [
+      "aggressive_auto_reframe",
+      "constant_handheld_jitter",
+      "head_locked_tracking"
+    ],
+    "follow_soft_defaults": {
+      "damping": 0.18,
+      "dead_zone": 0.12,
+      "max_translation_per_second": 1.0,
+      "max_rotation_deg_per_second": 20
+    }
+  },
+  "shape_language": {
+    "hero_head_bevel_segments": 10,
+    "hero_body_bevel_segments": 6,
+    "background_prop_bevel_segments": 3,
+    "hero_face_scale_bias": "larger_readable_features",
+    "hair_style": "sculpted_clumps_with_directional_flow",
+    "notes": [
+      "Rounded blocky silhouette, not plain cube",
+      "Bigger readable facial features for vertical-video medium shots",
+      "Clothing must show paneling or layered construction"
+    ]
+  },
+  "review_requirements": [
+    "before_after_same_timestamp_previews",
+    "camera_stability_check",
+    "shape_turnaround_check",
+    "closeup_face_check",
+    "medium_action_shot_check"
+  ]
+}

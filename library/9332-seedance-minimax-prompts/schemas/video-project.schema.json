@@ -1,0 +1,326 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/xxjrq/seedance-minimax-prompts/schemas/video-project.schema.json",
+  "title": "VideoProjectSpec",
+  "description": "Unified director protocol. One model-agnostic video project specification that a model-specific prompt compiler turns into a generation request. Model capabilities are NEVER inherited across models; per-model constraints are enforced by validators against per-model data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "project_goal",
+    "model",
+    "duration_seconds",
+    "aspect_ratio",
+    "subject",
+    "action",
+    "evidence"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "description": "Protocol version of this spec, e.g. \"1.0\".",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "project_goal": {
+      "type": "string",
+      "description": "One sentence stating what this video must achieve for the viewer.",
+      "minLength": 1
+    },
+    "target_audience": {
+      "type": "string",
+      "description": "Who the video is for; drives tone, pacing and vocabulary."
+    },
+    "model": {
+      "type": "string",
+      "description": "Target generation model. Determines which compiler and which constraint set applies.",
+      "enum": ["seedance-2.5", "minimax-h3"]
+    },
+    "mode": {
+      "type": "string",
+      "description": "Requested generation mode. Must be an official mode of the target model (seedance-2.5: text-to-video, image-to-video, video-extension, video-edit; minimax-h3: text-to-video, first-frame, last-frame, first-last-frame, ref2va). Per-model validity is enforced by validators and compilers.",
+      "enum": [
+        "text-to-video",
+        "image-to-video",
+        "video-extension",
+        "video-edit",
+        "first-frame",
+        "last-frame",
+        "first-last-frame",
+        "ref2va"
+      ]
+    },
+    "platform": {
+      "type": "string",
+      "description": "Official product surface the request targets, e.g. \"Dreamina\", \"Volcano Engine Ark\", \"MiniMax Hailuo\", \"MiniMax API\"."
+    },
+    "provider": {
+      "description": "Where the generation will actually run: a provider name string, or a structured provider block. Third-party providers must be recorded here, never blended into official capability data.",
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "name"],
+          "properties": {
+            "kind": {"type": "string", "enum": ["official", "third-party"]},
+            "name": {"type": "string", "minLength": 1},
+            "source_url": {
+              "type": "string",
+              "description": "URL documenting this provider's support for the model.",
+              "format": "uri"
+            }
+          }
+        }
+      ]
+    },
+    "duration_seconds": {
+      "type": "number",
+      "description": "Target duration of one generation. Hard limits are model-specific and enforced by validators (minimax-h3: 4-15s; seedance-2.5: up to 30s per generation).",
+      "exclusiveMinimum": 0
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "enum": ["16:9", "9:16", "1:1", "4:3", "3:4"]
+    },
+    "resolution": {
+      "type": "object",
+      "description": "Optional resolution hints passed through to the compiler.",
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1", "4:3", "3:4"]
+        },
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1}
+      }
+    },
+    "subject": {
+      "type": "string",
+      "description": "Primary subject(s): appearance, identity anchors, wardrobe.",
+      "minLength": 1
+    },
+    "scene": {
+      "type": "object",
+      "description": "Environment and atmosphere.",
+      "additionalProperties": false,
+      "properties": {
+        "setting": {"type": "string", "description": "Where and when the scene takes place."},
+        "description": {"type": "string", "description": "Free-form scene description (alias of setting)."},
+        "lighting": {"type": "string"},
+        "mood": {"type": "string"},
+        "tone": {"type": "string", "description": "Alias of mood."}
+      }
+    },
+    "action": {
+      "description": "What happens, in temporal order: free-form text, or timed beats.",
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["beats"],
+          "properties": {
+            "beats": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "oneOf": [
+                  {"type": "string", "minLength": 1},
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["description"],
+                    "properties": {
+                      "at": {"type": "string", "description": "Time range, e.g. \"0-6s\"."},
+                      "description": {"type": "string", "minLength": 1}
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "camera": {
+      "type": "object",
+      "description": "Camera direction for the shot.",
+      "additionalProperties": false,
+      "properties": {
+        "movement": {"type": "string", "description": "e.g. \"slow dolly-in\", \"static\", \"handheld tracking\"."},
+        "angle": {"type": "string", "description": "e.g. \"eye level\", \"low angle\", \"top-down\"."},
+        "lens": {"type": "string", "description": "e.g. \"35mm\", \"macro\"."},
+        "lens_character": {"type": "string", "description": "Alias of lens."},
+        "shot_size": {"type": "string", "description": "e.g. \"close-up\", \"wide establishing shot\"."}
+      }
+    },
+    "audio": {
+      "type": "object",
+      "description": "Structured sound direction.",
+      "additionalProperties": false,
+      "properties": {
+        "dialogue": {"type": "string", "description": "Spoken lines with speaker and language."},
+        "ambient": {"type": "string", "description": "Environmental sound, e.g. \"rain on a tin roof\"."},
+        "sound_design": {"type": "string"},
+        "sound_effects": {"type": "string", "description": "Alias of sound_design."},
+        "sfx": {"type": "string", "description": "Alias of sound_design."},
+        "music": {"type": "string", "description": "Music style, tempo and mood."},
+        "music_style": {"type": "string", "description": "Alias of music."}
+      }
+    },
+    "performance": {
+      "type": "object",
+      "description": "Optional direction for subjects on screen.",
+      "additionalProperties": false,
+      "properties": {
+        "direction": {"type": "string"},
+        "blocking": {"type": "string"}
+      }
+    },
+    "constraints": {
+      "description": "Content rules: either a flat list of hard constraints (treated as forbidden/negative directions), or a structured preserve/modify/forbidden block.",
+      "oneOf": [
+        {
+          "type": "array",
+          "description": "Hard constraints, e.g. [\"no text overlays\", \"no extra people\"].",
+          "items": {"type": "string", "minLength": 1}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "preserve": {
+              "type": "array",
+              "description": "Elements that must be kept identical, e.g. \"the red logo on the cup\".",
+              "items": {"type": "string"}
+            },
+            "modify": {
+              "type": "array",
+              "description": "Elements that are allowed or expected to change.",
+              "items": {"type": "string"}
+            },
+            "forbidden": {
+              "type": "array",
+              "description": "Elements that must not appear.",
+              "items": {"type": "string"}
+            }
+          }
+        }
+      ]
+    },
+    "continuity": {
+      "type": "string",
+      "description": "Continuity that must hold across beats, cuts or extensions, e.g. \"the same lamp, same desk, warm palette\"."
+    },
+    "first_frame": {
+      "type": "string",
+      "description": "Description of the required first frame (compilers may turn this into a reference image)."
+    },
+    "last_frame": {
+      "type": "string",
+      "description": "Description of the required last frame."
+    },
+    "shots": {
+      "type": "array",
+      "description": "Optional inline shot timeline. For multi-shot projects prefer a separate shot-plan document and reference it via shot_plan_ref.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "duration_seconds", "order"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "description": {"type": "string", "minLength": 1},
+          "camera": {"type": "string"},
+          "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+          "order": {"type": "integer", "minimum": 1},
+          "reference_asset_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "continuity_notes": {"type": "string"}
+        }
+      }
+    },
+    "shot_plan_ref": {
+      "type": "string",
+      "description": "Path to an external shot-plan document conforming to shot-plan.schema.json."
+    },
+    "references": {
+      "type": "object",
+      "description": "Reference assets available to the generation, grouped by kind. Roles tell the compiler how each asset may be used.",
+      "additionalProperties": false,
+      "properties": {
+        "images": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/referenceAsset"}
+        },
+        "videos": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/referenceAsset"}
+        },
+        "audio": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/referenceAsset"}
+        }
+      }
+    },
+    "extension": {
+      "type": "object",
+      "description": "Official Seedance extension flow: the official page allows a video to be extended twice; each extension is its own generation within the per-generation duration cap.",
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "Number of extensions, 0-2 per the official limit.",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Fact-check block. Every dynamic claim about model behavior must be backed by a source and a check date.",
+      "additionalProperties": false,
+      "required": ["evidence_level", "checked_at"],
+      "properties": {
+        "evidence_level": {
+          "type": "string",
+          "description": "official-doc: vendor documentation; official-demo: vendor published demo; third-party: provider or community report; unverified: assumption to re-check.",
+          "enum": ["official-doc", "official-demo", "third-party", "unverified"]
+        },
+        "checked_at": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) when the underlying facts were last verified.",
+          "format": "date"
+        },
+        "source_url": {
+          "type": "string",
+          "description": "Primary source backing the model assumptions in this spec.",
+          "format": "uri"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "referenceAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "description": "Local path or URL of the asset."},
+        "role": {
+          "type": "string",
+          "description": "How the asset participates, e.g. \"first frame\", \"last frame\", \"style\", \"subject\", \"motion reference\"."
+        },
+        "description": {"type": "string"},
+        "duration_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Measured duration of a video or audio reference in seconds; required for H3 Ref2VA duration validation."
+        }
+      }
+    }
+  }
+}

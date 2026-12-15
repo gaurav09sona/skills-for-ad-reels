@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cinematic Director Frame"
+  short_description: "Create precise auteur frames with rich lenses and composition"
+  default_prompt: "Use $cinematic-director-frame to create an exact 2.35:1 frame with strong Director DNA, one exact lens, rich composition, and coherent material detail."

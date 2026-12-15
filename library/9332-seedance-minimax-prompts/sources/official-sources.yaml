@@ -1,0 +1,99 @@
+# Official sources registry for seedance-minimax-prompts
+#
+# This file lists ONLY official sources (vendor-published pages, repos, docs).
+# Every URL below was actually fetched on 2026-08-19 (checked_at). If a fetch
+# failed, the exact network error is recorded and the same information was
+# re-verified through a web search of the same official page (noted in a
+# comment). Third-party wrappers and prompt collections live in
+# sources/third-party-providers.yaml instead.
+#
+# Network notes for this check round:
+#   - Direct connections only. No proxy was used for any fetch in this round.
+#   - huggingface.co was unreachable from this machine (transport errors /
+#     HTTP 000). The MiniMax H3 LICENSE and license Q&A live on Hugging Face;
+#     their content was verified via web-search cache of the exact same pages.
+#   - The MiniMax H3 GitHub repository does NOT contain a LICENSE file at the
+#     repo root (raw.githubusercontent.com/MiniMax-AI/MiniMax-H3/main/LICENSE
+#     returned HTTP 404). The license badge in the README links to the
+#     Hugging Face LICENSE file.
+
+sources:
+  - name: ByteDance Seedance 2.5 official product page
+    url: https://seed.bytedance.com/en/seedance2_5
+    verified_at: "2026-08-19"
+    status: accessible
+    what_we_take:
+      - Audio-video joint generation model positioning ("audio-video joint generation model").
+      - Up to 30 seconds per single generation, with the option to extend twice.
+      - Stronger reference understanding (intention, framing, cinematic language, beyond motion transfer).
+      - Video editing capability responding to a wider range of audio and visual editing requests.
+      - White-model control and green-screen editing.
+      - Professional camera movement and performance blocking (performance direction).
+      - The page does NOT state resolution, aspect ratio, frame rate, output format, pricing or API endpoints; those are not treated as official facts.
+
+  - name: MiniMax H3 official GitHub repository
+    url: https://github.com/MiniMax-AI/MiniMax-H3
+    verified_at: "2026-08-19"
+    status: accessible
+    what_we_take:
+      - Omni-modal system overview (unified understanding of text, image, video, audio contexts).
+      - Output specifications table: duration 4-15 s, aspect ratios (21:9, 16:9, 4:3, 1:1, 3:4, 9:16), 768p default shorter side, 2K via H3-Regenerate-2K, 24 FPS, 32 kHz stereo audio, 11 stable dialogue languages.
+      - Model variants: H3-Base-FL2VA (0/1/2 input images) and H3-Base-Ref2VA (<=9 images, <=3 videos, <=3 audio, <=12 total files).
+      - Three-module system: H3-Context-IR (hosted, NOT open-sourced), H3-Base (open-sourced, 768p), H3-Regenerate-2K (NOT yet open-sourced, API only).
+      - Full 2K workflow combines the official API (Context-IR + Regenerate-2K) with a locally deployed H3-Base.
+      - Checkpoints are BF16, CFG-distilled; initial release supports full attention only (sparse attention in a future update).
+      - Recommended serving: SGLang, vLLM, diffusers, ComfyUI.
+      - Bundled h3-prompt-writing skill exists; its files are MiniMax-authored materials and are NOT copied into this repo.
+
+  - name: MiniMax H3 Community License Agreement (Hugging Face)
+    url: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
+    verified_at: "2026-08-19"
+    status: failed
+    error: "Transport error (GET https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE); direct curl to https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/main/LICENSE and /resolve/main/LICENSE returned HTTP 000 (connection failed). huggingface.co was unreachable from this machine."
+    # Fallback: the full license text was re-verified via web search cache of
+    # this exact official Hugging Face page (search result title "LICENSE -
+    # MiniMaxAI/MiniMax-H3 at main"). License date: August 2, 2026.
+    what_we_take:
+      - License is the "MiniMax H3 Community License Agreement" (not MIT/Apache/OSI).
+      - Applicable Territory is worldwide EXCLUDING the EU, UK, Republic of Korea and USA.
+      - Grants a non-exclusive, non-transferable, royalty-free license to use, reproduce, distribute, create derivative works and modify the Materials.
+      - Distribution requires passing the Agreement to recipients, marking modified files, and shipping a NOTICE text file with the prescribed MiniMax H3 notice.
+      - Commercial products/services above USD 20M yearly revenue need prior written authorization from MiniMax.
+      - Outputs are NOT Model Derivatives; Licensee owns its derivatives/modifications.
+      - See docs/license-audit.md for the full verdict.
+
+  - name: MiniMax H3 License Q&A (Hugging Face docs)
+    url: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/QA-about-License.md
+    verified_at: "2026-08-19"
+    status: failed
+    error: "Transport error (GET https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/QA-about-License.md); huggingface.co unreachable from this machine."
+    # Fallback: content re-verified via web search cache of this exact official
+    # page. It explains the territory restriction rationale and states the API
+    # is globally available while open weights are temporarily limited.
+    what_we_take:
+      - Territory restriction is a deliberate "not yet, not not ever" decision tied to evolving video-generation regulation.
+      - API is globally available with built-in safeguards; open weights are temporarily limited in the excluded territories.
+      - Organizations in restricted regions may apply for a formal license.
+
+  - name: MiniMax H3 model card (Hugging Face)
+    url: https://huggingface.co/MiniMaxAI/MiniMax-H3
+    verified_at: "2026-08-19"
+    status: failed
+    error: "Transport error (GET https://huggingface.co/MiniMaxAI/MiniMax-H3); huggingface.co unreachable from this machine."
+    # Fallback: capability facts were taken from the official GitHub README
+    # (accessible) instead; the HF model card adds no capability facts used here.
+    what_we_take:
+      - None beyond the GitHub README facts; listed here only to record that the canonical model page was checked and was unreachable.
+
+  - name: MiniMax Open Platform API docs - Create Video Generation Task
+    url: https://platform.minimax.io/docs/api-reference/video-generation-v2-create
+    verified_at: "2026-08-19"
+    status: accessible
+    what_we_take:
+      - Official API surface for MiniMax-H3 (POST /v2/video_generation, model "MiniMax-H3").
+      - API-level resolution enum: 768P or 2K.
+      - API-level duration enum: integer 4-15 seconds.
+      - API-level ratio enum: adaptive, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16 (text-to-video requires a concrete ratio; image-to-video is always adaptive; reference-to-video defaults to adaptive).
+      - API-level input limits: text required and <=7000 chars; images <=9 references (JPG/JPEG/PNG/WEBP/HEIC/HEIF, <=30 MB, 256-5760 px, aspect 0.4-2.5); videos <=3 (MP4/MOV, H.264/H.265, <=50 MB, 2-15 s each, total <=15 s, 23.976-60 fps); audio <=3 (WAV/MP3, <=15 MB, 2-15 s each, total <=15 s); request body <=64 MB.
+      - Image-to-video and reference-to-video input modes are mutually exclusive.
+      - 2K output is available through this official API (not through the local open-source base alone).

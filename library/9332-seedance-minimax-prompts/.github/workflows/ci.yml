@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Set up Python 3.11
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.11"
+      - name: Install package with dev extras
+        run: pip install -e ".[dev]"
+      - name: Run tests
+        run: pytest -q
+      - name: Lint
+        run: ruff check src tests evals
+
+  validate-schemas:
+    name: Validate schemas and examples
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Set up Python 3.11
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.11"
+      - name: Install package with dev extras
+        run: pip install -e ".[dev]"
+      - name: Validate schemas and examples
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          from ai_video_director.validators import validate_example
+
+          failures = []
+
+          schema_paths = sorted(Path("schemas").glob("*.json"))
+          if not schema_paths:
+              failures.append("no schema files found under schemas/")
+          for schema_path in schema_paths:
+              try:
+                  json.loads(schema_path.read_text(encoding="utf-8"))
+              except json.JSONDecodeError as exc:
+                  failures.append(f"{schema_path}: invalid JSON ({exc})")
+
+          example_specs = sorted(Path("examples").glob("*/*/spec.yaml"))
+          if not example_specs:
+              failures.append("no example spec.yaml files found under examples/")
+          for spec_path in example_specs:
+              try:
+                  validate_example(spec_path)
+              except Exception as exc:
+                  failures.append(f"{spec_path}: {exc}")
+
+          if failures:
+              print("\n".join(failures))
+              sys.exit(1)
+          print(
+              f"OK: {len(schema_paths)} schemas are valid JSON, "
+              f"{len(example_specs)} example specs validated"
+          )
+          PY
+
+  check-links:
+    name: Check markdown links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Set up Python 3.11
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.11"
+      - name: Check links in README and docs
+        run: |
+          python - <<'PY'
+          import re
+          import urllib.request
+          from pathlib import Path
+
+          files = [Path("README.md"), Path("README.en.md")] + sorted(
+              Path("docs").glob("*.md")
+          )
+          link_re = re.compile(r"\[[^\]]*\]\((https?://[^)\s]+)\)")
+          headers = {"User-Agent": "seedance-minimax-link-check/1.0"}
+
+          def check(url):
+              for method in ("HEAD", "GET"):
+                  try:
+                      req = urllib.request.Request(url, method=method, headers=headers)
+                      with urllib.request.urlopen(req, timeout=20) as resp:
+                          return resp.status
+                  except Exception:
+                      continue
+              return None
+
+          warnings = []
+          checked = 0
+          for path in files:
+              text = path.read_text(encoding="utf-8")
+              for match in link_re.finditer(text):
+                  url = match.group(1)
+                  checked += 1
+                  status = check(url)
+                  if status is None:
+                      warnings.append(
+                          f"WARN {path}: could not verify {url} "
+                          "(network/HTTP error) - skipped"
+                      )
+                  elif status >= 400:
+                      warnings.append(
+                          f"WARN {path}: {url} returned HTTP {status} - skipped"
+                      )
+
+          for warning in warnings:
+              print(warning)
+          print(
+              f"Checked {checked} external links in {len(files)} files; "
+              f"{len(warnings)} warnings (warnings do not fail the build)."
+          )
+          PY

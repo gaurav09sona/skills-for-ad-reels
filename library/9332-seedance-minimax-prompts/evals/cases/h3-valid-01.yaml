@@ -1,0 +1,41 @@
+# Evaluation case: valid MiniMax H3 text-to-video spec.
+# Expected: validate_spec passes, route() compiles, prompt matches
+# evals/expected/h3-valid-01.txt, duration within the 4-15s hard limit.
+id: h3-valid-01
+model: minimax-h3
+mode: text-to-video
+description: "Valid MiniMax H3 text-to-video spec: 8s red fox scene with native 32kHz stereo audio intent."
+expected_outcome: pass
+expected_error_substring: null
+spec:
+  spec_version: "1.0"
+  project_goal: "Show a red fox crossing a snowy field at dawn so viewers feel the stillness of a winter morning."
+  target_audience: "nature and wildlife viewers"
+  model: minimax-h3
+  mode: text-to-video
+  platform: "MiniMax Hailuo"
+  duration_seconds: 8
+  aspect_ratio: "16:9"
+  subject: "a red fox with a thick winter coat"
+  scene:
+    setting: "a snow-covered field at dawn, a line of bare birch trees behind"
+    lighting: "cold blue dawn light with a warm horizon glow"
+    mood: "quiet"
+  action: "the fox pauses at the field edge, sniffs the air, then trots across the snow leaving a trail of paw prints"
+  camera:
+    movement: "slow lateral tracking"
+    angle: "low angle"
+    lens: "135mm"
+    shot_size: "medium shot"
+  audio:
+    dialogue: "no dialogue"
+    ambient: "soft wind over snow, distant bird calls, the crunch of paws on crust"
+    music: "a sparse piano line at a slow tempo"
+  constraints:
+    forbidden:
+      - "no people in frame"
+      - "no text overlays"
+  evidence:
+    evidence_level: "official-doc"
+    checked_at: "2026-08-19"
+    source_url: "https://github.com/MiniMax-AI/MiniMax-H3"

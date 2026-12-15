@@ -1,0 +1,12 @@
+# Character system
+## Canonical dimensions
+Choose a local unit convention (meters or arbitrary units, documented). Suggested hero height 2.5–3 units: head ~25–32% height; torso ~30%; legs ~35%; shoes ~8%. Use bevel width proportional to size (~2–8% of shortest edge, inspect silhouette). Roblox-inspired, not replica proportions. Model separate shoes, cuffs, collar, sleeves, hands, hair clumps and accessory attachment points. Give hair 8–16 overlapping curved sculpted clumps, coherent parting, darker root and highlights. No thin spiky noise or disconnected floats.
+
+## Rig hierarchy
+`root -> pelvis -> spine -> chest -> neck -> head`; chest -> clavicle/upper_arm.L/R -> forearm -> hand; pelvis -> thigh.L/R -> shin -> foot -> toe. Blocky style may use rigid parented meshes instead of skinning. Use local pivot at joint, not mesh center. Keep bind pose and unit scale stable. Maintain consistent left/right naming, rest axes and orientation. Add hand socket, headwear socket, face anchor and prop constraints. Test FK and IK before animation; prevent impossible bends. Use root motion or in-place locomotion deliberately, not both unintentionally. Bake constraints when exporting if runtime cannot evaluate them.
+
+## Face system
+Layers: whites/eye outlines, pupils, eyebrows, mouth, optional cheeks, tears, sweat and eyelids. Face atlas or mesh/morphs; choose based on actual close-ups. Texture alpha must be correct; avoid z-fighting and detached eyes. Keep eye spacing/scale coherent, pupils point at target, blink 2–4 frames close and 3–5 open at 30 fps as starting point. Use expression transition (not all snap changes). Expressions: neutral, curious, happy, grin, laugh, surprised, shocked, scared, worried, sad, cry, angry, annoyed, suspicious, smug, confused, thinking, tired, sleepy, dizzy, determined, embarrassed, disgusted, relieved, proud. Combine with body pose; no need for realistic muscle simulation. No lip sync required unless requested.
+
+## Wardrobe and reuse
+Create character bible: stable asset ID, version, front/side/back preview, palette hex, dimensions, material parameters, expression IDs, socket list, action names, origin, license. Make outfits modular (shirt, pants, shoes, jacket, headwear) with same rig. Variations must not accidentally change identity. Respect diversity without stereotype. Hero close-up QA: shape, face direction, clipping, hair continuity, clean shadows. Test walk, sit, reach, jump, turn, fall before use in story.

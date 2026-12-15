@@ -1,0 +1,24 @@
+subject_definitions:
+<Subject 1> is the visual content referenced from the provided image (asset dripper-front, role: subject), guiding the appearance and style of the target video.
+<Subject 2> is the visual content referenced from the provided image (asset dripper-detail, role: style), guiding the appearance and style of the target video.
+<Video 1> is the reference video (asset pour-motion, role: motion-reference), providing motion, camera, and temporal structure for the target video.
+<Audio 1> is the reference audio (asset kitchen-ambience, role: soundtrack), providing the audible layer for the target video.
+
+summary:
+[reference generation + audio reuse] The target video shows a matte ceramic pour-over dripper with a wooden collar in a bright kitchen counter at morning, lit by soft window light from the left, with a calm mood.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - the referenced appearance and style are retained in the target video.
+<Subject 2> (appears in [Shot 1]): fully_preserved - the referenced appearance and style are retained in the target video.
+<Video 1> (motion and structure): weak_reference - the target video follows the reference video's motion and pacing without copying its frames.
+<Audio 1>: reference - the target video references the audio's character without copying the original signal.
+
+detailed_description:
+The target video is in a realistic, cinematic style with natural lighting and a coherent color palette.
+[Shot 1] a bright kitchen counter at morning, lit by soft window light from the left, with a calm mood. a matte ceramic pour-over dripper with a wooden collar. a hand pours hot water in a slow spiral over the coffee bed, the dripper drains into a glass carafe, and steam rises. The camera slow arc around the dripper at slightly top-down with a 50mm macro lens in a close-up. <Subject 1> and <Subject 2> appear as the referenced visual content.
+Continuity must preserve: the matte ceramic finish; the wooden collar.
+Forbidden: no brand logos; no text overlays.
+
+overall_soundscape: gentle bubbling of the brew, soft kitchen sounds.
+
+non_diegetic_music: a quiet lo-fi beat.

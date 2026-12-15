@@ -1,0 +1,9 @@
+# Manifest contract v1
+`assets/templates/project.schema.json` defines portable JSON metadata, `assets/examples/red-button.json` is a complete planning example. This is a planning/interchange format; each backend needs a consumer mapping actions to real animations. Bundled Blender demo is independent, not a manifest interpreter.
+
+- `format`: width, height, fps, total_frames; even dimensions for H.264, positive integer fps. `seed` for deterministic generation.
+- `assets`: unique IDs, type, source (`builtin:<name>` or project-relative path), license. Builtin names are logical declarations to implement, not automatically available 3D assets. Relative paths must stay inside project. Asset files may be planned; strict existence flag checks local files, not license validity.
+- `characters`: stable character ID and asset ID; wardrobe/identity note.
+- `shots`: unique ID, half-open `[start,end)` global frames, contiguous coverage 0..N; `camera` framing, motion, target (character or asset ID); `lighting`; `actors` with character, action and expression, optional contact frame within shot; `effects` with ID, frame; `beat` text. Shot and cue frames are global. Shot order authoritative. One shot describes primary action; extend with tracks for multiple sequential actions if building engine.
+- `audio`: frame, file, gain_db. `audio_policy` silent or sfx; silent manifest cannot declare cues. SFX manifest may have no cues while planning (validator warning). Final non-silent render requires actual cue files. Audio gain range -60..+12 dB.
+- Validate with bundled validator; `--check-files` additionally verifies references on disk. It enforces structural and cross-field semantics, but not every possible visual requirement. For formal JSON Schema validation use a compatible Draft 2020-12 validator when available. Extend schema and validator together with tests. Keep project manifest free of absolute paths and commands.

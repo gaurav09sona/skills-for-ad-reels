@@ -1,0 +1,696 @@
+/* ═══════════════════════════════════════════════
+   FlowLink.us — Design System
+   ═══════════════════════════════════════════════ */
+
+:root {
+  /* Colors */
+  --bg-dark: #000000;
+  --bg-darker: #000000;
+  --text-primary: #f0ede8;
+  --text-secondary: #a0a0b0;
+  --text-muted: #6a6a7a;
+  --accent: #3b8eea;
+  --accent-light: #60a5fa;
+  --accent-glow: rgba(59, 142, 234, 0.3);
+  --glass-bg: rgba(10, 10, 30, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.03);
+
+  /* Typography */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Layout */
+  --header-height: 64px;
+}
+
+/* ═══════ RESET ═══════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* ═══════ LOADER ═══════ */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg-darker);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.5rem;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+#loader-track {
+  width: 200px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#loader-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 2px;
+  transition: width 0.15s ease;
+}
+
+#loader-percent {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══════ HEADER ═══════ */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-height);
+  padding: 0 clamp(20px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  backdrop-filter: blur(12px);
+  background: rgba(10, 10, 20, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.site-header nav {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.logo-accent {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.nav-cta {
+  padding: 8px 20px !important;
+  border: 1px solid var(--accent);
+  border-radius: 24px;
+  color: var(--accent) !important;
+  transition: background 0.2s, color 0.2s !important;
+}
+
+.nav-cta:hover {
+  background: var(--accent) !important;
+  color: var(--bg-dark) !important;
+}
+
+/* ═══════ HERO ═══════ */
+.hero-standalone {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 clamp(32px, 8vw, 120px);
+  background: var(--bg-dark);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 900px;
+}
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+
+.hero-heading .word {
+  display: inline-block;
+  margin-right: 0.25em;
+}
+
+.hero-heading .accent {
+  color: var(--accent);
+}
+
+.hero-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  color: var(--text-secondary);
+  max-width: 520px;
+  line-height: 1.5;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.scroll-arrow {
+  animation: bounce-down 2s infinite;
+}
+
+@keyframes bounce-down {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* ═══════ CANVAS ═══════ */
+.canvas-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  clip-path: circle(0% at 50% 50%);
+}
+
+#canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ═══════ DARK OVERLAY ═══════ */
+#dark-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  background: var(--bg-darker);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s linear;
+}
+
+/* ═══════ MARQUEE ═══════ */
+.marquee-wrap {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.marquee-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(8vw, 12vw, 14vw);
+  color: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  will-change: transform;
+}
+
+/* ═══════ SCROLL CONTAINER ═══════ */
+#scroll-container {
+  position: relative;
+  height: 900vh;
+  z-index: 5;
+}
+
+/* ═══════ SCROLL SECTIONS ═══════ */
+.scroll-section {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.scroll-section.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.section-inner {
+  padding: 0 clamp(32px, 6vw, 80px);
+}
+
+/* Side alignment — keeps text out of center video area */
+.align-left {
+  justify-content: flex-start;
+}
+
+.align-left .section-inner {
+  max-width: 42vw;
+}
+
+.align-right {
+  justify-content: flex-end;
+}
+
+.align-right .section-inner {
+  max-width: 42vw;
+}
+
+/* ═══════ GLASSMORPHISM PANELS ═══════ */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: clamp(28px, 3vw, 48px);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--glass-highlight), transparent 40%);
+  pointer-events: none;
+}
+
+/* ═══════ SECTION TYPOGRAPHY ═══════ */
+.section-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.section-body {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.section-body strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ═══════ STATS SECTION ═══════ */
+.section-stats {
+  justify-content: center;
+}
+
+.stats-grid {
+  display: flex;
+  gap: clamp(40px, 6vw, 100px);
+  align-items: baseline;
+  justify-content: center;
+  padding: 0 32px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat-suffix {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--accent-light);
+}
+
+.stat-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+/* ═══════ WELDING SECTION ═══════ */
+.section-welding {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.welding-container {
+  position: relative;
+  width: clamp(300px, 80vw, 1000px);
+  z-index: 2;
+}
+
+#welding-svg {
+  width: 100%;
+  height: auto;
+}
+
+#welding-text {
+  stroke-dasharray: 3200;
+  stroke-dashoffset: 3200;
+}
+
+#welding-text-bg {
+  stroke-dasharray: 3200;
+  stroke-dashoffset: 3200;
+}
+
+#spark-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--accent-light);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--accent), 0 0 12px var(--accent-light);
+  animation: spark-fly 0.6s ease-out forwards;
+}
+
+@keyframes spark-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx), var(--sy)) scale(0.3);
+  }
+}
+
+/* ═══════ CTA ═══════ */
+.cta-container {
+  position: relative;
+  z-index: 1;
+  transform: translateY(100%);
+  opacity: 0;
+  will-change: transform, opacity;
+  margin-top: -20px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.cta-inner {
+  text-align: center;
+  padding: 48px 40px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+}
+
+.cta-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.cta-body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 4px 24px var(--accent-glow);
+}
+
+.cta-button:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 40px var(--accent-glow);
+}
+
+.cta-button svg {
+  transition: transform 0.2s;
+}
+
+.cta-button:hover svg {
+  transform: translateX(4px);
+}
+
+.cta-note {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 768px) {
+  #scroll-container {
+    height: 650vh;
+  }
+
+  .align-left,
+  .align-right {
+    justify-content: center;
+  }
+
+  .align-left .section-inner,
+  .align-right .section-inner {
+    max-width: 90vw;
+  }
+
+  .stats-grid {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .hero-heading {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .marquee-text {
+    font-size: 15vw;
+  }
+}
+
+/* ═══════ BACKDROP-FILTER FALLBACK ═══════ */
+/* Older browsers / some Android WebViews that don't support backdrop-filter
+   get a much more opaque background so text stays legible over the video. */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-panel {
+    background: rgba(10, 10, 30, 0.88);
+  }
+
+  /* Also cover the header which uses backdrop-filter */
+  .site-header {
+    background: rgba(10, 10, 20, 0.92);
+  }
+}
+
+/* ═══════ GLASS PANEL CONTRAST GUARDS ═══════ */
+/* Text-shadow safety net: ensures text pops against bright video frames
+   even without the blur. Applied inside .glass-panel only so the rest
+   of the page is unaffected. */
+.glass-panel .section-heading {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel .section-body {
+  color: #c8c8d4;
+  /* bumped from var(--text-secondary) / #a0a0b0 for WCAG AA */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel strong {
+  color: #ffffff;
+}
+
+/* ═══════ SITE FOOTER ═══════ */
+.site-footer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+}
+
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.site-footer a:hover {
+  color: var(--accent-light);
+}
+
+/* ═══════ REDUCED MOTION FALLBACK ═══════ */
+/* For users who prefer reduced motion (vestibular disorders etc.)
+   we skip the video scrolljack entirely and present a static layout. */
+@media (prefers-reduced-motion: reduce) {
+
+  /* Hide the animated canvas background */
+  .canvas-wrap {
+    display: none;
+  }
+
+  /* Reset scroll container to natural document flow */
+  #scroll-container {
+    height: auto !important;
+    position: static;
+  }
+
+  /* Reveal all sections statically — no scroll-gated opacity */
+  .scroll-section {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    transform: none !important;
+    top: auto !important;
+    width: 100%;
+    padding: 80px clamp(32px, 6vw, 80px);
+  }
+
+  /* CTA: always visible, fully slid in */
+  .cta-container {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+  }
+
+  /* Dark overlay: make it a subtle static background instead */
+  #dark-overlay {
+    display: none;
+  }
+
+  /* Hero: give it a dark bg since canvas won't show */
+  body {
+    background: var(--bg-darker);
+  }
+}

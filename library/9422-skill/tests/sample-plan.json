@@ -1,0 +1,19 @@
+{
+  "topic": "为什么天空是蓝色的",
+  "title": "天空为什么是蓝色？",
+  "language": "zh-CN",
+  "fps": 30,
+  "width": 1080,
+  "height": 1440,
+  "targetDurationSeconds": 60,
+  "style": {"id": "warm-editorial"},
+  "voice": {"provider": "elevenlabs", "voiceId": "auto", "voiceName": "auto", "modelId": "eleven_multilingual_v2"},
+  "scenes": [
+    {"id":"scene-01","headline":"阳光藏着很多颜色","narration":"看起来白色的阳光，其实由许多不同颜色的光组成。","caption":"白色阳光，藏着许多颜色","imagePrompt":"text-free warm editorial hand-drawn sunlight spectrum illustration"},
+    {"id":"scene-02","headline":"蓝光更容易散开","narration":"光穿过空气时，波长较短的蓝光会更多地散向四面八方。","caption":"短波蓝光，更容易被散射","imagePrompt":"text-free hand-drawn blue rays scattering in air"},
+    {"id":"scene-03","headline":"空气把蓝光送过来","narration":"微小的空气分子，让散开的蓝光从不同方向进入我们的眼睛。","caption":"空气分子，把蓝光送向四周","imagePrompt":"text-free hand-drawn air molecules and observer"},
+    {"id":"scene-04","headline":"天空于是看起来发蓝","narration":"我们抬头时，来自整片天空的散射蓝光就成了最显眼的颜色。","caption":"整片天空，都在送来蓝光","imagePrompt":"text-free hand-drawn person looking at blue sky"},
+    {"id":"scene-05","headline":"日落时路程更长","narration":"太阳接近地平线时，阳光穿过的大气更长，蓝光大多已经散开。","caption":"日落时，阳光要穿过更多空气","imagePrompt":"text-free hand-drawn sunset atmospheric path"},
+    {"id":"scene-06","headline":"晚霞留下红和橙","narration":"更容易直达眼睛的红光和橙光，就给晚霞染上了温暖的颜色。","caption":"剩下的红橙光，染暖了晚霞","imagePrompt":"text-free hand-drawn warm orange sunset conclusion"}
+  ]
+}

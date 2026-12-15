@@ -1,0 +1,100 @@
+{
+  "project": "character-lineup-demo",
+  "characters": [
+    {
+      "id": "char_boy",
+      "family_id": "CF-CH-B",
+      "name": "Bimo",
+      "wardrobe": {
+        "top": "hoodie",
+        "lower": "shorts",
+        "footwear": "sneakers"
+      },
+      "expressions": [
+        "neutral",
+        "happy_smile",
+        "surprised"
+      ]
+    },
+    {
+      "id": "char_girl",
+      "family_id": "CF-CH-G",
+      "name": "Nara",
+      "wardrobe": {
+        "top": "overall_dress",
+        "lower": "leggings",
+        "footwear": "sneakers",
+        "accessory_a": "ribbon"
+      },
+      "expressions": [
+        "neutral",
+        "laugh",
+        "worried"
+      ]
+    },
+    {
+      "id": "char_teen",
+      "family_id": "CF-TEEN",
+      "name": "Raka",
+      "wardrobe": {
+        "top": "jacket",
+        "lower": "pants",
+        "footwear": "boots",
+        "accessory_a": "bag"
+      },
+      "expressions": [
+        "neutral",
+        "determined",
+        "confused"
+      ]
+    },
+    {
+      "id": "char_adult_m",
+      "family_id": "CF-AD-M",
+      "name": "Arman",
+      "wardrobe": {
+        "top": "work_vest",
+        "lower": "straight_trousers",
+        "footwear": "work_boots",
+        "accessory_a": "watch"
+      },
+      "expressions": [
+        "neutral",
+        "confused",
+        "determined"
+      ]
+    },
+    {
+      "id": "char_adult_f",
+      "family_id": "CF-AD-F",
+      "name": "Maya",
+      "wardrobe": {
+        "top": "blouse",
+        "lower": "skirt",
+        "footwear": "flats",
+        "accessory_a": "glasses"
+      },
+      "expressions": [
+        "neutral",
+        "happy_smile",
+        "angry"
+      ]
+    },
+    {
+      "id": "char_elder",
+      "family_id": "CF-ELD",
+      "name": "Pak Jaya",
+      "wardrobe": {
+        "top": "cardigan",
+        "lower": "pants",
+        "footwear": "sandals",
+        "accessory_a": "cane"
+      },
+      "expressions": [
+        "neutral",
+        "sleepy",
+        "panic"
+      ]
+    }
+  ]
+}

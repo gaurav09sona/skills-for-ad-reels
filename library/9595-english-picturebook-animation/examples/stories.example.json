@@ -1,0 +1,25 @@
+{
+  "style_anchor": "cute children's cartoon illustration, soft glossy vector style with gentle 3D shading, vibrant candy colors, rounded chubby shapes, smooth soft outlines, clean simple background, no text, no words, no watermark",
+  "books": [
+    {
+      "id": "my_story",
+      "title": "My Story",
+      "title_cn": "我的故事（改成你的）",
+      "characters": "每个角色写一句固定锚句，每页原样复述：FROGGY = a small green frog with a red scarf and big round eyes",
+      "pages": [
+        {
+          "page": 1,
+          "scene": "开场介绍",
+          "image_prompt": "cute children's cartoon illustration, soft glossy vector style with gentle 3D shading, vibrant candy colors, rounded chubby shapes, smooth soft outlines, clean simple background, no text, no words, no watermark. A small green frog with a red scarf and big round eyes, standing by a pond in a sunny meadow, waving hello. Wide shot, bright morning light.",
+          "narration": "Once upon a time, there was a little green frog named Pop. He lived by a small pond in a sunny meadow."
+        },
+        {
+          "page": 2,
+          "scene": "第二个场景",
+          "image_prompt": "cute children's cartoon illustration, soft glossy vector style with gentle 3D shading, vibrant candy colors, rounded chubby shapes, smooth soft outlines, clean simple background, no text, no words, no watermark. A small green frog with a red scarf and big round eyes, jumping high over lily pads, splashing water drops. Dynamic low angle, midday sunshine.",
+          "narration": "Every day, Pop practiced jumping. Higher and higher, over the lily pads he went!"
+        }
+      ]
+    }
+  ]
+}

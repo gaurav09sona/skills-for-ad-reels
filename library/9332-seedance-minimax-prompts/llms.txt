@@ -1,0 +1,83 @@
+# seedance-minimax-prompts
+
+> Agent Skills, Storyboards, Prompt Compilers and Real Examples for AI Video Generation — Seedance 2.5 (ByteDance) and MiniMax H3 (Hailuo). A neutral open-source director layer: not an official ByteDance/MiniMax product, not an SDK, not a model hosting service.
+
+## Key files
+
+- `README.md` — Chinese-first canonical entry point: quickstart, two original examples, capability comparison table, repository layout, compiler contract.
+- `README.en.md` — full English documentation.
+- `SKILL.md` — top-level router skill (`seedance-minimax-prompts`): routes to per-model skills and documents hard rules.
+- `CONTRIBUTING.md` — how to add examples and update capability facts.
+- `SECURITY.md` — no-credentials policy and vulnerability reporting.
+- `CHANGELOG.md` — v0.1.0 (2026-08-19) P0 scope.
+- `docs/architecture.md` — pipeline, file layout, compiler interface contract, evidence philosophy.
+- `docs/license-audit.md` — MIT + CC BY 4.0 split, MiniMax H3 Community License verdict, third-party repo risks.
+- `THIRD_PARTY_SOURCES.md` — reviewed third-party repos; which claims must never be presented as official.
+
+## Schemas (JSON Schema, draft-07)
+
+- `schemas/video-project.schema.json` — VideoProjectSpec: the single model-agnostic input protocol (project_goal, model, mode, duration_seconds, aspect_ratio, subject, scene, action, camera, audio, references, constraints, evidence).
+- `schemas/shot-plan.schema.json` — ordered shot list with continuity notes.
+- `schemas/reference-manifest.schema.json` — reference assets, roles, attribution.
+- `schemas/generation-request.schema.json` — compiler output contract.
+
+## Model fact files (per model, all checked 2026-08-19)
+
+- `models/seedance-2.5/capability.yaml` — official Seedance 2.5 capabilities (audio-video joint generation, 30 s per generation, two extensions, reference understanding, video editing, white-model control, green-screen editing, camera movement, performance blocking). Source: https://seed.bytedance.com/en/seedance2_5
+- `models/seedance-2.5/constraints.yaml` — official constraints plus an explicit list of what is NOT stated on the official page (resolution, aspect ratios, frame rate, pricing, API).
+- `models/seedance-2.5/prompt-grammar.md` — Seedance 2.5 prompt grammar.
+- `models/minimax-h3/capability.yaml` — official MiniMax H3 capabilities (4–15 s hard limit, 32 kHz stereo audio, FL2VA 0/1/2 images, Ref2VA <=9 images/<=3 videos/<=3 audio/<=12 files, local H3-Base 768p, 2K via API only, 24 FPS, 11 dialogue languages). Sources: https://github.com/MiniMax-AI/MiniMax-H3 and https://platform.minimax.io/docs/api-reference/video-generation-v2-create
+- `models/minimax-h3/constraints.yaml` — official H3 constraints including Ref2VA file limits and API media limits.
+- `models/minimax-h3/prompt-grammar.md` — MiniMax H3 prompt grammar.
+
+## Compilers (Python package `ai-video-director`, requires-python >= 3.10)
+
+- `src/ai_video_director/router.py` — `route(spec, manifest=None)`: validates spec, picks the compiler by `spec["model"]`, re-validates the output. `AVAILABLE_MODELS` metadata.
+- `src/ai_video_director/validators.py` — `validate_spec`, `validate_generation_request`, `validate_example`, `load_model_constraints`; raises `ValidationError` (no silent clamping).
+- `src/ai_video_director/source_registry.py` — loads `sources/*.yaml`, `check_recency()` staleness flags, `markdown_table()`.
+- `src/ai_video_director/compilers/seedance_25.py` — `compile(spec, manifest)` for modes text-to-video, image-to-video, video-extension, video-edit.
+- `src/ai_video_director/compilers/minimax_h3.py` — `compile(spec, manifest)` for modes text-to-video, first-frame, last-frame, first-last-frame, ref2va.
+
+## Agent skills
+
+- `skills/seedance-2.5/SKILL.md` — Seedance 2.5 prompt skill (name: `seedance-2.5`).
+- `skills/minimax-h3/SKILL.md` — MiniMax H3 prompt skill (name: `minimax-h3`).
+
+## Examples (12 golden examples, 6 per model; each has spec.yaml + compiled prompt.txt)
+
+- `examples/seedance-2.5/01-product-launch/` — image-to-video desk-lamp launch, 24 s, 9:16.
+- `examples/seedance-2.5/02-urban-night-walk/` — urban night walk.
+- `examples/seedance-2.5/03-culinary-closeup/` — culinary close-up.
+- `examples/seedance-2.5/04-travel-aerial/` — travel aerial.
+- `examples/seedance-2.5/05-sci-fi-short-drama/` — sci-fi short drama.
+- `examples/seedance-2.5/06-food-tutorial/` — food tutorial.
+- `examples/minimax-h3/01-text-to-video-city/` — rainy-city courier, text-to-video, 8 s.
+- `examples/minimax-h3/02-first-frame-portrait/` — first-frame mode.
+- `examples/minimax-h3/03-last-frame-horizon/` — last-frame mode.
+- `examples/minimax-h3/04-first-last-frame-transition/` — first-and-last-frame mode.
+- `examples/minimax-h3/05-ref2va-product-multi-ref/` — Ref2VA with images + video + audio references.
+- `examples/minimax-h3/06-text-to-video-wildlife/` — wildlife, text-to-video.
+
+## Sources registry
+
+- `sources/official-sources.yaml` — official sources only: ByteDance Seedance 2.5 page, MiniMax H3 GitHub repo, MiniMax Open Platform API docs, MiniMax H3 Community License (Hugging Face), all with `verified_at: 2026-08-19` and fetch-status notes.
+- `sources/third-party-providers.yaml` — third-party wrappers/prompt collections (MuAPI, community Seedance skills, etc.) with the exact claims that must NOT be presented as official.
+
+## Eval and tests
+
+- `evals/cases/` and `evals/expected/` — eval case/expected scaffolding.
+- `tests/` — 80 pytest tests (compilers, router, validators, source registry). Run: `pip install -e ".[dev]" && pytest -q`.
+
+## Official source URLs
+
+- ByteDance Seedance 2.5: https://seed.bytedance.com/en/seedance2_5
+- MiniMax H3 repo: https://github.com/MiniMax-AI/MiniMax-H3
+- MiniMax H3 Community License: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
+- MiniMax Open Platform API (video generation v2): https://platform.minimax.io/docs/api-reference/video-generation-v2-create
+
+## License
+
+- Code, schemas, scripts: MIT (`LICENSE`).
+- Docs, prompt examples, storyboards: CC BY 4.0 (`LICENSE-CONTENT`).
+- Attribution and no-redistribution policy: `NOTICE.md`.
+- Not affiliated with or endorsed by ByteDance or MiniMax. No third-party prompts, weights, or vendor code are redistributed.

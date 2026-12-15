@@ -1,0 +1,32 @@
+{
+  "name": "film-creator-skill",
+  "version": "1.0.0",
+  "description": "AI-powered film creation assistant that transforms text or images into complete 30-second cinematic films",
+  "main": "scripts/create_film.js",
+  "scripts": {
+    "create": "node scripts/create_film.js",
+    "screenplay": "node scripts/generate_screenplay.js"
+  },
+  "keywords": [
+    "ai",
+    "video-generation",
+    "film-maker",
+    "screenplay",
+    "claude-code",
+    "ai-gateway",
+    "google-veo",
+    "openai-sora",
+    "automation"
+  ],
+  "author": "Y1fe1-Yang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Y1fe1-Yang/film-creator-skill.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

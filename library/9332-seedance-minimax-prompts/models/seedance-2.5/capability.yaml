@@ -1,0 +1,124 @@
+# Seedance 2.5 - official capability matrix
+#
+# ONLY official capabilities are listed here. Every capability is sourced from
+# the ByteDance Seedance 2.5 official product page
+# (https://seed.bytedance.com/en/seedance2_5), fetched and checked on
+# 2026-08-19.
+#
+# evidence_level: official | checked_at: "2026-08-19"
+# surface: official-web (product page) - no official API docs or local model
+#          were published for Seedance 2.5 at check time.
+#
+# Deliberately EXCLUDED (third-party claims, see sources/third-party-providers.yaml):
+#   - upscaled-4K wrapper claims (a MuAPI wrapper's own README says its 4K tier is upscaled from 720p)
+#   - third-party route-count claims (MuAPI route matrix, not ByteDance official)
+#   - third-party reference-limit claims (MuAPI wrapper numbers)
+#   - third-party moderation-variant claims (MuAPI wrapper variants)
+#   - prices and API endpoints (MuAPI wrapper claims)
+#   - resolution, aspect ratio, frame rate, output format: NOT stated on the
+#     official page, therefore not claimed here.
+
+model: Seedance 2.5
+vendor: ByteDance
+checked_at: "2026-08-19"
+primary_source_url: https://seed.bytedance.com/en/seedance2_5
+
+capabilities:
+  - id: audio_video_joint_generation
+    name: Audio + video joint generation
+    description: Model generates video and audio together in one generation.
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    surface: official-web
+    availability: confirmed
+    official_wording: "Seedance 2.5 is a next-generation audio-video joint generation model, built for 30-second storytelling with precise reference control and powerful editing capabilities."
+
+  - id: duration_up_to_30_seconds
+    name: Up to 30 seconds per single generation
+    description: A single generation can produce a video of up to 30 seconds.
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    surface: official-web
+    availability: confirmed
+    official_wording: "Create videos up to 30 seconds in a single generation, with the option to extend twice for richer, more complete storytelling."
+
+  - id: two_extensions
+    name: Two extensions per generation
+    description: A generated video can be extended twice to continue the story.
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    surface: official-web
+    availability: confirmed
+    official_wording: "with the option to extend twice for richer, more complete storytelling."
+
+  - id: reference_understanding
+    name: Stronger reference understanding
+    description: Understands reference videos more precisely, capturing intention, framing and cinematic language beyond simple motion transfer.
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    surface: official-web
+    availability: confirmed
+    official_wording: "Understands reference videos more precisely -- capturing the intention, framing, and cinematic language to go beyond motion transfer into creative interpretation."
+
+  - id: video_editing
+    name: Video editing
+    description: Editing is more reliable and responds to a wider range of audio and visual editing requests.
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    surface: official-web
+    availability: confirmed
+    official_wording: "Editing becomes more reliable, and responds to a wider range of audio and visual editing requests."
+
+  - id: white_model_control
+    name: White-model control
+    description: Advanced capability for controlling a white/blank model (character/object control from a neutral reference).
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    surface: official-web
+    availability: confirmed
+    official_wording: "Provides advanced capabilities such as white-model control and green-screen editing."
+
+  - id: green_screen_editing
+    name: Green-screen editing
+    description: Green-screen (chroma key) editing capability for compositing workflows.
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    surface: official-web
+    availability: confirmed
+    official_wording: "Provides advanced capabilities such as white-model control and green-screen editing."
+
+  - id: professional_camera_movement
+    name: Professional camera movement
+    description: Supports professional camera movement for complex video production.
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    surface: official-web
+    availability: confirmed
+    official_wording: "combined with professional camera movement and performance blocking, to better support complex video production and professional creative workflows."
+
+  - id: performance_direction
+    name: Performance direction (performance blocking)
+    description: Supports directing actor/character performance and blocking.
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    surface: official-web
+    availability: confirmed
+    official_wording: "combined with professional camera movement and performance blocking, to better support complex video production and professional creative workflows."
+
+# Not officially confirmed as of 2026-08-19 (do NOT present as official):
+#   - upscaled-4K output (third-party wrapper claim)
+#   - any third-party API route count
+#   - third-party reference-limit numbers (images/videos/audio counts)
+#   - third-party moderation-variant names
+#   - any pricing or API endpoint
+#   - resolution, aspect ratio, frame rate or output format specifics
+# These appear only in third-party wrappers (see sources/third-party-providers.yaml).

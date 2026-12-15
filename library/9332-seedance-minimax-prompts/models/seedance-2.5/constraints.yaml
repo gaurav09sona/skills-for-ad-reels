@@ -1,0 +1,48 @@
+# Seedance 2.5 - factual constraints
+#
+# Only constraints explicitly stated on the official ByteDance Seedance 2.5
+# product page (https://seed.bytedance.com/en/seedance2_5) are listed here.
+# Checked on 2026-08-19. Anything not stated on the official page is recorded
+# under "not_stated_on_official_page" and must not be treated as an official
+# constraint.
+
+model: Seedance 2.5
+vendor: ByteDance
+checked_at: "2026-08-19"
+primary_source_url: https://seed.bytedance.com/en/seedance2_5
+
+constraints:
+  - id: max_duration_per_generation
+    name: Maximum duration per single generation
+    value: 30 seconds
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    official_wording: "Create videos up to 30 seconds in a single generation"
+    note: "Up to 30 seconds; the page does not state a minimum duration."
+
+  - id: extension_count
+    name: Number of allowed extensions
+    value: 2 (the option to extend twice)
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://seed.bytedance.com/en/seedance2_5
+    official_wording: "with the option to extend twice for richer, more complete storytelling"
+    note: "The page does not state whether each extension is itself up to 30 seconds."
+
+not_stated_on_official_page:
+  - Output resolution (no official resolution claim; upscaled-4K is a third-party wrapper claim)
+  - Aspect ratio support
+  - Frame rate
+  - Output format / codec
+  - Minimum duration
+  - Reference input limits (images/videos/audio counts)
+  - Pricing
+  - API endpoints or route counts
+  - Moderation variants (third-party wrapper variant names)
+  - Whether the model is available via API, web app, or local weights
+
+# Consequence for prompt compilers: prompt design may rely on the 30-second
+# ceiling and the two-extension option, but must not encode any resolution,
+# aspect-ratio, frame-rate or reference-count constraint as an official Seedance
+# 2.5 rule.

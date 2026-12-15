@@ -1,0 +1,10 @@
+{
+  "whoosh":    { "earshot": "whoosh/soft", "peak": 0.45, "len": 1.6 },
+  "whoosh_in": { "earshot": "whoosh/long", "peak": 0.45, "len": 2.2 },
+  "swish":     { "earshot": "whoosh/fast", "peak": 0.12, "len": 0.9 },
+  "impact":    { "earshot": "boom/deep", "len": 2.0 },
+  "sub":       { "earshot": "sub_drop/long", "len": 3.0 },
+  "tick":      { "earshot": "tick/key", "len": 0.5 },
+  "pop":       { "earshot": "pop/soft", "len": 0.8 },
+  "riser":     { "earshot": "rise/air", "len": 2.6 }
+}

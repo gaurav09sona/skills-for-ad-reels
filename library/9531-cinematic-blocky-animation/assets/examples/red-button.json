@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "title": "The Mystery Red Button \u2014 12-second planning example",
+  "seed": 31415,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "total_frames": 360
+  },
+  "audio_policy": "sfx",
+  "assets": [
+    {
+      "id": "hero_model",
+      "type": "character",
+      "source": "builtin:hero_model",
+      "license": "Original procedural design; implement locally"
+    },
+    {
+      "id": "plaza",
+      "type": "environment",
+      "source": "builtin:plaza",
+      "license": "Original procedural design; implement locally"
+    },
+    {
+      "id": "red_button",
+      "type": "prop",
+      "source": "builtin:red_button",
+      "license": "Original procedural design; implement locally"
+    },
+    {
+      "id": "small_button",
+      "type": "prop",
+      "source": "builtin:small_button",
+      "license": "Original procedural design; implement locally"
+    }
+  ],
+  "characters": [
+    {
+      "id": "hero",
+      "asset": "hero_model",
+      "identity": "Original teal jacket, amber hair, navy trousers, cream sneakers"
+    }
+  ],
+  "shots": [
+    {
+      "id": "discover",
+      "start": 0,
+      "end": 75,
+      "beat": "Hero notices mysterious red button in plaza",
+      "camera": {
+        "framing": "wide",
+        "motion": "dolly_in",
+        "target": "hero",
+        "mode": "dolly",
+        "anchor_target": "house_entry",
+        "damping": 0.18,
+        "dead_zone": 0.12,
+        "max_translation_per_second": 1.0,
+        "max_rotation_deg_per_second": 20
+      },
+      "lighting": "sunny_day",
+      "actors": [
+        {
+          "character": "hero",
+          "action": "approach",
+          "expression": "curious"
+        }
+      ],
+      "effects": [],
+      "purpose": "Establish the button in its surroundings",
+      "shot_type": "wide"
+    },
+    {
+      "id": "press",
+      "start": 75,
+      "end": 150,
+      "beat": "Hero hesitates, reaches and presses button",
+      "camera": {
+        "framing": "medium",
+        "motion": "static",
+        "target": "hero",
+        "mode": "locked",
+        "anchor_target": "button_podium",
+        "damping": 0.18,
+        "dead_zone": 0.12,
+        "max_translation_per_second": 1.0,
+        "max_rotation_deg_per_second": 20
+      },
+      "lighting": "sunny_day",
+      "actors": [
+        {
+          "character": "hero",
+          "action": "press",
+          "expression": "worried",
+          "contact_frame": 135
+        }
+      ],
+      "effects": [
+        {
+          "id": "button_flash",
+          "frame": 135
+        }
+      ],
+      "purpose": "Show hesitation and finger contact",
+      "shot_type": "medium"
+    },
+    {
+      "id": "grow",
+      "start": 150,
+      "end": 255,
+      "beat": "Hero grows taller than nearby props; looks down",
+      "camera": {
+        "framing": "low_angle",
+        "motion": "dolly_out",
+        "target": "hero",
+        "mode": "dolly",
+        "anchor_target": "giant_reveal_zone",
+        "damping": 0.18,
+        "dead_zone": 0.12,
+        "max_translation_per_second": 1.0,
+        "max_rotation_deg_per_second": 20
+      },
+      "lighting": "sunny_day",
+      "actors": [
+        {
+          "character": "hero",
+          "action": "scale_grow",
+          "expression": "shocked"
+        }
+      ],
+      "effects": [
+        {
+          "id": "scale_burst",
+          "frame": 150
+        }
+      ],
+      "purpose": "Reveal the scale change",
+      "shot_type": "low_angle"
+    },
+    {
+      "id": "twist",
+      "start": 255,
+      "end": 360,
+      "beat": "A second button appears; hero recoils in disbelief",
+      "camera": {
+        "framing": "medium",
+        "motion": "reveal",
+        "target": "hero",
+        "mode": "dolly",
+        "anchor_target": "twist_button_zone",
+        "damping": 0.18,
+        "dead_zone": 0.12,
+        "max_translation_per_second": 1.0,
+        "max_rotation_deg_per_second": 20
+      },
+      "lighting": "sunny_day",
+      "actors": [
+        {
+          "character": "hero",
+          "action": "recoil",
+          "expression": "confused"
+        }
+      ],
+      "effects": [
+        {
+          "id": "pop",
+          "frame": 285
+        }
+      ],
+      "purpose": "A second button appears; hero recoils in disbelief",
+      "shot_type": "medium"
+    }
+  ],
+  "audio": []
+}

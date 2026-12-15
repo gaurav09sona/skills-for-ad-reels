@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "reviewer": "",
+  "renderer_settings": "",
+  "views": {"hero_front":"", "hero_three_quarter":"", "face_native_closeup":"", "scene_wide":"", "scene_medium":""},
+  "checks": {
+    "rounded_silhouette": {"status":"unverified","evidence":[],"finding":""},
+    "smooth_normals_and_edges": {"status":"unverified","evidence":[],"finding":""},
+    "hair_and_face_appeal": {"status":"unverified","evidence":[],"finding":""},
+    "rich_color_and_value_separation": {"status":"unverified","evidence":[],"finding":""},
+    "directional_light_and_contacts": {"status":"unverified","evidence":[],"finding":""},
+    "material_response": {"status":"unverified","evidence":[],"finding":""},
+    "world_detail_and_layering": {"status":"unverified","evidence":[],"finding":""},
+    "readable_framing": {"status":"unverified","evidence":[],"finding":""}
+  }
+}

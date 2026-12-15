@@ -1,0 +1,63 @@
+# Evaluation case: valid MiniMax H3 Ref2VA spec.
+# Reference counts: 2 images + 1 video + 1 audio = 4 files, within the
+# official limits (<= 9 images, <= 3 videos, <= 3 audio, <= 12 files total;
+# models/minimax-h3/constraints.yaml: ref2va_file_limits).
+id: h3-valid-ref2va
+model: minimax-h3
+mode: ref2va
+description: "Valid MiniMax H3 Ref2VA spec: 2 images + 1 video + 1 audio (4 files, within 9/3/3/12 limits)."
+expected_outcome: pass
+expected_error_substring: null
+spec:
+  spec_version: "1.0"
+  project_goal: "Show a ceramic pour-over coffee dripper being used, combining product stills, a pouring motion reference and a kitchen ambience track."
+  target_audience: "coffee enthusiasts and home brewers"
+  model: minimax-h3
+  mode: ref2va
+  platform: "MiniMax Hailuo"
+  duration_seconds: 6
+  aspect_ratio: "1:1"
+  subject: "a matte ceramic pour-over dripper with a wooden collar"
+  scene:
+    setting: "a bright kitchen counter at morning"
+    lighting: "soft window light from the left"
+    mood: "calm"
+  action: "a hand pours hot water in a slow spiral over the coffee bed, the dripper drains into a glass carafe, and steam rises"
+  camera:
+    movement: "slow arc around the dripper"
+    angle: "slightly top-down"
+    lens: "50mm macro"
+    shot_size: "close-up"
+  audio:
+    dialogue: "no dialogue"
+    ambient: "gentle bubbling of the brew, soft kitchen sounds"
+    music: "a quiet lo-fi beat"
+  references:
+    images:
+      - id: "dripper-front"
+        path: "assets/dripper-front.png"
+        role: "subject"
+      - id: "dripper-detail"
+        path: "assets/dripper-detail.png"
+        role: "style"
+    videos:
+      - id: "pour-motion"
+        path: "assets/pour-motion.mp4"
+        role: "motion reference"
+        duration_seconds: 4
+    audio:
+      - id: "kitchen-ambience"
+        path: "assets/kitchen-ambience.mp3"
+        role: "soundtrack"
+        duration_seconds: 4
+  constraints:
+    preserve:
+      - "the matte ceramic finish"
+      - "the wooden collar"
+    forbidden:
+      - "no brand logos"
+      - "no text overlays"
+  evidence:
+    evidence_level: "official-doc"
+    checked_at: "2026-08-19"
+    source_url: "https://github.com/MiniMax-AI/MiniMax-H3"

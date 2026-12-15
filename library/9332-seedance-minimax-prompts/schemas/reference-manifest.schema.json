@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/xxjrq/seedance-minimax-prompts/schemas/reference-manifest.schema.json",
+  "title": "ReferenceManifest",
+  "description": "Manifest of reference assets handed to a generation model, with per-asset usage instructions and source attribution. Compilers embed this manifest into the generation request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assets"],
+  "properties": {
+    "manifest_version": {
+      "type": "string",
+      "description": "Version of this manifest document, e.g. \"1.0\".",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "role"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable asset identifier referenced by specs and shot plans.",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": ["image", "video", "audio"]
+          },
+          "role": {
+            "type": "string",
+            "description": "How the asset participates in generation, e.g. \"first-frame\", \"last-frame\", \"style\", \"subject\", \"motion-reference\", \"soundtrack\".",
+            "minLength": 1
+          },
+          "uri": {
+            "type": "string",
+            "description": "Local path or URL of the asset file."
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Measured duration for video/audio assets, used by model-specific validators."
+          },
+          "instructions": {
+            "type": "object",
+            "description": "What the model must do with this specific asset.",
+            "additionalProperties": false,
+            "properties": {
+              "preserve": {
+                "type": "array",
+                "description": "Aspects of the asset that must survive unchanged.",
+                "items": {"type": "string"}
+              },
+              "modify": {
+                "type": "array",
+                "description": "Aspects that may or should change.",
+                "items": {"type": "string"}
+              },
+              "forbidden": {
+                "type": "array",
+                "description": "Uses or outputs that are not allowed for this asset.",
+                "items": {"type": "string"}
+              }
+            }
+          },
+          "source": {
+            "type": "object",
+            "description": "Attribution for the asset. Required for any asset not created by the project owner.",
+            "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string", "description": "Creator or collection name."},
+              "url": {"type": "string", "format": "uri"},
+              "license": {"type": "string", "description": "License identifier, e.g. \"CC-BY-4.0\"."},
+              "attribution": {"type": "string", "description": "Attribution line to display."}
+            }
+          }
+        }
+      }
+    }
+  }
+}

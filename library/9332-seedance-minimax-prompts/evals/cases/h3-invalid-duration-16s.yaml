@@ -1,0 +1,37 @@
+# Evaluation case: invalid MiniMax H3 spec - duration 16s exceeds the official
+# 4-15s hard limit (models/minimax-h3/constraints.yaml: duration_hard_limit).
+# Must be rejected by validate_spec.
+id: h3-invalid-duration-16s
+model: minimax-h3
+mode: text-to-video
+description: "Invalid MiniMax H3 spec: duration_seconds=16 exceeds the official 4-15s hard limit."
+expected_outcome: fail
+expected_error_substring: "at most 15s"
+spec:
+  spec_version: "1.0"
+  project_goal: "Show a long continuous pan across a mountain ridge at sunset."
+  target_audience: "landscape video viewers"
+  model: minimax-h3
+  mode: text-to-video
+  platform: "MiniMax Hailuo"
+  duration_seconds: 16
+  aspect_ratio: "16:9"
+  subject: "a jagged mountain ridge under a wide sunset sky"
+  scene:
+    setting: "a high alpine ridge at sunset"
+    lighting: "orange and violet sky, long shadows"
+    mood: "vast"
+  action: "the camera pans slowly from the left peak across the ridge to the valley below"
+  camera:
+    movement: "slow horizontal pan"
+    angle: "eye level"
+    lens: "50mm"
+    shot_size: "wide shot"
+  audio:
+    dialogue: "no dialogue"
+    ambient: "wind over the ridge, distant birds"
+    music: "a soft ambient drone"
+  evidence:
+    evidence_level: "official-doc"
+    checked_at: "2026-08-19"
+    source_url: "https://github.com/MiniMax-AI/MiniMax-H3"

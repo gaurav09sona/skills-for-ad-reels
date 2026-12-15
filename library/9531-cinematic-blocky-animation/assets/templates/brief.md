@@ -1,0 +1,11 @@
+# Production brief
+- Title / premise:
+- Audience / genre:
+- Original hero / goal / obstacle:
+- Hook / rule / escalation / punchline:
+- No-dialogue constraints:
+- Resolution / fps / total frames:
+- Backend / tool versions / seed:
+- Required assets / licensing:
+- Deliverable paths:
+- Assumptions and blockers:

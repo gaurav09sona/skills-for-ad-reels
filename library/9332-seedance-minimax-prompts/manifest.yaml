@@ -1,0 +1,25 @@
+name: seedance-minimax-prompts
+display_name: Seedance 与 MiniMax 视频提示词工具箱
+slug: seedance-minimax-prompts
+version: 0.1.0
+description: 根据题材、镜头目标、目标模型和参考素材，生成适用于 Seedance 2.5 或 MiniMax H3 的结构化 VideoProjectSpec 与可执行提示词；支持文生、图生、扩展、编辑及参考输入。资料不足时列明缺项，并区分官方能力与第三方说法。
+icon: assets/icon-512.png
+repository: https://github.com/xxjrq/seedance-minimax-prompts
+license: MIT（代码）；CC BY 4.0（文档、提示词和示例）
+tags:
+  - ai-video
+  - prompt-engineering
+  - seedance
+  - minimax-h3
+  - video-generation
+trigger_words:
+  - Seedance提示词
+  - MiniMax H3提示词
+  - AI视频提示词
+  - 视频生成分镜
+interface:
+  display_name: Seedance 与 MiniMax 视频提示词工具箱
+  short_description: 为 Seedance 2.5 与 MiniMax H3 生成经过约束校验的视频提示词
+  default_prompt: 请使用 seedance-minimax-prompts，根据我的题材、目标模型、镜头目标和参考素材，生成结构化视频项目与可执行提示词；资料不足时先列出缺项，并区分官方能力与第三方说法。
+  icon_small: assets/icon-512.png
+  icon_large: assets/icon-512.png

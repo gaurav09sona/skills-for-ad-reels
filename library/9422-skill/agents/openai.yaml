@@ -1,0 +1,4 @@
+interface:
+  display_name: "沐阳手绘视频"
+  short_description: "输入主题，自动生成手绘风讲解视频、统一自然配音、字幕、动效和 Remotion 成片"
+  default_prompt: "使用 $沐阳手绘视频，把这个主题生成完整手绘讲解视频；除非我要求选择，否则使用默认配置。"

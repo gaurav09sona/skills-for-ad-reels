@@ -1,0 +1,41 @@
+# Evaluation case: invalid Seedance 2.5 spec - duration 35s exceeds the
+# official 30s per-generation cap (models/seedance-2.5/constraints.yaml:
+# max_duration_per_generation = 30 seconds). Must be rejected.
+id: seedance-invalid-01
+model: seedance-2.5
+mode: text-to-video
+description: "Invalid Seedance 2.5 spec: duration_seconds=35 exceeds the official 30s per-generation maximum."
+expected_outcome: fail
+expected_error_substring: "at most 30s"
+spec:
+  spec_version: "1.0"
+  project_goal: "Show a long single-take walk through a night market."
+  target_audience: "short-form viewers who like city night scenes"
+  model: seedance-2.5
+  mode: text-to-video
+  platform: "Dreamina"
+  provider:
+    kind: official
+    name: "ByteDance Seed"
+    source_url: "https://seed.bytedance.com/en/seedance2_5"
+  duration_seconds: 35
+  aspect_ratio: "9:16"
+  subject: "a night market stall row with hanging paper lanterns"
+  scene:
+    setting: "a narrow night market alley, steam rising from food stalls"
+    lighting: "warm lantern light with cool moonlight"
+    mood: "bustling, warm"
+  action: "the camera glides down the alley past steaming stalls, a vendor flips noodles, and the alley opens onto a plaza"
+  camera:
+    movement: "continuous forward glide"
+    angle: "eye level"
+    lens: "24mm"
+    shot_size: "wide tracking shot"
+  audio:
+    dialogue: "no dialogue"
+    ambient: "sizzling woks, chatter, distant music"
+    music: "a light percussive track"
+  evidence:
+    evidence_level: "official-doc"
+    checked_at: "2026-08-19"
+    source_url: "https://seed.bytedance.com/en/seedance2_5"

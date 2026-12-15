@@ -1,0 +1,1473 @@
+{
+  "eyes": {
+    "round_large_pupil": [
+      1,
+      1,
+      2,
+      0.86,
+      "white"
+    ],
+    "round_small_pupil": [
+      1,
+      1,
+      2,
+      0.45,
+      "white"
+    ],
+    "large_oval": [
+      1.16,
+      1.14,
+      2,
+      0.72,
+      "white"
+    ],
+    "small_oval": [
+      0.78,
+      0.78,
+      2,
+      0.66,
+      "white"
+    ],
+    "tall_oval": [
+      0.85,
+      1.29,
+      2,
+      0.68,
+      "white"
+    ],
+    "wide_horizontal": [
+      1.23,
+      0.71,
+      2.8,
+      0.67,
+      "white"
+    ],
+    "black_dot": [
+      0.62,
+      0.79,
+      2,
+      0.96,
+      "solid"
+    ],
+    "bold_cartoon": [
+      1.13,
+      1.06,
+      2,
+      0.96,
+      "white"
+    ],
+    "sparkling_round": [
+      1.08,
+      1.1,
+      2,
+      0.82,
+      "sparkle"
+    ],
+    "half_lidded": [
+      1.05,
+      0.56,
+      2.7,
+      0.83,
+      "lid"
+    ],
+    "sleepy_droop": [
+      1.09,
+      0.5,
+      1.65,
+      0.68,
+      "droop"
+    ],
+    "sharp_angular": [
+      1.17,
+      0.73,
+      1.13,
+      0.73,
+      "white"
+    ],
+    "narrow_confident": [
+      1.2,
+      0.43,
+      2.5,
+      0.84,
+      "lid"
+    ],
+    "happy_closed": [
+      1,
+      0.68,
+      2,
+      0.74,
+      "happy"
+    ],
+    "asymmetric_squint": [
+      1.14,
+      0.8,
+      1.55,
+      0.66,
+      "asym"
+    ],
+    "wink": [
+      1,
+      0.92,
+      2,
+      0.73,
+      "wink"
+    ],
+    "wide_shocked": [
+      1.1,
+      1.33,
+      2.4,
+      0.48,
+      "white"
+    ],
+    "soft_elder": [
+      1.04,
+      0.64,
+      2.4,
+      0.78,
+      "droop"
+    ]
+  },
+  "brows": {
+    "thin_straight": [
+      0.64,
+      0.0,
+      0.83,
+      1.0
+    ],
+    "thick_straight": [
+      1.25,
+      0.0,
+      0.94,
+      1.0
+    ],
+    "thick_blocky": [
+      1.55,
+      0.014,
+      1.01,
+      1.0
+    ],
+    "soft_curved": [
+      0.94,
+      0.039,
+      1.0,
+      0.67
+    ],
+    "high_arch": [
+      0.88,
+      0.077,
+      0.97,
+      0.62
+    ],
+    "short_rounded": [
+      1.14,
+      0.022,
+      0.72,
+      0.83
+    ],
+    "long_tapered": [
+      1.1,
+      0.03,
+      1.19,
+      0.18
+    ],
+    "angular": [
+      1.11,
+      0.046,
+      1.01,
+      0.61
+    ],
+    "drooping": [
+      0.83,
+      -0.038,
+      0.89,
+      0.65
+    ],
+    "asymmetric": [
+      1.14,
+      0.038,
+      1.05,
+      0.57
+    ],
+    "bushy_elder": [
+      1.51,
+      0.037,
+      1.18,
+      0.38
+    ],
+    "minimal": [
+      0.75,
+      0.017,
+      0.64,
+      0.82
+    ]
+  },
+  "mouths": {
+    "flat_neutral": [
+      0.78,
+      0.018,
+      0,
+      0,
+      2.5,
+      0,
+      0,
+      0,
+      0
+    ],
+    "small_smile": [
+      0.69,
+      0.024,
+      0.032,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wide_smile": [
+      1.12,
+      0.19,
+      0.072,
+      0,
+      2,
+      0,
+      0.52,
+      0,
+      0
+    ],
+    "asymmetric_smile": [
+      0.93,
+      0.044,
+      0.046,
+      0.038,
+      2,
+      0.01,
+      0,
+      0,
+      0
+    ],
+    "closed_grin": [
+      1.05,
+      0.052,
+      0.061,
+      0,
+      2.4,
+      0,
+      0,
+      0,
+      0
+    ],
+    "open_happy": [
+      1,
+      0.47,
+      0.065,
+      0,
+      2.25,
+      0,
+      0.34,
+      0,
+      0.45
+    ],
+    "open_laugh": [
+      1.1,
+      0.82,
+      0.061,
+      0,
+      2.4,
+      0,
+      0.36,
+      0,
+      0.59
+    ],
+    "tooth_grin": [
+      1.13,
+      0.29,
+      0.038,
+      0.012,
+      2.9,
+      0,
+      0.82,
+      0,
+      0
+    ],
+    "clenched": [
+      1.08,
+      0.25,
+      -0.024,
+      0.011,
+      4.2,
+      0,
+      0.5,
+      0.42,
+      0
+    ],
+    "frown": [
+      0.83,
+      0.034,
+      -0.041,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wavy_worry": [
+      0.88,
+      0.079,
+      -0.019,
+      0,
+      2.1,
+      0.028,
+      0,
+      0,
+      0
+    ],
+    "shock_o": [
+      0.53,
+      0.75,
+      0.006,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0.15
+    ],
+    "angry_shout": [
+      1.03,
+      0.7,
+      -0.045,
+      0.014,
+      2.1,
+      0,
+      0.29,
+      0.15,
+      0.24
+    ],
+    "crying": [
+      0.9,
+      0.58,
+      -0.071,
+      0,
+      1.6,
+      0.004,
+      0.27,
+      0,
+      0.48
+    ],
+    "confused": [
+      0.64,
+      0.14,
+      -0.009,
+      0.04,
+      2.6,
+      0.01,
+      0,
+      0,
+      0
+    ],
+    "smirk": [
+      0.77,
+      0.065,
+      0.052,
+      0.065,
+      2.45,
+      0,
+      0.35,
+      0,
+      0
+    ],
+    "pout": [
+      0.53,
+      0.19,
+      -0.036,
+      0,
+      2.8,
+      0.009,
+      0,
+      0,
+      0
+    ],
+    "yawn": [
+      0.63,
+      0.87,
+      0.005,
+      0,
+      2.1,
+      0,
+      0.13,
+      0,
+      0.22
+    ],
+    "nervous": [
+      0.93,
+      0.23,
+      0.028,
+      0.026,
+      3.2,
+      0.007,
+      0.58,
+      0,
+      0
+    ],
+    "disgusted": [
+      0.81,
+      0.22,
+      -0.038,
+      -0.042,
+      2.9,
+      0.018,
+      0.51,
+      0,
+      0
+    ]
+  },
+  "expressions": {
+    "neutral": {
+      "mouth": "identity",
+      "openness": [
+        1,
+        1
+      ],
+      "pupil": 1,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        0,
+        0
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "arch": 0,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "effects": [],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "happy": {
+      "mouth": "open_happy",
+      "openness": [
+        0.91,
+        0.91
+      ],
+      "pupil": 1.06,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        -0.013,
+        -0.013
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "arch": 0,
+      "head": [
+        -3,
+        0,
+        2
+      ],
+      "effects": [
+        "dimples"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "cheerful": {
+      "mouth": "wide_smile",
+      "openness": [
+        0.53,
+        0.54
+      ],
+      "pupil": 1.08,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        -0.034,
+        -0.034
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "arch": 0.022,
+      "head": [
+        -5,
+        1,
+        -4
+      ],
+      "effects": [
+        "blush",
+        "sparkle"
+      ],
+      "eye": "happy_closed",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "smile": {
+      "mouth": "closed_grin",
+      "openness": [
+        0.83,
+        0.81
+      ],
+      "pupil": 1.08,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        -0.011,
+        -0.01
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "arch": 0,
+      "head": [
+        -1,
+        0,
+        4
+      ],
+      "effects": [
+        "dimples"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "excited": {
+      "mouth": "tooth_grin",
+      "openness": [
+        1.22,
+        1.19
+      ],
+      "pupil": 1.11,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        -0.04,
+        -0.045
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "arch": 0.023,
+      "head": [
+        -8,
+        1,
+        4
+      ],
+      "effects": [
+        "sparkle"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "laughing": {
+      "mouth": "open_laugh",
+      "openness": [
+        -0.8,
+        -0.8
+      ],
+      "pupil": 1,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        -0.03,
+        -0.032
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "arch": 0.023,
+      "head": [
+        -9,
+        -2,
+        4
+      ],
+      "effects": [
+        "dimples"
+      ],
+      "eye": "happy_closed",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "sad": {
+      "mouth": "frown",
+      "openness": [
+        0.62,
+        0.58
+      ],
+      "pupil": 0.9,
+      "gaze": [
+        0,
+        0.58
+      ],
+      "brow": [
+        -0.015,
+        -0.012
+      ],
+      "angle": [
+        -33,
+        33
+      ],
+      "arch": 0,
+      "head": [
+        10,
+        0,
+        -3
+      ],
+      "effects": [
+        "eye_bags"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": -0.009
+    },
+    "angry": {
+      "mouth": "angry_shout",
+      "openness": [
+        0.64,
+        0.68
+      ],
+      "pupil": 0.72,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        0.04,
+        0.043
+      ],
+      "angle": [
+        33,
+        -33
+      ],
+      "arch": -0.019,
+      "head": [
+        8,
+        0,
+        -4
+      ],
+      "effects": [
+        "anger"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "surprised": {
+      "mouth": "shock_o",
+      "openness": [
+        1.2,
+        1.24
+      ],
+      "pupil": 0.7,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        -0.049,
+        -0.044
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "arch": 0.024,
+      "head": [
+        -6,
+        0,
+        1
+      ],
+      "effects": [],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "confused": {
+      "mouth": "confused",
+      "openness": [
+        0.69,
+        1.11
+      ],
+      "pupil": 0.88,
+      "gaze": [
+        0.59,
+        -0.25
+      ],
+      "brow": [
+        0.027,
+        -0.043
+      ],
+      "angle": [
+        -16,
+        -33
+      ],
+      "arch": 0.016,
+      "head": [
+        1,
+        4,
+        -10
+      ],
+      "effects": [],
+      "eye": "asymmetric_squint",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "worried": {
+      "mouth": "wavy_worry",
+      "openness": [
+        0.84,
+        0.95
+      ],
+      "pupil": 0.81,
+      "gaze": [
+        -0.46,
+        0.21
+      ],
+      "brow": [
+        -0.018,
+        -0.018
+      ],
+      "angle": [
+        -25,
+        25
+      ],
+      "arch": 0,
+      "head": [
+        4,
+        -4,
+        4
+      ],
+      "effects": [
+        "sweat"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "scared": {
+      "mouth": "nervous",
+      "openness": [
+        1.2,
+        1.14
+      ],
+      "pupil": 0.61,
+      "gaze": [
+        0.34,
+        -0.24
+      ],
+      "brow": [
+        -0.046,
+        -0.047
+      ],
+      "angle": [
+        -25,
+        25
+      ],
+      "arch": 0,
+      "head": [
+        -5,
+        -6,
+        -6
+      ],
+      "effects": [
+        "stress"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "panic": {
+      "mouth": "angry_shout",
+      "openness": [
+        1.39,
+        1.41
+      ],
+      "pupil": 0.44,
+      "gaze": [
+        0.15,
+        0.1
+      ],
+      "brow": [
+        -0.057,
+        -0.054
+      ],
+      "angle": [
+        -18,
+        19
+      ],
+      "arch": 0,
+      "head": [
+        -10,
+        1,
+        -5
+      ],
+      "effects": [
+        "sweat",
+        "shock"
+      ],
+      "eye": "wide_shocked",
+      "mouthOpening": 1.16,
+      "mouthCurvature": 0
+    },
+    "crying": {
+      "mouth": "crying",
+      "openness": [
+        -0.36,
+        -0.37
+      ],
+      "pupil": 0.69,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        -0.02,
+        -0.016
+      ],
+      "angle": [
+        -30,
+        30
+      ],
+      "arch": 0,
+      "head": [
+        12,
+        2,
+        5
+      ],
+      "effects": [
+        "tears",
+        "watery"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "disappointed": {
+      "mouth": "pout",
+      "openness": [
+        0.45,
+        0.5
+      ],
+      "pupil": 0.8,
+      "gaze": [
+        0.13,
+        0.54
+      ],
+      "brow": [
+        0.016,
+        0.031
+      ],
+      "angle": [
+        -13,
+        17
+      ],
+      "arch": 0,
+      "head": [
+        10,
+        -2,
+        5
+      ],
+      "effects": [
+        "eye_bags"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "embarrassed": {
+      "mouth": "nervous",
+      "openness": [
+        0.59,
+        0.71
+      ],
+      "pupil": 0.86,
+      "gaze": [
+        -0.72,
+        0.41
+      ],
+      "brow": [
+        -0.007,
+        -0.02
+      ],
+      "angle": [
+        -16,
+        13
+      ],
+      "arch": 0,
+      "head": [
+        7,
+        -12,
+        -6
+      ],
+      "effects": [
+        "blush",
+        "sweat"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0.014
+    },
+    "shy": {
+      "mouth": "small_smile",
+      "openness": [
+        0.5,
+        0.75
+      ],
+      "pupil": 1.03,
+      "gaze": [
+        0.65,
+        0.32
+      ],
+      "brow": [
+        0.013,
+        -0.008
+      ],
+      "angle": [
+        -15,
+        8
+      ],
+      "arch": 0,
+      "head": [
+        6,
+        10,
+        9
+      ],
+      "effects": [
+        "blush"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "proud": {
+      "mouth": "smirk",
+      "openness": [
+        0.66,
+        0.59
+      ],
+      "pupil": 0.99,
+      "gaze": [
+        -0.14,
+        -0.19
+      ],
+      "brow": [
+        -0.014,
+        0.031
+      ],
+      "angle": [
+        -8,
+        11
+      ],
+      "arch": 0,
+      "head": [
+        -10,
+        6,
+        5
+      ],
+      "effects": [
+        "sparkle"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0.01
+    },
+    "determined": {
+      "mouth": "flat_neutral",
+      "openness": [
+        0.71,
+        0.75
+      ],
+      "pupil": 0.82,
+      "gaze": [
+        0.21,
+        -0.19
+      ],
+      "brow": [
+        0.027,
+        0.033
+      ],
+      "angle": [
+        22,
+        -24
+      ],
+      "arch": 0,
+      "head": [
+        4,
+        0,
+        0
+      ],
+      "effects": [],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "frustrated": {
+      "mouth": "clenched",
+      "openness": [
+        0.45,
+        0.63
+      ],
+      "pupil": 0.67,
+      "gaze": [
+        -0.35,
+        0
+      ],
+      "brow": [
+        0.032,
+        0.046
+      ],
+      "angle": [
+        31,
+        -37
+      ],
+      "arch": 0,
+      "head": [
+        7,
+        -4,
+        3
+      ],
+      "effects": [
+        "stress"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "mischievous": {
+      "mouth": "asymmetric_smile",
+      "openness": [
+        0.71,
+        0.32
+      ],
+      "pupil": 0.95,
+      "gaze": [
+        0.59,
+        0.05
+      ],
+      "brow": [
+        -0.032,
+        0.029
+      ],
+      "angle": [
+        -20,
+        -12
+      ],
+      "arch": 0,
+      "head": [
+        3,
+        10,
+        -7
+      ],
+      "effects": [
+        "dimples"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "smug": {
+      "mouth": "smirk",
+      "openness": [
+        0.33,
+        -0.35
+      ],
+      "pupil": 0.93,
+      "gaze": [
+        -0.2,
+        0.15
+      ],
+      "brow": [
+        -0.029,
+        0.015
+      ],
+      "angle": [
+        -18,
+        11
+      ],
+      "arch": 0,
+      "head": [
+        -8,
+        -6,
+        6
+      ],
+      "effects": [],
+      "eye": "wink",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "suspicious": {
+      "mouth": "flat_neutral",
+      "openness": [
+        0.39,
+        0.73
+      ],
+      "pupil": 0.74,
+      "gaze": [
+        0.72,
+        -0.05
+      ],
+      "brow": [
+        0.027,
+        -0.026
+      ],
+      "angle": [
+        16,
+        -25
+      ],
+      "arch": 0,
+      "head": [
+        6,
+        10,
+        -5
+      ],
+      "effects": [],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "annoyed": {
+      "mouth": "pout",
+      "openness": [
+        0.36,
+        0.36
+      ],
+      "pupil": 0.81,
+      "gaze": [
+        0.37,
+        -0.38
+      ],
+      "brow": [
+        0.036,
+        0.029
+      ],
+      "angle": [
+        26,
+        -19
+      ],
+      "arch": 0,
+      "head": [
+        3,
+        7,
+        4
+      ],
+      "effects": [
+        "stress"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "disgusted": {
+      "mouth": "disgusted",
+      "openness": [
+        0.3,
+        0.66
+      ],
+      "pupil": 0.72,
+      "gaze": [
+        -0.5,
+        -0.12
+      ],
+      "brow": [
+        0.048,
+        -0.018
+      ],
+      "angle": [
+        38,
+        12
+      ],
+      "arch": 0,
+      "head": [
+        -3,
+        -9,
+        8
+      ],
+      "effects": [],
+      "eye": "sharp_angular",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "shocked": {
+      "mouth": "shock_o",
+      "openness": [
+        1.46,
+        1.46
+      ],
+      "pupil": 0.38,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        -0.064,
+        -0.064
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "arch": 0.034,
+      "head": [
+        -12,
+        0,
+        0
+      ],
+      "effects": [
+        "shock"
+      ],
+      "eye": "wide_shocked",
+      "mouthOpening": 1.13,
+      "mouthCurvature": 0
+    },
+    "speechless": {
+      "mouth": "confused",
+      "openness": [
+        1.04,
+        1.08
+      ],
+      "pupil": 0.52,
+      "gaze": [
+        0.04,
+        -0.13
+      ],
+      "brow": [
+        -0.023,
+        -0.039
+      ],
+      "angle": [
+        -5,
+        -16
+      ],
+      "arch": 0,
+      "head": [
+        -1,
+        0,
+        0
+      ],
+      "effects": [],
+      "eye": "identity",
+      "mouthOpening": 0.65,
+      "mouthCurvature": 0
+    },
+    "sleepy": {
+      "mouth": "yawn",
+      "openness": [
+        -0.24,
+        0.24
+      ],
+      "pupil": 0.82,
+      "gaze": [
+        0.03,
+        0.42
+      ],
+      "brow": [
+        0.024,
+        0.017
+      ],
+      "angle": [
+        -9,
+        11
+      ],
+      "arch": 0,
+      "head": [
+        9,
+        0,
+        -7
+      ],
+      "effects": [
+        "sleep"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "exhausted": {
+      "mouth": "frown",
+      "openness": [
+        0.34,
+        0.38
+      ],
+      "pupil": 0.74,
+      "gaze": [
+        0,
+        0.66
+      ],
+      "brow": [
+        0.022,
+        0.027
+      ],
+      "angle": [
+        -18,
+        17
+      ],
+      "arch": 0,
+      "head": [
+        13,
+        2,
+        7
+      ],
+      "effects": [
+        "eye_bags",
+        "sweat"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "facepalm": {
+      "mouth": "wavy_worry",
+      "openness": [
+        -0.37,
+        -0.42
+      ],
+      "pupil": 0.75,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        0.022,
+        0.026
+      ],
+      "angle": [
+        -25,
+        27
+      ],
+      "arch": 0,
+      "head": [
+        19,
+        -5,
+        -12
+      ],
+      "effects": [
+        "stress"
+      ],
+      "eye": "identity",
+      "mouthOpening": 0.68,
+      "mouthCurvature": 0
+    },
+    "happy_smile": {
+      "mouth": "open_happy",
+      "openness": [
+        0.91,
+        0.91
+      ],
+      "pupil": 1.06,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        -0.013,
+        -0.013
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "arch": 0,
+      "head": [
+        -3,
+        0,
+        2
+      ],
+      "effects": [
+        "dimples"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "laugh": {
+      "mouth": "open_laugh",
+      "openness": [
+        -0.8,
+        -0.8
+      ],
+      "pupil": 1,
+      "gaze": [
+        0,
+        0
+      ],
+      "brow": [
+        -0.03,
+        -0.032
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "arch": 0.023,
+      "head": [
+        -9,
+        -2,
+        4
+      ],
+      "effects": [
+        "dimples"
+      ],
+      "eye": "happy_closed",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    },
+    "mischievous_grin": {
+      "mouth": "asymmetric_smile",
+      "openness": [
+        0.71,
+        0.32
+      ],
+      "pupil": 0.95,
+      "gaze": [
+        0.59,
+        0.05
+      ],
+      "brow": [
+        -0.032,
+        0.029
+      ],
+      "angle": [
+        -20,
+        -12
+      ],
+      "arch": 0,
+      "head": [
+        3,
+        10,
+        -7
+      ],
+      "effects": [
+        "dimples"
+      ],
+      "eye": "identity",
+      "mouthOpening": 1,
+      "mouthCurvature": 0
+    }
+  }
+}

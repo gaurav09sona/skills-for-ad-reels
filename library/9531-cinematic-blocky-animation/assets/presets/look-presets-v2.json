@@ -1,0 +1,8 @@
+{
+  "version": "2.0", "note": "sRGB hex values; starting art direction, not measured reference colors or mandatory scene-wide saturation.",
+  "daylight": {"sky":"#65B8F5","grass":"#78C93E","leaf":"#319B44","leaf_light":"#96D84A","wall_cream":"#F8D78D","wall_coral":"#DF6353","wall_lavender":"#A18AD7","trim":"#FFF9E9","roof":"#794637","window":"#65BCEC","road":"#505D70","water_deep":"#198DBA","water_shallow":"#52D3E4","wood":"#AE7042"},
+  "hero_original": {"skin":"#F1B27C","hair":"#A84624","hair_highlight":"#CF6933","jacket":"#137DBF","accent":"#FFD044","pants":"#213856","shoe":"#DA4138","sole":"#FFF8ED","ink":"#292332"},
+  "blender": {"view_transform_preference":["Khronos PBR Neutral","Standard","AgX"],"exposure_start":0,"gamma":1,"sun_energy_start":2.0,"world_strength_start":0.25,"head_bevel_fraction":0.18,"head_bevel_segments":10,"limb_bevel_segments":6},
+  "threejs": {"tone_mapping_preference":["NeutralToneMapping","ACESFilmicToneMapping"],"exposure_start":1,"hemisphere_intensity_start":0.8,"directional_intensity_start":2.2,"rim_intensity_start":0.55,"shadow_map_size_start":2048,"head_rounding_segments":10},
+  "night": {"sky":"#17234D","shadow":"#28395E","warm_window":"#FFD17A","moon_light":"#A5C9FF"}
+}

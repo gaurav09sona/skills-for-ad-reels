@@ -1,0 +1,18 @@
+{
+  "name": "remotion-ai-shares",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "compositions": "remotion compositions src/index.ts",
+    "build:novel": "remotion render src/index.ts CodexNovelHorizontal out/codex-novel-horizontal.mp4 --concurrency=1 --codec=h264 --crf=18",
+    "build:skill-guide": "remotion render src/index.ts CodexSkillGuideHorizontal out/codex-skill-guide-horizontal.mp4 --concurrency=1 --codec=h264 --crf=18",
+    "build:all": "npm.cmd run build:novel && npm.cmd run build:skill-guide"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.272",
+    "remotion": "4.0.272",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

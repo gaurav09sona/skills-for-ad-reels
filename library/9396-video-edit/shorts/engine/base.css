@@ -1,0 +1,94 @@
+/* Shorts base: 1080×1920 stage, flat dark ground, one accent. No gradients, no vignettes, no glows.
+   A reel overrides the tokens in its own style.css (a web-project reel can borrow the site's accent and serif). */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Serif:ital@0;1&display=block&subset=latin,latin-ext');
+:root {
+  --bg: #050505;
+  --ink: #fff;
+  --dim: #8b8b8b;
+  --hair: rgba(255, 255, 255, .16);
+  --hair2: rgba(255, 255, 255, .28);
+  --panel: #0d0d0d;
+  --acc: #ff6b2c;
+  --acc-ink: #1a0a03;
+  --ok: #5fd39a;
+  --sans: 'Geist', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+  --serif: 'EB Garamond', 'Instrument Serif', Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); transform-origin: 0 0; }
+.abs { position: absolute; }
+.mono { font-family: var(--mono); }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.acc { color: var(--acc); }
+.dim { color: var(--dim); }
+
+/* kicker: small mono label */
+.kicker { font-family: var(--mono); font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #b3b3b3; white-space: nowrap; }
+
+/* captions: centred, 1–3 words, unsaid words dim; .hot = accent colour, .serif = display serif italic */
+.cap { position: absolute; left: 60px; right: 60px; text-align: center; font-weight: 800; font-size: 64px; letter-spacing: -.02em; line-height: 1.06;
+  opacity: 0; transform: translateY(calc((1 - var(--k, 1)) * 14px)); }
+.cap.on { opacity: 1; }
+.cap span { color: rgba(255, 255, 255, .36); }
+.cap span.said { color: #fff; }
+.cap span.hot.said { color: var(--acc); }
+.cap span.serif { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.14em; letter-spacing: -.01em; }
+
+/* face circle: the speaker's camera, whole, never zoomed */
+.face { position: absolute; border-radius: 50%; overflow: hidden; background: #111; }
+.face img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.face::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22); }
+
+/* a framed piece of screen (website, app): uncropped, 16:9 */
+.screen { position: absolute; overflow: hidden; background: #0b0b0b; }
+.screen img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+
+.chip { display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-weight: 600; font-size: 26px; letter-spacing: .06em; text-transform: uppercase;
+  padding: 10px 18px 11px; border-radius: 12px; background: var(--acc); color: var(--acc-ink); white-space: nowrap; }
+.chip.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--hair2); }
+
+.typed .ghost { color: transparent; }
+.typed b { font-weight: inherit; color: var(--acc); }
+.typed .caret { display: inline-block; width: 3px; height: 1.05em; background: var(--acc); vertical-align: -0.16em; margin-left: 2px; }
+
+.outro { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--bg); }
+
+/* ---------- topic-reel parts (SHORTS.md, "The reel formula") ---------- */
+#cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.lg { display: inline-block; flex: none; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.lgimg { display: block; object-fit: contain; flex: none; }
+/* medium-shot face card: 960×900 at y 560–1460, the frame pans inside it (kit.faceCard) */
+.fcard { position: absolute; left: 60px; top: 560px; width: 960px; height: 900px; }
+.fcard .fc { position: absolute; inset: 0; border-radius: 40px; overflow: hidden; background: #120a0a; box-shadow: 0 0 0 3px var(--acc), 0 30px 80px rgba(0,0,0,.6); }
+.fcard img { position: absolute; left: 0; top: 0; height: 100%; display: block; }
+/* badges ride the card's lower edge (never over the face) */
+.bdg { position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 22px 14px 16px; border-radius: 22px; background: #0e0e0e; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22), 0 12px 30px rgba(0,0,0,.6); font-weight: 800; font-size: 38px; white-space: nowrap; }
+/* hook title: giant, from frame 0 (size it with kit.fit) */
+.hookT { position: absolute; left: 54px; top: 196px; width: 980px; font-weight: 900; letter-spacing: -.05em; line-height: .9; }
+.hookT span { display: block; white-space: nowrap; }
+/* channel end card (kit.channelCard); classes are prefixed so a reel's own classes never collide */
+.ch-outro .ch-k { position: absolute; left: 70px; top: 250px; }
+.ch-outro .ch-t { position: absolute; left: 70px; top: 300px; font-weight: 900; font-size: 150px; letter-spacing: -.045em; line-height: .95; }
+.ch-outro .ch-t span { display: block; }
+.ch-outro .ch-card { position: absolute; left: 70px; top: 790px; width: 940px; border-radius: 36px; background: #111; box-shadow: inset 0 0 0 2px rgba(255,255,255,.18); padding: 36px 38px 38px; }
+.ch-outro .ch-row { display: flex; align-items: center; gap: 34px; }
+.ch-outro .ch-av { width: 200px; height: 200px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 4px var(--acc); }
+.ch-outro .ch-av img { width: 100%; height: 100%; object-fit: cover; }
+.ch-outro .ch-nm { font-weight: 900; font-size: 66px; letter-spacing: -.03em; line-height: 1; }
+.ch-outro .ch-hd { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 32px; font-weight: 600; color: #e6e6e6; }
+.ch-outro .ch-yt { width: 42px; height: 30px; }
+.ch-outro .ch-st { margin-top: 10px; font-size: 32px; font-weight: 500; color: #a9a9a9; white-space: nowrap; }
+.ch-outro .ch-st b { color: #fff; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ch-outro .ch-sep { color: #6a6a6a; margin: 0 4px; }
+.ch-outro .ch-tg { margin-top: 26px; font-size: 29px; font-weight: 500; color: #cfcfcf; white-space: nowrap; }
+.ch-outro .ch-btn { margin-top: 28px; height: 92px; border-radius: 46px; background: #fff; color: #0f0f0f; display: grid; place-items: center; font-weight: 800; font-size: 38px; }
+.ch-outro .ch-btn span { grid-area: 1 / 1; }
+.ch-outro .ch-btn .b1 { opacity: 0; color: #f1f1f1; }
+.ch-outro .ch-btn.on { background: #272727; }
+.ch-outro .ch-btn.on .b0 { opacity: 0; } .ch-outro .ch-btn.on .b1 { opacity: 1; }
+.ch-outro .ch-chips { position: absolute; left: 70px; top: 1300px; width: 940px; display: flex; gap: 14px; flex-wrap: wrap; }
+.ch-outro .ch-chips .chip { position: static; }
+.ch-outro .ch-ln { position: absolute; left: 0; width: 1080px; text-align: center; top: 1450px; color: #fff; font-size: 34px; }

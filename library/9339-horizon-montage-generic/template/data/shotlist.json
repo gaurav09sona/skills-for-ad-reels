@@ -1,0 +1,284 @@
+{
+  "film": "Every word becomes a world — example brand film",
+  "aspect": "16:9",
+  "template": "{medium} {subject} Composition: seen edge-on, so the subject's rounded top edge forms ONE smooth convex arc across the entire frame, like the horizon of a small planet. The highest point of the arc is centered left-to-right and sits exactly at the vertical middle of the image; the arc falls gently and symmetrically to about three-quarters of the image height at the far left and right edges. Above the arc: {sky}, completely empty, calm negative space with nothing in it. Below the arc: the subject fills the frame edge to edge with rich, tactile detail. Lighting: {light}. {finish} Constraints: no text, no letters, no logos, no watermark, no people, no frame or border, nothing rising above the arc.",
+  "defaults": {
+    "medium": "Real macro photograph, taken on a real camera with a macro lens.",
+    "light": "soft, natural, single motivated light source",
+    "finish": "Shallow depth of field with focus on the rim of the arc, subtle natural film grain, true-to-life colour."
+  },
+  "shots": [
+    {
+      "id": "s01_honey",
+      "act": "wonder",
+      "subject": "A dome of golden honey, its rim crowded with tiny trapped air bubbles that catch the light.",
+      "sky": "deep black space with a few faint floating dust specks like distant stars",
+      "light": "warm backlight glowing through the honey"
+    },
+    {
+      "id": "s02_sun",
+      "act": "wonder",
+      "medium": "Astronomical telescope photograph.",
+      "subject": "The edge of the Sun's photosphere, a smooth amber-orange surface with a few small dark sunspots near the rim.",
+      "sky": "pure black space",
+      "light": "self-luminous, limb darkening toward the edge",
+      "finish": "Subtle sensor noise, realistic solar-filter colour."
+    },
+    {
+      "id": "s03_bread",
+      "act": "wonder",
+      "subject": "The top of a freshly baked sourdough loaf with a crackled brown crust and one torn flap revealing soft crumb.",
+      "sky": "a plain pale grey studio backdrop",
+      "light": "soft window light from the upper left"
+    },
+    {
+      "id": "s04_blueprint",
+      "act": "wonder",
+      "medium": "Photograph of a chalk drawing.",
+      "subject": "Loose white chalk construction lines drawing the curved rim of a great wheel, with radiating spokes and ruler marks, on a matte slate-blue chalkboard.",
+      "sky": "the same slate-blue chalkboard with a few faint sketched guide lines",
+      "light": "flat even light",
+      "finish": "Hand-drawn, imperfect chalk texture, smudges."
+    },
+    {
+      "id": "s05_leaf",
+      "act": "gather",
+      "subject": "The curved edge of a fresh green leaf with fine veins and one small yellow blemish.",
+      "sky": "warm cream paper backdrop",
+      "light": "soft diffused daylight"
+    },
+    {
+      "id": "s06_berries",
+      "act": "gather",
+      "subject": "A row of glossy red currant berries resting along the curved rim of a magenta rose petal.",
+      "sky": "pure black",
+      "light": "a single soft spotlight from above"
+    },
+    {
+      "id": "s07_pottery",
+      "act": "gather",
+      "medium": "Museum object photograph.",
+      "subject": "The rim of an ancient Greek terracotta bowl painted with a black meander key pattern band, chipped and weathered.",
+      "sky": "charcoal black museum backdrop",
+      "light": "raking museum light from the left"
+    },
+    {
+      "id": "s08_chocolate",
+      "act": "gather",
+      "subject": "The ruffled, deeply fluted top of a dark chocolate cake with sharp ridges.",
+      "sky": "a flat saturated turquoise backdrop",
+      "light": "crisp studio light from the left"
+    },
+    {
+      "id": "s09_frost",
+      "act": "gather",
+      "medium": "Black-and-white macro photograph.",
+      "subject": "Frost crystals and frozen bubbles spreading over a dark glass dome.",
+      "sky": "pure black",
+      "light": "cold side light",
+      "finish": "High-contrast monochrome, silver gelatin look."
+    },
+    {
+      "id": "s10_horse",
+      "act": "gather",
+      "medium": "High-resolution scan of a 19th-century hand-coloured engraving.",
+      "subject": "A chestnut horse in mid-gallop leaping over a pale green circular hill, its hooves just above the arc.",
+      "sky": "aged cream paper with faint foxing",
+      "light": "flat scanner light",
+      "finish": "Visible etching lines, watercolour wash, paper grain."
+    },
+    {
+      "id": "s11_bubble",
+      "act": "word",
+      "subject": "The top of a giant soap bubble with swirling iridescent rainbow thin-film colours.",
+      "sky": "pure black",
+      "light": "soft overhead light creating rainbow interference bands"
+    },
+    {
+      "id": "s12_woodcut",
+      "act": "word",
+      "medium": "High-contrast scan of a 16th-century woodcut print.",
+      "subject": "The upper rim of an ornate celestial globe with a decorative border of tiny symbols and ruled bands.",
+      "sky": "solid black ink",
+      "light": "flat",
+      "finish": "Cream-white paper lines on black, coarse woodcut texture."
+    },
+    {
+      "id": "s13_tomato",
+      "act": "word",
+      "subject": "The glistening red skin of a ripe tomato with tiny water droplets.",
+      "sky": "pure black",
+      "light": "a soft key light from above"
+    },
+    {
+      "id": "s14_thermal",
+      "act": "word",
+      "medium": "Thermal camera image in a false-colour palette.",
+      "subject": "The warm curved top of a ceramic cup with heat streaks rising.",
+      "sky": "cool magenta and lime gradient",
+      "light": "false-colour heat map",
+      "finish": "Neon green, magenta and yellow palette, slightly soft."
+    },
+    {
+      "id": "s15_dune",
+      "act": "word",
+      "medium": "Real night landscape photograph.",
+      "subject": "The smooth curved crest of a single sand dune.",
+      "sky": "deep indigo night sky with fine stars",
+      "light": "faint moonlight grazing the sand",
+      "finish": "Long exposure, fine grain."
+    },
+    {
+      "id": "s16_crater",
+      "act": "becomes",
+      "medium": "Real landscape photograph.",
+      "subject": "The dark silhouette of a volcanic crater rim.",
+      "sky": "a glowing deep orange and red dusk haze",
+      "light": "backlit by the last light of sunset",
+      "finish": "Warm, hazy, soft focus."
+    },
+    {
+      "id": "s17_wallpaper",
+      "act": "becomes",
+      "subject": "The curved edge of a red William-Morris-style floral printed fabric.",
+      "sky": "faded indigo denim fabric",
+      "light": "soft daylight",
+      "finish": "Visible weave texture."
+    },
+    {
+      "id": "s18_lace",
+      "act": "becomes",
+      "subject": "The scalloped edge of white floral lace.",
+      "sky": "pure black",
+      "light": "soft top light",
+      "finish": "Crisp, high contrast."
+    },
+    {
+      "id": "s19_agate",
+      "act": "becomes",
+      "subject": "The edge of a polished agate slice with banded white, black and violet layers.",
+      "sky": "a flat saturated magenta backdrop",
+      "light": "even studio light"
+    },
+    {
+      "id": "s20_reef",
+      "act": "becomes",
+      "medium": "Real underwater photograph.",
+      "subject": "The rounded top of a coral reef covered in soft corals.",
+      "sky": "clear turquoise water with gentle sunbeams",
+      "light": "sunlight filtering from the surface"
+    },
+    {
+      "id": "s21_collage",
+      "act": "becomes",
+      "medium": "Photograph of a cut-paper collage artwork.",
+      "subject": "A hill-shaped mound made of bold cut-paper shapes in cobalt blue, black, red, green and a yellow sun disc.",
+      "sky": "warm off-white paper",
+      "light": "flat even light",
+      "finish": "Visible paper edges and gouache texture."
+    },
+    {
+      "id": "s22_pollen",
+      "act": "world",
+      "subject": "A dome densely covered in golden pollen grains and fine hairs.",
+      "sky": "black with soft golden bokeh",
+      "light": "warm backlight"
+    },
+    {
+      "id": "s23_plaster",
+      "act": "world",
+      "subject": "The top of a cracked white plaster dome with a long diagonal shadow across it.",
+      "sky": "weathered warm-beige wall",
+      "light": "hard late-afternoon sun from the right"
+    },
+    {
+      "id": "s24_cells",
+      "act": "world",
+      "medium": "Brightfield microscope image.",
+      "subject": "A stained cross-section of a plant stem, packed with round cells in teal and pale green.",
+      "sky": "pale cream microscope field",
+      "light": "even transmitted light"
+    },
+    {
+      "id": "s25_crayon",
+      "act": "world",
+      "medium": "Scan of a child's crayon drawing.",
+      "subject": "Several overlapping blue wax-crayon strokes drawing a big arc.",
+      "sky": "light sky-blue paper",
+      "light": "flat",
+      "finish": "Waxy crayon texture, paper tooth."
+    },
+    {
+      "id": "s26_mountains",
+      "act": "world",
+      "medium": "Real aerial photograph.",
+      "subject": "A snowy mountain range whose ridgeline curves like the horizon of a tiny planet.",
+      "sky": "clear deep blue twilight",
+      "light": "blue hour with a faint pink glow on the snow"
+    },
+    {
+      "id": "s27_glasscity",
+      "act": "world",
+      "medium": "Photoreal cinematic still of an imagined world.",
+      "subject": "A small planet whose horizon is lined with delicate glass towers and greenhouses glowing softly.",
+      "sky": "dusky violet sky",
+      "light": "warm interior light glowing through the glass"
+    },
+    {
+      "id": "s28_origami",
+      "act": "world",
+      "subject": "A dome of soft white cumulus cloud, dense and sculptural, whose silhouette is one perfectly smooth rounded arc, with gentle billows across its surface.",
+      "sky": "a flat pale mint-green studio backdrop",
+      "light": "warm side light from the left with soft shadows in the billows",
+      "medium": "Photoreal surreal studio photograph."
+    },
+    {
+      "id": "s29_moss",
+      "act": "world",
+      "subject": "A stone dome covered in velvety moss, lichen and a few tiny orange mushrooms.",
+      "sky": "deep forest-green darkness",
+      "light": "a soft shaft of light from above"
+    },
+    {
+      "id": "s30_astrolabe",
+      "act": "world",
+      "medium": "Scan of an antique geometric diagram.",
+      "subject": "The upper arc of a large circle crossed by fine red, blue and black ruled construction lines.",
+      "sky": "off-white paper",
+      "light": "flat",
+      "finish": "Precise ink lines, slight paper texture."
+    },
+    {
+      "id": "s31_sketch",
+      "act": "world",
+      "medium": "Scan of a pencil sketch.",
+      "subject": "The upper arc of a large circle drawn in graphite pencil, with short wild grasses and seed heads sketched just INSIDE and below the circle line, nothing crossing above it.",
+      "sky": "aged tan paper",
+      "light": "flat",
+      "finish": "Graphite strokes, erased marks."
+    },
+    {
+      "id": "s32_feather",
+      "act": "world",
+      "subject": "Soft white downy feather fluff rising along a curved edge.",
+      "sky": "pure black",
+      "light": "soft backlight making the fibres glow"
+    },
+    {
+      "id": "s33_gills",
+      "act": "world",
+      "subject": "The underside of a red-orange mushroom cap showing dense radiating gills along its rim.",
+      "sky": "pure black",
+      "light": "warm side light"
+    },
+    {
+      "id": "s34_earth",
+      "act": "world",
+      "medium": "Real photograph from orbit.",
+      "subject": "The night side of Earth with scattered golden city lights.",
+      "sky": "black space with a thin glowing blue atmosphere line along the edge",
+      "light": "city lights and a thin airglow",
+      "finish": "Fine sensor noise."
+    }
+  ]
+}

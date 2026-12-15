@@ -1,0 +1,56 @@
+# Evaluation case: valid Seedance 2.5 text-to-video spec.
+# Expected: validate_spec passes, route() compiles, prompt matches
+# evals/expected/seedance-valid-01.txt, duration within the 30s cap.
+id: seedance-valid-01
+model: seedance-2.5
+mode: text-to-video
+description: "Valid Seedance 2.5 text-to-video spec: 20s street saxophonist scene with full audio intent (audio-video joint generation)."
+expected_outcome: pass
+expected_error_substring: null
+spec:
+  spec_version: "1.0"
+  project_goal: "Show a street saxophonist playing under a railway bridge at dusk so viewers feel the mood of the city."
+  target_audience: "short-form viewers who like urban atmosphere"
+  model: seedance-2.5
+  mode: text-to-video
+  platform: "Dreamina"
+  provider:
+    kind: official
+    name: "ByteDance Seed"
+    source_url: "https://seed.bytedance.com/en/seedance2_5"
+  duration_seconds: 20
+  aspect_ratio: "9:16"
+  resolution:
+    aspect_ratio: "9:16"
+  subject: "a street saxophonist in a worn denim jacket playing a brass saxophone"
+  scene:
+    setting: "the space under a concrete railway bridge at dusk, commuters passing in the background"
+    lighting: "warm sodium lamps mixed with cool blue dusk light"
+    mood: "melancholic, alive"
+  action: "0-6s the saxophonist stands alone and begins a slow melody; 6-12s a small crowd gathers and a child starts dancing; 12-20s the melody swells, the crowd claps along, and the camera pulls back to show the whole bridge"
+  camera:
+    movement: "slow push-in, then a gentle pull-back"
+    angle: "eye level"
+    lens: "35mm with shallow depth of field"
+    shot_size: "medium shot, then wide"
+  audio:
+    dialogue: "no dialogue"
+    ambient: "distant traffic, footsteps, a train rumbling overhead"
+    music: "a warm jazz saxophone melody with a soft double bass"
+  performance:
+    direction: "the saxophonist sways gently with the melody and closes their eyes during the swell"
+    blocking: "the saxophonist stays center; the crowd forms a loose semicircle"
+  constraints:
+    preserve:
+      - "the denim jacket"
+      - "the brass saxophone"
+    modify: []
+    forbidden:
+      - "text overlays"
+      - "watermarks"
+      - "brand logos"
+  continuity: "the same saxophonist, saxophone and bridge across all beats"
+  evidence:
+    evidence_level: "official-doc"
+    checked_at: "2026-08-19"
+    source_url: "https://seed.bytedance.com/en/seedance2_5"

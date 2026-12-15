@@ -1,0 +1,141 @@
+# MiniMax H3 - factual constraints
+#
+# Only constraints explicitly stated by MiniMax (official GitHub README and
+# official Open Platform API docs) are listed here. Checked on 2026-08-19.
+#
+# Sources:
+#   - https://github.com/MiniMax-AI/MiniMax-H3 (README, official-web)
+#   - https://platform.minimax.io/docs/api-reference/video-generation-v2-create (official-api)
+
+model: MiniMax H3
+vendor: MiniMax (Nanonoble Pte. Ltd.)
+checked_at: "2026-08-19"
+primary_source_url: https://github.com/MiniMax-AI/MiniMax-H3
+
+constraints:
+  - id: duration_hard_limit
+    name: Output duration hard limit
+    value: "4 to 15 seconds"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: official-web
+    official_wording: "Output duration: 4-15 seconds"
+    api_confirmation: "Official API docs: duration is a required integer with available values 4-15."
+    note: "Hard limit for both the open-source base and the official API. Prompts must target 4-15 s."
+
+  - id: local_base_resolution
+    name: Local H3-Base output resolution
+    value: "768p (shorter side set to 768 pixels by default)"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: local-model
+    official_wording: "Output resolution: Supports various resolution dimensions. The shorter side is set to 768 pixels by default. 2K generation can be achieved with H3-Regenerate-2K."
+    note: "2K is NOT achievable with the local open-source base alone; it requires the official API pipeline."
+
+  - id: ref2va_file_limits
+    name: Ref2VA reference file limits
+    value: "<= 9 images; <= 3 video clips (each 2-15 s, total <= 15 s); <= 3 audio clips (each 2-15 s, total <= 15 s); <= 12 files total across all input types"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: official-web
+    official_wording: "Images: <= 9 images. Videos: <= 3 clips; each clip must be 2-15 seconds long; total duration <= 15 seconds. Audio: <= 3 clips; each clip must be 2-15 seconds long; total duration <= 15 seconds. Mixed inputs: Maximum number of files across all input types is 12."
+
+  - id: fl2va_image_limit
+    name: FL2VA input image limit
+    value: "0, 1 or 2 input images"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: official-web
+    official_wording: "Supports zero, one, or two input images."
+
+  - id: output_aspect_ratios
+    name: Output aspect ratios
+    value: "21:9, 16:9, 4:3, 1:1, 3:4, 9:16 (not limited to these)"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: official-web
+    official_wording: "Supports a wide range of aspect ratios, including but not limited to 21:9, 16:9, 4:3, 1:1, 3:4, and 9:16."
+    api_note: "API ratio enum: adaptive, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16. Text-to-video requires a concrete ratio; image-to-video is always adaptive; reference-to-video defaults to adaptive."
+
+  - id: output_frame_rate
+    name: Output frame rate
+    value: "24 FPS"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: official-web
+    official_wording: "Output frame rate: 24 FPS"
+
+  - id: output_audio
+    name: Output audio
+    value: "32 kHz stereo"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: official-web
+    official_wording: "Output audio: 32 kHz stereo"
+
+  - id: dialogue_languages
+    name: Supported dialogue languages
+    value: "11 stable languages: Arabic, Chinese, English, French, German, Italian, Japanese, Korean, Portuguese, Russian, Spanish"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: official-web
+    official_wording: "Stable support for 11 languages: Arabic, Chinese, English, French, German, Italian, Japanese, Korean, Portuguese, Russian, and Spanish. Additional languages are also supported to varying degrees."
+
+  - id: api_media_limits
+    name: Official API input media limits
+    value: "text <= 7000 chars (required); images <= 9 references (JPG/JPEG/PNG/WEBP/HEIC/HEIF, <= 30 MB, 256-5760 px, aspect 0.4-2.5); videos <= 3 (MP4/MOV, H.264/H.265, <= 50 MB, 2-15 s each, total <= 15 s, 23.976-60 fps); audio <= 3 (WAV/MP3, <= 15 MB, 2-15 s each, total <= 15 s); request body <= 64 MB"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://platform.minimax.io/docs/api-reference/video-generation-v2-create
+    surface: official-api
+    official_wording: "Input media limits (total request body <= 64 MB; use public URLs for large files, avoid Base64)."
+    note: "Image-to-video (first_frame/last_frame) and reference-to-video (reference_image/video/audio) input modes are mutually exclusive in the API."
+
+  - id: context_ir_not_open_sourced
+    name: H3-Context-IR is hosted only
+    value: "Not included in the open-source release; available via official API"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: official-web
+    official_wording: "it is not included in this open-source release. We provide an API that enables users to reproduce the behavior of the official workflow."
+
+  - id: regenerate_2k_not_open_sourced
+    name: H3-Regenerate-2K is not yet open-sourced
+    value: "Not yet released as open source; available via official API"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: official-web
+    official_wording: "Due to the complexity of the system, this module is not yet open-sourced. We will release it once it is ready."
+
+  - id: inference_attention
+    name: Inference attention mode
+    value: "Full attention only in the initial open-source release; sparse attention in a future update"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: local-model
+    official_wording: "The initial open-source release provides inference with full attention only. Our sparse-attention implementation will be released in a future update."
+
+  - id: checkpoint_precision
+    name: Checkpoint precision and format
+    value: "BF16, CFG-distilled Omni Transformer weights (FL2VA and Ref2VA task checkpoints)"
+    evidence_level: official
+    checked_at: "2026-08-19"
+    source_url: https://github.com/MiniMax-AI/MiniMax-H3
+    surface: local-model
+    official_wording: "The released checkpoints are CFG-distilled Omni Transformer model weights. Precision: BF16"
+
+# Not officially stated (do NOT present as official):
+#   - any local open-source path to 2K output (2K requires the official API)
+#   - any claim of an official SDK (official surfaces are the API and the open-source repo)
+#   - pricing or quota details (not part of this factual foundation)

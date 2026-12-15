@@ -1,0 +1,44 @@
+# Evaluation case: cross-model mode isolation.
+# A Seedance 2.5 mode (video-extension) is presented to the MiniMax H3
+# compiler. Modes are per-model and never inherited (validators.py
+# _check_mode_constraints). Must be rejected even though the duration is
+# within H3's 4-15s limit.
+id: cross-model-mode-no-inherit
+model: minimax-h3
+mode: video-extension
+description: "Cross-model isolation: Seedance's video-extension mode must be rejected by the MiniMax H3 validator."
+expected_outcome: fail
+expected_error_substring: "not an official minimax-h3 mode"
+spec:
+  spec_version: "1.0"
+  project_goal: "Extend an existing clip of a cat sleeping on a windowsill."
+  target_audience: "test case for mode isolation"
+  model: minimax-h3
+  mode: video-extension
+  platform: "MiniMax Hailuo"
+  duration_seconds: 8
+  aspect_ratio: "16:9"
+  subject: "a tabby cat sleeping on a sunlit windowsill"
+  scene:
+    setting: "a bright apartment windowsill in the afternoon"
+    lighting: "warm afternoon sun"
+    mood: "cozy"
+  action: "the cat stretches, yawns, and settles back to sleep"
+  camera:
+    movement: "static"
+    angle: "eye level"
+    lens: "50mm"
+    shot_size: "medium shot"
+  audio:
+    dialogue: "no dialogue"
+    ambient: "soft street sounds, a distant lawnmower"
+    music: "N/A"
+  references:
+    videos:
+      - id: "cat-base"
+        path: "assets/cat-base.mp4"
+        role: "base-clip"
+  evidence:
+    evidence_level: "official-doc"
+    checked_at: "2026-08-19"
+    source_url: "https://github.com/MiniMax-AI/MiniMax-H3"

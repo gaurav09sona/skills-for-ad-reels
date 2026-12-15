@@ -1,0 +1,16 @@
+{
+  "name": "demo-8-beats",
+  "title": "标准 8 段演示",
+  "voice": "zh-CN-XiaoyiNeural",
+  "speed": 1.32,
+  "beats": [
+    { "id": 1, "chapter": 0, "stage": 0, "narration": "今天讲三个让你的视频更专业的小技巧。", "caption": "三个小技巧" },
+    { "id": 2, "chapter": 0, "stage": 1, "narration": "第一个是节奏，第二个是画面，第三个是配音。", "caption": "节奏 画面 配音" },
+    { "id": 3, "chapter": 1, "stage": 0, "narration": "先说节奏，每个画面停留两到三秒最舒服。", "caption": "节奏 2 到 3 秒" },
+    { "id": 4, "chapter": 1, "stage": 1, "narration": "不要让画面一闪而过，观众还没看清就过去了。", "caption": "不要一闪而过" },
+    { "id": 5, "chapter": 2, "stage": 0, "narration": "再说画面，关键信息放大，次要信息缩小。", "caption": "主次分明" },
+    { "id": 6, "chapter": 3, "stage": 0, "narration": "最后说配音，背景音乐要轻，不能压过讲解。", "caption": "背景音乐要轻" },
+    { "id": 7, "chapter": 3, "stage": 1, "narration": "语音峰值和音乐峰值至少差 12 分贝。", "caption": "差 12 分贝" },
+    { "id": 8, "chapter": 4, "stage": 0, "narration": "掌握这三点，你的视频就能上一个台阶。", "caption": "视频上一个台阶" }
+  ]
+}

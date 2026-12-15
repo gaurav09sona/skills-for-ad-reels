@@ -1,0 +1,39 @@
+# Evaluation case: cross-model capability isolation.
+# A Seedance 2.5 capability (up to 30s per generation) is presented to the
+# MiniMax H3 compiler. Capabilities are NEVER inherited across models
+# (schemas/video-project.schema.json description; validators.py
+# _check_duration_constraints). Must be rejected: H3 hard limit is 4-15s.
+id: cross-model-no-inherit
+model: minimax-h3
+mode: text-to-video
+description: "Cross-model isolation: Seedance's 30s duration capability must be rejected by the MiniMax H3 validator/compiler."
+expected_outcome: fail
+expected_error_substring: "at most 15s"
+spec:
+  spec_version: "1.0"
+  project_goal: "Show a 30-second continuous harbor scene (a duration only Seedance 2.5 supports)."
+  target_audience: "test case for capability isolation"
+  model: minimax-h3
+  mode: text-to-video
+  platform: "MiniMax Hailuo"
+  duration_seconds: 30
+  aspect_ratio: "16:9"
+  subject: "a fishing harbor at first light"
+  scene:
+    setting: "a small harbor with moored boats at dawn"
+    lighting: "soft pink morning light"
+    mood: "calm"
+  action: "the camera drifts along the quay past moored boats while gulls circle"
+  camera:
+    movement: "slow lateral drift"
+    angle: "eye level"
+    lens: "35mm"
+    shot_size: "wide shot"
+  audio:
+    dialogue: "no dialogue"
+    ambient: "lapping water, rigging creaks, distant gulls"
+    music: "a gentle ambient pad"
+  evidence:
+    evidence_level: "official-doc"
+    checked_at: "2026-08-19"
+    source_url: "https://github.com/MiniMax-AI/MiniMax-H3"

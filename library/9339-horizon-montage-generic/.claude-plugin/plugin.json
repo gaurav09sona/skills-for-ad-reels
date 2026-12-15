@@ -1,0 +1,11 @@
+{
+  "name": "horizon-montage-generic",
+  "version": "1.0.0",
+  "description": "Model-agnostic \"shared horizon\" match-cut montage skill: shot prompts, horizon registration, Remotion template, cut-synced score and QA sheets.",
+  "author": { "name": "y-wi", "url": "https://github.com/y-wi" },
+  "homepage": "https://github.com/y-wi/horizon-montage-generic",
+  "repository": "https://github.com/y-wi/horizon-montage-generic",
+  "license": "MIT",
+  "keywords": ["skill", "video", "remotion", "montage", "match-cut", "brand-film"],
+  "skills": "./"
+}

@@ -1,0 +1,93 @@
+{
+  "note": "Art direction suggestions; intensities must be adapted to chosen renderer and exposure.",
+  "lighting": {
+    "sunny_day": {
+      "key": "#fff0cf",
+      "fill": "#a8d2ff",
+      "accent": "#f6bd53",
+      "mood": "bright clear shadows"
+    },
+    "golden_hour": {
+      "key": "#ffb46d",
+      "fill": "#819ed0",
+      "accent": "#f5dfad",
+      "mood": "warm rim and long shadows"
+    },
+    "night": {
+      "key": "#89a7ef",
+      "fill": "#1b3058",
+      "accent": "#ffd182",
+      "mood": "cool ambient warm windows"
+    },
+    "bedroom": {
+      "key": "#ffd19b",
+      "fill": "#647ebc",
+      "accent": "#b4d7ff",
+      "mood": "warm local lamp, cool window"
+    },
+    "thunderstorm": {
+      "key": "#a8b5c6",
+      "fill": "#46566a",
+      "accent": "#c3d8ea",
+      "mood": "cold atmospheric"
+    },
+    "pool": {
+      "key": "#fff3dc",
+      "fill": "#8de6eb",
+      "accent": "#2ba4db",
+      "mood": "caustics and bright reflections"
+    },
+    "space": {
+      "key": "#fff0d5",
+      "fill": "#1a233d",
+      "accent": "#9ec8ff",
+      "mood": "directional contrast"
+    },
+    "dramatic": {
+      "key": "#ffd8ad",
+      "fill": "#283a56",
+      "accent": "#a5d4f8",
+      "mood": "strong key and rim"
+    },
+    "flashback": {
+      "key": "#e9c99d",
+      "fill": "#8b7a65",
+      "accent": "#d7b489",
+      "mood": "muted sepia"
+    }
+  },
+  "materials": {
+    "skin": {
+      "roughness": 0.55,
+      "metallic": 0
+    },
+    "hair": {
+      "roughness": 0.35,
+      "metallic": 0
+    },
+    "cloth": {
+      "roughness": 0.82,
+      "metallic": 0
+    },
+    "metal": {
+      "roughness": 0.3,
+      "metallic": 1
+    },
+    "vinyl": {
+      "roughness": 0.3,
+      "metallic": 0
+    },
+    "wall": {
+      "roughness": 0.78,
+      "metallic": 0
+    }
+  },
+  "hero_palette": {
+    "jacket": "#168B8B",
+    "hair": "#C9792D",
+    "pants": "#253854",
+    "shoes": "#F3E7CA",
+    "skin": "#DCA976",
+    "accent": "#F2BE48"
+  }
+}

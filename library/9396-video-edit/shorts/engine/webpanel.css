@@ -1,0 +1,91 @@
+/* Web-project reel layout. A reel about a website borrows that website's own language: its display serif for the one
+   emphasised word, its accent colour (here the Gilded Bough's gold), its motifs (thin concentric rings for the halo).
+   Override --acc and --serif per reel; the ground stays flat dark + dot grid. No gradients, no glows. */
+:root {
+  --bg: #060607;
+  --acc: #e3b868;          /* the site's "ripened gold" */
+  --acc-ink: #1b1204;
+  --ink2: #c9c6bf;
+  --line: rgba(227, 184, 104, .55);
+  --serif: 'EB Garamond', Georgia, serif;
+}
+#stage { background: var(--bg); }
+
+/* title block (top) */
+#head { position: absolute; left: 0; top: 0; width: 1080px; height: 250px; }
+#kick { position: absolute; left: 64px; top: 262px; font-family: var(--mono); font-weight: 500; font-size: 26px; letter-spacing: .16em; text-transform: uppercase; color: #9d9a93; white-space: nowrap; }
+#kick i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--acc); margin: 0 14px 3px 0; vertical-align: middle; }
+#title { position: absolute; left: 62px; right: 62px; top: 296px; font-weight: 800; font-size: 68px; letter-spacing: -.035em; line-height: 1.0; white-space: nowrap; }
+#title em { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.16em; letter-spacing: -.01em; color: var(--acc); }
+
+/* the website panel: uncropped, full width, never zoomed */
+#panel { position: absolute; left: 0; top: 0; width: 1080px; overflow: hidden; background: #000; isolation: isolate; z-index: 1; }
+#panel img.v { position: absolute; left: 0; top: 0; width: 1080px; display: block; }
+#panel .rim { position: absolute; inset: 0; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.14), inset 0 -1.5px 0 rgba(255,255,255,.14); pointer-events: none; }
+
+/* halo: covers the long video's own camera bubble with the site's ring motif (never two faces on screen) */
+.halo { position: absolute; z-index: 5; border-radius: 50%; background: #07080c; box-shadow: 0 0 0 1.5px var(--line); overflow: hidden; }
+.halo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.halo .lb { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: 15px; letter-spacing: .22em; color: #b9b4a8; text-transform: uppercase; }
+.halo .no { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 54px; color: var(--acc); line-height: 1; }
+
+/* face circle (the creator's camera bubble, whole) */
+#faceW { position: absolute; left: 0; top: 0; z-index: 2; }
+#head { z-index: 3; }
+.cap { z-index: 4; }
+.ytc, .nm { z-index: 4; }
+#face { position: absolute; border-radius: 50%; overflow: hidden; background: #111; }
+#face img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+#face::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(227, 184, 104, .7); }
+
+/* captions sit under the face, above Instagram's bottom overlay */
+.cap { top: 1500px; left: 90px; right: 90px; font-size: 58px; }
+/* no header by default (reviews: "ekran çok kalabalık", "yazılar yukarıya sabitlenmiş"); add .with-head on #stage to show it */
+#head { display: none; } .with-head #head { display: block; }
+.cap span.serif { font-size: 1.12em; }
+
+/* small cards */
+.ytc { position: absolute; display: flex; align-items: center; gap: 18px; padding: 14px 22px 14px 14px; border-radius: 18px; background: #101012; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16); white-space: nowrap; }
+.ytc .th { width: 176px; height: 99px; border-radius: 9px; overflow: hidden; flex: none; }
+.ytc .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ytc .tx { display: flex; flex-direction: column; gap: 6px; }
+.ytc .t1 { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 24px; letter-spacing: .1em; text-transform: uppercase; color: #a9a59d; }
+.ytc .t1 svg { width: 34px; height: 24px; }
+.ytc .t2 { font-weight: 800; font-size: 50px; letter-spacing: -.02em; }
+.ytc .t2 b { color: var(--acc); font-weight: 800; }
+
+/* end card */
+.outro { background: var(--bg); z-index: 50; }
+.outro .o-k { position: absolute; left: 72px; top: 330px; font-family: var(--mono); font-size: 28px; letter-spacing: .16em; color: #9d9a93; text-transform: uppercase; }
+.outro .o-t { position: absolute; left: 70px; right: 70px; top: 384px; font-weight: 800; font-size: 104px; letter-spacing: -.04em; line-height: 1.0; }
+.outro .o-t em { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.12em; color: var(--acc); letter-spacing: -.01em; }
+.outro .o-s { position: absolute; left: 72px; right: 72px; font-size: 40px; font-weight: 500; line-height: 1.3; color: var(--ink2); }
+.outro .o-ch { position: absolute; left: 70px; width: 940px; height: 170px; border-radius: 28px; background: #101012; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16); display: flex; align-items: center; gap: 28px; padding: 0 32px; }
+.outro .av { width: 112px; height: 112px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 3px var(--acc); }
+.outro .av img { width: 100%; height: 100%; object-fit: cover; }
+.outro .cn { font-weight: 800; font-size: 48px; letter-spacing: -.02em; }
+.outro .hd { display: flex; align-items: center; gap: 12px; margin-top: 6px; font-family: var(--mono); font-size: 28px; color: #c9c9c9; }
+.outro .hd svg { width: 40px; height: 28px; }
+.outro .o-ln { position: absolute; left: 0; width: 1080px; text-align: center; font-family: var(--mono); font-size: 30px; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.outro .o-cta { position: absolute; left: 70px; display: inline-flex; align-items: center; gap: 18px; padding: 22px 34px; border-radius: 22px; background: var(--acc); color: var(--acc-ink); font-weight: 800; font-size: 46px; letter-spacing: -.01em; }
+.outro .o-cta svg { width: 40px; height: 40px; }
+
+/* numbered name cards (a list that grows as it is said) */
+.nm { position: absolute; display: flex; align-items: baseline; gap: 18px; padding: 20px 26px 22px; border-radius: 20px; background: #0e0e10; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14); white-space: nowrap; }
+.nm .i { font-family: var(--mono); font-size: 24px; letter-spacing: .1em; color: var(--acc); }
+.nm .n { font-family: var(--serif); font-style: italic; font-size: 54px; line-height: 1; color: #f3efe6; }
+
+/* speaker label (first seconds): name + role on the bottom edge of the face circle */
+.spk { position: absolute; left: 0; width: 1080px; top: 1384px; z-index: 4; display: flex; flex-direction: column; align-items: center; }
+.spk .spk-n { padding: 10px 24px 9px; border-radius: 16px 16px 0 0; background: #111113; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18); font-weight: 800; font-size: 32px; letter-spacing: -.02em; color: #fff; }
+.spk .spk-r { margin-top: -1px; padding: 8px 20px 9px; border-radius: 0 0 14px 14px; background: var(--acc); color: var(--acc-ink); font: 600 21px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.spk .spk-r span { opacity: .6; }
+
+/* full-screen sweep over a cut (engine/sweeps.js); captions ride above it */
+.slab { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 45; background-color: #0d0d0f;
+  background-image: radial-gradient(rgba(255,255,255,.08) 1.6px, transparent 2px); background-size: 30px 30px; visibility: hidden;
+  box-shadow: inset 14px 0 0 var(--accent, #FF6B2C); display: flex; align-items: center; justify-content: center; }
+.slab .sl-t { font-weight: 900; font-size: 128px; letter-spacing: -.045em; color: #fff; text-align: center; line-height: .95; padding: 0 70px; }
+.slab .sl-t b { color: var(--accent, #FF6B2C); font-weight: 900; }
+.slab .sl-t small { display: block; margin-bottom: 26px; font: 500 30px/1 'Geist Mono'; letter-spacing: .16em; color: #9a9792; text-transform: uppercase; }
+.cap { z-index: 46; }

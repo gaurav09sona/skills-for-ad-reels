@@ -1,0 +1,41 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * Subtitle · 舞台底部字幕带
+ *
+ * 颜色一律走 token，换主题自动跟着变；23 套主题都能覆盖
+ * --subtitle-fg / --subtitle-bg（默认值在 base.css）。
+ *
+ * 🔴 底部 --stage-safe-bottom 是字幕带，章节内容不得侵入。
+ * ───────────────────────────────────────────────────────────────────── */
+
+.subtitle {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1920px;
+  height: var(--stage-safe-bottom);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 0 210px;
+  pointer-events: none;
+}
+
+.subtitle-text {
+  max-width: 100%;
+  padding: 16px 40px;
+  border-radius: 999px;
+  background: var(--subtitle-bg);
+  color: var(--subtitle-fg);
+  font-family: var(--font-display-cn);
+  font-weight: 600;
+  font-size: var(--subtitle-size);
+  line-height: 1.34;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-wrap: balance;
+  /* 长句允许折两行，再长就缩排，不允许溢出舞台 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

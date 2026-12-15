@@ -1,0 +1,12 @@
+{
+  "name": "y-wi",
+  "description": "Agent skills by y-wi",
+  "owner": { "name": "y-wi", "url": "https://github.com/y-wi" },
+  "plugins": [
+    {
+      "name": "horizon-montage-generic",
+      "source": "./",
+      "description": "Model-agnostic \"shared horizon\" match-cut montage skill for 20-25 s brand films."
+    }
+  ]
+}

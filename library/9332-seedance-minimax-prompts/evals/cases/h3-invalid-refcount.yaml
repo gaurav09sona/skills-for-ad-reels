@@ -1,0 +1,70 @@
+# Evaluation case: invalid MiniMax H3 Ref2VA spec - 10 reference images exceed
+# the official limit of <= 9 images (models/minimax-h3/constraints.yaml:
+# ref2va_file_limits). The spec is schema-valid, so the rejection must come
+# from the H3 compiler's reference validation.
+id: h3-invalid-refcount
+model: minimax-h3
+mode: ref2va
+description: "Invalid MiniMax H3 Ref2VA spec: 10 reference images exceed the official <= 9 image limit."
+expected_outcome: fail
+expected_error_substring: "at most 9 reference images"
+spec:
+  spec_version: "1.0"
+  project_goal: "Show a vintage bicycle being restored, referencing ten detail photos."
+  target_audience: "bicycle restoration enthusiasts"
+  model: minimax-h3
+  mode: ref2va
+  platform: "MiniMax Hailuo"
+  duration_seconds: 6
+  aspect_ratio: "16:9"
+  subject: "a vintage steel bicycle with a leather saddle"
+  scene:
+    setting: "a small workshop with warm work lamps"
+    lighting: "warm tungsten light"
+    mood: "focused"
+  action: "a hand polishes the frame, the wheels spin slowly, and the saddle is fitted"
+  camera:
+    movement: "slow orbit"
+    angle: "eye level"
+    lens: "35mm"
+    shot_size: "medium shot"
+  audio:
+    dialogue: "no dialogue"
+    ambient: "soft workshop sounds, a radio playing quietly"
+    music: "a mellow acoustic track"
+  references:
+    images:
+      - id: "bike-01"
+        path: "assets/bike-01.png"
+        role: "subject"
+      - id: "bike-02"
+        path: "assets/bike-02.png"
+        role: "style"
+      - id: "bike-03"
+        path: "assets/bike-03.png"
+        role: "style"
+      - id: "bike-04"
+        path: "assets/bike-04.png"
+        role: "style"
+      - id: "bike-05"
+        path: "assets/bike-05.png"
+        role: "style"
+      - id: "bike-06"
+        path: "assets/bike-06.png"
+        role: "style"
+      - id: "bike-07"
+        path: "assets/bike-07.png"
+        role: "style"
+      - id: "bike-08"
+        path: "assets/bike-08.png"
+        role: "style"
+      - id: "bike-09"
+        path: "assets/bike-09.png"
+        role: "style"
+      - id: "bike-10"
+        path: "assets/bike-10.png"
+        role: "style"
+  evidence:
+    evidence_level: "official-doc"
+    checked_at: "2026-08-19"
+    source_url: "https://github.com/MiniMax-AI/MiniMax-H3"

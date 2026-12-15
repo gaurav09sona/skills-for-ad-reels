@@ -1,0 +1,8 @@
+interface:
+  display_name: ComfyUI Subtitles
+  short_description: Burn Whisper-timed captions onto local videos
+  default_prompt: Use $comfyui-subtitles to add timed burned captions to a finished video on ComfyUI.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

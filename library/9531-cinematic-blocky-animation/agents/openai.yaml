@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cinematic Blocky Animation"
+  short_description: "Animate expressive blocky stories and dynamic 3D action"
+  default_prompt: "Use $cinematic-blocky-animation to create an original blocky 3D short with distinct rounded characters, expressive faces, adaptive action framing, motivated transitions, lighting and frame-synced sound."

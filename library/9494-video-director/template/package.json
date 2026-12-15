@@ -1,0 +1,16 @@
+{
+  "name": "video-director-project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/render.mjs --serve",
+    "sheet": "node tools/render.mjs --sheet",
+    "preview": "node tools/render.mjs --scale 0.5 --out out/preview.mp4",
+    "render": "node tools/render.mjs --out out/final.mp4"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0",
+    "three": "^0.170.0",
+    "gsap": "^3.13.0"
+  }
+}

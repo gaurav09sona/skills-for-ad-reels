@@ -1,0 +1,123 @@
+# Third-party providers and prompt collections registry
+#
+# These are NOT official sources. They are community wrappers, skills and
+# prompt collections that wrap or document Seedance / MiniMax APIs. They are
+# listed here so the repo can reference them by link without ever presenting
+# their marketing claims as official facts.
+#
+# Rules applied to every entry:
+#   - evidence_level is always "third-party".
+#   - claims_we_must_NOT_present_as_official lists the exact marketing claims
+#     observed in each repo's README/description on 2026-08-19.
+#   - license_status is the SPDX id reported by the GitHub API on 2026-08-19
+#     (or the license claimed in the README when the API reports None /
+#     NOASSERTION).
+#   - Nothing from these repos is copied into this project. See
+#     THIRD_PARTY_SOURCES.md for the safe-to-reference vs must-not-copy verdict.
+#
+# All URLs below were fetched on 2026-08-19 (repo page or GitHub API).
+
+third_party_sources:
+  - name: SamurAIGPT/Seedance-2.5-API
+    url: https://github.com/SamurAIGPT/Seedance-2.5-API
+    provider_name: MuAPI (muapi.ai) - third-party Seedance 2.5 API reseller/wrapper
+    evidence_level: third-party
+    verified_at: "2026-08-19"
+    license_status: MIT
+    claims_we_must_NOT_present_as_official:
+      - "native 4K (repo description; note the README itself contradicts this by stating 1080p/4K routes are upscaled from a 720p base render)"
+      - "72 early-access routes (these are MuAPI routes, not ByteDance official routes)"
+      - "Omni Reference accepts up to 30 images, 10 videos, and 10 audio files"
+      - "Intl and Spicy variants and Less Censorship / More permissive content policy (relaxed-moderation claims)"
+      - "Pricing figures ($0.17/sec, $0.34/sec, $0.85/sec, $1.70/sec and edit/extend rates)"
+      - "API endpoints (api.muapi.ai) and route matrix"
+      - "Realistic human face generation / best-in-class facial fidelity"
+      - "Seedance 2.5 is an early-access build on MuAPI, gated to Pro/Business plan accounts"
+
+  - name: dexhunter/seedance2-skill
+    url: https://github.com/dexhunter/seedance2-skill
+    provider_name: dexhunter - community agent skill for Seedance 2.0 prompt writing
+    evidence_level: third-party
+    verified_at: "2026-08-19"
+    license_status: MIT
+    claims_we_must_NOT_present_as_official:
+      - "Targets Seedance 2.0 (not 2.5); any 2.0-specific parameter or interaction claim must not be applied to 2.5"
+      - "Covers input constraints, @ reference syntax, camera language, prompt structure patterns (community interpretation of official docs, not official spec)"
+      - "Its stated sources are ByteDance lark wiki links (official docs), but the skill's own wording is third-party"
+
+  - name: songguoxs/seedance-prompt-skill
+    url: https://github.com/songguoxs/seedance-prompt-skill
+    provider_name: songguoxs - community Claude Code skill for Seedance 2.0 prompts
+    evidence_level: third-party
+    verified_at: "2026-08-19"
+    license_status: no-license (GitHub API reports None; no LICENSE file detected)
+    claims_we_must_NOT_present_as_official:
+      - "Ten Core Prompt Generation Capabilities (community taxonomy, not official)"
+      - "Multi-Segment Stitching - Automatically split videos longer than 15 seconds (implies >15s generation, which is not an official Seedance 2.0 claim)"
+      - "Voice cloning and Music Beat Sync as guaranteed capabilities"
+      - "4K medical CGI example strategy (4K is not an official Seedance 2.0/2.5 claim)"
+      - "Negative Prompting as a supported official technique"
+
+  - name: ZeroLu/awesome-seedance
+    url: https://github.com/ZeroLu/awesome-seedance
+    provider_name: ZeroLu - community prompt collection for Seedance 2.0
+    evidence_level: third-party
+    verified_at: "2026-08-19"
+    license_status: MIT
+    claims_we_must_NOT_present_as_official:
+      - "The ultimate collection of high-fidelity Seedance 2.0 prompts (subjective marketing)"
+      - "best Seedance 2.0 prompts sourced from X (Twitter), WeChat, and top prompt engineers (prompt provenance is community, not official)"
+      - "unlock the full potential of Seedance AI (marketing)"
+      - "Any prompt text in this repo is community-authored; it must not be copied into this project"
+
+  - name: Emily2040/seedance-2.0
+    url: https://github.com/Emily2040/seedance-2.0
+    provider_name: Emily2040 (Iamemily2050) - community Skill OS for Seedance 2.0
+    evidence_level: third-party
+    verified_at: "2026-08-19"
+    license_status: MIT
+    claims_we_must_NOT_present_as_official:
+      - "Skill OS / reads the scene before it writes the prompt (community methodology, not official)"
+      - "IP-safe rewrites and source-dated platform facts (self-claimed quality guarantees)"
+      - "33 worked derivations and The engine refuses the generic answer (marketing)"
+      - "Lists third-party access surfaces (Volcengine Ark, BytePlus ModelArk, Runway Seedance 2, fal) as if equivalent official surfaces; these are third-party hosting surfaces"
+      - "Targets Seedance 2.0 (not 2.5)"
+
+  - name: MemeCalculate/moyin-creator
+    url: https://github.com/MemeCalculate/moyin-creator
+    provider_name: MemeCalculate - community AI film production tool (魔因漫创)
+    evidence_level: third-party
+    verified_at: "2026-08-19"
+    license_status: AGPL-3.0
+    claims_we_must_NOT_present_as_official:
+      - "AI 影视生产级工具 / production-grade AI film tool (marketing)"
+      - "剧本到成片全流程批量化 / script-to-final-film full-pipeline batch production (marketing)"
+      - "Seedance 2.0 参数约束自动校验（<=9图 + <=3视频 + <=3音频，prompt<=5000字符） - the <=9/<=3/<=3 numbers match official Seedance 2.0 limits, but prompt<=5000 characters is this repo's own number, not official"
+      - "SkyReels-V4 多模态创作 (unrelated model claim bundled into the tool)"
+      - "AGPL-3.0: any code derived from this repo would force AGPL on the derived work; do not copy code from it"
+
+  - name: liangdabiao/Seedance2-Storyboard-Generator
+    url: https://github.com/liangdabiao/Seedance2-Storyboard-Generator
+    provider_name: liangdabiao - community storyboard skill for Seedance 2.0
+    evidence_level: third-party
+    verified_at: "2026-08-19"
+    license_status: no-license (GitHub API reports None; README states the content is for learning/reference only)
+    claims_we_must_NOT_present_as_official:
+      - "四幕结构剧本 / four-act script structure (community workflow, not official)"
+      - "视频延长实现各集无缝衔接 / seamless multi-episode continuation via video extension (community technique)"
+      - "重要限制：最多9张图片, 最多3个视频(总时长15秒)作为参考 (matches official Seedance 2.0 limits but phrased as this repo's own constraints)"
+      - "敏感词可能导致生成失败 (community observation, not official)"
+      - "Repo redistributes a copy of the official Seedance 2.0 manual (docx); that redistribution is the repo's own concern and is not endorsed here"
+
+  - name: YouMind-OpenLab/awesome-seedance-2-prompts
+    url: https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts
+    provider_name: YouMind-OpenLab - community prompt collection for Seedance 2.0
+    evidence_level: third-party
+    verified_at: "2026-08-19"
+    license_status: CC BY 4.0 claimed in README badge; GitHub API reports NOASSERTION (custom license text not auto-detected)
+    claims_we_must_NOT_present_as_official:
+      - "industry's first model supporting simultaneous quad-modal input (this is an official Seedance 2.0 claim, but the repo's phrasing is third-party; verify against official sources before reuse)"
+      - "Up to 1080p resolution, 4-15 seconds duration (Seedance 2.0-era numbers; not applicable to Seedance 2.5)"
+      - "Auto dubbing & scoring (community summary of official audio features)"
+      - "2000+ curated (repo description) vs 6062 (README stats) - inconsistent self-reported counts"
+      - "All prompt texts are community-collected (All prompts are collected from the community); do not copy prompt texts from this repo"
