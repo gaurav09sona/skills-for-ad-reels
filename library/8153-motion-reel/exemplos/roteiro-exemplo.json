@@ -1,0 +1,12 @@
+{
+  "saida": "agente-whatsapp.mp4",
+  "transicao": "fade",
+  "cenas": [
+    { "modelo": "impacto", "dados": { "frases": ["Seu cliente", "*esperou*", "3 horas", "por uma", "resposta."] } },
+    { "modelo": "abertura", "transicao": "zoom", "dados": { "kicker": "Automação na prática", "titulo": "Seu atendimento *responde*", "trocas": ["agenda", "confirma"], "subtitulo": "Sozinho, a qualquer hora, sem você no celular." } },
+    { "modelo": "celular", "transicao": "deslizar", "dados": { "ritmo": 1.3 } },
+    { "modelo": "painel", "transicao": "deslizar" },
+    { "modelo": "dados", "transicao": "zoom" },
+    { "modelo": "chamada", "dados": { "palavra": "AGENTE" } }
+  ]
+}

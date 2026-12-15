@@ -1,0 +1,85 @@
+{
+  "project": "why-the-night-sky-is-dark",
+  "mode": "explainer",
+  "duration_s": 60,
+  "fps": 60,
+  "resolution": [1920, 1080],
+  "topic": "Why is the night sky dark if the universe is infinite?",
+  "angle": "Olbers' paradox is resolved by a finite-age universe and an expanding horizon, not by dust",
+  "audience": "curious general audience, no math required",
+  "tone": ["curious", "intelligent", "warm", "slightly playful"],
+  "style_preset": "deep-space",
+  "creative_dials": {
+    "creativity": "medium",
+    "typography": "medium",
+    "animation": "high",
+    "motion": "high"
+  },
+  "palette": {
+    "bg_deep": "#09134B",
+    "bg_violet": "#180A59",
+    "primary": "#243CDB",
+    "secondary": "#6535A8",
+    "energy": "#22D7DA",
+    "energy_alt": "#33B9D7",
+    "warm": "#FF851D",
+    "accent": "#ED4BA4",
+    "highlight": "#FFD244",
+    "light": "#8CAAF7"
+  },
+  "density": "rich",
+  "camera_energy": "cinematic",
+  "transition_set": ["hard-cut", "object-wipe", "color-wipe", "scale"],
+  "timeline_lock": "vo-first",
+  "characters": {
+    "enabled": true,
+    "count": 2,
+    "family": "geometric-bird",
+    "silhouette": "rounded",
+    "roles": ["guide", "skeptic"],
+    "reference_sheet": "art/style/characters/guide-sheet.png"
+  },
+  "style_anchor": "art/style/anchor.png",
+  "typography": {
+    "family": "Montserrat",
+    "weights": [600, 800],
+    "text_amount": "minimal"
+  },
+  "captions": "off",
+  "voice": {
+    "service": "elevenlabs",
+    "voice_id": "",
+    "language": "en",
+    "wpm": 150
+  },
+  "music": {
+    "mood": "curious-adventurous",
+    "source": "licensed",
+    "lufs": -14
+  },
+  "retention": {
+    "enabled": true,
+    "sample_s": 0.5,
+    "max_dead_zone_s": 4
+  },
+  "render": {
+    "smoke_test": true,
+    "parallel": 4,
+    "crf": 17
+  },
+  "budget_usd": 8,
+  "engine": "canvas",
+  "permissions": {
+    "run_python": true,
+    "install_packages": true,
+    "browser": true,
+    "render": true,
+    "paid_api": false
+  },
+  "gates": {
+    "script": false,
+    "narration": false,
+    "spend": false,
+    "render": false
+  }
+}

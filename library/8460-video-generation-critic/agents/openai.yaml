@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Generation Critic"
+  short_description: "Rank AI video candidates and repair prompts"
+  default_prompt: "Use $video-generation-critic to review these generated video candidates against my base prompt and suggest the next prompt."

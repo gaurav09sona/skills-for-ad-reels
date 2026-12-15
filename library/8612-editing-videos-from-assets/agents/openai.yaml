@@ -1,0 +1,7 @@
+interface:
+  display_name: "AI 素材成片"
+  short_description: "从本地视频图片提出方案，剪辑、字幕、质检并输出成片"
+  default_prompt: "使用 $editing-videos-from-assets 分析这个素材目录，按素材给出不同剪辑方向；选定后使用源音轨和可用的本地字幕制作预览，不添加背景音乐。"
+
+policy:
+  allow_implicit_invocation: false

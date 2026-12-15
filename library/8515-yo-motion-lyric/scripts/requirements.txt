@@ -1,0 +1,5 @@
+librosa>=0.10.2
+numpy>=1.26.0
+faster-whisper>=1.0.3
+mutagen>=1.47.0
+shazamio>=0.7.0

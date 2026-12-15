@@ -1,0 +1,7 @@
+interface:
+  display_name: "Character Codex Pet Creator"
+  short_description: "承認ゲート付きで読みやすいキャラクターPetを制作"
+  default_prompt: "$create-character-codex-pet を使って、参照画像から小さくても見やすいCodex Petを作成してください。まずデフォルト立ち絵1枚だけを提示し、承認後に全動作へ進んでください。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: small-pumpkin-runway-cutout
+expected_outcome: |
+  A 1:1 PNG of only the carved pumpkin on a plain uniform background, at least 1080x1080, made with free PhotoCraft resampling only (no paid upscale), and the response notes it was enlarged from a small source.
+context:
+  scaffold_script: place-files.sh

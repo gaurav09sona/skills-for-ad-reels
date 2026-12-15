@@ -1,0 +1,13 @@
+{
+  "title": "SKILL VIDEO",
+  "subtitle": "From a skill to a story you can see.",
+  "scenes": [
+    {"type":"prompt","heading":"START WITH ONE REQUEST","duration":7,"body":"Turn this skill into an animated demo.","items":["I'll read the workflow and show what it actually does."]},
+    {"type":"inputs","heading":"READ THE SOURCE. FIND THE STORY.","duration":9,"items":["SKILL.md","Workflow references","Input examples","Output formats","Human gates","Style reference"]},
+    {"type":"process","heading":"MAKE THE WORK VISIBLE","duration":10,"items":["Read the skill","Map the actions","Design the scenes","Animate the result"]},
+    {"type":"result","heading":"ONE SKILL. A CLEAR DEMONSTRATION.","duration":10,"label":"THE VIDEO PLAN","items":["A real request","A visible workflow","A concrete outcome"],"body":"Every capability traces back to the supplied skill."},
+    {"type":"conversation","heading":"REFINE THE DETAILS","duration":10,"items":["You: Make the result easier to understand.","Skill Video: Enlarge the output card and slow the reveal.","Review: Check the revised scene before delivery."]},
+    {"type":"process","heading":"RENDER. INSPECT. DELIVER.","duration":8,"items":["Render MP4","Inspect every scene","Check the file","Deliver editable source"]},
+    {"type":"end","heading":"SKILL VIDEO","duration":6,"body":"Your workflow, made visible."}
+  ]
+}

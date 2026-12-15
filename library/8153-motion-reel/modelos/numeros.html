@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Número e gráfico</title>
+<link rel="stylesheet" href="../motor/estilo.css">
+<style>
+  .topo { position: absolute; left: 90px; right: 90px; top: 220px; }
+  .topo .rotulo { color: var(--destaque); }
+  .topo .titulo { font-size: 72px; margin-top: 20px; }
+  .numero { position: absolute; left: 80px; right: 80px; top: 520px; font-family: var(--fonte-titulo); font-weight: 900; font-size: 300px; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+  .rotulo-num { position: absolute; left: 92px; right: 90px; top: 850px; font-size: 46px; line-height: 1.3; color: var(--texto-2); }
+  .grafico { position: absolute; left: 90px; right: 90px; bottom: 260px; height: 640px; display: flex; align-items: flex-end; gap: 36px; }
+  .barra-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 18px; }
+  .barra-valor { font-family: var(--fonte-titulo); font-weight: 800; font-size: 44px; white-space: nowrap; }
+  .barra { width: 100%; border-radius: 22px 22px 8px 8px; background: rgba(255,255,255,.14); transform-origin: bottom; }
+  .barra.destaque { background: var(--ouro); }
+  .barra-nome { font-family: var(--fonte-mono); font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-2); text-align: center; min-height: 60px; }
+  .eixo { position: absolute; left: 90px; right: 90px; bottom: 338px; height: 3px; background: rgba(255,255,255,.18); }
+  .m1 { width: 900px; height: 900px; right: -350px; top: 300px; background: var(--fundo-3); opacity: .4; }
+</style>
+</head>
+<body>
+<div class="palco">
+  <div class="mancha m1"></div>
+  <div class="faixa-ouro"></div>
+  <div class="topo"><div class="rotulo" id="kicker"></div><h1 class="titulo" id="titulo"></h1></div>
+  <div class="numero ouro-texto" id="numero"></div>
+  <div class="rotulo-num" id="rotulo"></div>
+  <div class="grafico" id="grafico"></div>
+</div>
+<script src="../motor/runtime.js"></script>
+<script>
+/* Dados: kicker, titulo, valor ("10h", "1.534", "R$ 2.500", "98%"), rotulo,
+   barras: [{ nome, valor (número para a altura), texto (o que aparece), destaque }], duracao */
+const PADRAO = {
+  kicker: "Resultado em 30 dias",
+  titulo: "Tempo de volta para *a equipe*",
+  valor: "10h",
+  rotulo: "economizadas por semana no atendimento",
+  barras: [
+    { nome: "Antes", valor: 14, texto: "14h" },
+    { nome: "Depois", valor: 4, texto: "4h", destaque: true },
+  ],
+  duracao: 5.5,
+};
+let D, barras = [];
+
+window.CENA = {
+  duracao: PADRAO.duracao,
+  preparar(dados) {
+    D = { ...PADRAO, ...dados };
+    this.duracao = D.duracao;
+    M.palavras(M.$("#titulo"), D.titulo);
+    M.caber(M.$("#titulo"), 200);
+    M.$("#rotulo").textContent = D.rotulo || "";
+    const n = M.$("#numero");
+    n.textContent = D.valor;
+    let tam = 300;
+    while (n.scrollWidth > n.clientWidth && tam > 120) { tam -= 10; n.style.fontSize = tam + "px"; }
+    const g = M.$("#grafico");
+    const max = Math.max(...(D.barras || []).map((b) => b.valor), 1);
+    (D.barras || []).forEach((b, i) => {
+      const col = document.createElement("div");
+      col.className = "barra-col";
+      col.innerHTML = `<div class="barra-valor"></div><div class="barra${b.destaque ? " destaque" : ""}"></div><div class="barra-nome"></div>`;
+      col.querySelector(".barra-valor").textContent = b.texto || b.valor;
+      col.querySelector(".barra-nome").textContent = b.nome;
+      col.querySelector(".barra").style.height = Math.max(40, (b.valor / max) * 420) + "px";
+      g.appendChild(col);
+      barras.push({ col, b, t: 2.0 + i * 0.35 });
+      M.som(2.0 + i * 0.35, "pop", 0.4);
+    });
+    if (!barras.length) { M.$(".grafico").style.display = "none"; }
+    M.som(0.65, "subida", 0.4);
+    M.som(1.75, "ding", 0.35);
+  },
+  quadro(t) {
+    M.digitar(M.$("#kicker"), D.kicker.toUpperCase(), t, 0.1, 32, false);
+    M.cascata(M.$$("#titulo .palavra"), t, 0.2, 0.08, { dist: 50, dur: 0.5 });
+    const n = M.$("#numero");
+    M.contar(n, D.valor, t, 0.65, 1.1);
+    M.entra(n, t, 0.6, { de: "escala", dur: 0.6, escalaIni: 0.7 });
+    M.entra(M.$("#rotulo"), t, 1.4, { dist: 40 });
+    barras.forEach(({ col, t: tb }) => {
+      const p = M.prog(t, tb, 0.8, "forte");
+      col.querySelector(".barra").style.transform = `scaleY(${p})`;
+      col.style.opacity = M.limitar((t - tb) / 0.25);
+      M.contar(col.querySelector(".barra-valor"), col.querySelector(".barra-valor").dataset.v || (col.querySelector(".barra-valor").dataset.v = col.querySelector(".barra-valor").textContent), t, tb, 0.8);
+    });
+    M.$(".m1").style.transform = `translate(${Math.cos(t * 0.5) * -80}px, ${Math.sin(t * 0.6) * 70}px)`;
+  },
+};
+</script>
+</body>
+</html>

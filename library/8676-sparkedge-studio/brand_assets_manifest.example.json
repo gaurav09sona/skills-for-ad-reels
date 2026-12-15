@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "source": "User-supplied SPARKEDGE_BRANDING_ASSETS_v1.zip, extracted and checked against the six Dropbox block-based content hashes and byte sizes on 2026-11-29",
+  "branding_root": "PROJECT/branding",
+  "note": "All six static PNG source files are present in the GitHub repository under assets/logo/ and assets/watermark/. Their uploaded byte sizes match the expected source sizes; source originals were independently checked against Dropbox block-based content hashes before upload. The four current approved motion assets are stored under assets/branding/ and probed by scripts/verify_brand_media.py.",
+  "assets": [
+    {
+      "file": "logo/SPARKEDGE_MASTER_ORIGINAL.png",
+      "source_path": "/sparkedge_branding_v1/logo/SPARKEDGE_MASTER_ORIGINAL.png",
+      "expected_size": 156704,
+      "dropbox_content_hash": "4ba213718e83d4d1b7bf308921fd42a246efb586d3135e662aae0fdf1325c5b8",
+      "role": "immutable_master_logo",
+      "enabled": false
+    },
+    {
+      "file": "logo/SPARKEDGE_MASTER_TRIMMED.png",
+      "source_path": "/sparkedge_branding_v1/logo/SPARKEDGE_MASTER_TRIMMED.png",
+      "expected_size": 116062,
+      "dropbox_content_hash": "34bba06b6accdb6908b263a4762e76df0dae2e568df9f87febb379f0408e1eef",
+      "role": "supplied_trimmed_logo_variant",
+      "enabled": false
+    },
+    {
+      "file": "logo/SPARKEDGE_LIGHTNING_ICON.png",
+      "source_path": "/sparkedge_branding_v1/logo/SPARKEDGE_LIGHTNING_ICON.png",
+      "expected_size": 49852,
+      "dropbox_content_hash": "547ec2e9f77cc584d01feb81f87089175d2d117dc14bb07f053f7c2499ff5d58",
+      "role": "supplied_lightning_icon",
+      "enabled": false
+    },
+    {
+      "file": "logo/SPARKEDGE_WORDMARK.png",
+      "source_path": "/sparkedge_branding_v1/logo/SPARKEDGE_WORDMARK.png",
+      "expected_size": 62975,
+      "dropbox_content_hash": "e76673fbf2979632e113c62a2de24656ec27f17bda73b967c921764210dbeb0e",
+      "role": "supplied_wordmark",
+      "enabled": false
+    },
+    {
+      "file": "watermark/SPARKEDGE_WATERMARK_420.png",
+      "source_path": "/sparkedge_branding_v1/watermark/SPARKEDGE_WATERMARK_420.png",
+      "expected_size": 77590,
+      "dropbox_content_hash": "cd05d3e2129a82e2202ebd7f0b5aef176a8536c073fda6f87f8d253d683ba5c2",
+      "role": "wordmark_watermark",
+      "enabled": false
+    },
+    {
+      "file": "watermark/SPARKEDGE_ICON_WATERMARK_256.png",
+      "source_path": "/sparkedge_branding_v1/watermark/SPARKEDGE_ICON_WATERMARK_256.png",
+      "expected_size": 22111,
+      "dropbox_content_hash": "c8b1f625b16492982cfc273286e382a2eb8688cae4b3e7d3adbf8178e834ad40",
+      "role": "icon_watermark",
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  repro-layerwise-trace.html — reproduction of the FIRST figure in Distill's GNN intro:
+  "Hover over a node ... to see how it accumulates information from nodes around it
+  through the layers of the network."
+  Built from the kit: GraphView (one per layer, labels off, gold nodes) inside CSS-3D
+  layer cards + the new ConnectorLayer for the cross-layer dashed cascade.
+  Render: python3 tools/render.py examples/repro-layerwise-trace.html --root . --widths 1100
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Layerwise trace (reproduction)</title>
+<link rel="stylesheet" href="../lib/theme.css" />
+<style>
+  body { margin: 0; background:#fff; }
+  #lt { position: relative; height: 360px; }
+  #lt .layer-card {
+    position: absolute; top: 64px; width: 300px; height: 300px;
+    background: rgba(250,250,250,.9); border: 1px solid #ccc;
+    transform: scale(0.7) perspective(1000px) rotateY(-45deg) rotateZ(24deg) translateZ(180px);
+  }
+  #lt .layer-label {
+    position: absolute; top: 28px; font-weight: 600; font-size: 15px; color: var(--fig-ink);
+  }
+  #lt .node g, #lt circle { transition: stroke-width 150ms linear, stroke 150ms linear; }
+</style>
+</head>
+<body>
+
+<figure class="distill-figure" id="figure" style="max-width:900px">
+  <div id="lt"></div>
+  <figcaption>
+    Hover over a node in the diagram below to see how it accumulates information from
+    nodes around it through the layers of the network.
+  </figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit } from '../lib/figure-kit.js';
+  import { GraphView } from '../lib/graph-view.js';
+  import { ConnectorLayer } from '../lib/connectors.js';
+  import { sleep } from '../lib/figure-kit.js';
+  installKit(d3);
+
+  const numLayers = 4, numNodes = 5;
+  const GOLD = ['#f2b200', '#ffd255', '#ffeaa9', '#edc949', '#d19f00'];
+  // fixed graph (undirected); self-loops included so info "carries forward" each layer
+  const edgePairs = [[0, 1], [0, 3], [1, 2], [1, 4], [2, 3], [3, 4]];
+  const neighbors = d3.range(numNodes).map((i) => new Set([i]));   // include self
+  edgePairs.forEach(([a, b]) => { neighbors[a].add(b); neighbors[b].add(a); });
+  const links = edgePairs.map(([a, b]) => ({ source: a, target: b }));
+
+  const root = d3.select('#lt');
+  const cards = [], gviews = [], circles = [];   // circles[layer][id] = DOM circle
+  const cardLeft = (L) => 30 + L * 200;
+
+  for (let L = 0; L < numLayers; L++) {
+    root.append('div').attr('class', 'layer-label').style('left', cardLeft(L) + 'px').text('Layer ' + L);
+    const card = root.append('div').attr('class', 'layer-card').style('left', cardLeft(L) + 'px');
+    cards.push(card);
+    const gv = new GraphView(d3, { sel: card, totalWidth: 300, totalHeight: 300,
+      radius: 16, labels: false, edgeColor: '#cfcfcf' });
+    const nodes = d3.range(numNodes).map((i) => ({
+      id: i,
+      color: d3.color(GOLD[i]).darker(L * 0.5).toString(),
+      stroke: d3.color(GOLD[i]).darker(L * 0.5 + 1).toString(),
+    }));
+    gv.setData({ nodes, links: links.map((l) => ({ ...l })) });
+    gviews.push(gv);
+    circles[L] = {};
+    gv.nodeG.each(function (d) { circles[L][d.id] = d3.select(this).select('circle').node(); });
+  }
+
+  // overlay for the cross-layer dashed cascade
+  const cx = new ConnectorLayer(d3, { container: '#lt', zIndex: 10 });
+
+  let runId = 0;
+  const resetHighlights = () => gviews.forEach((gv) => gv.paint());
+  const highlight = (L, id) => d3.select(circles[L][id]).attr('stroke', '#222').attr('stroke-width', 5);
+
+  async function cascade(L, id, depth, my) {
+    if (my !== runId || depth > numLayers) return;
+    highlight(L, id);
+    await sleep(320);
+    if (my !== runId) return;
+    if (L < numLayers - 1) {
+      neighbors[id].forEach((nb) =>
+        cx.draw(circles[L][id], circles[L + 1][nb], { dashed: true, animate: true, duration: 650, opacity: 0.9 }));
+      await sleep(320);
+      if (my !== runId) return;
+      neighbors[id].forEach((nb) => cascade(L + 1, nb, depth + 1, my));
+    }
+  }
+  function start(L, id) { runId++; cx.clear(); resetHighlights(); cascade(L, id, 1, runId); }
+  function stop() { runId++; cx.clear(); resetHighlights(); }
+
+  gviews.forEach((gv, L) => gv.nodeG
+    .on('mouseenter', (e, d) => start(L, d.id))
+    .on('mouseleave', stop)
+    .on('click', (e, d) => start(L, d.id)));
+
+  // mark a node so the render tool captures the cascade
+  setTimeout(() => d3.select(circles[0][0]).attr('data-hover-demo', ''), 0);
+</script>
+</body>
+</html>

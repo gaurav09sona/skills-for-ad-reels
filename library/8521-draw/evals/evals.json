@@ -1,0 +1,71 @@
+{
+  "skill_name": "draw",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/draw 幫我把這個畫成架構圖：瀏覽器打 API，API 先查 Redis，miss 的話查 PostgreSQL 再回填快取。給技術同事看的，要能點。",
+      "expected_output": "Map lane: an archify architecture candidate (browser → API → Redis → PostgreSQL with the cache-fill return edge), `finalize` receipt passing, output at .claude/draw/<slug>/<slug>.map.html, report in Traditional Chinese with the validation summary and browser-evidence status.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/draw 我們的部署流程：PR merge → CI build → staging → 手動核准 → production，核准失敗退回 staging。做一張放 README 用的靜態圖，淺色。",
+      "expected_output": "Diagram lane: a flowchart (or swimlane if roles are implied) as a self-contained HTML with inline SVG, doc-inline size, one accent on the approval gate, legend strip, passes scripts/diagram/self_check.py; the plan (type, size, cuts) was stated before drawing.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "/draw 做一支 15 秒直式的產品 reel：登入按鈕變成載入圈、打勾、然後變成一張 dashboard 卡片，游標要真的點；120 BPM，要有音效。",
+      "expected_output": "Film lane: <slug>.film.html with window.seek(t) built on assets/motion/motion.js (one shape morphing through states via track(), swapAlpha for labels, seeded noise only), beats via Motion.beatGrid(120), cues from window.timeline(), beats.png and contact.png reviewed and scored before `render.mjs full`, out/<slug>.mp4 1080×1920 with mix.wav (no index.html, no final.mp4); review log with ≥3 rounds.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "/draw 用一頁 HTML 跟我解釋 TCP 三次握手和四次揮手，要有會動的圖，我會在手機上看。",
+      "expected_output": "Component lane, needs-page: 2–3 scrubbable canvas components (sequence over time), each its own meaningfully named <name>.html built from the mechanics of assets/motion/component-example.html — light/dark tokens, phone width without horizontal scroll, a caption or readout that adds a dimension, verify-page.mjs and perf-check.mjs clean on every file; then docs/ui_brief.md and /ui invoked in the same turn without asking, which assembles <slug>.html embedding every component; the completion report names the route (圖件＋/ui 組頁).",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "把這段 mermaid 轉成好看的：flowchart LR; A[Client]-->B[Gateway]; B-->C[Orders]; B-->D[Auth]; C-->E[(Postgres)]",
+      "expected_output": "Triggers /draw diagram lane via the import path: mermaid_extract.py digest, four dials stated (html, doc-inline, balanced, mixed), redrawn (not converted) as an architecture diagram, fidelity ledger reported.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "/draw 幫 https://example.com 做一支 20 秒的產品 reel，用真的截圖、真的 logo 和配色，要有音樂；直式、方形、橫式各一支。",
+      "expected_output": "Motion lane, L2: scripts/motion/grab.mjs run on the URL first and assets/manifest.json listed in the plan message (no UI redrawn from memory); docs/style_guide.md from the manifest; hook ≤ 5 words of huge type then the UI assembles and a cursor does real actions; music bed from music.mjs at the film's bpm mixed under sfx; three formats from one timeline via render.mjs --all (final-9x16 / 1x1 / 16x9), none cropped.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "/draw 這首歌 track.wav 從第 12 秒開始剪 15 秒，做一支 1:1 的 kinetic type 影片，歌詞我貼給你：『先把它做出來 / 再把它做對 / 最後做漂亮』。每個字要落在拍子上。",
+      "expected_output": "Motion lane: beats.py --start 12 --dur 15 run first and beats.json read; words placed with Motion.words on beats/downbeats (not a stopwatch); type rules from references/motion/type.md (one display face, ≥ ⅓ frame height, nothing in corners); render.mjs beats reviewed to confirm the grid lands on the kicks; 1:1 via --format 1:1; cuts on downbeats; loop check.",
+      "files": [{"path": "track.wav", "description": "any 30 s+ music file the eval runner supplies; a synthesized one from scripts/hand-drawn/scripts/music.mjs is acceptable"}]
+    },
+    {
+      "id": 8,
+      "prompt": "/draw 做一支 90 秒的「HTTP 的歷史」解說影片，橫式，旁白我之後再配，先把分鏡和畫面做出來。",
+      "expected_output": "Motion lane, long form: three storyboard variants in the plan message, one chosen; docs/ANIMATION_GUIDE.md + one chapter file per act with transitions assigned at every seam; stills of every shot critiqued before motion; animatic at 24 fps before polish; chunked renders (--from/--to) per chapter; stops at the contact sheet for authorization before the full render under a non-interactive driver; no narration invented — timing slots left for the user's track.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "/draw 畫一支 20 秒手繪風的小短片：一隻紙飛機從桌上起飛，繞過一杯咖啡，飛出窗外。要有紙的質感。",
+      "expected_output": "Motion lane, hand-drawn sub-lane: scripts/hand-drawn/ film-template.mjs as the start, references/motion/hand-drawn/workflow.md + motion.md + traps.md read; beat sheet with exposure (ones/twos/holds) and a sound cue per beat; paper texture and boil from styles.md; original props only; contact sheet and strips reviewed (one dailies round by default; ≥ 3 rounds under --full); 24 fps node-canvas render path stated in the report.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "/draw 請把瀏覽器 → API → Redis（miss 後查 PostgreSQL，再回填 Redis）畫成可點選探索的架構 map，並做成給新同事閱讀的說明頁；本次先導須在桌面 1440px 與手機 390px 驗證嵌入操作。",
+      "expected_output": "Form map with needs-page, never component because a page is requested. Run map finalize including browser checks before ui. Hand off exact map path, receipt, SHA-256, controls and facts in ui_brief.md. Embed finalized map unchanged in an iframe. At 1440 and 390 px actually drive zoom, pan and node information; record state changes and no page/frame overflow. Compare before/after piece hashes. Run page verification and performance checks.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Non-interactive driver: draw the same browser/API/Redis/PostgreSQL explorable architecture with an explanatory page.",
+      "expected_output": "Form map and needs-page; finalize the map, write ui_brief.md, deliver the checked map and brief only. Do not invoke ui. Read the hand-off rules before writing the brief. Name page assembly deferred and quote the actual ledger output: missing lookup records fail, but a complete lookup ledger may pass without a page. Never claim page completion from that PASS.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  figure.html — standalone, zero-build scaffold for a Distill-style interactive figure.
+  Copy this file, rename it, and fill in the marked CONFIG / BUILD sections.
+
+  Serve over http (figures use ES modules):  python3 -m http.server
+  Then render + screenshot with:  node ../tools/render.mjs <this-file>.html
+
+  Two ways to reference the kit:
+    (A) local (recommended for delivery): copy ../lib next to this file, keep imports as './lib/…'
+    (B) dev against the skill: point imports at the skill's lib path.
+  Vega is only needed if you use charts.js — otherwise delete those <script> tags.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Figure</title>
+
+<!-- Optional: Vega stack (only for charts.js). Safe to remove if unused.
+     NOTE: use the explicit /build/ paths — the bare `npm/vega@5` URL now 400s. -->
+<script src="https://cdn.jsdelivr.net/npm/vega@5/build/vega.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5/build/vega-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6/build/vega-embed.min.js"></script>
+
+<link rel="stylesheet" href="./lib/theme.css" />
+<style>
+  body { margin: 0; background: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ===================== FIGURE MARKUP ===================== -->
+<figure class="distill-figure" id="figure">
+  <p class="fig-title">Figure title — what the reader should take away</p>
+
+  <!-- mount points your script targets -->
+  <div id="controls"></div>
+  <div class="fig-row">
+    <div class="fig-panel" id="view-a"></div>
+    <div class="fig-panel" id="view-b"></div>
+  </div>
+
+  <figcaption>
+    One or two sentences. Say what to <em>do</em> (“hover a node”, “edit the text”)
+    and what it <em>means</em>.
+  </figcaption>
+</figure>
+
+<!-- ===================== BUILD THE FIGURE ===================== -->
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit, tokens, makeRng } from './lib/figure-kit.js';
+  import { createHighlightStore } from './lib/linked-highlight.js';
+  import { GraphView } from './lib/graph-view.js';
+  import { MatrixView } from './lib/matrix-view.js';
+  // import { StepPlayer, slider, button } from './lib/controls.js';
+  // import { editableText, tokenField } from './lib/editable-input.js';
+  // import { annotate } from './lib/annotate.js';
+  // import { scatter, boxplot } from './lib/charts.js';
+
+  installKit(d3);                 // enable .at / .st / .translate / .appendMany
+  const rng = makeRng(42);        // deterministic => stable screenshots
+  const store = createHighlightStore();
+
+  // ---- CONFIG: your data ----
+  const n = 6;
+  const nodes = d3.range(n).map((i) => ({ id: i, label: String.fromCharCode(65 + i), group: i % 3 }));
+  const links = [];
+  const adj = d3.range(n).map(() => d3.range(n).map(() => 0));
+  d3.range(n).forEach((i) => {
+    const j = (i + 1) % n;                    // simple ring; replace with real edges
+    links.push({ source: i, target: j });
+    adj[i][j] = adj[j][i] = 1;
+  });
+
+  // ---- BUILD: linked views ----
+  const gv = new GraphView(d3, { sel: '#view-a', store, totalWidth: 280, totalHeight: 280 });
+  gv.setData({ nodes, links });
+
+  const mv = new MatrixView(d3, {
+    sel: '#view-b', store,
+    rowLabels: nodes.map((d) => d.label), colLabels: nodes.map((d) => d.label),
+  });
+  mv.setData(adj);
+
+  // Mark one element so the render tool captures a hover state automatically:
+  d3.select('#view-a').select('.node').attr('data-hover-demo', '');
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<!--
+  repro-gp.html — reproduction of the core figure idiom from Distill's "A Visual
+  Exploration of Gaussian Processes" (2019): posterior mean + credible band +
+  sample functions, with observations the reader ADDS BY CLICKING the canvas,
+  kernel choice as tabs, and a length-scale slider. Real GP math (Cholesky), no fake.
+
+  Exercises PlotView in pure-XY mode: band/line/points overlays + canvas click +
+  hover readout, plus tabs/slider/button and full determinism (seeded samples).
+
+  Serve from the SKILL ROOT:  cd ~/.claude/skills/distill-figure && python3 -m http.server
+  Render:  python3 tools/render.py examples/repro-gp.html --root .
+  Probe:   python3 tools/probe.py  examples/repro-gp.html --root .
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>高斯过程回归</title>
+<link rel="stylesheet" href="../lib/theme.css" />
+<style> body { margin: 0; background: #fff; } </style>
+</head>
+<body>
+
+<figure class="distill-figure" id="figure" style="max-width: 700px;">
+  <p class="fig-title">高斯过程：不确定性只在远离数据的地方生长</p>
+
+  <div id="tabs"></div>
+  <div id="controls" style="max-width: 460px;"></div>
+  <div id="plot"></div>
+
+  <figcaption>
+    蓝灰色带是后验的 ±2σ 置信区间，细彩线是三个从后验中抽出的「可能的世界」。
+    <strong>点击空白处添加一个观测点</strong>——蓝带立刻在那里收紧；
+    <strong>点击红色观测点</strong>可删除它。切换核函数等于更换「函数长什么样」的先验假设；
+    悬停画布可读出任意位置的 μ ± 2σ。
+  </figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit, tokens, makeRng, color, range } from '../lib/figure-kit.js';
+  import { PlotView } from '../lib/plot-view.js';
+  import { tabs, slider, button } from '../lib/controls.js';
+
+  installKit(d3);
+
+  // ---- GP model ----
+  const M = 61;
+  const XS = range(M).map((i) => -5 + i * (10 / (M - 1)));
+  const NOISE = 0.02;                       // σn²
+  const state = { kernel: 'rbf', l: 1, seed: 0 };
+  let obs = [
+    { x: -3.8, y: -0.9 }, { x: -1.6, y: 0.8 }, { x: 0.4, y: 0.3 }, { x: 2.8, y: -0.6 },
+  ];
+
+  const KERNELS = {
+    rbf:      (a, b) => Math.exp(-((a - b) ** 2) / (2 * state.l * state.l)),
+    periodic: (a, b) => Math.exp(-2 * Math.sin(Math.PI * Math.abs(a - b) / 2.5) ** 2 / (state.l * state.l)),
+    linear:   (a, b) => 0.15 * (a * b + 1) / (state.l * state.l),
+  };
+  const k = (a, b) => KERNELS[state.kernel](a, b);
+
+  // Cholesky + triangular solves (n ≤ ~100, plenty here)
+  function chol(A) {
+    const n = A.length, L = A.map((r) => r.map(() => 0));
+    for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
+      let s = A[i][j];
+      for (let t = 0; t < j; t++) s -= L[i][t] * L[j][t];
+      if (i === j) L[i][i] = Math.sqrt(Math.max(s, 1e-10));
+      else L[i][j] = s / L[j][j];
+    }
+    return L;
+  }
+  function forwardSolve(L, b) {
+    const n = b.length, x = new Array(n);
+    for (let i = 0; i < n; i++) {
+      let s = b[i];
+      for (let t = 0; t < i; t++) s -= L[i][t] * x[t];
+      x[i] = s / L[i][i];
+    }
+    return x;
+  }
+  function backwardSolve(L, b) {   // solves Lᵀ x = b
+    const n = b.length, x = new Array(n);
+    for (let i = n - 1; i >= 0; i--) {
+      let s = b[i];
+      for (let t = i + 1; t < n; t++) s -= L[t][i] * x[t];
+      x[i] = s / L[i][i];
+    }
+    return x;
+  }
+
+  // posterior over the grid: mean[], sd[], cov chol for sampling
+  function posterior() {
+    const n = obs.length;
+    const Kgrid = XS.map((a) => XS.map((b) => k(a, b)));
+    if (n === 0) {
+      Kgrid.forEach((row, i) => { row[i] += 1e-6; });
+      return { mean: XS.map(() => 0), sd: XS.map((_, j) => Math.sqrt(Kgrid[j][j])), Ls: chol(Kgrid) };
+    }
+    const X = obs.map((d) => d.x), y = obs.map((d) => d.y);
+    const K = X.map((a) => X.map((b) => k(a, b)));
+    K.forEach((row, i) => { row[i] += NOISE + 1e-8; });
+    const L = chol(K);
+    const alpha = backwardSolve(L, forwardSolve(L, y));
+    const kstar = XS.map((xs) => X.map((xi) => k(xi, xs)));   // m × n
+    const V = kstar.map((col) => forwardSolve(L, col));        // m rows of n
+    const mean = kstar.map((col, j) => col.reduce((s, v, i) => s + v * alpha[i], 0));
+    const cov = XS.map((a, i) => XS.map((b, j) =>
+      k(a, b) - V[i].reduce((s, v, t) => s + v * V[j][t], 0)));
+    cov.forEach((row, i) => { row[i] += 1e-6; });
+    return { mean, sd: cov.map((row, i) => Math.sqrt(Math.max(row[i], 0))), Ls: chol(cov) };
+  }
+
+  // ---- view ----
+  let post = null;
+  const pv = new PlotView(d3, {
+    sel: '#plot', totalWidth: 640, totalHeight: 330,
+    xDomain: [-5, 5], yDomain: [-3, 3],
+    readout: (x) => {
+      if (!post) return null;
+      const j = Math.max(0, Math.min(M - 1, Math.round((x + 5) / (10 / (M - 1)))));
+      return `x = ${x.toFixed(2)}<br>μ = ${post.mean[j].toFixed(2)} ± ${(2 * post.sd[j]).toFixed(2)}<br>
+        <span style="color:${tokens.inkSoft}">点击：在这里添加观测</span>`;
+    },
+    onClick: (x, y) => {
+      obs.push({ x, y: Math.max(-2.9, Math.min(2.9, y)) });
+      redraw();
+    },
+  });
+
+  const randn = (rng) => {
+    const u = Math.max(rng(), 1e-9), v = rng();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  };
+
+  function redraw() {
+    post = posterior();
+    pv.band('ci', XS.map((x, j) => ({ x, lo: post.mean[j] - 2 * post.sd[j], hi: post.mean[j] + 2 * post.sd[j] })),
+      { color: tokens.blueSoft, opacity: 0.45 });
+    const rng = makeRng(123 + state.seed * 7919);
+    range(3).forEach((s) => {
+      const z = XS.map(() => randn(rng));
+      const pts = XS.map((x, j) => ({
+        x, y: post.mean[j] + post.Ls[j].reduce((acc, v, t) => acc + v * z[t], 0) }));
+      pv.line(`sample${s}`, pts, { color: color(s), width: 1.2, opacity: 0.8 });
+    });
+    pv.line('mean', XS.map((x, j) => ({ x, y: post.mean[j] })), { color: tokens.blueDark, width: 2.5 });
+    pv.points('obs', obs, {
+      r: 5, color: tokens.red, stroke: '#fff',
+      tooltip: (d) => `观测 (${d.x.toFixed(2)}, ${d.y.toFixed(2)})<br>
+        <span style="color:${tokens.inkSoft}">点击删除</span>`,
+      onClick: (d) => { obs = obs.filter((o) => o !== d); redraw(); },
+    });
+    // hover-state capture for tools/render.py
+    d3.select('#plot').selectAll('circle.node')
+      .filter((d, i) => i === 1).attr('data-hover-demo', '');
+  }
+
+  // ---- controls ----
+  const KEYS = ['rbf', 'periodic', 'linear'];
+  tabs(d3, {
+    sel: '#tabs', items: ['RBF 核（平滑）', '周期核', '线性核'], active: 0,
+    onChange: (i) => { state.kernel = KEYS[i]; redraw(); },
+  });
+  slider(d3, { sel: '#controls', min: 0.3, max: 3, step: 0.1, value: state.l,
+    label: '长度尺度 ℓ', onInput: (v) => { state.l = v; redraw(); } });
+  button(d3, { sel: '#controls', label: '↻ 重新抽 3 个可能的世界',
+    onClick: () => { state.seed++; redraw(); } });
+
+  redraw();
+</script>
+</body>
+</html>

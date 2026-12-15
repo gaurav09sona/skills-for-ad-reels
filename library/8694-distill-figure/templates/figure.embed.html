@@ -1,0 +1,36 @@
+<!--
+  figure.embed.html — minimal snippet to drop ONE finished figure into an existing
+  article/blog/Quarto/Notion-export page. Paste this block where you want the figure.
+
+  Requirements on the host page:
+    • served over http(s) (ES modules don't run from file://)
+    • the ./lib folder copied alongside, OR change the import paths to where lib lives
+    • (only if using charts.js) the three vega <script> tags in the host <head>
+
+  Replace MOUNT ids and the build block with your finished figure's code.
+-->
+
+<link rel="stylesheet" href="./lib/theme.css" />
+
+<figure class="distill-figure" id="my-figure">
+  <p class="fig-title">Figure title</p>
+  <div class="fig-row">
+    <div class="fig-panel" id="my-figure-view"></div>
+  </div>
+  <figcaption>What to do, and what it means.</figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit } from './lib/figure-kit.js';
+  import { createHighlightStore } from './lib/linked-highlight.js';
+  import { GraphView } from './lib/graph-view.js';
+
+  installKit(d3);
+  const store = createHighlightStore();
+  const gv = new GraphView(d3, { sel: '#my-figure-view', store, totalWidth: 280, totalHeight: 280 });
+  gv.setData({
+    nodes: [{ id: 0, label: 'A' }, { id: 1, label: 'B' }, { id: 2, label: 'C' }],
+    links: [{ source: 0, target: 1 }, { source: 1, target: 2 }],
+  });
+</script>

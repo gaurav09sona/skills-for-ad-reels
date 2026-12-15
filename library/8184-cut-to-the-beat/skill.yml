@@ -1,0 +1,20 @@
+slug: cut-to-the-beat
+name: Cut to the beat
+seoTitle: "Cut to the Beat: Beat-Synced Video Editing With AI"
+summary: Cut footage, captions and motion graphics to the music's beat with a beat map, a frame-snapped cut list and checks.
+category: audio
+tags: [beat-sync, music, montage, rhythm]
+cover: cover.svg
+preview: preview.mp4
+adaptedBySubclip: false
+license: ISC
+upstream: null
+addedAt: 2026-11-23
+updatedAt: 2026-11-23
+examples:
+  - file: examples/beat-cut-reference.mp4
+    caption: "1. Beat-cut montage: 13 shots at 120 BPM, four-beat to one-beat cuts. Code-rendered scenes, CC0 loop. No AI model."
+  - file: examples/one-second-contact-sheet.jpg
+    caption: "2. One frame per second: each shot change lands on a bar line or beat. Code-rendered scenes, no AI model."
+examplesCredit: "Test outputs made with this skill in Subclip. Scenes rendered in code (HTML and SVG): no image or video model. Music: drum and bass loop at 120 BPM by josefpres on Freesound (CC0)."
+examplesKind: test

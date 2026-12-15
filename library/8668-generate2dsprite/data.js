@@ -1,0 +1,4 @@
+window.heroesData = {
+  "anim": [],
+  "static": []
+};

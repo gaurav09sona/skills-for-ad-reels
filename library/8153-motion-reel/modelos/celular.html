@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Celular com conversa</title>
+<link rel="stylesheet" href="../motor/estilo.css">
+<style>
+  .topo { position: absolute; left: 90px; right: 90px; top: 150px; text-align: center; }
+  .topo .rotulo { color: var(--destaque); }
+  .topo .titulo { font-size: 76px; margin-top: 18px; }
+  .celular {
+    position: absolute; left: 50%; top: 470px; width: 700px; height: 1340px; margin-left: -350px;
+    border-radius: 96px; background: #0a1513; padding: 20px;
+    box-shadow: 0 60px 120px rgba(0,0,0,.45), inset 0 0 0 3px rgba(255,255,255,.08);
+  }
+  .tela { position: relative; width: 100%; height: 100%; border-radius: 78px; overflow: hidden; background: #021f1b; }
+  .ilha { position: absolute; top: 22px; left: 50%; width: 190px; height: 52px; margin-left: -95px; border-radius: 26px; background: #000; z-index: 5; }
+  .cabeca { position: absolute; left: 0; right: 0; top: 0; height: 210px; padding: 100px 40px 0; display: flex; gap: 22px; align-items: center; background: var(--fundo-2); z-index: 4; }
+  .avatar { width: 84px; height: 84px; flex: 0 0 84px; border-radius: 50%; background: var(--ouro); color: #000; display: flex; align-items: center; justify-content: center; font-family: var(--fonte-titulo); font-weight: 800; font-size: 34px; }
+  .app-nome { font-family: var(--fonte-titulo); font-weight: 700; font-size: 34px; color: #fff; white-space: nowrap; }
+  .app-status { font-size: 24px; color: rgba(255,255,255,.75); margin-top: 4px; min-height: 30px; }
+  .rolo { position: absolute; left: 0; right: 0; top: 210px; bottom: 0; overflow: hidden; }
+  .conversa { position: absolute; left: 0; right: 0; top: 0; padding: 34px 30px; display: flex; flex-direction: column; gap: 20px; }
+  .msg { max-width: 80%; padding: 22px 26px; border-radius: 30px; font-size: 30px; line-height: 1.38; opacity: 0; }
+  .msg.cliente { align-self: flex-start; background: rgba(255,255,255,.10); color: #fff; border-bottom-left-radius: 8px; }
+  .msg.agente { align-self: flex-end; background: #11665a; color: #fff; border-bottom-right-radius: 8px; }
+  .msg .hora { display: block; text-align: right; font-size: 20px; color: rgba(255,255,255,.6); margin-top: 6px; }
+  .digitando { align-self: flex-end; background: #11665a; border-radius: 30px; border-bottom-right-radius: 8px; padding: 26px 30px; display: flex; gap: 10px; opacity: 0; position: absolute; right: 30px; }
+  .digitando i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.85); display: block; }
+  .aviso {
+    position: absolute; left: 24px; right: 24px; top: 96px; z-index: 6; padding: 24px 26px; border-radius: 34px;
+    background: rgba(250, 250, 248, .97); color: #0a1513; display: flex; gap: 20px; align-items: center; opacity: 0;
+    box-shadow: 0 24px 50px rgba(0,0,0,.35);
+  }
+  .aviso .icone { width: 70px; height: 70px; flex: 0 0 70px; border-radius: 18px; background: var(--fundo-2); display: flex; align-items: center; justify-content: center; }
+  .aviso .a-titulo { font-family: var(--fonte-titulo); font-weight: 700; font-size: 28px; }
+  .aviso .a-texto { font-size: 26px; color: #3b4a47; margin-top: 4px; line-height: 1.3; }
+  .m1 { width: 900px; height: 900px; left: -300px; top: 900px; background: var(--fundo-3); opacity: .45; }
+</style>
+</head>
+<body>
+<div class="palco">
+  <div class="mancha m1"></div>
+  <div class="faixa-ouro"></div>
+  <div class="topo"><div class="rotulo" id="kicker"></div><h1 class="titulo" id="titulo"></h1></div>
+  <div class="celular" id="celular">
+    <div class="tela">
+      <div class="ilha"></div>
+      <div class="cabeca"><div class="avatar" id="avatar"></div><div><div class="app-nome" id="app"></div><div class="app-status" id="status"></div></div></div>
+      <div class="rolo"><div class="conversa" id="conversa"></div>
+        <div class="digitando" id="digitando"><i></i><i></i><i></i></div></div>
+      <div class="aviso" id="aviso">
+        <div class="icone"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#dfac16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div><div class="a-titulo" id="a-titulo"></div><div class="a-texto" id="a-texto"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../motor/runtime.js"></script>
+<script>
+/* Dados:
+   kicker, titulo (*palavra* em dourado), app (nome do contato), iniciais, status,
+   itens: [{ de: "cliente" | "agente", texto, hora }], ritmo (1 = normal; 1.2 = mais rápido),
+   notificacao: { titulo, texto } (cai no fim da conversa),
+   destaques: [{ item: número da mensagem (1, 2...) ou "notificacao", espera: segundos ampliado, escala }]
+     (no fim, um dedo toca o item e ele salta para a frente da tela), toque (false = sem o dedo),
+   duracao (opcional, calculada) */
+const PADRAO = {
+  kicker: "Agente no WhatsApp",
+  titulo: "Atende, agenda e *confirma*",
+  app: "Clínica Sorriso",
+  iniciais: "CS",
+  status: "online",
+  ritmo: 1,
+  itens: [
+    { de: "cliente", texto: "Oi! Tem horário para limpeza essa semana?" },
+    { de: "agente", texto: "Oi, Ana! Tenho quinta às 14h ou sexta às 9h. Qual prefere?" },
+    { de: "cliente", texto: "Quinta às 14h" },
+    { de: "agente", texto: "Pronto, agendado! Te mando um lembrete um dia antes." },
+  ],
+  notificacao: { titulo: "Agenda atualizada", texto: "Ana Souza · quinta, 14h · limpeza" },
+  destaques: [{ item: "notificacao", espera: 1.6, escala: 1.35 }],
+  toque: true,
+};
+let D, msgs = [], linha = [], fim = 0, alturas = [], saltos = [], toques = [];
+
+window.CENA = {
+  duracao: 8,
+  preparar(dados) {
+    D = { ...PADRAO, ...dados };
+    const k = 1 / (D.ritmo || 1);
+    M.palavras(M.$("#titulo"), D.titulo);
+    M.caber(M.$("#titulo"), 200);
+    M.$("#app").textContent = D.app;
+    M.$("#avatar").textContent = D.iniciais || D.app.slice(0, 2).toUpperCase();
+    const conversa = M.$("#conversa");
+    let t = 1.3;
+    D.itens.forEach((it, i) => {
+      const el = document.createElement("div");
+      el.className = "msg " + (it.de === "agente" ? "agente" : "cliente");
+      el.innerHTML = "";
+      el.appendChild(document.createTextNode(it.texto));
+      const h = document.createElement("span"); h.className = "hora"; h.textContent = it.hora || "";
+      if (it.hora) el.appendChild(h);
+      conversa.appendChild(el);
+      let digita = null;
+      if (it.de === "agente") { digita = t; t += 0.9 * k; }
+      linha.push({ el, t, digita, de: it.de });
+      M.som(t, "pop", 0.45);
+      t += (0.75 + Math.min(it.texto.length, 90) * 0.018) * k;
+    });
+    // Medir onde cada mensagem termina, para rolar a conversa quando encher a tela.
+    const visivel = M.$(".rolo").clientHeight - 40;
+    linha.forEach((l) => {
+      const base = l.el.offsetTop + l.el.offsetHeight;
+      l.rolagem = Math.max(0, base - visivel);
+      l.topo = l.el.offsetTop;
+    });
+    fim = t;
+    if (D.notificacao) { this.avisoT = fim + 0.2; M.som(this.avisoT, "notificacao", 0.55); fim += 1.6; }
+    M.$("#a-titulo").textContent = (D.notificacao || {}).titulo || "";
+    M.$("#a-texto").textContent = (D.notificacao || {}).texto || "";
+    (D.destaques || []).forEach((d, k) => {
+      const el = d.item === "notificacao" ? M.$("#aviso") : (linha[(d.item || 1) - 1] || {}).el;
+      if (!el) return;
+      const tap = fim + 0.3;
+      const ini = tap + (D.toque === false ? 0 : 0.35);
+      if (D.toque !== false) { toques.push({ t: tap, alvo: el, clique: true }); M.som(tap, "click", 0.4); }
+      M.som(ini, "whoosh", 0.35);
+      saltos.push({ el, ini, chave: "s" + k, escala: d.escala || 1.35, dur: d.espera || 1.6 });
+      fim = ini + 0.55 + (d.espera || 1.6) + 0.45;
+    });
+    this.duracao = D.duracao || fim + 1.0;
+    M.som(0.2, "whoosh", 0.3);
+  },
+  quadro(t) {
+    M.digitar(M.$("#kicker"), D.kicker.toUpperCase(), t, 0.1, 32, false);
+    M.cascata(M.$$("#titulo .palavra"), t, 0.25, 0.08, { dist: 50, dur: 0.5 });
+    const cel = M.$("#celular");
+    const p = M.prog(t, 0.2, 0.9, "forte");
+    cel.style.transform = `translateY(${(1 - p) * 500 + Math.sin(t * 1.4) * 6}px)`;
+    cel.style.opacity = M.limitar(p * 2);
+
+    let rolagem = 0, digitandoAgora = null;
+    linha.forEach((l) => {
+      M.entra(l.el, t, l.t, { de: l.de === "agente" ? "direita" : "esquerda", dist: 60, dur: 0.4 });
+      if (t >= l.t) rolagem = l.rolagem;
+      if (l.digita !== null && t >= l.digita && t < l.t) digitandoAgora = l;
+    });
+    // Rolagem suave até a última mensagem visível.
+    const anterior = this._rol || 0;
+    const alvo = rolagem;
+    const ultima = linha.filter((l) => t >= l.t).pop();
+    const desde = ultima ? ultima.t : 0;
+    const prevRol = linha.filter((l) => l.t < desde).map((l) => l.rolagem).pop() || 0;
+    const r = M.mix(prevRol, alvo, M.prog(t, desde, 0.45, "vaivem"));
+    M.$("#conversa").style.transform = `translateY(${-r}px)`;
+
+    const dig = M.$("#digitando");
+    if (digitandoAgora) {
+      dig.style.opacity = 1;
+      dig.style.top = (digitandoAgora.topo - r + 34) + "px";
+      dig.querySelectorAll("i").forEach((b, i) => {
+        b.style.transform = `translateY(${-Math.max(0, Math.sin((t - digitandoAgora.digita) * 9 - i * 0.9)) * 10}px)`;
+      });
+      M.$("#status").textContent = "digitando...";
+    } else {
+      dig.style.opacity = 0;
+      M.$("#status").textContent = D.status;
+    }
+    if (D.notificacao) {
+      const a = M.$("#aviso");
+      const q = M.prog(t, this.avisoT, 0.55, "rebote");
+      a.style.opacity = M.limitar((t - this.avisoT) / 0.2);
+      a.style.transform = `translateY(${(1 - q) * -160}px)`;
+    }
+    M.$(".m1").style.transform = `translate(${Math.sin(t * 0.6) * 80}px, ${Math.cos(t * 0.45) * 60}px)`;
+    saltos.forEach((s) => M.saltar(s.el, t, s.ini, { escala: s.escala, dur: s.dur, chave: s.chave, destino: [540, 1000] }));
+    if (toques.length) M.cursor(t, toques, { tipo: "toque", inicio: [760, 1700], some: 0.3 });
+  },
+};
+</script>
+</body>
+</html>

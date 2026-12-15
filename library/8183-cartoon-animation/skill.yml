@@ -1,0 +1,20 @@
+slug: cartoon-animation
+name: Cartoon animation
+seoTitle: "Cartoon Animation Workflow for AI Video Agents"
+summary: Hand-painted cartoon shots with boiling ink linework, acted emotions and brush-wipe transitions in motion layers.
+category: animation
+tags: [cartoon, hand-painted, character-acting, storyboard]
+cover: cover.svg
+preview: preview.mp4
+adaptedBySubclip: true
+license: MIT
+upstream: { repo: JohnHeibel/ClaudeAnimationBase, author: JohnHeibel, license: MIT, commit: "0ac8bf2b31942376cb6b8c4074715595d512acd2", syncedAt: "2026-11-23" }
+addedAt: 2026-11-23
+updatedAt: 2026-11-25
+examples:
+  - file: examples/bean-and-butterfly-reference.mp4
+    caption: "1. Bean and butterfly: 14 s cartoon with takes, hops, brush wipes and irises. Code-painted layers, no AI model."
+  - file: examples/one-second-contact-sheet.jpg
+    caption: "2. One frame per second: morning meadow, chase, tumble, sunset landing. Code-painted layers, no AI model."
+examplesCredit: "Test outputs made with this skill in Subclip. Scenes painted in code (HyperFrames canvas layers): no image, video or audio model. Music: Marimba loop 2 by BrickDeveloper171 (CC0); boing by Hajisounds (CC0); whoosh and pop from the Subclip SFX library."
+examplesKind: test

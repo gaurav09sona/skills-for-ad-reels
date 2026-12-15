@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  sentence-graph.html — worked example: editable input -> live linked diagram.
+  Type a sentence; each word becomes a node in a chain, mirrored by an adjacency
+  matrix, with a curved annotation. Demonstrates editable-input + annotate +
+  linked graph/matrix. (Generalizes the original text-as-graph.ts to the kit.)
+
+    cd ~/.claude/skills/distill-figure && python3 -m http.server
+    open http://localhost:8000/examples/sentence-graph.html
+  Render: python3 tools/render.py examples/sentence-graph.html --root .
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Text as a graph</title>
+<link rel="stylesheet" href="../lib/theme.css" />
+<style> body { margin: 0; background:#fff; } </style>
+</head>
+<body>
+
+<figure class="distill-figure" id="figure">
+  <p class="fig-title">A sentence is a chain graph</p>
+  <div id="input"></div>
+  <div class="fig-row" style="margin-top:14px">
+    <div class="fig-panel" id="graph"></div>
+    <div class="fig-panel" id="matrix"></div>
+  </div>
+  <figcaption>
+    Edit the text. Each word becomes a node connected to the next, so the adjacency
+    matrix is just a diagonal line. Hover a word-node to see the matching cell.
+  </figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit } from '../lib/figure-kit.js';
+  import { createHighlightStore } from '../lib/linked-highlight.js';
+  import { GraphView } from '../lib/graph-view.js';
+  import { MatrixView } from '../lib/matrix-view.js';
+  import { tokenField } from '../lib/editable-input.js';
+  import { annotate } from '../lib/annotate.js';
+
+  installKit(d3);
+  const store = createHighlightStore();
+
+  const gv = new GraphView(d3, { sel: '#graph', store, totalWidth: 320, totalHeight: 300, directed: true });
+  const mv = new MatrixView(d3, { sel: '#matrix', store, cell: 22 });
+
+  function rebuild(tokens) {
+    const words = tokens.length ? tokens.map((t) => t.token) : ['…'];
+    const nodes = words.map((w, i) => ({ id: i, label: w, group: i }));
+    const links = words.slice(1).map((w, i) => ({ source: i, target: i + 1 }));
+    // chain layout: lay words left-to-right
+    nodes.forEach((n, i) => { n.x = 30 + i * (260 / Math.max(1, words.length - 1)); n.y = 150; });
+    gv.setData({ nodes, links });
+
+    const adj = words.map((_, i) => words.map((_, j) => (j === i + 1 ? 1 : 0)));
+    mv.rowLabels = words; mv.colLabels = words;
+    mv.colorScale = null;            // let it re-pick the boolean scale
+    mv.setData(adj);
+
+    // annotation pointing at the diagonal
+    gv.c.g.selectAll('.annotations').remove();
+    if (words.length >= 3) {
+      annotate(d3, gv.c.g, [{
+        text: 'each word → next', x: 150, y: 70, tx: nodes[1].x + 8, ty: nodes[1].y - 16, curve: -0.3,
+      }]);
+    }
+  }
+
+  tokenField(d3, {
+    sel: '#input', mode: 'word', value: 'Graphs are all around us', width: '100%',
+    placeholder: 'Type a sentence…', onTokens: (toks) => rebuild(toks),
+  });
+
+  // mark a node for the render tool's hover capture
+  setTimeout(() => d3.select('#graph').selectAll('.node').filter((d) => d.id === 2)
+    .attr('data-hover-demo', ''), 0);
+</script>
+</body>
+</html>

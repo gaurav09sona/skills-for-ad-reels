@@ -1,0 +1,61 @@
+{
+  "title": "High-school problem explanation",
+  "subject": "math",
+  "grade": "high school",
+  "language": "zh-CN",
+  "slides": [
+    {
+      "heading": "Problem",
+      "problem": "Paste the problem statement here.",
+      "bullets": [
+        "Identify what is known",
+        "Identify what needs to be found"
+      ],
+      "equations": [],
+      "answer": "",
+      "narration": "Today we will restate the problem, identify the key idea, and solve it step by step.",
+      "duration": 8
+    },
+    {
+      "heading": "Key idea",
+      "problem": "",
+      "bullets": [
+        "Name the theorem, formula, or biological mechanism",
+        "Explain why it applies here"
+      ],
+      "equations": [
+        "formula or relationship"
+      ],
+      "answer": "",
+      "narration": "The key idea is the method that connects the given information to the target answer.",
+      "duration": 10
+    },
+    {
+      "heading": "Step-by-step solution",
+      "problem": "",
+      "bullets": [
+        "Step 1",
+        "Step 2",
+        "Step 3"
+      ],
+      "equations": [
+        "substitution or transformation"
+      ],
+      "answer": "",
+      "narration": "Now we carry out the solution carefully and explain each transformation.",
+      "duration": 12
+    },
+    {
+      "heading": "Final answer",
+      "problem": "",
+      "bullets": [
+        "State the answer",
+        "Mention one common mistake"
+      ],
+      "equations": [],
+      "answer": "Final answer here",
+      "narration": "So the final answer is shown here. Remember the common mistake and check it next time.",
+      "duration": 8
+    }
+  ]
+}

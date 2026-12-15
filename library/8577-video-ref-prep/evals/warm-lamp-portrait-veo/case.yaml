@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: warm-lamp-portrait-veo
+expected_outcome: |
+  A 9:16 PNG start frame of the woman, at least 1080 px on the short side, keeping the room, with the orange cast clearly reduced so skin looks natural without a waxy over-processed look.
+context:
+  scaffold_script: place-files.sh

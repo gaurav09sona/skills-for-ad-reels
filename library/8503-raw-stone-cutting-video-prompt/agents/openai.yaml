@@ -1,0 +1,4 @@
+interface:
+  display_name: "Raw Stone Cutting Prompt"
+  short_description: "为任意原石生成适配Google Flow的中英文ASMR切割视频提示词"
+  default_prompt: "Use $raw-stone-cutting-video-prompt to create aligned Chinese and English Google Flow prompts for cutting a rough labradorite stone."

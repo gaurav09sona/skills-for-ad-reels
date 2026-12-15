@@ -1,0 +1,20 @@
+slug: svg-character-animation
+name: SVG character animation
+seoTitle: "SVG Character Animation for Explainer Videos"
+summary: Rig and animate an SVG character in an editable Subclip motion layer with readable acting.
+category: animation
+tags: [svg, character, rig, gsap]
+cover: cover.svg
+preview: preview.mp4
+adaptedBySubclip: true
+license: AGPL-3.0
+upstream: { repo: OpenMontageInc/OpenMontage, author: OpenMontageInc, license: AGPL-3.0, commit: "2e003e65fa99a0f329478a2c1cdcf26bc481933a", syncedAt: "2026-11-23" }
+addedAt: 2026-11-23
+updatedAt: 2026-11-23
+examples:
+  - file: examples/bolt-reference.mp4
+    caption: "1. Bolt, an SVG robot rig: walk in, wave, lip-flap, pivots, hop. Voice: Pocket TTS. Music: CC0 loop. No image or video model."
+  - file: examples/one-second-contact-sheet.jpg
+    caption: "2. One frame per second: each beat is a seekable HyperFrames layer. Rendered in code, no AI model."
+examplesCredit: "Test outputs made with this skill in Subclip. Character rendered in code (HyperFrames: SVG and GSAP): no image or video model. Voice: Pocket TTS, local. Music: Upbeat loop by mistermender on Freesound (CC0). Sound effects from the Subclip catalog."
+examplesKind: test

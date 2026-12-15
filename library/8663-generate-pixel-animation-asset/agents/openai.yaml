@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Pixel Animation Asset"
+  short_description: "Generated sprites to game-ready animations"
+  default_prompt: "Use $generate-pixel-animation-asset to turn a generated pixel sprite sheet into game-ready frame PNGs, preview GIFs, and a runtime manifest."

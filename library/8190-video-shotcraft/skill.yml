@@ -1,0 +1,28 @@
+slug: video-shotcraft
+name: Video Shotcraft
+seoTitle: "Video Shotcraft: Shot Planning for AI Video (Vincentwei1021/video-shotcraft)"
+summary: Build product promos from shot recipes, real product captures, beat-aligned cuts, and editable music and sound effects.
+category: ui-saas
+tags: [product-promo, shot-recipes, beat-sync, sound-design, hyperframes]
+cover: cover.svg
+preview: preview.mp4
+adaptedBySubclip: true
+license: Apache-2.0
+upstream: { repo: Vincentwei1021/video-shotcraft, author: Vincentwei1021, license: Apache-2.0, commit: "59f3e9b9e936ff2bce0e18446226d770a3f2f61f", syncedAt: "2026-11-23" }
+addedAt: 2026-11-23
+updatedAt: 2026-11-23
+allowlist:
+  - code: external-provider
+    reason: ElevenLabs names identify models called only through Subclip's live catalog and native generate_music tool.
+examples:
+  - file: examples/exploded-view.mp4
+    caption: "A camera tilts around an interface as its panels separate"
+  - file: examples/chart-rescale.mp4
+    caption: "A spike in monthly renders forces the chart axis to rescale"
+  - file: examples/spotlight-title.mp4
+    caption: "A moving spotlight reveals a title against a dark stage"
+  - file: examples/text-mask.jpg
+    caption: "A dashboard shows through oversized title letters"
+  - file: examples/card-entrance.jpg
+    caption: "A product showcase card pairs a large metric with a small line chart"
+examplesCredit: "Examples by Vincentwei1021, Apache-2.0, from github.com/Vincentwei1021/video-shotcraft. The hero preview is our own cut of those examples with text from Subclip's own text templates, no image, video or audio model."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Luy Photo"
+  short_description: "Flat-design editorial illustration from travel photos"
+  default_prompt: "Use $luy-photo to analyze my uploaded photograph. Map its most distinctive visual facts to flat-design shapes, then generate a faithful photo-plus-illustration editorial study with a poetic title and subtitle."

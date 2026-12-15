@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/editing-videos-from-assets/shots.schema.json",
+  "title": "Representative shot candidates v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_manifest", "generated_parameters", "shots", "contact_sheets"],
+  "properties": {
+    "schema_version": {"const": 3},
+    "source_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "fingerprint"],
+      "properties": {
+        "path": {"type": "string"},
+        "fingerprint": {
+          "type": "object",
+          "required": ["content_sha256"],
+          "properties": {"content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+        }
+      }
+    },
+    "generated_parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scene_threshold", "min_shot_duration", "max_shot_duration"],
+      "properties": {
+        "scene_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "min_shot_duration": {"type": "number", "exclusiveMinimum": 0},
+        "max_shot_duration": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "shots": {"type": "array", "items": {"$ref": "#/$defs/shot"}},
+    "contact_sheets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "shot_ids"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "shot_ids": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "proxies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset_id", "path"],
+        "properties": {
+          "asset_id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blur_score", "brightness", "shadow_ratio", "highlight_ratio", "black_ratio", "average_hash"],
+      "properties": {
+        "blur_score": {"type": "number", "minimum": 0},
+        "brightness": {"type": "number", "minimum": 0, "maximum": 255},
+        "shadow_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "highlight_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "black_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "average_hash": {"type": "string", "pattern": "^[0-9a-f]+$"}
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timestamp", "path", "metrics"],
+      "properties": {
+        "timestamp": {"type": ["number", "null"], "minimum": 0},
+        "path": {"type": "string"},
+        "metrics": {"$ref": "#/$defs/metrics"}
+      }
+    },
+    "shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "asset_id", "kind", "source_in", "source_out", "duration", "time_region", "samples", "quality_level", "duplicate_group", "hard_reject_reason"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "asset_id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["video", "image"]},
+        "source_in": {"type": ["number", "null"], "minimum": 0},
+        "source_out": {"type": ["number", "null"], "minimum": 0},
+        "duration": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "time_region": {"enum": ["beginning", "middle", "end", "static"]},
+        "samples": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"$ref": "#/$defs/sample"}},
+        "quality_level": {"enum": ["good", "usable", "poor", "rejected"]},
+        "duplicate_group": {"type": ["string", "null"]},
+        "hard_reject_reason": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

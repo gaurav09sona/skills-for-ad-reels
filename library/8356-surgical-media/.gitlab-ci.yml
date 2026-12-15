@@ -1,0 +1,43 @@
+# Optional hosted runner. Local verification is the enforced standard:
+# scripts/ci_gates.sh passes on every commit and that is what "green" means
+# for this repo. GitHub Actions was removed 2026-11-18 (account billing
+# lock; jobs never started).
+#
+# This pipeline runs the same scripts/ci_gates.sh once a GitLab project is
+# imported from https://github.com/TeacherEvan/surgical-media
+# (New project → Import project → Repository by URL). Set up repository
+# pull-mirroring (Settings → Repository → Mirroring) to auto-sync main.
+#
+# Status: committed ahead of the first pipeline; it runs automatically on
+# import. Honest claim: it has NOT run yet. Do not read the presence of
+# this file as a green pipeline — check the Pipelines page, and update this
+# comment + README when it passes.
+
+default:
+  image: python:3.12
+
+cache:
+  key:
+    files:
+      - requirements-dev.txt
+    paths:
+      - .cache/pip
+
+stages:
+  - gate
+
+variables:
+  PIP_CACHE_DIR: $CI_PROJECT_DIR/.cache/pip
+
+validate:
+  stage: gate
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends ffmpeg
+    - python -m pip install --upgrade pip
+    - pip install -r requirements-dev.txt
+  script:
+    - bash scripts/ci_gates.sh
+  rules:
+    # main pushes and merge requests — same triggers as the GitHub workflow
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

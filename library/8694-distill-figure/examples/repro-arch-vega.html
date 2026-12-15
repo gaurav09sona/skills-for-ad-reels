@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  repro-arch-vega.html — reproduction of Distill's "Architectures colored by number of
+  layers" figure: a log-x scatter (test AUC vs #params, colored by n layers) + a linked
+  box plot. Tool test for charts.js (Vega-Lite wrapper) — log scale + boxplot.
+  Synthetic data (seeded) since we don't ship the original dataset.
+  Render: python3 tools/render.py examples/repro-arch-vega.html --root . --widths 1100
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Architectures by #layers (reproduction)</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@5/build/vega.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5/build/vega-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6/build/vega-embed.min.js"></script>
+<link rel="stylesheet" href="../lib/theme.css" />
+<style> body { margin:0; background:#fff; } .fig-row{align-items:flex-start} </style>
+</head>
+<body>
+
+<figure class="distill-figure" id="figure" style="max-width:900px">
+  <p class="fig-title">Architectures colored by number of layers</p>
+  <div class="fig-row">
+    <div class="fig-panel" id="scatter" style="flex:3 1 420px"></div>
+    <div class="fig-panel" id="box" style="flex:1 1 160px"></div>
+  </div>
+  <figcaption>
+    每个点是一个模型：横轴参数量（对数），纵轴 test AUC，颜色为层数。
+    <strong>滚轮缩放、拖拽平移</strong>，悬停看数值，点图例隔离某一层；右侧箱线图随可见区域实时汇总。
+    （演示数据，非原始数据集。）
+  </figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { makeRng } from '../lib/figure-kit.js';
+  import { scatter, boxplot } from '../lib/charts.js';
+
+  // --- synthetic dataset: 480 architectures, layers 1..4 ---
+  const rng = makeRng(11);
+  const gauss = () => (rng() + rng() + rng() + rng() - 2) / 2;  // ~N(0,~0.3)
+  const data = [];
+  for (let i = 0; i < 480; i++) {
+    const layers = 1 + (i % 4);
+    const logp = 2 + rng() * 4;                       // 10^2 .. 10^6 params
+    const params = Math.round(Math.pow(10, logp));
+    const auc = Math.max(0.5, Math.min(0.88,
+      0.55 + 0.045 * (logp - 2) + 0.012 * layers + gauss() * 0.13));
+    data.push({ params, auc: +auc.toFixed(3), layers: String(layers) });
+  }
+
+  // box reflects whatever region is currently visible in the scatter
+  const renderBox = (rows) => boxplot(d3, { sel: '#box', data: rows.length ? rows : data,
+    x: 'layers', y: 'auc', height: 380 });
+
+  scatter(d3, { sel: '#scatter', data, x: 'params', y: 'auc', color: 'layers',
+    logX: true, height: 380, xTitle: 'Number of parameters', yTitle: 'test AUC',
+    zoom: true,            // drag = pan, scroll = zoom; tooltips + legend-highlight on by default
+    onZoom: (v) => {       // recompute the box plot for the visible region
+      const xr = v && v.params, yr = v && v.auc;
+      const rows = (xr && yr)
+        ? data.filter((d) => d.params >= Math.min(...xr) && d.params <= Math.max(...xr)
+            && d.auc >= Math.min(...yr) && d.auc <= Math.max(...yr))
+        : data;
+      renderBox(rows);
+    },
+  });
+  renderBox(data);
+</script>
+</body>
+</html>

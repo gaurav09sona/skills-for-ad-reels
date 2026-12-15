@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>distill-figure — interactive figures that verify themselves</title>
+<link rel="stylesheet" href="./lib/theme.css" />
+<style>
+  body { margin: 0; background: #fff; font-family: var(--fig-font); color: var(--fig-ink); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  .sub { color: var(--fig-ink-soft); font-size: 16px; margin: 0 0 8px; line-height: 1.5; }
+  .links { font-size: 14px; margin-bottom: 30px; }
+  .links a { color: var(--fig-blue-dark); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  a.card { display: block; text-decoration: none; color: inherit;
+    border: 1px solid var(--fig-grid); border-radius: 12px; overflow: hidden;
+    background: var(--fig-bg); transition: box-shadow .15s ease, transform .15s ease; }
+  a.card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.10); transform: translateY(-2px); }
+  a.card img { width: 100%; display: block; aspect-ratio: 16/10; object-fit: cover;
+    object-position: top; border-bottom: 1px solid var(--fig-grid); background: #fff; }
+  a.card .t { font-weight: 600; font-size: 14.5px; padding: 10px 14px 2px; }
+  a.card .d { font-size: 12.5px; color: var(--fig-ink-soft); padding: 0 14px 12px; line-height: 1.5; }
+  .more { margin-top: 34px; font-size: 14px; }
+  .more h2 { font-size: 17px; margin-bottom: 8px; }
+  .more li { margin: 4px 0; }
+  .more a { color: var(--fig-blue-dark); }
+  footer { margin-top: 40px; font-size: 12.5px; color: var(--fig-ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>distill-figure</h1>
+  <p class="sub">Distill-quality interactive figures for any topic — zero-build d3 components,
+    design references, and a render→screenshot→probe loop that verifies every figure
+    <em>actually works</em>. 每张图都经过真实事件驱动的交互验证。</p>
+  <p class="links">
+    <a href="https://github.com/unumbrela/distill-figure">GitHub</a> ·
+    <a href="https://github.com/unumbrela/distill-figure#quick-start">Quick start</a> ·
+    also a <a href="https://github.com/unumbrela/distill-figure#use-as-a-claude-code-skill">Claude Code skill</a>
+  </p>
+
+  <div class="grid">
+    <a class="card" href="examples/repro-momentum.html">
+      <img src="docs/shots/momentum.png" alt="momentum figure" />
+      <div class="t">Why momentum works · 最优化</div>
+      <div class="d">Contour landscape, GD vs momentum race, sliders for α/β, click to move the start.</div>
+    </a>
+    <a class="card" href="examples/repro-gp.html">
+      <img src="docs/shots/gp.png" alt="gaussian process figure" />
+      <div class="t">Gaussian process regression · 高斯过程</div>
+      <div class="d">Real Cholesky math. Click the canvas to add observations; the band tightens instantly.</div>
+    </a>
+    <a class="card" href="examples/sir-network.html">
+      <img src="docs/shots/sir-network.png" alt="SIR network figure" />
+      <div class="t">Epidemic on a network · 流行病学</div>
+      <div class="d">SIR spreading on a force-directed contact graph, linked to its aggregate curves.</div>
+    </a>
+    <a class="card" href="examples/bayes-test.html">
+      <img src="docs/shots/bayes-test.png" alt="bayes test figure" />
+      <div class="t">Positive ≠ sick · 贝叶斯检测悖论</div>
+      <div class="d">1000 clickable people, scenario tabs, and live sliders for prevalence / sensitivity / specificity.</div>
+    </a>
+    <a class="card" href="examples/markov-chain.html">
+      <img src="docs/shots/markov-chain.png" alt="markov chain figure" />
+      <div class="t">A Markov chain, two ways · 马尔可夫链</div>
+      <div class="d">Graph ⇄ transition matrix with linked hover, plus a random-walk step player.</div>
+    </a>
+    <a class="card" href="examples/repro-text-as-graph.html">
+      <img src="docs/shots/text-as-graph.png" alt="text as graph figure" />
+      <div class="t">Text as a graph · 文本即图</div>
+      <div class="d">Type a sentence; its token strip and adjacency matrix rebuild live with linked highlighting.</div>
+    </a>
+  </div>
+
+  <div class="more">
+    <h2>More examples · 更多示例</h2>
+    <ul>
+      <li><a href="examples/sentence-graph.html">sentence-graph</a> — editable sentence → linked graph + matrix</li>
+      <li><a href="examples/repro-image-as-graph.html">repro-image-as-graph</a> — image pixels ⇄ adjacency (GNN article)</li>
+      <li><a href="examples/repro-layerwise-trace.html">repro-layerwise-trace</a> — receptive-field cascade across CSS-3D layers</li>
+      <li><a href="examples/repro-arch-vega.html">repro-arch-vega</a> — GNN architecture scatter, zoom/brush/tooltips</li>
+      <li><a href="examples/repro-shuffle-sm.html">repro-shuffle-sm</a> — permutation-matrix small multiples</li>
+      <li><a href="examples/repro-playground-shell.html">repro-playground-shell</a> — GNN playground UI shell</li>
+    </ul>
+  </div>
+
+  <footer>MIT · figure language inspired by <a href="https://distill.pub">distill.pub</a> ·
+    built on d3 v7 &amp; Vega-Lite · figures verified by <code>tools/probe.py</code></footer>
+</div>
+</body>
+</html>

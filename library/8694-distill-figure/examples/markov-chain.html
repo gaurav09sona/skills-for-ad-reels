@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  markov-chain.html — worked cross-domain example built with the distill-figure kit.
+  Demonstrates: linked graph <-> transition-matrix highlighting, a step player that
+  walks a random surfer through the chain, and curved annotations.
+
+  Serve from the SKILL ROOT so '../lib/…' resolves:
+    cd ~/.claude/skills/distill-figure && python3 -m http.server
+    open http://localhost:8000/examples/markov-chain.html
+  Or render: python3 tools/render.py examples/markov-chain.html --root .
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A Markov chain, two ways</title>
+<link rel="stylesheet" href="../lib/theme.css" />
+<style> body { margin: 0; background:#fff; } </style>
+</head>
+<body>
+
+<figure class="distill-figure" id="figure">
+  <p class="fig-title">A Markov chain is a graph <em>and</em> a matrix</p>
+  <div id="controls"></div>
+  <div class="fig-row">
+    <div class="fig-panel" id="graph"></div>
+    <div class="fig-panel" id="matrix"></div>
+  </div>
+  <figcaption>
+    Hover a state (or a matrix cell) to link the two views. Press <strong>Play</strong>
+    to watch a random walker hop between states — the current state is outlined, and
+    each row of the matrix shows where it can go next.
+  </figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit, tokens, makeRng } from '../lib/figure-kit.js';
+  import { createHighlightStore } from '../lib/linked-highlight.js';
+  import { GraphView } from '../lib/graph-view.js';
+  import { MatrixView } from '../lib/matrix-view.js';
+  import { StepPlayer } from '../lib/controls.js';
+
+  installKit(d3);
+  const rng = makeRng(7);
+  const store = createHighlightStore();
+
+  // --- model: 4-state weather chain ---
+  const labels = ['☀︎', '☁︎', '☂︎', '❄︎'];
+  const names  = ['Sun', 'Cloud', 'Rain', 'Snow'];
+  // row-stochastic transition matrix P[i][j] = P(next=j | cur=i)
+  const P = [
+    [0.6, 0.3, 0.1, 0.0],
+    [0.3, 0.4, 0.2, 0.1],
+    [0.2, 0.3, 0.4, 0.1],
+    [0.1, 0.2, 0.2, 0.5],
+  ];
+  const n = labels.length;
+  const nodes = d3.range(n).map((i) => ({ id: i, label: labels[i], group: i }));
+  const links = [];
+  P.forEach((row, i) => row.forEach((p, j) => { if (p > 0 && i !== j) links.push({ source: i, target: j, p }); }));
+
+  // --- linked views ---
+  const gv = new GraphView(d3, { sel: '#graph', store, totalWidth: 300, totalHeight: 300, directed: true });
+  gv.setData({ nodes, links });
+
+  const mv = new MatrixView(d3, {
+    sel: '#matrix', store, cell: 40,
+    rowLabels: names, colLabels: names,
+    colorScale: (v) => d3.interpolateBlues(0.15 + v * 0.85),
+  });
+  mv.setData(P, { domain: [0, 1] });
+
+  // --- random walk via the step player ---
+  const T = 12;
+  let cur = 0;
+  const walk = [0];
+  for (let t = 1; t < T; t++) {
+    const r = rng(); let acc = 0, nxt = 0;
+    for (let j = 0; j < n; j++) { acc += P[cur][j]; if (r <= acc) { nxt = j; break; } }
+    cur = nxt; walk.push(cur);
+  }
+
+  new StepPlayer(d3, {
+    sel: '#controls', steps: T, fps: 1.2,
+    labels: walk.map((s, t) => `t=${t}: ${names[s]}`),
+    onStep: (t) => store.setSelect({ node: walk[t] }),
+  });
+
+  // Mark a node so tools/render.py captures a hover state automatically.
+  d3.select('#graph').selectAll('.node').filter((d) => d.id === 1).attr('data-hover-demo', '');
+</script>
+</body>
+</html>

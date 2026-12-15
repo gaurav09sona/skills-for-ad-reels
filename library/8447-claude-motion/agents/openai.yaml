@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude Motion"
+  short_description: "Launch-quality motion films in code: camera, UI, type, 3D, score, MP4"
+  default_prompt: "Use claude-motion to make a polished short film from my brief: write the beat sheet first, build it, look at the stills, fix, then export an MP4."

@@ -1,0 +1,26 @@
+slug: music-to-video
+name: Music to video
+seoTitle: "Music to Video: AI Music Video Workflow"
+summary: Turn a music track into a beat-synced video with kinetic type, your own clips and editable motion layers.
+category: audio
+tags: [music, beat-sync, kinetic-typography, lyric-video]
+cover: cover.svg
+preview: preview.mp4
+adaptedBySubclip: true
+license: AGPL-3.0
+upstream: { repo: OpenMontageInc/OpenMontage, author: OpenMontageInc, license: AGPL-3.0, commit: "2e003e65fa99a0f329478a2c1cdcf26bc481933a", syncedAt: "2026-11-23" }
+addedAt: 2026-11-23
+updatedAt: 2026-11-25
+examples:
+  - file: examples/night-shift-promo.mp4
+    caption: "1. Night Shift promo: 20 s kinetic type cut to a 120 BPM club loop, hard stop, hit, drop. Rendered in code, no video model."
+  - file: examples/night-shift-equalizer.jpg
+    caption: "2. Equalizer frame: bars pulse on every beat under a three word line. Rendered in code, no image model."
+  - file: examples/night-shift-poster.jpg
+    caption: "3. Poster frame: name, date and entry land on the downbeats. Rendered in code, no image model."
+  - file: examples/percussive-cascade.mp4
+    caption: "4. Percussive cascade: each word lands on a steady onset and phrases swap on the bar line."
+  - file: examples/held-pad-message.jpg
+    caption: "5. Held pad message: a still message over a drifting field for a sparse pad."
+examplesCredit: "Test outputs made with this skill in Subclip. Rendered in code (HyperFrames layers): no image, video or audio model. Music: Euro Club Loop by YellowTree, CC BY 4.0."
+examplesKind: test

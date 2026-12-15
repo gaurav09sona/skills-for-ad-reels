@@ -1,0 +1,68 @@
+/* theme.css — base styling + design tokens for Distill-style figures.
+   Link this once per page (or paste into a <style>) before the figure scripts.
+   Mirrors lib/figure-kit.js `tokens` so CSS and JS stay in sync. */
+
+:root {
+  --fig-bg:        rgb(255, 254, 247);
+  --fig-ink:       #2a2a2a;
+  --fig-ink-soft:  #6b6b6b;
+  --fig-grid:      #d9d9d9;
+  --fig-blue:      #2b8cbe;
+  --fig-blue-dark: #08589e;
+  --fig-blue-soft: rgb(179, 201, 204);
+  --fig-red:       rgb(241, 85, 85);
+  --fig-yellow:    #edc949;
+  --fig-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --fig-mono: 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+}
+
+/* The figure container: a self-contained card that drops into any article. */
+.distill-figure {
+  font-family: var(--fig-font);
+  color: var(--fig-ink);
+  background: var(--fig-bg);
+  border: 1px solid var(--fig-grid);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 28px auto;
+  max-width: 760px;
+  box-sizing: border-box;
+}
+
+.distill-figure * { box-sizing: border-box; }
+
+.distill-figure .fig-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0 0 2px;
+}
+
+.distill-figure .fig-caption,
+.distill-figure figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fig-ink-soft);
+  margin-top: 14px;
+}
+
+/* Side-by-side panels (e.g. graph + matrix) that stack on narrow screens. */
+.distill-figure .fig-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+}
+.distill-figure .fig-panel { flex: 1 1 240px; min-width: 0; }
+
+.distill-figure svg { max-width: 100%; height: auto; }
+
+/* Hint that something is interactive. */
+.distill-figure [data-hover-demo],
+.distill-figure .node,
+.distill-figure rect.cell { transition: opacity 0.15s ease, stroke-width 0.15s ease; }
+
+@media (max-width: 520px) {
+  .distill-figure { padding: 16px 14px; border-radius: 10px; }
+  .distill-figure .fig-row { gap: 14px; }
+}

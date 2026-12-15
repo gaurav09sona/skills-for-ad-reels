@@ -1,0 +1,148 @@
+<!doctype html>
+<!--
+  sir-network.html — cross-domain worked example (epidemiology): an SIR epidemic
+  unfolding on a contact network, with the aggregate curves linked to the graph.
+
+  Composes: force-layout GraphView (settled, draggable) + StepPlayer scrubbing time
+  + charts.line() (pinned series colors matching node colors, click a point to jump
+  the player) + node tooltips + a β slider that re-runs the simulation.
+
+  Serve from the SKILL ROOT so '../lib/…' resolves:
+    cd ~/.claude/skills/distill-figure && python3 -m http.server
+  Render:  python3 tools/render.py examples/sir-network.html --root .
+  Probe:   python3 tools/probe.py  examples/sir-network.html --root .
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>An epidemic on a network</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@5/build/vega.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5/build/vega-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6/build/vega-embed.min.js"></script>
+<link rel="stylesheet" href="../lib/theme.css" />
+<style> body { margin: 0; background:#fff; } </style>
+</head>
+<body>
+
+<figure class="distill-figure" id="figure" style="max-width: 860px;">
+  <p class="fig-title">The S-I-R curve is the shadow of a process on a network</p>
+  <div id="controls"></div>
+  <div class="fig-row">
+    <div class="fig-panel" id="network" style="flex: 0 1 340px;"></div>
+    <div class="fig-panel" id="curves"></div>
+  </div>
+  <figcaption>
+    Press <strong>Play</strong> (or scrub) to watch one infection spread person-to-person:
+    <span style="color:var(--fig-red);font-weight:600">infected</span> nodes pass it to
+    <span style="color:var(--fig-blue);font-weight:600">susceptible</span> neighbors, then
+    <span style="color:var(--fig-ink-soft);font-weight:600">recover</span>. The curves count
+    the same nodes at every step — hover a node for its story, click a point on a curve to
+    jump to that day, and raise the infection rate β to see the wave sharpen.
+  </figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit, tokens, makeRng, range } from '../lib/figure-kit.js';
+  import { createHighlightStore } from '../lib/linked-highlight.js';
+  import { GraphView } from '../lib/graph-view.js';
+  import { StepPlayer, slider } from '../lib/controls.js';
+  import { line } from '../lib/charts.js';
+
+  installKit(d3);
+  const store = createHighlightStore();
+
+  // ---- contact network: a seeded small-world graph (ring + shortcuts) ----
+  const N = 36, T = 24;
+  const netRng = makeRng(11);
+  const nodes = range(N).map((i) => ({ id: i }));
+  const links = [];
+  const seen = new Set();
+  const addLink = (a, b) => {
+    const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+    if (a !== b && !seen.has(key)) { seen.add(key); links.push({ source: a, target: b }); }
+  };
+  range(N).forEach((i) => { addLink(i, (i + 1) % N); addLink(i, (i + 2) % N); });
+  range(10).forEach(() => addLink(netRng.int(N), netRng.int(N)));
+  const degree = new Map(nodes.map((n) => [n.id, 0]));
+  links.forEach((l) => {
+    degree.set(l.source, degree.get(l.source) + 1);
+    degree.set(l.target, degree.get(l.target) + 1);
+  });
+
+  // ---- SIR simulation, re-runnable with a different β (seeded => reproducible) ----
+  const GAMMA = 0.3;                       // recovery probability per step
+  const STATE_COLOR = { S: tokens.blueSoft, I: tokens.red, R: tokens.inkSoft };
+  let frames = [], counts = [];
+  function simulate(beta) {
+    const rng = makeRng(1000 + Math.round(beta * 1000));
+    let state = nodes.map((n) => (n.id === 0 ? 'I' : 'S'));
+    frames = [state];
+    for (let t = 1; t <= T; t++) {
+      const next = state.slice();
+      links.forEach((l) => {
+        const a = l.source.id ?? l.source, b = l.target.id ?? l.target;   // force may objectify
+        if (state[a] === 'I' && state[b] === 'S' && rng() < beta) next[b] = 'I';
+        if (state[b] === 'I' && state[a] === 'S' && rng() < beta) next[a] = 'I';
+      });
+      state.forEach((s, i) => { if (s === 'I' && rng() < GAMMA) next[i] = 'R'; });
+      state = next;
+      frames.push(state);
+    }
+    counts = frames.flatMap((st, t) => ['S', 'I', 'R'].map((k) => ({
+      day: t, state: k, people: st.filter((s) => s === k).length,
+    })));
+  }
+
+  // ---- network view (force layout, settled for a deterministic resting frame) ----
+  let curT = 0;
+  const gv = new GraphView(d3, {
+    sel: '#network', store, totalWidth: 340, totalHeight: 320,
+    force: true, settle: true, labels: false, radius: 7,
+    charge: -85, linkDistance: 34,
+    tooltip: (n) => `<b>Person ${n.id}</b><br>` +
+      `day ${curT}: ${{ S: 'susceptible', I: 'infected', R: 'recovered' }[frames[curT][n.id]]}<br>` +
+      `${degree.get(n.id)} contacts`,
+  });
+  gv.setData({ nodes, links });
+
+  function paintDay(t) {
+    if (!frames.length) return;   // StepPlayer fires onStep(0) during construction
+    curT = t;
+    nodes.forEach((n) => { n.color = STATE_COLOR[frames[t][n.id]]; n.stroke = frames[t][n.id] === 'I' ? tokens.ink : tokens.grid; });
+    gv.paint();
+  }
+
+  // ---- linked curves (same colors as the nodes; click a point → jump to that day) ----
+  function drawCurves() {
+    line(d3, {
+      sel: '#curves', data: counts, x: 'day', y: 'people', color: 'state',
+      height: 250, xTitle: 'day', yTitle: 'people',
+      colorDomain: ['S', 'I', 'R'],
+      colorRange: [STATE_COLOR.S, STATE_COLOR.I, STATE_COLOR.R],
+      onClick: (d) => { if (d && d.day != null) player.goto(d.day); },
+    });
+  }
+
+  // ---- controls: time scrubber + infection-rate slider ----
+  simulate(0.25);
+  const player = new StepPlayer(d3, {
+    sel: '#controls', steps: T + 1, fps: 2.5,
+    labels: range(T + 1).map((t) => `day ${t}`),
+    onStep: (t) => paintDay(t),
+  });
+  slider(d3, {
+    sel: '#controls', min: 0.05, max: 0.6, step: 0.05, value: 0.25,
+    label: 'infection rate β',
+    onInput: (beta) => { simulate(beta); drawCurves(); paintDay(Math.min(curT, T)); },
+  });
+
+  drawCurves();
+  paintDay(0);
+
+  // hover-state capture for tools/render.py: patient zero
+  d3.select('#network').selectAll('.node').filter((d) => d.id === 0).attr('data-hover-demo', '');
+</script>
+</body>
+</html>

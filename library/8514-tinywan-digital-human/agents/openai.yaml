@@ -1,0 +1,7 @@
+interface:
+  display_name: "Tinywan Digital Human Production"
+  short_description: "MiniMax 国内版声音复刻 + 阿里云百炼 EMO 数字人制作流程与质检"
+  default_prompt: "Use $tinywan-digital-human to create a preview first, then wait for approval before generating the final digital-human video."
+
+policy:
+  allow_implicit_invocation: false

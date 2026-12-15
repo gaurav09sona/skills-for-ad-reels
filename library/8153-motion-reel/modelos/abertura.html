@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Abertura cinética</title>
+<link rel="stylesheet" href="../motor/estilo.css">
+<style>
+  .kicker { position: absolute; left: 90px; top: 600px; color: var(--destaque); min-height: 40px; }
+  .h { position: absolute; left: 90px; right: 90px; top: 670px; font-size: 148px; }
+  .linha { position: absolute; left: 92px; height: 12px; border-radius: 6px; background: var(--ouro); width: 0; }
+  .sub { position: absolute; left: 92px; right: 140px; margin: 0; font-size: 48px; line-height: 1.38; color: var(--texto-2); }
+  .m1 { width: 900px; height: 900px; left: -260px; top: 1100px; background: var(--fundo-3); }
+  .m2 { width: 800px; height: 800px; right: -300px; top: -160px; background: var(--fundo-2); opacity: .8; }
+</style>
+</head>
+<body>
+<div class="palco">
+  <div class="mancha m1"></div>
+  <div class="mancha m2"></div>
+  <div class="faixa-ouro"></div>
+  <div class="assinatura" style="top: 130px;"><span class="nome">STEFANI SILVA</span><span class="area ouro-texto">AUTOMAÇÃO &amp; I.A</span></div>
+  <div class="rotulo kicker" id="kicker"></div>
+  <h1 class="titulo h" id="titulo"></h1>
+  <div class="linha" id="linha"></div>
+  <p class="sub" id="sub"></p>
+</div>
+<script src="../motor/runtime.js"></script>
+<script>
+/* Dados: kicker, titulo (use *assim* para a palavra em dourado), subtitulo,
+   trocas: ["responde", "agenda", "confirma"] (a palavra em dourado se apaga e vira a próxima), duracao */
+const PADRAO = {
+  kicker: "Automação na prática",
+  titulo: "Seu atendimento *no automático*",
+  subtitulo: "O cliente responde, agenda e confirma. Sem você no celular.",
+  duracao: 4.5,
+};
+let D, palavras, fimTitulo, alvo = null, roteiroTroca = [];
+
+window.CENA = {
+  duracao: PADRAO.duracao,
+  preparar(dados) {
+    D = { ...PADRAO, ...dados };
+    this.duracao = D.duracao;
+    palavras = M.palavras(M.$("#titulo"), D.titulo);
+    M.$("#sub").textContent = D.subtitulo || "";
+    const h = M.$("#titulo");
+    alvo = D.trocas && D.trocas.length ? h.querySelector(".palavra.destaque:last-of-type") || [...h.querySelectorAll(".palavra.destaque")].pop() : null;
+    if (alvo) {
+      const original = alvo.textContent;
+      alvo.textContent = [original, ...D.trocas].reduce((a, b) => (b.length > a.length ? b : a)) + "|";
+      M.caber(h, 640);
+      alvo.textContent = original;
+    } else {
+      M.caber(h, 640);
+    }
+    const base = h.offsetTop + h.offsetHeight;
+    M.$("#linha").style.top = base + 44 + "px";
+    M.$("#sub").style.top = base + 100 + "px";
+    fimTitulo = 0.5 + palavras.length * 0.13 + 0.35;
+    M.som(0.45, "whoosh", 0.35);
+    M.som(fimTitulo, "impacto", 0.45);
+    if (alvo) {
+      // Linha do tempo da troca: segura, apaga letra a letra, digita a próxima.
+      let tt = fimTitulo + 1.1, atual = alvo.textContent;
+      for (const prox of D.trocas.filter((w) => w !== atual)) {
+        const apaga = atual.length * 0.035, digita = prox.length * 0.055;
+        roteiroTroca.push({ ini: tt, de: atual, para: prox, apaga, digita });
+        M.som(tt + apaga, "tecla", 0.35);
+        tt += apaga + digita + 0.9;
+        atual = prox;
+      }
+      this.duracao = Math.max(D.duracao, tt + 0.4);
+    }
+  },
+  quadro(t) {
+    M.entra(M.$(".assinatura"), t, 0, { de: "cima", dist: 30 });
+    M.digitar(M.$("#kicker"), D.kicker.toUpperCase(), t, 0.15, 32, false);
+    M.cascata(palavras, t, 0.5, 0.13, { de: "baixo", dist: 120, dur: 0.65 });
+    M.$("#linha").style.width = M.prog(t, fimTitulo, 0.7, "forte") * 280 + "px";
+    M.entra(M.$("#sub"), t, fimTitulo + 0.25, { dist: 40 });
+    if (alvo) {
+      let texto = roteiroTroca.length ? roteiroTroca[0].de : alvo.textContent, cursor = false;
+      for (const r of roteiroTroca) {
+        if (t < r.ini) break;
+        const e = t - r.ini;
+        if (e < r.apaga) { texto = r.de.slice(0, Math.ceil(r.de.length * (1 - e / r.apaga))); cursor = true; }
+        else if (e < r.apaga + r.digita) { texto = r.para.slice(0, Math.ceil(r.para.length * ((e - r.apaga) / r.digita))); cursor = true; }
+        else { texto = r.para; cursor = e < r.apaga + r.digita + 0.5 && Math.floor(t * 3) % 2 === 0; }
+      }
+      alvo.textContent = texto + (cursor ? "|" : "");
+    }
+    M.$(".m1").style.transform = `translate(${Math.sin(t * 0.7) * 90}px, ${Math.cos(t * 0.5) * -70}px)`;
+    M.$(".m2").style.transform = `translate(${Math.cos(t * 0.6) * -70}px, ${Math.sin(t * 0.4) * 60}px)`;
+  },
+};
+</script>
+</body>
+</html>

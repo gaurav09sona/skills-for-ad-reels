@@ -1,0 +1,111 @@
+/* Identidade padrão: Stefani Silva, Automação & I.A.
+   Troque as variáveis em estilo-padrao.json ou em "estilo" nos dados de cada cena. */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap");
+
+:root {
+  --fundo: #03332c;
+  --fundo-2: #07544a;
+  --fundo-3: #289a8b;
+  --codigo: #011f1a;
+  --texto: #ffffff;
+  --texto-2: rgba(255, 255, 255, 0.78);
+  --destaque: #dfac16;
+  --destaque-2: #ab8208;
+  --ouro: linear-gradient(90deg, var(--destaque-2), var(--destaque));
+  --fonte-titulo: "Montserrat", "Poppins", "Arial Black", sans-serif;
+  --fonte-texto: "DM Sans", "Open Sans", "Arial", sans-serif;
+  --fonte-mono: "DM Mono", "JetBrains Mono", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+
+.palco {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+}
+.palco.transparente { background: transparent; }
+
+/* Fundo vivo: manchas verdes que se movem devagar. Mexa em .mancha no quadro(t). */
+.mancha {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ouro-texto {
+  background: var(--ouro);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rotulo {
+  font-family: var(--fonte-mono);
+  font-size: 30px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.palavra { display: inline-block; will-change: transform, opacity; }
+.palavra.destaque {
+  font-style: italic;
+  background: var(--ouro);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+
+.cartao {
+  background: var(--fundo-2);
+  border: 2px solid rgba(255, 255, 255, 0.10);
+  border-radius: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.cartao::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 7px;
+  background: var(--ouro);
+}
+
+/* Assinatura fixa (topo ou rodapé da cena). */
+.assinatura {
+  position: absolute;
+  left: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  white-space: nowrap;
+}
+.assinatura .nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: 0.14em;
+  color: var(--texto);
+}
+.assinatura .area {
+  font-family: var(--fonte-mono);
+  font-size: 22px;
+  letter-spacing: 0.22em;
+}
+.faixa-ouro { position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--ouro); }

@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI UGC Video System"
+  short_description: "Guided AI UGC video workflow"
+  default_prompt: "Use $ai-ugc-video-system to build a hyper-real AI UGC video package for my product."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,35 @@
+slug: bang-motion
+name: Bang Motion
+seoTitle: "Bang Motion: Code-Driven Motion Graphics for Video (bangtutorial/bang-motion)"
+summary: Brand-led openers, kinetic type, product demos and six explainer styles as editable Subclip motion layers.
+category: motion
+tags: [motion-design, kinetic-typography, openers, product-demos, explainers, hyperframes]
+cover: cover.jpg
+preview: preview.mp4
+adaptedBySubclip: true
+license: MIT
+upstream: { repo: bangtutorial/bang-motion, author: bangtutorial, license: MIT, commit: "c1aa65e921c970d858705fcb4a53a8294d1a4131", syncedAt: "2026-11-23" }
+addedAt: 2026-11-23
+updatedAt: 2026-11-23
+examples:
+  - file: examples/01-grainy-gradient.mp4
+    caption: "1. Grainy gradient: arches rise, an orb falls and floats, words blur in, slow push-in. Code scene, no AI model."
+  - file: examples/02-kinetic-typography.mp4
+    caption: "2. Kinetic typography: letters slam in, blocks slide, a counter hits 48, camera pulses on the beat. Code scene, no AI model."
+  - file: examples/03-flat-vector.mp4
+    caption: "3. Flat vector: a paper plane flies in, the button sends it, it returns. One persistent subject. Code scene, no AI model."
+  - file: examples/04-continuous-action.mp4
+    caption: "4. Continuous action: one unbroken shot, parallax scenery, speed readout and gauge tied to the train. Code scene, no AI model."
+  - file: examples/05-cartoon-collage.mp4
+    caption: "5. Cartoon collage: headline and highlight pop in, volcano smoke and embers move. Original still plus code layers, no AI model."
+  - file: examples/grainy-gradient.jpg
+    caption: "6. Grainy gradient still: a glowing blue opener with layered shapes and soft grain. Original author."
+  - file: examples/kinetic-typography.jpg
+    caption: "7. Kinetic typography still: oversized words cropped across bright poster blocks. Original author."
+  - file: examples/flat-vector.jpg
+    caption: "8. Flat vector still: a product promo made with flat shapes and illustrated controls. Original author."
+  - file: examples/continuous-action.jpg
+    caption: "9. Continuous action still: a train explainer that places the speed readout in the scene. Original author."
+  - file: examples/cartoon-collage.jpg
+    caption: "10. Cartoon collage still: a volcano explainer with illustrated cutouts on a paper background. Original author."
+examplesCredit: "Stills by bangtutorial, MIT, from github.com/bangtutorial/bang-motion. Clips 1 to 5 are our own deterministic code animations of those compositions, and the hero preview is a reel cut from them, made in Subclip with no image, video or audio model."

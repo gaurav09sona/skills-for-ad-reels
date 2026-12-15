@@ -1,0 +1,16 @@
+{
+  "source": "source.mp4",
+  "avatar": "avatar.mov",
+  "avatar_pos": "40:120",
+  "subtitles": "subs.ass",
+  "output": "final.mp4",
+  "crf": 19,
+  "segments": [
+    { "clip": "clips/RecruitChart.mov", "start": 13.27, "end": 40.25 },
+    { "clip": "clips/ThesisKeys.mov",   "start": 40.41, "end": 55.71 },
+    { "clip": "clips/MedicalCards.mov", "start": 65.38, "end": 93.11 },
+    { "clip": "clips/WetDry.mov",       "start": 97.54, "end": 133.18 },
+    { "clip": "clips/PromptToDrug.mov", "start": 133.54, "end": 154.20 },
+    { "clip": "clips/Edison.mov",       "start": 154.75, "end": 167.44 }
+  ]
+}

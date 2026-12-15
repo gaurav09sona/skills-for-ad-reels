@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  repro-momentum.html — reproduction of the signature figure idiom from Distill's
+  "Why Momentum Really Works" (2017): a 2D loss landscape as filled contours, the
+  optimizer's trajectory on top, and live sliders for learning rate α / momentum β.
+
+  Exercises the new PlotView: contour field + overlay paths/points + click-to-move
+  the starting point + hover readout on the canvas.
+
+  Serve from the SKILL ROOT:  cd ~/.claude/skills/distill-figure && python3 -m http.server
+  Render:  python3 tools/render.py examples/repro-momentum.html --root .
+  Probe:   python3 tools/probe.py  examples/repro-momentum.html --root .
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>动量为什么有效</title>
+<link rel="stylesheet" href="../lib/theme.css" />
+<style>
+  body { margin: 0; background: #fff; }
+  #steps-readout { font-size: 13px; margin: 4px 0 2px; }
+  #steps-readout b.gd  { color: var(--fig-red); }
+  #steps-readout b.mom { color: var(--fig-blue-dark); }
+</style>
+</head>
+<body>
+
+<figure class="distill-figure" id="figure" style="max-width: 700px;">
+  <p class="fig-title">动量抑制陡峭方向的震荡，让下降少走弯路</p>
+
+  <div id="sliders" style="max-width: 460px;"></div>
+  <div id="player"></div>
+  <div id="plot"></div>
+  <div id="steps-readout"></div>
+
+  <figcaption>
+    同一个山谷（颜色越深越高），同一个学习率：<b style="color:var(--fig-red)">纯梯度下降</b>
+    在陡峭方向来回震荡，<b style="color:var(--fig-blue-dark)">加动量</b>后震荡被历史速度抵消、沿谷底加速。
+    拖动 α、β 观察路径变化；<strong>点击等高线图任意位置</strong>换一个起点；
+    按 Play 逐步看两条路径赛跑；悬停路径上的小点查看每一步的损失。
+  </figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit, tokens, range } from '../lib/figure-kit.js';
+  import { PlotView } from '../lib/plot-view.js';
+  import { StepPlayer, slider } from '../lib/controls.js';
+
+  installKit(d3);
+
+  // ---- the landscape: an ill-conditioned quadratic valley ----
+  const L1 = 1, L2 = 20;                       // curvatures (condition number 20)
+  const f = (x, y) => 0.5 * (L1 * x * x + L2 * y * y);
+  const grad = (x, y) => [L1 * x, L2 * y];
+
+  const T = 60;                                 // fixed frame count → stable StepPlayer
+  const state = { alpha: 0.09, beta: 0.4, start: [-2.0, 0.95] };   // β≈0.4 is optimal for κ=20
+
+  // simulate T steps of gradient descent with momentum (β=0 → plain GD).
+  // returns { pts: [{x,y,k,f}], conv: steps until ‖∇f‖<0.02 (null = not yet) }
+  function simulate(beta) {
+    let [x, y] = state.start, vx = 0, vy = 0, conv = null;
+    const pts = [{ x, y, k: 0, f: f(x, y) }];
+    for (let k = 1; k <= T; k++) {
+      const [gx, gy] = grad(x, y);
+      vx = beta * vx - state.alpha * gx;
+      vy = beta * vy - state.alpha * gy;
+      x += vx; y += vy;
+      if (!isFinite(x) || !isFinite(y) || Math.hypot(x, y) > 40) {   // diverged
+        pts.push({ x: Math.sign(x || 1) * 40, y: Math.sign(y || 1) * 40, k, f: Infinity });
+        while (pts.length <= T) pts.push(pts[pts.length - 1]);
+        return { pts, conv: null };
+      }
+      pts.push({ x, y, k, f: f(x, y) });
+      if (conv == null && Math.hypot(...grad(x, y)) < 0.02) conv = k;
+    }
+    return { pts, conv };
+  }
+
+  // ---- the field ----
+  const pv = new PlotView(d3, {
+    sel: '#plot', totalWidth: 640, totalHeight: 340,
+    xDomain: [-2.35, 2.35], yDomain: [-1.15, 1.15],
+    f, levels: 14,
+    readout: (x, y, v) => `f(${x.toFixed(2)}, ${y.toFixed(2)}) = ${v.toFixed(2)}<br>
+      <span style="color:${tokens.inkSoft}">点击：从这里重新出发</span>`,
+    onClick: (x, y) => {
+      state.start = [Math.max(-2.3, Math.min(2.3, x)), Math.max(-1.1, Math.min(1.1, y))];
+      recompute();
+    },
+  });
+
+  // ---- paint one frame: both paths truncated to step i ----
+  let gd, mom;
+  const fmtF = (v) => (v === Infinity ? '发散' : v.toFixed(3));
+  function paint(i) {
+    if (!gd) return;   // player constructed before the first simulate()
+    pv.line('gd',  gd.pts.slice(0, i + 1), { color: tokens.red, width: 2, opacity: 0.85 });
+    pv.line('mom', mom.pts.slice(0, i + 1), { color: tokens.blueDark, width: 2.5 });
+    // hover dots every 2nd step up to the current frame
+    const every = (p) => p.pts.slice(0, i + 1).filter((d) => d.k % 2 === 0);
+    pv.points('gdDots', every(gd), { r: 2.6, color: tokens.red,
+      tooltip: (d) => `梯度下降 · 第 ${d.k} 步<br>f = ${fmtF(d.f)}` });
+    pv.points('momDots', every(mom), { r: 2.6, color: tokens.blueDark,
+      tooltip: (d) => `动量法 · 第 ${d.k} 步<br>f = ${fmtF(d.f)}` });
+    pv.points('start', [{ x: state.start[0], y: state.start[1] }],
+      { r: 5.5, color: tokens.ink, tooltip: () => '起点 · 点击图上任意位置移动' });
+
+    const label = (c) => (c == null ? `> ${T} 步（未收敛）` : `${c} 步收敛`);
+    d3.select('#steps-readout').html(
+      `<b class="gd">纯梯度下降：${label(gd.conv)}</b> ｜ ` +
+      `<b class="mom">动量 β=${state.beta}：${label(mom.conv)}</b>` +
+      `<span style="color:${tokens.inkSoft}">（阈值 ‖∇f‖ < 0.02）</span>`);
+  }
+
+  // ---- controls ----
+  const player = new StepPlayer(d3, {
+    sel: '#player', steps: T + 1, fps: 8, loop: true,
+    labels: range(T + 1).map((k) => `第 ${k} 步`),
+    onStep: (i) => paint(i),
+  });
+  slider(d3, { sel: '#sliders', min: 0.005, max: 0.105, step: 0.005, value: state.alpha,
+    label: '学习率 α', onInput: (v) => { state.alpha = v; recompute(); } });
+  slider(d3, { sel: '#sliders', min: 0, max: 0.95, step: 0.05, value: state.beta,
+    label: '动量 β', onInput: (v) => { state.beta = v; recompute(); } });
+
+  function recompute() {
+    gd = simulate(0);
+    mom = simulate(state.beta);
+    player.goto(T);                       // resting state: both full paths visible
+    // hover-state capture for tools/render.py: an early momentum step
+    d3.select('#plot').selectAll('circle.node')
+      .filter((d) => d && d.k === 6).attr('data-hover-demo', '');
+  }
+  recompute();
+</script>
+</body>
+</html>

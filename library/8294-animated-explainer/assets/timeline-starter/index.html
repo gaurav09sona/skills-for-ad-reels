@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Animated explainer starter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #05081f; overflow: hidden; }
+  #stage { display: block; width: 100vw; height: auto; }
+  #player {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    width: min(1200px, calc(100vw - 48px));
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 14px;
+    background: rgba(5, 8, 31, 0.78);
+    border: 1px solid rgba(140, 170, 247, 0.22);
+    color: #E8EEFF; font: 600 13px/1 Montserrat, "Segoe UI", sans-serif;
+    backdrop-filter: blur(10px); z-index: 10;
+  }
+  #player button {
+    appearance: none; border: 1px solid rgba(140, 170, 247, 0.28);
+    background: rgba(36, 60, 219, 0.28); color: #E8EEFF;
+    font: inherit; padding: 7px 12px; border-radius: 9px; cursor: pointer;
+  }
+  #player button:hover { background: rgba(36, 60, 219, 0.5); }
+  #track { position: relative; flex: 1; height: 6px; border-radius: 999px; background: rgba(140, 170, 247, 0.25); cursor: pointer; }
+  #fill { position: absolute; top: 0; left: 0; bottom: 0; width: 0; border-radius: 999px; background: linear-gradient(90deg, #22D7DA, #FFD244); }
+  .tick { position: absolute; top: -5px; width: 2px; height: 16px; background: #FFD244; opacity: 0.55; }
+  #clock { font-variant-numeric: tabular-nums; min-width: 88px; text-align: right; opacity: 0.85; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<div id="player">
+  <button id="prev" type="button" aria-label="Previous chapter">Prev</button>
+  <button id="play" type="button" aria-label="Play">Play</button>
+  <button id="next" type="button" aria-label="Next chapter">Next</button>
+  <div id="track" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+    <div id="fill"></div>
+    <div id="chapters"></div>
+  </div>
+  <span id="clock">0:00 / 0:08</span>
+</div>
+<script>
+const W = 1920;
+const H = 1080;
+const canvas = document.getElementById("stage");
+const ctx = canvas.getContext("2d");
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const span = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const spring = (t, freq = 3.4, damp = 6) =>
+  t <= 0 ? 0 : 1 - Math.exp(-damp * t) * Math.cos(freq * Math.PI * t);
+const hash = (n) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+const P = {
+  bgDeep: "#09134B",
+  bgViolet: "#180A59",
+  primary: "#243CDB",
+  secondary: "#6535A8",
+  energy: "#22D7DA",
+  energyAlt: "#33B9D7",
+  warm: "#FF851D",
+  accent: "#ED4BA4",
+  highlight: "#FFD244",
+  light: "#8CAAF7"
+};
+
+const END = 8;
+const EV = [
+  { t: 0.0, type: "scene", id: 1, title: "The glow at the edge" },
+  { t: 0.4, type: "vo", text: "Something is glowing at the edge of the world." },
+  { t: 3.0, type: "anim", target: "guide", action: "point" },
+  { t: 6.0, type: "vo", text: "And it is getting brighter." }
+];
+
+function roundRect(x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+function softCircle(x, y, r, color, alpha) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, color);
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+function blinkAt(t, seed) {
+  const period = 2.5 + hash(seed) * 1.5;
+  const local = (t + hash(seed + 1) * period) % period;
+  return local < 0.12 ? Math.sin((local / 0.12) * Math.PI) : 0;
+}
+
+function cameraAt(t) {
+  const push = easeInOut(span(t, 0, 6.5));
+  return {
+    x: lerp(960, 934, push),
+    y: lerp(556, 528, push),
+    zoom: lerp(1.0, 1.07, push)
+  };
+}
+
+function applyCamera(cam, factor) {
+  const z = 1 + (cam.zoom - 1) * factor;
+  ctx.setTransform(z, 0, 0, z, W / 2, H / 2);
+  ctx.translate(-cam.x * factor, -cam.y * factor);
+}
+
+function drawBackdrop(t, cam) {
+  applyCamera(cam, 0.25);
+  const sky = ctx.createLinearGradient(0, -300, 0, H + 300);
+  sky.addColorStop(0, P.bgDeep);
+  sky.addColorStop(0.62, P.bgViolet);
+  sky.addColorStop(1, "#0B0726");
+  ctx.fillStyle = sky;
+  ctx.fillRect(-700, -500, W + 1400, H + 1000);
+
+  softCircle(420, 280, 640, "rgba(36,60,219,0.32)", 1);
+  softCircle(1480, 200, 560, "rgba(101,53,168,0.38)", 1);
+  softCircle(980, 700, 520, "rgba(34,215,218,0.09)", 1);
+
+  for (let i = 0; i < 120; i++) {
+    const x = hash(i * 3.1) * (W + 700) - 350;
+    const y = hash(i * 7.7) * 780 - 120;
+    const r = 1 + hash(i * 5.3) * 2.3;
+    const tw = 0.4 + 0.6 * Math.abs(Math.sin(t * (0.4 + hash(i) * 0.9) + i));
+    ctx.globalAlpha = tw * 0.8;
+    ctx.fillStyle = i % 7 === 0 ? P.highlight : P.light;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawHills(t, cam) {
+  applyCamera(cam, 0.55);
+  ctx.fillStyle = "#120C3E";
+  ctx.beginPath();
+  ctx.moveTo(-600, 900);
+  ctx.bezierCurveTo(180, 690, 560, 880, 960, 780);
+  ctx.bezierCurveTo(1320, 690, 1700, 880, 2400, 700);
+  ctx.lineTo(2400, 1600);
+  ctx.lineTo(-600, 1600);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#0D0830";
+  ctx.beginPath();
+  ctx.moveTo(-600, 960);
+  ctx.bezierCurveTo(300, 820, 700, 980, 1100, 900);
+  ctx.bezierCurveTo(1500, 820, 1900, 980, 2400, 860);
+  ctx.lineTo(2400, 1700);
+  ctx.lineTo(-600, 1700);
+  ctx.closePath();
+  ctx.fill();
+
+  for (let i = 0; i < 5; i++) {
+    const x = 240 + i * 390;
+    const h = 90 + hash(i * 4.7) * 120;
+    ctx.fillStyle = "rgba(36,60,219,0.5)";
+    ctx.fillRect(x, 700 - h, 10, h);
+    ctx.beginPath();
+    ctx.arc(x + 5, 700 - h, 5, 0, Math.PI * 2);
+    ctx.fillStyle = P.energy;
+    ctx.globalAlpha = 0.5 + 0.5 * Math.sin(t * 1.4 + i);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+function drawConsole(cx, cy, dir, t) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(dir, 1);
+  ctx.fillStyle = "#1A1250";
+  roundRect(-150, -180, 300, 300, 26);
+  ctx.fill();
+  ctx.fillStyle = "#241A6B";
+  roundRect(-120, -140, 240, 150, 14);
+  ctx.fill();
+  ctx.fillStyle = "rgba(34,215,218,0.16)";
+  roundRect(-104, -124, 208, 118, 10);
+  ctx.fill();
+
+  for (let i = 0; i < 4; i++) {
+    const h = 24 + 46 * Math.abs(Math.sin(t * 1.2 + i * 1.7 + dir));
+    ctx.fillStyle = i % 2 ? P.energy : P.energyAlt;
+    ctx.globalAlpha = 0.75;
+    roundRect(-88 + i * 46, 26 - h, 26, h, 6);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = "#0D0830";
+  roundRect(-112, 108, 36, 66, 10);
+  ctx.fill();
+  roundRect(76, 108, 36, 66, 10);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawMachines(t, cam) {
+  applyCamera(cam, 0.8);
+  drawConsole(200, 712, 1, t);
+  drawConsole(1580, 712, -1, t);
+}
+
+function drawStage(t, cam) {
+  applyCamera(cam, 1);
+  ctx.fillStyle = "#170F45";
+  roundRect(400, 846, 1120, 130, 30);
+  ctx.fill();
+  ctx.fillStyle = "#241A6B";
+  roundRect(400, 846, 1120, 36, 18);
+  ctx.fill();
+  ctx.fillStyle = "rgba(140,170,247,0.32)";
+  roundRect(436, 851, 1048, 6, 3);
+  ctx.fill();
+
+  for (let i = 0; i < 7; i++) {
+    ctx.globalAlpha = 0.3 + 0.7 * Math.abs(Math.sin(t * 2 + i * 0.9));
+    ctx.fillStyle = P.energy;
+    ctx.beginPath();
+    ctx.arc(520 + i * 146, 912, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawOrb(t, cam) {
+  applyCamera(cam, 0.95);
+  const x = 1280;
+  const y = 520;
+  const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
+  softCircle(x, y, 230 + pulse * 40, "rgba(34,215,218,0.30)", 1);
+  softCircle(x, y, 100, "rgba(255,210,68,0.55)", 1);
+
+  ctx.fillStyle = P.highlight;
+  ctx.beginPath();
+  ctx.arc(x, y, 34 + pulse * 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = P.energy;
+  ctx.lineWidth = 3;
+  for (let i = 0; i < 3; i++) {
+    const phase = (t * 34 + i * 40) % 40;
+    const r = 78 + i * 36 + phase;
+    ctx.globalAlpha = (1 - phase / 40) * 0.55;
+    ctx.beginPath();
+    ctx.ellipse(x, y, r, r * 0.38, -0.3, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawEye(x, y, blink, look) {
+  const open = 1 - 0.94 * blink;
+  ctx.fillStyle = "#F4F7FF";
+  ctx.beginPath();
+  ctx.ellipse(x, y, 21, 23 * open, 0, 0, Math.PI * 2);
+  ctx.fill();
+  if (blink < 0.55) {
+    ctx.fillStyle = "#0A0F2E";
+    ctx.beginPath();
+    ctx.arc(x + look * 12, y + 2, 9.5 * open, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(x + look * 12 - 3, y - 2, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawGuide(t, cam, x, y) {
+  applyCamera(cam, 1);
+  const bob = Math.sin(t * 2.1) * 4;
+  const headTurn = Math.sin(t * 0.8) * 0.05;
+  const look = Math.sin(t * 0.55) * 0.55;
+  const point = spring(span(t, 3.05, 3.65), 3.2, 5.5);
+  const breathe = 1 + Math.sin(t * 1.6) * 0.012;
+  const blink = blinkAt(t, 3);
+
+  ctx.save();
+  ctx.translate(x, y + bob);
+
+  ctx.save();
+  ctx.scale(1, 0.22);
+  ctx.fillStyle = "rgba(5,8,31,0.45)";
+  ctx.beginPath();
+  ctx.arc(0, 12, 122, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.strokeStyle = P.warm;
+  ctx.lineWidth = 14;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(-34, -96);
+  ctx.lineTo(-42, -12);
+  ctx.moveTo(34, -96);
+  ctx.lineTo(42, -12);
+  ctx.stroke();
+  ctx.fillStyle = P.highlight;
+  ctx.beginPath();
+  ctx.ellipse(-50, -8, 30, 11, -0.08, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(50, -8, 30, 11, 0.08, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.save();
+  ctx.scale(1 / breathe, breathe);
+  ctx.fillStyle = P.secondary;
+  ctx.beginPath();
+  ctx.ellipse(0, -170, 100, 120, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#8A4FD0";
+  ctx.beginPath();
+  ctx.ellipse(6, -146, 66, 82, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.save();
+  ctx.translate(-74, -196);
+  ctx.rotate(0.3 - Math.sin(t * 1.9) * 0.05);
+  ctx.fillStyle = "#4A2080";
+  ctx.beginPath();
+  ctx.ellipse(0, 34, 30, 74, 0.34, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(76, -196);
+  ctx.rotate(-0.24 - point * 1.2 + Math.sin(t * 1.9) * 0.04);
+  ctx.fillStyle = P.primary;
+  ctx.beginPath();
+  ctx.ellipse(0, 40, 34, 80, -0.34, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = P.energy;
+  ctx.globalAlpha = 0.85;
+  ctx.beginPath();
+  ctx.ellipse(-4, 64, 20, 38, -0.34, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(0, -294);
+  ctx.rotate(headTurn + point * 0.04);
+
+  ctx.fillStyle = P.light;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 84, 78, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#A7C0FF";
+  ctx.beginPath();
+  ctx.ellipse(-14, -14, 58, 48, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = P.accent;
+  ctx.beginPath();
+  ctx.moveTo(-52, -62);
+  ctx.lineTo(-20, -96);
+  ctx.lineTo(-6, -58);
+  ctx.closePath();
+  ctx.fill();
+
+  drawEye(-30, -4, blink, look);
+  drawEye(28, -4, blink, look);
+
+  ctx.fillStyle = P.warm;
+  ctx.beginPath();
+  ctx.moveTo(64, 12);
+  ctx.lineTo(122, 28);
+  ctx.lineTo(62, 44);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "rgba(237,75,164,0.5)";
+  ctx.beginPath();
+  ctx.ellipse(-52, 26, 18, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.restore();
+  ctx.restore();
+}
+
+function drawParticles(t, cam) {
+  applyCamera(cam, 1.1);
+  for (let i = 0; i < 34; i++) {
+    const speed = 6 + hash(i * 2.3) * 14;
+    const x = 120 + hash(i * 4.1) * (W - 240) + Math.sin(t * 0.6 + i) * 18;
+    const y = 980 - ((t * speed + hash(i * 9.1) * 900) % 980);
+    const r = 1.5 + hash(i * 6.7) * 3;
+    ctx.globalAlpha = 0.15 + hash(i * 8.8) * 0.5;
+    ctx.fillStyle = i % 5 === 0 ? P.energy : P.light;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawCopy(t) {
+  const enter = span(t, 0.55, 1.45);
+  const exit = 1 - span(t, 6.3, 6.9);
+  const a = Math.min(enter, exit);
+  if (a <= 0) return;
+
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.translate(W / 2, 152);
+  const s = 0.9 + 0.1 * easeOut(enter);
+  ctx.scale(s, s);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.letterSpacing = "5px";
+  ctx.fillStyle = P.highlight;
+  ctx.font = "800 82px Montserrat, Segoe UI, sans-serif";
+  ctx.fillText("THE GLOW AT THE EDGE", 0, 0);
+  ctx.letterSpacing = "8px";
+  ctx.fillStyle = P.light;
+  ctx.font = "600 28px Montserrat, Segoe UI, sans-serif";
+  ctx.fillText("AN ANIMATED EXPLAINER", 0, 56);
+  ctx.restore();
+}
+
+function drawVignette() {
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, H * 0.95);
+  g.addColorStop(0, "rgba(5,8,31,0)");
+  g.addColorStop(1, "rgba(5,8,31,0.55)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function auditBoxes(t) {
+  const boxes = [];
+  const enter = span(t, 0.55, 1.45);
+  const exit = 1 - span(t, 6.3, 6.9);
+  if (Math.min(enter, exit) > 0.05) {
+    boxes.push({ id: "title", kind: "text", x: 240, y: 70, w: 1440, h: 150 });
+  }
+  boxes.push({ id: "guide", kind: "character", x: 630, y: 465, w: 270, h: 400 });
+  boxes.push({ id: "orb", kind: "focal", x: 1165, y: 405, w: 230, h: 230 });
+  return boxes;
+}
+
+function seek(t) {
+  const tt = clamp(t, 0, END);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.clearRect(0, 0, W, H);
+
+  const cam = cameraAt(tt);
+  drawBackdrop(tt, cam);
+  drawHills(tt, cam);
+  drawMachines(tt, cam);
+  drawStage(tt, cam);
+  drawOrb(tt, cam);
+  drawGuide(tt, cam, 760, 860);
+  drawParticles(tt, cam);
+  drawCopy(tt);
+  drawVignette();
+}
+
+window.seek = seek;
+window.auditBoxes = auditBoxes;
+window.END = END;
+window.EV = EV;
+window.READY = false;
+
+const params = new URLSearchParams(location.search);
+const requested = params.has("t") ? Number(params.get("t")) : 0;
+const bootT = Number.isFinite(requested) ? clamp(requested, 0, END) : 0;
+const CHAPTERS = [0, 3.0, 6.3];
+
+const playBtn = document.getElementById("play");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+const track = document.getElementById("track");
+const fill = document.getElementById("fill");
+const clock = document.getElementById("clock");
+const tickBox = document.getElementById("chapters");
+
+track.setAttribute("aria-valuemax", String(END));
+
+for (const c of CHAPTERS) {
+  const mark = document.createElement("span");
+  mark.className = "tick";
+  mark.style.left = `${(c / END) * 100}%`;
+  tickBox.appendChild(mark);
+}
+
+let current = bootT;
+let playing = false;
+let origin = 0;
+let from = 0;
+
+function formatTime(value) {
+  const s = Math.floor(value);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function paint() {
+  fill.style.width = `${(current / END) * 100}%`;
+  clock.textContent = `${formatTime(current)} / ${formatTime(END)}`;
+  playBtn.textContent = playing ? "Pause" : "Play";
+  playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+  track.setAttribute("aria-valuenow", String(Math.round(current * 10) / 10));
+}
+
+function pause() {
+  playing = false;
+  paint();
+}
+
+function play() {
+  if (playing) return;
+  if (current >= END - 1e-4) current = 0;
+  playing = true;
+  from = current;
+  origin = performance.now();
+  paint();
+  requestAnimationFrame(tick);
+}
+
+function toggle() {
+  if (playing) pause();
+  else play();
+}
+
+function renderAt(t) {
+  current = clamp(t, 0, END);
+  seek(current);
+  paint();
+}
+
+function tick(now) {
+  if (!playing) return;
+  const t = from + (now - origin) / 1000;
+  if (t >= END) {
+    renderAt(END);
+    pause();
+    return;
+  }
+  renderAt(t);
+  requestAnimationFrame(tick);
+}
+
+playBtn.addEventListener("click", toggle);
+prevBtn.addEventListener("click", () => {
+  let target = 0;
+  for (const c of CHAPTERS) if (c < current - 0.15) target = c;
+  renderAt(target);
+});
+nextBtn.addEventListener("click", () => {
+  let target = END;
+  for (const c of CHAPTERS) if (c > current + 0.15) { target = c; break; }
+  renderAt(target);
+});
+track.addEventListener("click", (event) => {
+  const rect = track.getBoundingClientRect();
+  renderAt(((event.clientX - rect.left) / rect.width) * END);
+});
+window.addEventListener("keydown", (event) => {
+  if (event.target && event.target.closest && event.target.closest("input, textarea")) return;
+  if (event.code === "Space") { event.preventDefault(); toggle(); }
+  else if (event.code === "ArrowRight") { event.preventDefault(); pause(); renderAt(current + 0.1); }
+  else if (event.code === "ArrowLeft") { event.preventDefault(); pause(); renderAt(current - 0.1); }
+  else if (event.code === "Home") { event.preventDefault(); pause(); renderAt(0); }
+  else if (event.code === "End") { event.preventDefault(); pause(); renderAt(END); }
+});
+
+window.__film = {
+  seek: renderAt,
+  play,
+  pause,
+  toggle,
+  duration: END,
+  chapters: CHAPTERS,
+  sceneAt: (t) => (t < 3 ? 1 : 2),
+  boxes: auditBoxes
+};
+
+renderAt(bootT);
+if (params.has("play")) play();
+
+document.fonts.ready.then(() => {
+  seek(current);
+  window.READY = true;
+});
+</script>
+</body>
+</html>

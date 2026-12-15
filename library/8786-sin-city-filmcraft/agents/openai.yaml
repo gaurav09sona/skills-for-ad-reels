@@ -1,0 +1,4 @@
+interface:
+  display_name: "罪恶之城式长片分镜与视频制作"
+  short_description: "Data-grounded graphic-noir storyboards and video production"
+  default_prompt: "Use $sin-city-filmcraft to turn an original feature scene into a data-grounded storyboard and continuity-safe video production batch."

@@ -1,0 +1,200 @@
+<!doctype html>
+<!--
+  repro-playground-shell.html — SCOPED test of the GNN Playground (the hardest original).
+  The original runs a live TensorFlow.js model in-browser. That is OUT OF SCOPE for this
+  toolkit (no model/inference). This reproduces the interactive *shell* only — layout,
+  molecule graph, embedding scatter, option bar, epoch slider, readouts — to show how far
+  the kit reaches on a complex app. Data is static/synthetic; controls are illustrative.
+  Render: python3 tools/render.py examples/repro-playground-shell.html --root . --widths 1100
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GNN Playground shell (reproduction)</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@5/build/vega.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5/build/vega-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6/build/vega-embed.min.js"></script>
+<link rel="stylesheet" href="../lib/theme.css" />
+<style>
+  body { margin:0; background:#fff; }
+  #bar { display:flex; flex-wrap:wrap; gap:22px; align-items:flex-start;
+         border-bottom:1px solid var(--fig-grid); padding-bottom:14px; }
+  #bar .col { font-size:13px; }
+  #bar label.lab { display:block; color:var(--fig-ink-soft); font-size:11px;
+                   text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+  #bar select { font:inherit; padding:4px 8px; border:1px solid var(--fig-grid);
+                border-radius:6px; background:#fff; }
+  #bar .chk { display:flex; align-items:center; gap:6px; margin-top:18px; }
+  .auc { margin-left:auto; text-align:right; }
+  .auc .v { font-size:34px; color:var(--fig-ink-soft); font-weight:300; }
+  .readout { color:var(--fig-ink-soft); font-size:13px; }
+  .readout b { color:var(--fig-blue-dark); font-size:15px; }
+  .legend { font-size:12px; color:var(--fig-ink-soft); display:flex; gap:16px; flex-wrap:wrap; margin-top:8px; }
+  .legend i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+
+<figure class="distill-figure" id="figure" style="max-width:980px">
+  <!-- option bar -->
+  <div id="bar">
+    <div class="col" style="max-width:230px">
+      <label class="lab">Task</label>
+      <span class="readout">Graph-level task: predict whether a molecule smells
+      <b style="font-size:13px">pungent</b>. Each scatter point is one molecule.</span>
+    </div>
+    <div class="col"><label class="lab">Depth</label>
+      <select id="depth"><option>3 layers</option><option>2 layers</option><option>4 layers</option></select></div>
+    <div class="col"><label class="lab">Aggregation</label>
+      <select id="agg"><option>Sum</option><option>Mean</option><option>Max</option></select></div>
+    <div class="col chk"><input type="checkbox" checked id="c1"><label for="c1">Node embedding</label></div>
+    <div class="col chk"><input type="checkbox" checked id="c2"><label for="c2">Edge embedding</label></div>
+    <div class="col chk"><input type="checkbox" checked id="c3"><label for="c3">Global embedding</label></div>
+    <div class="col auc"><label class="lab">Model AUC</label><span class="v" id="auc">0.75</span></div>
+  </div>
+
+  <div class="fig-row" style="align-items:flex-start; margin-top:14px">
+    <div class="fig-panel" style="flex:1 1 300px">
+      <div class="readout" id="pred" style="text-align:right; margin-bottom:6px">
+        Model Prediction <b>14% pungent</b> · Ground Truth <b>not pungent</b></div>
+      <div id="mol"></div>
+      <div class="legend">
+        <span><i style="background:#4cae9e"></i>Carbon</span>
+        <span><i style="background:#3b6fb0"></i>Nitrogen</span>
+        <span><i style="background:#e15554"></i>Oxygen</span>
+        <span><i style="background:#e6c020"></i>Sulphur</span>
+      </div>
+    </div>
+    <div class="fig-panel" style="flex:1 1 340px">
+      <div id="scatter"></div>
+    </div>
+  </div>
+
+  <div id="epoch" style="margin-top:6px"></div>
+
+  <figcaption>
+    <strong>范围说明（测试结论）：</strong>这是 Playground 的<strong>交互外壳</strong>复刻——
+    分子图、嵌入散点、选项栏、epoch 滑块、读数均由工具包搭出；但原图的
+    <strong>浏览器内 TensorFlow.js 实时训练/推理</strong>不在本工具范围内，故数据为静态演示。
+  </figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit, makeRng } from '../lib/figure-kit.js';
+  import { GraphView } from '../lib/graph-view.js';
+  import { slider } from '../lib/controls.js';
+  import { spec } from '../lib/charts.js';
+  installKit(d3);
+
+  const E = { C: '#4cae9e', N: '#3b6fb0', O: '#e15554', S: '#e6c020' };
+  const ELS = ['C', 'C', 'C', 'C', 'O', 'N', 'S'];   // carbon-heavy
+
+  // a deterministic little molecule per data point id
+  function molecule(id) {
+    const r = makeRng(id * 2654435761 >>> 0);
+    const n = 5 + r.int(3);
+    const nodes = d3.range(n).map((i) => {
+      const a = (i / n) * 2 * Math.PI, el = r() < 0.7 ? 'C' : r.pick(['O', 'N', 'S']);
+      return { id: i, el, label: el, color: E[el],
+        x: 130 + Math.cos(a) * 70 + (r() - 0.5) * 30, y: 125 + Math.sin(a) * 70 + (r() - 0.5) * 30 };
+    });
+    const links = d3.range(n - 1).map((i) => ({ source: i, target: i + 1 }));
+    if (r() < 0.6) links.push({ source: n - 1, target: 0 });  // sometimes a ring
+    return { nodes, links };
+  }
+  const gv = new GraphView(d3, { sel: '#mol', totalWidth: 260, totalHeight: 250, radius: 13 });
+
+  // --- synthetic molecules: each has a ground-truth pungency + base embedding ---
+  const rng = makeRng(5);
+  const N = 600;
+  const mols = d3.range(N).map((id) => {
+    const truth = rng() < 0.42 ? 1 : 0;            // ground truth pungent?
+    const bx = (rng() - 0.5) * 2, by = (rng() - 0.5) * 2;   // latent position
+    return { id, truth, bx, by, noise: rng() - 0.5 };
+  });
+
+  // model "capacity" from the options; pred & embedding separation grow with epoch
+  const state = { epoch: 50, depth: 3, agg: 1, emb: 3 };
+  const capacity = () => Math.min(1,
+    (0.45 + 0.18 * (state.depth - 1)) * (0.7 + 0.1 * state.emb) * (0.85 + 0.1 * state.agg));
+
+  function computePoints() {
+    const t = state.epoch / 50, cap = capacity(), sep = cap * t;
+    return mols.map((m) => {
+      const cls = m.truth ? 1 : -1;
+      const x = 50 + m.bx * 14 + cls * sep * 34 + m.noise * 8;
+      const y = 50 + m.by * 16 - cls * sep * 10;
+      const pred = Math.max(0, Math.min(1, 0.5 + cls * sep + m.noise * 0.35 * (1 - sep)));
+      return { id: m.id, x: +x.toFixed(1), y: +y.toFixed(1), truth: m.truth,
+        pred: +pred.toFixed(2) };
+    });
+  }
+  const auc = () => (0.5 + 0.46 * capacity() * (state.epoch / 50)).toFixed(2);
+
+  let selectedId = 42;
+  function renderScatter() {
+    const pts = computePoints();
+    spec(d3, {
+      sel: '#scatter',
+      onClick: (d) => selectMolecule(d.id),
+      spec: {
+        width: 'container', height: 300, data: { values: pts },
+        params: [
+          { name: 'hover', select: { type: 'point', on: 'pointerover', clear: 'pointerout' } },
+          { name: 'sel', select: { type: 'point', fields: ['id'] },
+            value: [{ id: selectedId }] },
+        ],
+        mark: { type: 'circle' },
+        encoding: {
+          x: { field: 'x', type: 'quantitative', axis: null, scale: { zero: false } },
+          y: { field: 'y', type: 'quantitative', axis: null, scale: { zero: false } },
+          color: { field: 'pred', type: 'quantitative', title: 'Pungent',
+            scale: { scheme: 'redyellowblue', reverse: true, domain: [0, 1] },
+            legend: { orient: 'right', format: '.0%' } },
+          opacity: { value: 0.62 },
+          size: { condition: [
+            { param: 'sel', empty: false, value: 240 },
+            { param: 'hover', empty: false, value: 150 }], value: 55 },
+          stroke: { condition: { param: 'sel', empty: false, value: '#000' }, value: null },
+          strokeWidth: { condition: { param: 'sel', empty: false, value: 1.5 }, value: 0 },
+          tooltip: [{ field: 'id' }, { field: 'pred', title: 'pred pungent', format: '.0%' },
+            { field: 'truth', title: 'ground truth' }],
+        },
+      },
+    });
+  }
+
+  function selectMolecule(id) {
+    selectedId = id;
+    const m = mols[id], pts = computePoints();
+    const p = pts.find((q) => q.id === id);
+    gv.setData(molecule(id));
+    d3.select('#pred').html(
+      `Model Prediction <b>${Math.round(p.pred * 100)}% pungent</b> · ` +
+      `Ground Truth <b>${m.truth ? 'pungent' : 'not pungent'}</b>`);
+    renderScatter();   // refresh the selection ring
+  }
+
+  function refresh() {
+    d3.select('#auc').text(auc());
+    renderScatter();
+  }
+
+  // --- wire the controls so they actually change the model ---
+  d3.select('#depth').on('change', function () { state.depth = +this.value.split(' ')[0]; refresh(); });
+  d3.select('#agg').on('change', function () { state.agg = { Sum: 1, Mean: 0.85, Max: 0.7 }[this.value]; refresh(); });
+  ['c1', 'c2', 'c3'].forEach((id) => d3.select('#' + id).on('change', () => {
+    state.emb = ['c1', 'c2', 'c3'].filter((c) => document.getElementById(c).checked).length;
+    refresh();
+  }));
+  slider(d3, { sel: '#epoch', min: 0, max: 50, value: 50, step: 1, label: 'epoch',
+    onInput: (v) => { state.epoch = v; refresh(); } });
+
+  // initial paint
+  selectMolecule(selectedId);
+  refresh();
+</script>
+</body>
+</html>

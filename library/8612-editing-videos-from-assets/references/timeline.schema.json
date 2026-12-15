@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/editing-videos-from-assets/timeline.schema.json",
+  "title": "Editing timeline v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "selected_proposal",
+    "preset",
+    "audio_mode",
+    "subtitle",
+    "segments"
+  ],
+  "properties": {
+    "schema_version": {"const": 2},
+    "selected_proposal": {"type": "string", "minLength": 1},
+    "preset": {
+      "enum": ["landscape-1080p", "portrait-1080p", "square-1080p"]
+    },
+    "audio_mode": {"enum": ["source", "none"]},
+    "subtitle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {"enum": ["none", "burn"]},
+        "path": {"type": "string"}
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/segment"}
+    }
+  },
+  "$defs": {
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "duration"],
+      "properties": {
+        "type": {"enum": ["cut", "crossfade"]},
+        "duration": {"type": "number", "minimum": 0, "maximum": 3}
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {"enum": ["keep", "mute"]},
+        "source_in": {"type": "number", "minimum": 0},
+        "source_out": {"type": "number", "minimum": 0},
+        "output_offset": {"type": "number", "minimum": -3, "maximum": 3},
+        "gain_db": {"type": "number", "minimum": -60, "maximum": 12},
+        "fade_in": {"type": "number", "minimum": 0, "maximum": 5},
+        "fade_out": {"type": "number", "minimum": 0, "maximum": 5}
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "asset_id",
+        "source_in",
+        "source_out",
+        "duration",
+        "speed",
+        "framing",
+        "transition",
+        "audio"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "shot_id": {"type": "string", "minLength": 1},
+        "asset_id": {"type": "string", "minLength": 1},
+        "source_in": {"type": ["number", "null"], "minimum": 0},
+        "source_out": {"type": ["number", "null"], "minimum": 0},
+        "duration": {"type": "number", "exclusiveMinimum": 0, "maximum": 3600},
+        "speed": {"type": "number", "minimum": 0.25, "maximum": 4},
+        "framing": {"enum": ["fit", "crop"]},
+        "transition": {"$ref": "#/$defs/transition"},
+        "audio": {"$ref": "#/$defs/audio"},
+        "text": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

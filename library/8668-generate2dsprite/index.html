@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>游戏精灵工坊 - Sprite Forge</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0b0b12; --s1: #11111b; --s2: #191928; --s3: #232338; --s4: #2e2e4a;
+  --brd: #2a2a44; --brd2: #3c3c60; --acc: #6c5ce7; --acc2: #8b7cf7;
+  --ok: #2ecc71; --ok2: #55efc4; --err: #e74c5c; --warn: #f39c12;
+  --txt: #d4d4e6; --txt2: #a0a0b8; --txt3: #7a7a8c; --white: #fff;
+  --r: 8px; --r2: 12px;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--txt); min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background: radial-gradient(ellipse at 15% 10%, rgba(108,92,231,.07), transparent 55%),
+              radial-gradient(ellipse at 85% 90%, rgba(46,204,113,.04), transparent 55%);
+  pointer-events: none; z-index: 0;
+}
+.app { position: relative; z-index: 1; max-width: 1600px; margin: 0 auto; padding: 20px 28px; }
+header {
+  text-align: center; margin-bottom: 28px; padding: 20px 0;
+  border-bottom: 1px solid var(--brd);
+}
+header h1 { font-size: 2.4rem; font-weight: 800; color: var(--white); }
+header p { color: var(--txt2); margin-top: 4px; font-size: .95rem; }
+.mode-banner {
+  background: linear-gradient(135deg, rgba(108,92,231,.1), rgba(139,124,247,.1));
+  border: 1px solid var(--acc); border-radius: var(--r2);
+  padding: 16px 20px; margin: 16px 0;
+  color: var(--acc2); font-size: .9rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.mode-badge {
+  background: var(--acc); color: #fff; padding: 4px 12px;
+  border-radius: 20px; font-weight: 600; font-size: .8rem;
+}
+.stats {
+  display: flex; justify-content: center; gap: 16px;
+  margin-top: 14px; flex-wrap: wrap;
+}
+.stat {
+  display: flex; align-items: center; gap: 6px;
+  font-size: .82rem; color: var(--txt2);
+  padding: 5px 14px; background: var(--s1);
+  border: 1px solid var(--brd); border-radius: 20px;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+}
+.dot.on { background: var(--ok); box-shadow: 0 0 6px var(--ok2); }
+.dot.off { background: var(--s4); }
+.tabs {
+  display: flex; gap: 3px; padding: 3px;
+  background: var(--s1); border: 1px solid var(--brd);
+  border-radius: var(--r2); margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.tab {
+  flex: 1; min-width: 100px; padding: 11px 14px;
+  border: none; background: transparent;
+  color: var(--txt2); font-size: .88rem; font-weight: 600;
+  cursor: pointer; border-radius: var(--r);
+  transition: all .2s;
+}
+.tab:hover { color: var(--txt); background: var(--s2); }
+.tab.on { background: var(--acc); color: #fff; box-shadow: 0 3px 12px rgba(108,92,231,.35); }
+.panel { display: none; animation: fadeUp .25s ease; }
+.panel.on { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.pb {
+  background: var(--s1); border: 1px solid var(--brd);
+  border-radius: var(--r2); padding: 22px; margin-bottom: 20px;
+}
+.pb h2 { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+.pb h3 { font-size: 1rem; font-weight: 600; color: var(--txt); margin: 14px 0 10px; }
+.pb-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px; margin-bottom: 12px;
+}
+.pb-field {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.pb-field label {
+  font-size: .8rem; color: var(--txt2); font-weight: 500;
+}
+.pb-field input[type="file"],
+.pb-field input:not([type="file"]),
+.pb-field select,
+.pb-field textarea {
+  padding: 8px 11px; background: var(--s2);
+  border: 1px solid var(--brd); border-radius: var(--r);
+  color: var(--txt); font-size: .85rem;
+  font-family: inherit;
+}
+.pb-field input:focus,
+.pb-field select:focus,
+.pb-field textarea:focus {
+  outline: none; border-color: var(--acc); box-shadow: 0 0 0 3px rgba(108,92,231,.1);
+}
+.pb-field textarea { min-height: 80px; resize: vertical; }
+.pb-row2 {
+  display: flex; gap: 10px; margin-top: 14px;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 9px 20px; border: none; border-radius: var(--r);
+  font-size: .88rem; font-weight: 600; cursor: pointer;
+  transition: all .2s; white-space: nowrap;
+}
+.btn-primary { background: var(--acc); color: #fff; }
+.btn-primary:hover { background: var(--acc2); box-shadow: 0 4px 14px rgba(108,92,231,.35); }
+.btn-secondary { background: var(--s3); color: var(--txt2); border: 1px solid var(--brd); }
+.btn-secondary:hover { background: var(--s4); color: var(--txt); }
+.btn-danger { background: var(--err); color: #fff; }
+.btn-danger:hover { background: #ff5877; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.status-msg {
+  padding: 12px 16px; border-radius: var(--r);
+  font-size: .85rem; margin-top: 12px;
+  display: none; animation: slideIn .3s ease;
+}
+.status-msg.show { display: block; }
+.status-msg.ok { background: rgba(46,204,113,.15); border: 1px solid var(--ok); color: var(--ok2); }
+.status-msg.err { background: rgba(231,76,92,.15); border: 1px solid var(--err); color: #ff7a8f; }
+.status-msg.warn { background: rgba(243,156,18,.15); border: 1px solid var(--warn); color: #ffa500; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.loader {
+  display: inline-block; width: 20px; height: 20px;
+  border: 3px solid rgba(108,92,231,.3);
+  border-radius: 50%; border-top-color: var(--acc);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.gallery {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px; margin-top: 20px;
+}
+.gallery-card {
+  background: var(--s2); border: 1px solid var(--brd);
+  border-radius: var(--r2); overflow: hidden;
+  transition: all .2s;
+}
+.gallery-card:hover {
+  border-color: var(--acc); box-shadow: 0 8px 20px rgba(108,92,231,.2);
+}
+.gallery-card-thumb {
+  width: 100%; aspect-ratio: 1;
+  background: var(--s1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; color: var(--txt2);
+  overflow: hidden;
+}
+.gallery-card-thumb img {
+  width: 100%; height: 100%; object-fit: contain;
+  padding: 8px;
+}
+.gallery-card-info {
+  padding: 12px;
+}
+.gallery-card-name {
+  font-size: .9rem; font-weight: 600; color: var(--txt);
+  margin-bottom: 6px; word-break: break-word;
+}
+.gallery-card-actions {
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.gallery-card-actions button {
+  flex: 1; min-width: 60px; padding: 6px 10px;
+  font-size: .75rem;
+}
+.tabs-group {
+  display: flex; gap: 3px; padding: 3px;
+  background: var(--s2); border: 1px solid var(--brd);
+  border-radius: var(--r); margin-bottom: 16px;
+}
+.tabs-group button {
+  flex: 1; padding: 8px 12px; border: none;
+  background: transparent; color: var(--txt2);
+  font-size: .85rem; font-weight: 600; cursor: pointer;
+  border-radius: 6px; transition: all .2s;
+}
+.tabs-group button:hover { color: var(--txt); background: var(--s3); }
+.tabs-group button.on { background: var(--acc); color: #fff; }
+.subpanel { display: none; }
+.subpanel.on { display: block; animation: fadeUp .25s ease; }
+.prompt-output {
+  background: var(--s2); padding: 12px; border-radius: var(--r);
+  font-size: .85rem; color: var(--txt); white-space: pre-wrap;
+  word-break: break-word; font-family: 'Courier New', monospace;
+  max-height: 200px; overflow-y: auto;
+}
+.setup-guide {
+  background: rgba(46,204,113,.1); border: 1px solid var(--ok);
+  border-radius: var(--r2); padding: 16px; margin: 20px 0;
+  color: var(--txt2); line-height: 1.6;
+}
+.setup-guide h3 { color: var(--ok); margin-bottom: 10px; }
+.setup-guide code {
+  background: var(--s2); padding: 2px 6px; border-radius: 4px;
+  color: var(--txt); font-family: monospace;
+}
+footer {
+  text-align: center; padding: 28px 20px 20px;
+  color: var(--txt3); font-size: .8rem;
+  border-top: 1px solid var(--brd);
+  margin-top: 40px;
+}
+footer a { color: var(--acc); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+  .pb-grid { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  header h1 { font-size: 1.8rem; }
+  .tabs { flex-direction: column; gap: 2px; }
+  .mode-banner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🎮 游戏精灵工坊</h1>
+    <p>Sprite Forge - 2D 精灵图处理工具 | AI 提示词生成器</p>
+  </header>
+
+  <div class="mode-banner">
+    <div>
+      <strong>当前运行模式：</strong>
+      <span class="mode-badge" id="modeBadge">检测中...</span>
+    </div>
+    <div id="modeInfo" style="font-size: .85rem;"></div>
+  </div>
+
+  <div id="localModePanel"></div>
+  <div id="demModePanel"></div>
+
+  <footer>
+    <p>🎮 Sprite Forge v2.0 | <a href="https://github.com/UI-design-studio/Game-Sprite">GitHub 仓库</a> | 2026 版权所有</p>
+  </footer>
+</div>
+
+<script>
+// 检测是否是本地运行还是 GitHub Pages
+const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const API_BASE = isLocalhost ? 'http://localhost:8765' : null;
+
+console.log('Running mode:', isLocalhost ? 'LOCAL' : 'DEMO');
+console.log('API_BASE:', API_BASE);
+
+// 根据模式加载不同的 UI
+if (isLocalhost) {
+  loadLocalMode();
+} else {
+  loadDemoMode();
+}
+
+function loadLocalMode() {
+  document.getElementById('modeBadge').textContent = '本地开发模式';
+  document.getElementById('modeInfo').innerHTML = '✓ 连接到本地后端服务 http://localhost:8765';
+  document.getElementById('localModePanel').innerHTML = getLocalModeHTML();
+  document.getElementById('demModePanel').innerHTML = '';
+  initLocalMode();
+}
+
+function loadDemoMode() {
+  document.getElementById('modeBadge').textContent = 'GitHub Pages 演示模式';
+  document.getElementById('modeInfo').innerHTML = '离线模式 - 所有功能在浏览器本地完成';
+  document.getElementById('demModePanel').innerHTML = getDemoModeHTML();
+  document.getElementById('localModePanel').innerHTML = '';
+  initDemoMode();
+}
+
+function getLocalModeHTML() {
+  return `
+    <div class="stats">
+      <div class="stat"><span class="dot" id="server-dot"></span><span id="server-stat">检测中...</span></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="upload">📤 上传处理</button>
+      <button class="tab" data-tab="prompt">✨ 提示词生成</button>
+      <button class="tab" data-tab="gallery">🖼️ 作品库</button>
+      <button class="tab" data-tab="help">❓ 帮助</button>
+    </div>
+
+    <!-- 上传处理 -->
+    <div class="panel on" id="tab-upload">
+      <div class="pb">
+        <h2>上传图片/视频</h2>
+        <div class="pb-grid">
+          <div class="pb-field">
+            <label>选择文件</label>
+            <input type="file" id="fileInput" accept="image/*,video/*">
+          </div>
+          <div class="pb-field">
+            <label>处理模式</label>
+            <select id="modeSelect">
+              <option value="static">静态精灵 (input-0)</option>
+              <option value="anim">动画精灵 (input-1)</option>
+            </select>
+          </div>
+        </div>
+        <div id="uploadMsg" class="status-msg"></div>
+        <div class="pb-row2">
+          <button class="btn btn-primary" id="uploadBtn">上传并处理</button>
+        </div>
+      </div>
+
+      <div class="pb">
+        <h2>处理参数</h2>
+        <div class="pb-grid">
+          <div class="pb-field">
+            <label>单元格大小 (px)</label>
+            <input type="number" id="cellSize" value="96" min="16" max="1240">
+          </div>
+          <div class="pb-field">
+            <label>背景阈值 (0-300)</label>
+            <input type="number" id="bgThreshold" value="100" min="10" max="300">
+          </div>
+          <div class="pb-field">
+            <label>边缘清理深度 (0-20)</label>
+            <input type="number" id="bgFeather" value="3" min="0" max="20">
+          </div>
+          <div class="pb-field">
+            <label><input type="checkbox" id="bgEdgeMode" checked> 启用边缘模式</label>
+          </div>
+          <div class="pb-field">
+            <label><input type="checkbox" id="bgSpill" checked> 防止颜色溢出</label>
+          </div>
+        </div>
+        <div id="videoSettings" style="display: none;">
+          <h3>视频选项</h3>
+          <div class="pb-grid">
+            <div class="pb-field">
+              <label>FPS</label>
+              <input type="number" id="videoFps" value="8" min="1" max="30">
+            </div>
+            <div class="pb-field">
+              <label>最大帧数</label>
+              <input type="number" id="maxFrames" value="16" min="1" max="64">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 提示词生成 -->
+    <div class="panel" id="tab-prompt">
+      <div class="pb">
+        <h2>AI 精灵图提示词生成器</h2>
+        <div class="tabs-group">
+          <button class="tab-btn on" data-subtab="anim">动画精灵图</button>
+          <button class="tab-btn" data-subtab="static">静态素材</button>
+        </div>
+
+        <div class="subpanel on" id="subtab-anim">
+          <div class="pb-grid">
+            <div class="pb-field">
+              <label>角色类型</label>
+              <select id="animType">
+                <option value="player">玩家角色</option>
+                <option value="npc">NPC</option>
+                <option value="creature">生物/怪物</option>
+              </select>
+            </div>
+            <div class="pb-field">
+              <label>网格布局</label>
+              <select id="animGrid">
+                <option value="4x4">4x4 (16 帧)</option>
+                <option value="6x4">6x4 (24 帧)</option>
+              </select>
+            </div>
+          </div>
+          <div class="pb-field">
+            <label>描述</label>
+            <textarea id="animDesc" placeholder="例如：手持长剑的骑士"></textarea>
+          </div>
+          <div class="pb-row2">
+            <button class="btn btn-primary" onclick="genAnimPrompt()">生成提示词</button>
+            <button class="btn btn-secondary" onclick="copyPrompt('en')">复制英文版</button>
+          </div>
+        </div>
+
+        <div class="subpanel" id="subtab-static">
+          <div class="pb-grid">
+            <div class="pb-field">
+              <label>素材类型</label>
+              <select id="staticType">
+                <option value="props">道具</option>
+                <option value="weapon">武器</option>
+              </select>
+            </div>
+            <div class="pb-field">
+              <label>网格布局</label>
+              <select id="staticGrid">
+                <option value="3x3">3x3</option>
+                <option value="4x4">4x4</option>
+                <option value="5x5">5x5</option>
+              </select>
+            </div>
+          </div>
+          <div class="pb-field">
+            <label>描述</label>
+            <textarea id="staticDesc" placeholder="例如：各种宝石"></textarea>
+          </div>
+          <div class="pb-row2">
+            <button class="btn btn-primary" onclick="genStaticPrompt()">生成提示词</button>
+            <button class="btn btn-secondary" onclick="copyPrompt('cn')">复制中文版</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pb">
+        <h2>生成的提示词</h2>
+        <div class="prompt-output" id="promptOutput" style="display: none;"></div>
+        <div id="promptPlaceholder" style="text-align: center; color: var(--txt2); padding: 20px;">
+          点击上方按钮生成提示词
+        </div>
+      </div>
+    </div>
+
+    <!-- 作品库 -->
+    <div class="panel" id="tab-gallery">
+      <div class="pb">
+        <h2>处理结果库</h2>
+        <div id="galleryMsg" class="status-msg"></div>
+        <div id="galleryContainer" class="gallery"></div>
+        <div id="emptyMsg" style="text-align: center; color: var(--txt2); padding: 40px;">暂无结果</div>
+      </div>
+    </div>
+
+    <!-- 帮助 -->
+    <div class="panel" id="tab-help">
+      <div class="pb">
+        <h2>快速开始</h2>
+        <div class="setup-guide">
+          <h3>✓ 后端服务已就绪</h3>
+          <p>1. 选择图片或视频文件</p>
+          <p>2. 调整处理参数（可选）</p>
+          <p>3. 点击"上传并处理"</p>
+          <p>4. 在作品库查看结果</p>
+        </div>
+      </div>
+
+      <div class="pb">
+        <h2>支持格式</h2>
+        <div style="color: var(--txt2); line-height: 1.8;">
+          <p><strong>图片：</strong> PNG, JPG, WebP, BMP</p>
+          <p><strong>视频：</strong> MP4, MOV, AVI, WebM</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function getDemoModeHTML() {
+  return `
+    <div class="pb" style="background: linear-gradient(135deg, rgba(46,204,113,.1), rgba(108,92,231,.1)); border-color: var(--acc);">
+      <h2 style="color: var(--ok);">✨ GitHub Pages 演示版本</h2>
+      <p style="color: var(--txt2); line-height: 1.6; margin-bottom: 16px;">
+        此版本运行在 GitHub Pages 上，所有功能完全在浏览器中处理，<strong>无需后端服务</strong>。
+      </p>
+      <div class="setup-guide">
+        <h3>🖥️ 本地开发版本</h3>
+        <p>如需使用完整的后端功能（视频处理、自动监听等），请在本地运行：</p>
+        <p style="margin-top: 8px;"><code>python3 scripts/auto_processor.py</code></p>
+        <p>然后访问 <code>http://localhost:8765</code></p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="local-prompt">✨ 提示词生成</button>
+      <button class="tab" data-tab="help">❓ 帮助</button>
+    </div>
+
+    <!-- 提示词生成 (本地) -->
+    <div class="panel on" id="tab-local-prompt">
+      <div class="pb">
+        <h2>AI 精灵图提示词生成器</h2>
+        <div class="tabs-group">
+          <button class="tab-btn on" data-subtab="anim">动画精灵图</button>
+          <button class="tab-btn" data-subtab="static">静态素材</button>
+        </div>
+
+        <div class="subpanel on" id="subtab-anim">
+          <div class="pb-grid">
+            <div class="pb-field">
+              <label>角色类型</label>
+              <select id="animType">
+                <option value="player">玩家角色</option>
+                <option value="npc">NPC</option>
+                <option value="creature">生物/怪物</option>
+              </select>
+            </div>
+            <div class="pb-field">
+              <label>网格布局</label>
+              <select id="animGrid">
+                <option value="4x4">4x4 (16 帧)</option>
+                <option value="6x4">6x4 (24 帧)</option>
+              </select>
+            </div>
+          </div>
+          <div class="pb-field">
+            <label>描述</label>
+            <textarea id="animDesc" placeholder="例如：手持长剑的骑士"></textarea>
+          </div>
+          <div class="pb-row2">
+            <button class="btn btn-primary" onclick="genAnimPrompt()">生成提示词</button>
+            <button class="btn btn-secondary" onclick="copyPrompt('en')">复制英文版</button>
+          </div>
+        </div>
+
+        <div class="subpanel" id="subtab-static">
+          <div class="pb-grid">
+            <div class="pb-field">
+              <label>素材类型</label>
+              <select id="staticType">
+                <option value="props">道具</option>
+                <option value="weapon">武器</option>
+              </select>
+            </div>
+            <div class="pb-field">
+              <label>网格布局</label>
+              <select id="staticGrid">
+                <option value="3x3">3x3</option>
+                <option value="4x4">4x4</option>
+                <option value="5x5">5x5</option>
+              </select>
+            </div>
+          </div>
+          <div class="pb-field">
+            <label>描述</label>
+            <textarea id="staticDesc" placeholder="例如：各种宝石"></textarea>
+          </div>
+          <div class="pb-row2">
+            <button class="btn btn-primary" onclick="genStaticPrompt()">生成提示词</button>
+            <button class="btn btn-secondary" onclick="copyPrompt('cn')">复制中文版</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pb">
+        <h2>生成的提示词</h2>
+        <div class="prompt-output" id="promptOutput" style="display: none;"></div>
+        <div id="promptPlaceholder" style="text-align: center; color: var(--txt2); padding: 20px;">
+          点击上方按钮生成提示词
+        </div>
+      </div>
+    </div>
+
+    <!-- 帮助 -->
+    <div class="panel" id="tab-help">
+      <div class="pb">
+        <h2>GitHub Pages 演示模式</h2>
+        <p style="color: var(--txt2); margin-bottom: 12px;">
+          此页面由 GitHub Pages 托管。提示词生成完全在浏览器中完成，不需要任何服务器。
+        </p>
+      </div>
+
+      <div class="pb">
+        <h2>切换到本地开发模式</h2>
+        <div class="setup-guide">
+          <h3>📥 安装依赖</h3>
+          <p><code>pip install -r requirements.txt</code></p>
+          
+          <h3>🚀 启动服务</h3>
+          <p><strong>Windows:</strong> <code>winrun.bat</code></p>
+          <p><strong>macOS/Linux:</strong> <code>./macrun.command</code></p>
+          
+          <h3>🌐 访问</h3>
+          <p>浏览器打开 <code>http://localhost:8765</code></p>
+          
+          <h3>✅ 功能</h3>
+          <p>✓ 上传图片/视频</p>
+          <p>✓ 自动后台处理</p>
+          <p>✓ 完整的作品库管理</p>
+          <p>✓ 实时预览</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function initLocalMode() {
+  // 标签页切换
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+      tab.classList.add('on');
+      document.getElementById(`tab-${tab.dataset.tab}`).classList.add('on');
+    };
+  });
+
+  // 副标签页
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      const attr = btn.dataset.subtab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+      document.querySelectorAll('.subpanel').forEach(p => p.classList.remove('on'));
+      btn.classList.add('on');
+      document.getElementById(`subtab-${attr}`).classList.add('on');
+    };
+  });
+
+  // 检测服务器
+  fetch(`${API_BASE}/api/ping`, { mode: 'cors' })
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById('server-dot').className = 'dot on';
+      document.getElementById('server-stat').textContent = '✓ 服务器就绪';
+      initUpload();
+      loadGallery();
+      setInterval(loadGallery, 5000);
+    })
+    .catch(() => {
+      document.getElementById('server-dot').className = 'dot off';
+      document.getElementById('server-stat').textContent = '✗ 服务器未连接';
+      document.getElementById('uploadBtn').disabled = true;
+      document.getElementById('uploadBtn').textContent = '⚠️ 等待服务器连接...';
+    });
+}
+
+function initUpload() {
+  const fileInput = document.getElementById('fileInput');
+  const uploadBtn = document.getElementById('uploadBtn');
+  
+  fileInput.onchange = (e) => {
+    const file = e.target.files[0];
+    if (file && file.type.startsWith('video/')) {
+      document.getElementById('videoSettings').style.display = 'block';
+    } else {
+      document.getElementById('videoSettings').style.display = 'none';
+    }
+  };
+
+  uploadBtn.onclick = async () => {
+    const file = fileInput.files[0];
+    if (!file) { showMsg('请选择文件', 'warn', 'uploadMsg'); return; }
+
+    const mode = document.getElementById('modeSelect').value;
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('mode', mode);
+    formData.append('cell_size', document.getElementById('cellSize').value);
+    formData.append('bg_threshold', document.getElementById('bgThreshold').value);
+    formData.append('bg_feather', document.getElementById('bgFeather').value);
+    formData.append('bg_edge_mode', document.getElementById('bgEdgeMode').checked ? 'on' : 'off');
+    formData.append('bg_spill', document.getElementById('bgSpill').checked ? 'on' : 'off');
+
+    if (file.type.startsWith('video/')) {
+      formData.append('fps', document.getElementById('videoFps').value);
+      formData.append('max_frames', document.getElementById('maxFrames').value);
+    }
+
+    const endpoint = file.type.startsWith('video/') ? '/upload-video' : '/upload';
+    uploadBtn.disabled = true;
+    uploadBtn.innerHTML = '<span class="loader"></span> 处理中...';
+
+    try {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
+        method: 'POST',
+        body: formData,
+        mode: 'cors'
+      });
+
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      const data = await response.json();
+      if (data.ok) {
+        showMsg('✓ 处理完成！', 'ok', 'uploadMsg');
+        fileInput.value = '';
+        setTimeout(loadGallery, 1000);
+      } else {
+        showMsg('❌ ' + (data.error || '处理失败'), 'err', 'uploadMsg');
+      }
+    } catch (err) {
+      showMsg(`❌ 错误: ${err.message}`, 'err', 'uploadMsg');
+    } finally {
+      uploadBtn.disabled = false;
+      uploadBtn.textContent = '上传并处理';
+    }
+  };
+}
+
+function loadGallery() {
+  fetch(`${API_BASE}/data.js`, { mode: 'cors' })
+    .then(r => r.text())
+    .then(text => {
+      eval(text);
+      const items = window.heroesData?.anim || [];
+      renderGallery(items);
+    })
+    .catch(() => {});
+}
+
+function renderGallery(items) {
+  const container = document.getElementById('galleryContainer');
+  const empty = document.getElementById('emptyMsg');
+
+  if (!items.length) {
+    container.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+
+  empty.style.display = 'none';
+  container.innerHTML = items.map(item => `
+    <div class="gallery-card">
+      <div class="gallery-card-thumb">
+        <img src="${API_BASE}/${item.dir}/sheet.png" alt="${item.name}" onerror="this.src='data:image/svg+xml,%3Csvg%3E%3Crect fill=%22%23333%22 width=%22100%25%22 height=%22100%25%22/%3E%3C/svg%3E'">
+      </div>
+      <div class="gallery-card-info">
+        <div class="gallery-card-name">${item.sourceFile}</div>
+        <div class="gallery-card-meta">${item.grid} • ${item.totalFrames} 帧</div>
+        <div class="gallery-card-actions">
+          <button class="btn btn-primary" onclick="downloadItem('${item.dir}')">下载</button>
+          <button class="btn btn-danger" onclick="deleteItem('${item.dir}')">删除</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function downloadItem(dir) {
+  window.location.href = `${API_BASE}/download?dir=${encodeURIComponent(dir)}`;
+}
+
+function deleteItem(dir) {
+  if (!confirm('确定删除？')) return;
+  fetch(`${API_BASE}/api/delete`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ path: dir }),
+    mode: 'cors'
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      showMsg('✓ 已删除', 'ok', 'galleryMsg');
+      setTimeout(loadGallery, 300);
+    }
+  });
+}
+
+function initDemoMode() {
+  // 标签页切换
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+      tab.classList.add('on');
+      document.getElementById(`tab-${tab.dataset.tab}`).classList.add('on');
+    };
+  });
+
+  // 副标签页
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      const attr = btn.dataset.subtab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+      document.querySelectorAll('.subpanel').forEach(p => p.classList.remove('on'));
+      btn.classList.add('on');
+      document.getElementById(`subtab-${attr}`).classList.add('on');
+    };
+  });
+}
+
+// 公共函数
+function showMsg(text, type = 'ok', target = 'uploadMsg') {
+  const el = document.getElementById(target);
+  if (!el) return;
+  el.textContent = text;
+  el.className = `status-msg show ${type}`;
+  setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+function genAnimPrompt() {
+  const type = document.getElementById('animType')?.value || 'player';
+  const grid = document.getElementById('animGrid')?.value || '4x4';
+  const desc = document.getElementById('animDesc')?.value || '角色';
+
+  const frames = grid === '4x4' ? 16 : 24;
+
+  const en = `A ${grid} pixel art top-down RPG ${type} sprite sheet, background solid magenta #FF00FF.\n${desc}.\nAll frames centered in cells, consistent proportions, ${frames} frames equal size and proportion.`;
+
+  const cn = `一张${grid}像素俯视${type === 'player' ? '玩家' : 'NPC'}精灵图，背景纯色品红#FF00FF。\n${desc}。\n所有帧在单元格内居中，各帧比例一致，${frames}帧等大等比例。`;
+
+  showPrompt(en, cn);
+}
+
+function genStaticPrompt() {
+  const type = document.getElementById('staticType')?.value || 'props';
+  const grid = document.getElementById('staticGrid')?.value || '3x3';
+  const desc = document.getElementById('staticDesc')?.value || '图标';
+
+  const typeMap = {props:'道具', weapon:'武器', equip:'装备', item:'物品'};
+  const [r, c] = grid.split('x');
+  const total = parseInt(r) * parseInt(c);
+
+  const en = `A ${grid} pixel art ${type} icon collection, background solid magenta #FF00FF.\n${desc}.\nAll items centered in cells, ${total} items equal size and proportion.`;
+
+  const cn = `一张${grid}像素${typeMap[type] || type}图标合集，背景纯色品红#FF00FF。\n${desc}。\n所有图标在格子内居中，${total}个等大等比例。`;
+
+  showPrompt(en, cn);
+}
+
+function showPrompt(en, cn) {
+  const output = document.getElementById('promptOutput');
+  const placeholder = document.getElementById('promptPlaceholder');
+  if (output && placeholder) {
+    output.textContent = `English:\n${en}\n\n中文:\n${cn}`;
+    output.style.display = 'block';
+    placeholder.style.display = 'none';
+  }
+}
+
+function copyPrompt(lang) {
+  const output = document.getElementById('promptOutput');
+  if (!output || !output.textContent) return;
+
+  const text = output.textContent;
+  const part = lang === 'en' ? text.split('中文:')[0].replace('English:\n', '') : text.split('中文:')[1];
+
+  navigator.clipboard.writeText(part.trim()).then(() => {
+    showMsg(`✓ 已复制${lang === 'en' ? '英文' : '中文'}版本`, 'ok');
+  });
+}
+</script>
+</body>
+</html>

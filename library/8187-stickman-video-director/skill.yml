@@ -1,0 +1,57 @@
+slug: stickman-video-director
+name: Stickman video director
+seoTitle: "Stickman Animated Explainer Videos From a Script (stickman-video-director)"
+summary: Turn a script into a stick figure video: director proposal with checks, 15 locked looks, gender-matched local voice, scenes, captions, sound and export.
+category: animation
+tags: [stickman, stick-figure, explainer, storyboard, faceless, script-to-video]
+cover: cover.svg
+preview: preview.mp4
+adaptedBySubclip: true
+license: MIT
+upstream: { repo: kaomei/stickman-video-director, author: kaomei, license: MIT, commit: "8394bec0148fa281ea59171d90fddc13afb80c4e", syncedAt: "2026-11-24" }
+addedAt: 2026-11-24
+updatedAt: 2026-11-24
+allowlist:
+  - code: external-provider
+    reason: Model and service names (Google Flow, Veo, Omni, Gemini, Codex, gpt-image-2) describe the original author's samples and what to look for in Subclip's live list_ai_models catalog, not direct provider API calls.
+examples:
+  - file: examples/capability-stickman-video-director.mp4
+    caption: "Capability montage of all 15 looks, labeled. Cut from the author's clips in Subclip, no AI model."
+  - file: examples/director-storyboard-table.jpg
+    caption: "Worked director's proposal: storyboard table, checks and cost line for a 30 s film. Rendered in code from HTML, no AI model."
+  - file: examples/01-classic-black-on-white.mp4
+    caption: "1. Classic black on white (A1.1): hollow-head figure, flat canvas, red accent. Original author, Google Flow video model."
+  - file: examples/02-classic-white-on-black.mp4
+    caption: "2. Classic white on black (A1.2): the dramatic variant of the same figure. Original author, Google Flow video model."
+  - file: examples/03-modern-pop-minimal-tech.mp4
+    caption: "3. Modern pop, minimal tech (A2.1): red beanie, white studio, cyan glass UI. Original author, Google Flow video model."
+  - file: examples/04-modern-pop-colorful-story.mp4
+    caption: "4. Modern pop, colorful story (A2.2): the beanie figure in cinematic light. Original author, Google Flow video model."
+  - file: examples/05-prehistoric-cave.mp4
+    caption: "5. Prehistoric cave (A3): caveman satire with a twist. Original author, Google Flow video model. Burned-in subtitles are the sample's."
+  - file: examples/06-cozy-storytelling.mp4
+    caption: "6. Cozy storytelling (A4): a quiet cafe break, warm light. Original author, Google Flow video model."
+  - file: examples/07-historical-cartoon.mp4
+    caption: "7. Historical cartoon (A5): an Edo samurai and street life. Original author, Google Flow video model."
+  - file: examples/08-amber-noir.mp4
+    caption: "8. Amber noir (A6): orange hoodie in a warm-lit city, 8 s original. Original author, Veo 3.1 Fast in Google Flow."
+  - file: examples/09-rubber-hose.mp4
+    caption: "9. Rubber hose (A7): elastic acting chased by a cloud, 1930s scenery. Original author, Omni 1.2 Flash in Google Flow."
+  - file: examples/10-hand-painted-adventure.mp4
+    caption: "10. Hand-painted adventure (A8): gouache mountain workshop. Original author, Google Flow video model."
+  - file: examples/11-minimal-line-art.mp4
+    caption: "11. Minimal line art (B1): handwritten hook on paper. Original author, gpt-image-2 stills animated and rendered in code."
+  - file: examples/12-colorful-hand-drawn.mp4
+    caption: "12. Colorful hand-drawn (B2): why trying to sleep keeps you awake. Original author, gpt-image-2 stills and code."
+  - file: examples/13-retro-tv.mp4
+    caption: "13. Retro TV (B3): a 3 AM broadcast mystery, white figures on dark. Original author, gpt-image-2 stills and code."
+  - file: examples/14-survival-thriller.mp4
+    caption: "14. Survival thriller (B4): night dispatcher rules and a rule 01 hook. Original author, gpt-image-2 stills and code."
+  - file: examples/15-avatar-explainer.mp4
+    caption: "15. Avatar explainer (B5): presenter bottom right, metaphors on the left stage. Original author, gpt-image-2 and code."
+  - file: examples/16-meme-story-animation.mp4
+    caption: "16. Meme story animation (B6): 1990s Hong Kong breakfast, painted layers. Original author, gpt-image-2 and code."
+  - file: examples/17-pixel-theater.mp4
+    caption: "17. Pixel theater (B7): a choice story drawn fully in code. Original author, no image model, rendered in code."
+examplesCredit: "Clips 01 to 17 are the original author's samples from github.com/kaomei/stickman-video-director (MIT), trimmed to about 10 s, sound removed. The montage and the proposal table were made for this skill in code. No Subclip credits were spent."
+examplesKind: original

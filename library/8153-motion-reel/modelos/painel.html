@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel de sistema</title>
+<link rel="stylesheet" href="../motor/estilo.css">
+<style>
+  .topo { position: absolute; left: 90px; right: 90px; top: 170px; }
+  .topo .rotulo { color: var(--destaque); }
+  .topo .titulo { font-size: 74px; margin-top: 18px; }
+  .janela { position: absolute; left: 50px; right: 50px; top: 520px; height: 1200px; border-radius: 34px; overflow: hidden; background: #f5f7f6; color: #10201d; box-shadow: 0 60px 120px rgba(0,0,0,.45); font-family: var(--fonte-texto); }
+  .barra-nav { height: 74px; background: #e6ebe9; display: flex; align-items: center; gap: 12px; padding: 0 28px; }
+  .barra-nav i { width: 18px; height: 18px; border-radius: 50%; display: block; background: #c9d2cf; }
+  .url { margin-left: 26px; flex: 1; height: 42px; border-radius: 21px; background: #fff; display: flex; align-items: center; padding: 0 24px; font-size: 22px; color: #5b6b67; font-family: var(--fonte-mono); }
+  .corpo { display: flex; height: calc(100% - 74px); }
+  .lateral { width: 108px; background: var(--fundo); display: flex; flex-direction: column; align-items: center; gap: 34px; padding-top: 34px; }
+  .lateral .logo { width: 60px; height: 60px; border-radius: 16px; background: var(--ouro); }
+  .lateral i { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.16); display: block; }
+  .lateral i.ativo { background: rgba(255,255,255,.4); }
+  .principal { flex: 1; padding: 34px 36px; display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+  .cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .cab h2 { margin: 0; font-family: var(--fonte-titulo); font-weight: 800; font-size: 38px; white-space: nowrap; }
+  .botao { height: 64px; padding: 0 26px; border-radius: 16px; background: var(--fundo); color: #fff; display: flex; align-items: center; font-family: var(--fonte-titulo); font-weight: 700; font-size: 24px; white-space: nowrap; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .kpi { background: #fff; border-radius: 22px; padding: 22px 22px; box-shadow: 0 6px 20px rgba(16,32,29,.06); }
+  .kpi .r { font-size: 21px; color: #5b6b67; line-height: 1.2; min-height: 50px; }
+  .kpi .v { font-family: var(--fonte-titulo); font-weight: 800; font-size: 48px; margin-top: 8px; white-space: nowrap; }
+  .kpi:first-child .v { color: var(--fundo-2); }
+  .grafico { background: #fff; border-radius: 22px; padding: 20px 24px; height: 300px; box-shadow: 0 6px 20px rgba(16,32,29,.06); }
+  .grafico .r { font-size: 22px; color: #5b6b67; }
+  .tabela { background: #fff; border-radius: 22px; padding: 8px 24px; box-shadow: 0 6px 20px rgba(16,32,29,.06); }
+  .linha { display: grid; grid-template-columns: 1.3fr 1.2fr .8fr 1fr; gap: 12px; align-items: center; padding: 20px 0; border-bottom: 1px solid #e6ebe9; font-size: 23px; opacity: 0; }
+  .linha:last-child { border-bottom: none; }
+  .linha .n { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pilula { justify-self: start; padding: 8px 16px; border-radius: 999px; font-size: 19px; font-weight: 700; background: #dff1ed; color: var(--fundo-2); white-space: nowrap; }
+  .aviso { position: absolute; left: 90px; right: 90px; top: 1440px; z-index: 5; display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-radius: 28px; background: var(--fundo); color: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.4); opacity: 0; }
+  .aviso .ic { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 50%; background: var(--ouro); display: flex; align-items: center; justify-content: center; }
+  .aviso .a1 { font-family: var(--fonte-titulo); font-weight: 700; font-size: 30px; }
+  .aviso .a2 { font-size: 25px; color: rgba(255,255,255,.8); margin-top: 4px; }
+  .m1 { width: 900px; height: 900px; right: -320px; top: -200px; background: var(--fundo-3); opacity: .35; }
+</style>
+</head>
+<body>
+<div class="palco">
+  <div class="mancha m1"></div>
+  <div class="faixa-ouro"></div>
+  <div class="topo"><div class="rotulo" id="kicker"></div><h1 class="titulo" id="titulo"></h1></div>
+  <div class="janela" id="janela">
+    <div class="barra-nav"><i></i><i></i><i></i><div class="url" id="url"></div></div>
+    <div class="corpo">
+      <div class="lateral"><div class="logo"></div><i class="ativo"></i><i></i><i></i><i></i></div>
+      <div class="principal">
+        <div class="cab"><h2 id="sistema"></h2><div class="botao" id="botao"></div></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="grafico"><div class="r" id="g-rotulo"></div>
+          <svg id="svg" width="100%" height="240" viewBox="0 0 700 240" preserveAspectRatio="none">
+            <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#289a8b" stop-opacity=".35"/><stop offset="1" stop-color="#289a8b" stop-opacity="0"/></linearGradient></defs>
+            <path id="area-p" fill="url(#area)"></path>
+            <path id="linha-p" fill="none" stroke="#dfac16" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle id="ponto" r="10" fill="#dfac16" stroke="#fff" stroke-width="4"></circle>
+          </svg>
+        </div>
+        <div class="tabela" id="tabela"></div>
+      </div>
+    </div>
+  </div>
+  <div class="aviso" id="aviso"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><div><div class="a1" id="a1"></div><div class="a2" id="a2"></div></div></div>
+</div>
+<script src="../motor/runtime.js"></script>
+<script>
+/* Dados: kicker, titulo, sistema (nome no topo do painel), url, botao (texto do botão clicado),
+   kpis: [{ rotulo, valor }] (3), grafico: { rotulo, serie: [números] },
+   linhas: [{ nome, servico, hora, status }] (até 4), aviso: { titulo, texto } (aparece depois do clique),
+   destacar_aviso (true = o aviso salta para a frente), cursor (false = sem cursor), duracao (calculada) */
+const PADRAO = {
+  kicker: "Sistema de gestão",
+  titulo: "A clínica inteira *em uma tela*",
+  sistema: "Painel da clínica",
+  url: "painel.seusistema.com.br",
+  botao: "+ Novo agendamento",
+  kpis: [
+    { rotulo: "Agendamentos hoje", valor: "38" },
+    { rotulo: "Taxa de presença", valor: "94%" },
+    { rotulo: "Faturamento do mês", valor: "R$ 48.200" },
+  ],
+  grafico: { rotulo: "Agendamentos por semana", serie: [12, 18, 15, 24, 22, 31, 29, 38] },
+  linhas: [
+    { nome: "Ana Souza", servico: "Limpeza", hora: "14:00", status: "Confirmado" },
+    { nome: "Bruno Lima", servico: "Avaliação", hora: "15:30", status: "Confirmado" },
+    { nome: "Carla Dias", servico: "Clareamento", hora: "16:00", status: "Lembrete enviado" },
+  ],
+  aviso: { titulo: "Agendamento criado", texto: "Lembrete automático enviado pelo WhatsApp" },
+  destacar_aviso: true,
+  cursor: true,
+};
+let D, kpis = [], linhas = [], passos = [], tAviso = 0, tSalto = 0, comp = 0;
+
+window.CENA = {
+  duracao: 9,
+  preparar(dados) {
+    D = { ...PADRAO, ...dados };
+    M.palavras(M.$("#titulo"), D.titulo);
+    M.caber(M.$("#titulo"), 200);
+    M.$("#url").textContent = D.url;
+    M.$("#sistema").textContent = D.sistema;
+    M.$("#botao").textContent = D.botao;
+    M.$("#g-rotulo").textContent = (D.grafico || {}).rotulo || "";
+    D.kpis.slice(0, 3).forEach((k, i) => {
+      const el = document.createElement("div");
+      el.className = "kpi";
+      el.innerHTML = '<div class="r"></div><div class="v"></div>';
+      el.querySelector(".r").textContent = k.rotulo;
+      M.$("#kpis").appendChild(el);
+      const v = el.querySelector(".v");
+      v.textContent = k.valor;
+      let tam = 48;
+      while (v.scrollWidth > v.clientWidth && tam > 26) { tam -= 2; v.style.fontSize = tam + "px"; }
+      kpis.push({ el, v, valor: k.valor, t: 1.3 + i * 0.2 });
+    });
+    const serie = (D.grafico || {}).serie || [];
+    const max = Math.max(...serie, 1), min = Math.min(...serie, 0);
+    this.pts = serie.map((y, i) => [20 + (i / Math.max(serie.length - 1, 1)) * 660, 220 - ((y - min) / (max - min || 1)) * 190]);
+    (D.linhas || []).slice(0, 4).forEach((l, i) => {
+      const el = document.createElement("div");
+      el.className = "linha";
+      el.innerHTML = '<span class="n"></span><span></span><span></span><span class="pilula"></span>';
+      const c = el.querySelectorAll("span");
+      c[0].textContent = l.nome; c[1].textContent = l.servico; c[2].textContent = l.hora; c[3].textContent = l.status;
+      M.$("#tabela").appendChild(el);
+      linhas.push({ el, t: 3.0 + i * 0.3 });
+      M.som(3.0 + i * 0.3, "click", 0.3);
+    });
+    const fimTabela = 3.0 + linhas.length * 0.3 + 0.4;
+    M.$("#a1").textContent = (D.aviso || {}).titulo || "";
+    M.$("#a2").textContent = (D.aviso || {}).texto || "";
+    if (D.cursor !== false) {
+      passos = [
+        { t: fimTabela + 0.4, alvo: kpis[0] ? kpis[0].el : "#botao", clique: false },
+        { t: fimTabela + 1.3, alvo: "#botao", clique: true },
+      ];
+      M.sonsDoCursor(passos, "click", 0.55);
+      tAviso = fimTabela + 1.5;
+    } else {
+      tAviso = fimTabela + 0.4;
+    }
+    if (D.aviso) M.som(tAviso, "notificacao", 0.5);
+    tSalto = tAviso + 0.9;
+    let fim = tAviso + 1.6;
+    if (D.aviso && D.destacar_aviso) { M.som(tSalto, "whoosh", 0.35); fim = tSalto + 0.55 + 1.5 + 0.45 + 0.4; }
+    this.duracao = D.duracao || fim + 0.6;
+    M.som(0.3, "whoosh", 0.3);
+    M.som(1.3, "subida", 0.3);
+  },
+  quadro(t) {
+    M.digitar(M.$("#kicker"), D.kicker.toUpperCase(), t, 0.1, 32, false);
+    M.cascata(M.$$("#titulo .palavra"), t, 0.2, 0.08, { dist: 50, dur: 0.5 });
+    const j = M.$("#janela");
+    const p = M.prog(t, 0.3, 0.9, "forte");
+    j.style.transform = `translateY(${(1 - p) * 300}px) scale(${M.mix(0.92, 1, p)})`;
+    j.style.opacity = M.limitar(p * 1.6);
+    kpis.forEach((k) => { M.entra(k.el, t, k.t, { dist: 30, dur: 0.4 }); M.contar(k.v, k.valor, t, k.t, 1.2); });
+    // gráfico se desenhando
+    const pts = this.pts || [];
+    if (pts.length > 1) {
+      const q = M.prog(t, 1.9, 1.4, "vaivem");
+      const n = (pts.length - 1) * q;
+      const i = Math.floor(n), f = n - i;
+      const vis = pts.slice(0, i + 1);
+      if (i < pts.length - 1) vis.push([M.mix(pts[i][0], pts[i + 1][0], f), M.mix(pts[i][1], pts[i + 1][1], f)]);
+      const d = vis.map((pt, k) => (k ? "L" : "M") + pt[0].toFixed(1) + " " + pt[1].toFixed(1)).join(" ");
+      M.$("#linha-p").setAttribute("d", d);
+      const ult = vis[vis.length - 1];
+      M.$("#area-p").setAttribute("d", d + ` L${ult[0].toFixed(1)} 240 L${vis[0][0]} 240 Z`);
+      M.$("#ponto").setAttribute("cx", ult[0]);
+      M.$("#ponto").setAttribute("cy", ult[1]);
+      M.$("#ponto").style.opacity = q > 0 ? 1 : 0;
+    }
+    linhas.forEach((l) => M.entra(l.el, t, l.t, { de: "esquerda", dist: 40, dur: 0.35 }));
+    // botão reage ao clique
+    const b = M.$("#botao");
+    const dc = passos.length ? t - passos[1].t : 9;
+    b.style.transform = dc >= 0 && dc < 0.25 ? `scale(${1 - Math.sin((dc / 0.25) * Math.PI) * 0.08})` : "scale(1)";
+    b.style.background = dc >= 0 && dc < 0.6 ? "var(--fundo-2)" : "var(--fundo)";
+    if (D.aviso) {
+      const a = M.$("#aviso");
+      const q = M.prog(t, tAviso, 0.5, "rebote");
+      a.style.opacity = M.limitar((t - tAviso) / 0.15);
+      a.style.transform = `translateY(${(1 - q) * 120}px)`;
+      if (D.destacar_aviso) M.saltar(a, t, tSalto, { escala: 1.3, dur: 1.5, destino: [540, 960], chave: "aviso" });
+    }
+    M.$(".m1").style.transform = `translate(${Math.cos(t * 0.5) * -70}px, ${Math.sin(t * 0.6) * 60}px)`;
+    if (passos.length) M.cursor(t, passos, { tipo: "seta", inicio: [900, 1800], some: 0.6 });
+  },
+};
+</script>
+</body>
+</html>

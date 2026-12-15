@@ -1,0 +1,6 @@
+Scene: p:yaml-sample
+Source: stick-figure-explainer/examples/upstream/scenes-p3.js
+Checker: original motion.mjs, 60 fps, default play
+Exit code: 0
+
+p:yaml-sample: motion is clean

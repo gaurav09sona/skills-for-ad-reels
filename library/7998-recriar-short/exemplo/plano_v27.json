@@ -1,0 +1,83 @@
+{
+ "_sobre": "Exemplo real e aprovado: 10 primeiros segundos de youtu.be/u3DRph6VJGo recriados com Nano Banana + Veo 3.1 Lite (Google Flow). Caminhos relativos a pasta deste arquivo. Atenção: estes prompts são de antes da regra de estilo (referencia/estilo.md). Hoje, tire a palavra 3D, ponha a proibição de render no fim e anexe a folha de estilo.",
+ "ref": "ref/ref.mp4",
+ "ref_inicio": 0,
+ "dur": 10.0,
+ "fps": 24,
+ "w": 1080,
+ "h": 1920,
+ "estilo": "Flat 2D hand-drawn cartoon with bold black ink outlines, flat bright colors, pink skin, round rosy cheeks, soft grain; characters are 2D but the royal hall behind them is a painterly 3D set with real perspective, warm sunlight patches from tall windows and hazy volumetric light.",
+ "planos": [
+  {
+   "id": "P1", "inicio": 0.0, "fim": 2.45, "entrada": "corte",
+   "quadro_ini": "key/ref_001.jpg", "quadro_fim": "key/ref_045.jpg",
+   "acao": "Princesa de frente, entediada; olha para a direita (0,4 s) e vira de perfil com o cabelo balançando (0,7-1,0 s); depois anda entre pretendentes ajoelhados que oferecem baús de joias.",
+   "camera": "Close frontal; em 0,7 s a câmera sobe e recua num voo de grua contínuo até um plongée aberto do salão, com o trono ao fundo; contorna para a direita até ela chegar perto do homem de chapéu.",
+   "prompt_imagem_ini": "Recreate this exact frame as a new clean illustration: same composition, same camera angle and framing, same character pose, outfit, hair and expression, same background and lighting. Flat 2D cartoon style with bold black ink outlines, flat bright colors, pink skin, rosy cheeks, soft grain, painterly blurred 3D background. Remove all subtitle text. Vertical 9:16.",
+   "prompt_imagem_fim": "Recreate this exact frame as a new clean illustration: same composition, same camera angle and framing, same character poses, outfits, hair and expressions, same background, perspective and lighting. Flat 2D cartoon style with bold black ink outlines, flat bright colors, pink skin, rosy cheeks, soft grain, painterly 3D background. Remove all subtitle text. Vertical 9:16.",
+   "prompt_video": "One continuous cinematic shot, no cuts. Flat 2D hand-drawn cartoon animation with bold black ink outlines, characters stay perfectly on-model in this exact illustration style. The blonde princess looks bored, her eyes glance to the right, then she proudly turns her head and body to the right into profile, her long golden hair swinging with the turn. As she turns, the camera smoothly cranes up and pulls back high above the throne room in one fluid 3D move, revealing the full royal hall in deep perspective: checkered marble floor with warm sunlight patches from tall windows, hazy light, red carpeted steps up to a golden throne under a blue canopy. Kneeling suitors in red and green royal robes hold up open jewel chests toward her as she walks past them toward the throne, holding a small paper note. Smooth, elegant camera, subtle cloth and hair motion. No text, no subtitles.",
+   "notas": "O Veo fez a virada no primeiro 1,3 s e o resto do voo em 6,5 s: comprimido 4,4x no final. Os pretendentes só ficam iguais no último segundo do take.",
+   "take": "veo/P1.mp4",
+   "tempo": [[0.0, 0.0], [0.95, 1.3], [2.45, 7.85]]
+  },
+  {
+   "id": "P2", "inicio": 2.45, "fim": 4.7, "entrada": "corte",
+   "quadro_ini": "key/ref_059.jpg", "quadro_fim": "key/ref_110.jpg",
+   "acao": "Ela estende o papel; a mão peluda dele entra pela direita (3,7 s) e pega; a mão dela sai (4,3 s).",
+   "camera": "Câmera baixa avança até as mãos com o trono desfocado; depois sobe seguindo o papel até o rosto dele.",
+   "prompt_imagem_ini": "Recreate this exact frame as a new clean illustration (mesmo texto do P1, plural).",
+   "prompt_imagem_fim": "Recreate this exact frame as a new clean illustration (mesmo texto do P1, plural).",
+   "prompt_video": "One continuous cinematic shot, no cuts. Flat 2D hand-drawn cartoon animation with bold black ink outlines, characters stay perfectly on-model in this exact illustration style. In the royal throne hall, the blonde princess holds out a small scrap of paper toward the fat man in a green coat and black hat. The camera glides low and pushes in smoothly toward her outstretched hand and the paper next to his round hairy belly, the background throne softly blurred. His big hairy hand with a lace cuff reaches in from the right and takes the paper from her fingers; her pink hand lets go and slips away out of frame. The camera then tilts up following the paper in his hand toward his face. Shallow depth of field, real 3D parallax. No text, no subtitles.",
+   "notas": "Usar até 6,6 s do take; depois o Veo volta para o perfil do quadro final de forma brusca.",
+   "take": "veo/P2.mp4",
+   "tempo": [[2.45, 0.0], [3.7, 3.0], [4.35, 4.7], [4.7, 6.6]]
+  },
+  {
+   "id": "P3", "inicio": 4.7, "fim": 6.535, "entrada": "corte",
+   "quadro_ini": "key/ref_115.jpg", "quadro_fim": "key/ref_150.jpg",
+   "acao": "Ele lê o bilhete; levanta os olhos; sorriso torto com dente faltando (5,7 s).",
+   "camera": "Plano médio frontal, avanço lento até o close do rosto.",
+   "prompt_imagem_ini": "Recreate this exact frame as a new clean illustration (mesmo texto do P1).",
+   "prompt_imagem_fim": "Recreate this exact frame as a new clean illustration (mesmo texto do P1).",
+   "prompt_video": "One continuous cinematic shot, no cuts. Flat 2D hand-drawn cartoon animation with bold black ink outlines, character stays perfectly on-model in this exact illustration style. In the royal throne hall, a fat scruffy man with long messy blond hair, a black feathered tricorn hat, green coat and open lace shirt stands holding a small scrap of paper in both hands at his belly, reading it. The camera slowly dollies straight in toward him and tilts up to his face in a smooth 3D move, background throne hall blurring with depth. He raises his eyes from the note with a lazy half-lidded look, glances to the side, and his mouth curls into a sly crooked smirk showing one gap tooth. Subtle breathing, hair and feather sway. No text, no subtitles.",
+   "notas": "",
+   "take": "veo/P3.mp4",
+   "tempo": [[4.7, 0.0], [5.4, 3.0], [5.95, 6.0], [6.535, 7.9]]
+  },
+  {
+   "id": "P4", "inicio": 6.535, "fim": 7.8, "entrada": "chicote",
+   "quadro_ini": "key/ref_163.jpg", "quadro_fim": "key/ref_205.jpg",
+   "acao": "Princesa parada de mãos juntas, séria; no fim sorri (7,9 s).",
+   "camera": "Chicote para a esquerda; avanço contínuo de corpo inteiro até close extremo do rosto.",
+   "prompt_imagem_ini": "Recreate this exact frame as a new clean illustration (mesmo texto do P1).",
+   "prompt_imagem_fim": "Recreate this exact frame as a new clean illustration (mesmo texto do P1).",
+   "prompt_video": "One continuous cinematic shot, no cuts. Flat 2D hand-drawn cartoon animation with bold black ink outlines, character stays perfectly on-model in this exact illustration style. The blonde princess in an ermine cloak and blue gold gown stands still with her hands folded in the sunlit royal throne hall, looking straight at the camera with a serious face. The camera dollies forward in one smooth continuous 3D move, steadily accelerating, from her full figure all the way into an extreme close-up of her face, the hall and throne canopy blurring behind her with depth of field. In the last moment her serious expression softens into a sweet, knowing smile with rosy blushing cheeks and wide blue eyes. Subtle hair motion. No text, no subtitles.",
+   "notas": "O Veo colocou linhas de anime entre 5,0 e 6,0 s do take: o plano foi quebrado em P4 e P4b para pular esse trecho.",
+   "take": "veo/P4.mp4",
+   "tempo": [[6.535, 0.0], [7.8, 4.95]]
+  },
+  {
+   "id": "P4b", "inicio": 7.8, "fim": 8.93, "entrada": "corte",
+   "quadro_ini": "key/ref_205.jpg", "quadro_fim": "key/ref_205.jpg",
+   "acao": "Continuação do P4 (sorriso).", "camera": "Close do rosto.",
+   "prompt_imagem_ini": "", "prompt_imagem_fim": "", "prompt_video": "(mesmo take do P4)", "notas": "",
+   "take": "veo/P4.mp4",
+   "tempo": [[7.8, 6.05], [8.93, 7.9]]
+  },
+  {
+   "id": "P5", "inicio": 8.93, "fim": 10.0, "entrada": "rosto", "zoom_centro": 0.4,
+   "quadro_ini": "key/ref_220.jpg", "quadro_fim": "key/ref_240.jpg",
+   "acao": "Rainha coroada, olhar firme.",
+   "camera": "Sai do rosto e recua rápido até o vestido inteiro, cortina azul atrás.",
+   "prompt_imagem_ini": "Recreate this exact frame as a new clean illustration (mesmo texto do P1).",
+   "prompt_imagem_fim": "Recreate this exact frame as a new clean illustration (mesmo texto do P1).",
+   "prompt_video": "One continuous cinematic shot, no cuts. Flat 2D hand-drawn cartoon animation with bold black ink outlines, character stays perfectly on-model in this exact illustration style. Extreme close-up of the blonde queen wearing a tall jeweled silver crown, pearl strands and pearl drop earrings, calm proud face with rosy cheeks. The camera smoothly pulls back and slightly tilts down in one continuous 3D move, revealing her pearl necklace, lace collar, voluminous royal blue and gold gown with puffed sleeves and ermine cloak, until she stands in full figure in front of dark blue velvet curtains, a courtier at the left edge. She lifts her chin with regal confidence. No text, no subtitles.",
+   "notas": "O recuo inteiro ficou nos primeiros 4 s do take: comprimido 5x.",
+   "take": "veo/P5.mp4",
+   "tempo": [[8.93, 0.0], [9.85, 4.0], [10.0, 4.4]]
+  }
+ ],
+ "legendas": [[0.05, "Ela recusou"], [0.95, "príncipes e reis,"], [2.6, "e depois entregou"], [3.4, "um pedaço de papel"], [4.38, "a um manipulador"], [5.26, "sem um tostão,"], [6.42, "pedindo que ele"], [7.12, "se casasse com ela."], [8.31, "Aos 43,"], [9.35, "ela era a mais"]],
+ "legenda_estilo": {"fonte": "", "tamanho": 74, "cor": [255, 214, 64], "contorno": [52, 30, 10], "y": 0.775},
+ "audio": {"voz": "voz/voz_sync.wav", "trilha": "", "trilha_volume": 0.12, "whoosh": "", "whoosh_tempos": [2.35, 4.6, 6.38, 8.78]}
+}

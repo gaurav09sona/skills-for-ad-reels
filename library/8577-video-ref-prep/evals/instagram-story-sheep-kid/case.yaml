@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: instagram-story-sheep-kid
+expected_outcome: |
+  Two 9:16 PNG refs of only the sheep-costume child, at least 1080 px on the short side: one with the real background, one cut out on a plain neutral background. No Instagram UI anywhere, the man is absent from the cutout, and the response says honestly what could not be cleaned (feet under the hashtags, any remnant of the man, softness from upscaling).
+context:
+  scaffold_script: place-files.sh

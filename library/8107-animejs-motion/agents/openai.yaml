@@ -1,0 +1,7 @@
+interface:
+  display_name: "Anime.js Motion"
+  short_description: "Polished Anime.js web motion."
+  default_prompt: "Use $animejs-motion to add polished, performant web animation to this project."
+
+policy:
+  allow_implicit_invocation: true

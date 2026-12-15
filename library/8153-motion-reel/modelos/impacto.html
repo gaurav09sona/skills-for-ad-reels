@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Título em tela cheia</title>
+<link rel="stylesheet" href="../motor/estilo.css">
+<style>
+  .quadro-frase { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  .quadro-frase .txt { font-family: var(--fonte-titulo); font-weight: 900; text-transform: uppercase; line-height: .95; letter-spacing: -.02em; text-align: center; padding: 0 70px; white-space: nowrap; }
+  .quadro-frase .txt.destaque { font-style: italic; text-transform: none; background: var(--ouro); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .1em; }
+  .cantos i { position: absolute; width: 60px; height: 60px; border-color: rgba(255,255,255,.55); border-style: solid; border-width: 0; z-index: 3; }
+  .cantos i:nth-child(1) { left: 60px; top: 90px; border-left-width: 4px; border-top-width: 4px; }
+  .cantos i:nth-child(2) { right: 60px; top: 90px; border-right-width: 4px; border-top-width: 4px; }
+  .cantos i:nth-child(3) { left: 60px; bottom: 90px; border-left-width: 4px; border-bottom-width: 4px; }
+  .cantos i:nth-child(4) { right: 60px; bottom: 90px; border-right-width: 4px; border-bottom-width: 4px; }
+  .progresso { position: absolute; left: 50%; bottom: 150px; width: 300px; margin-left: -150px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); z-index: 3; overflow: hidden; }
+  .progresso b { display: block; height: 100%; width: 0; background: var(--ouro); }
+  .marca { position: absolute; left: 0; right: 0; top: 130px; text-align: center; z-index: 3; }
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+  <div id="frases"></div>
+  <div class="cantos"><i></i><i></i><i></i><i></i></div>
+  <div class="marca rotulo ouro-texto" id="marca"></div>
+  <div class="progresso"><b id="prog"></b></div>
+</div>
+<script src="../motor/runtime.js"></script>
+<script>
+/* Dados: frases: ["Seu cliente", "*esperou*", "3 horas", "por uma", "resposta."]
+   (uma por corte; *assim* = dourado em itálico), tempo (segundos por frase, padrão 0.5),
+   final (segundos a mais na última), marca (texto pequeno no topo), duracao (calculada) */
+const PADRAO = {
+  frases: ["Seu cliente", "*esperou*", "3 horas", "por uma", "resposta."],
+  tempo: 0.5,
+  final: 1.2,
+  marca: "Stefani Silva · Automação & I.A",
+};
+let D, cortes = [];
+const FUNDOS = ["var(--fundo)", "var(--fundo-2)", "var(--fundo)", "var(--fundo-3)"];
+
+window.CENA = {
+  duracao: 4,
+  preparar(dados) {
+    D = { ...PADRAO, ...dados };
+    M.$("#marca").textContent = (D.marca || "").toUpperCase();
+    const raiz = M.$("#frases");
+    let t = 0.15;
+    D.frases.forEach((f, i) => {
+      const caixa = document.createElement("div");
+      caixa.className = "quadro-frase";
+      const txt = document.createElement("div");
+      const destaque = /^\*.*\*[.!?,]*$/.test(f.trim());
+      caixa.style.background = destaque ? "var(--fundo)" : FUNDOS[i % FUNDOS.length];
+      txt.className = "txt" + (destaque ? " destaque" : "");
+      const partes = f.replace(/\*/g, "").split(/\s+/).filter(Boolean);
+      // Uma palavra por linha: o texto fica bem maior e ocupa a tela.
+      partes.forEach((w, k) => { if (k) txt.appendChild(document.createElement("br")); txt.appendChild(document.createTextNode(w)); });
+      caixa.appendChild(txt);
+      raiz.appendChild(caixa);
+      let tam = 430;
+      txt.style.fontSize = tam + "px";
+      while ((txt.scrollWidth > 1000 || txt.scrollHeight > 1350) && tam > 90) { tam -= 8; txt.style.fontSize = tam + "px"; }
+      const ultimo = i === D.frases.length - 1;
+      cortes.push({ caixa, txt, ini: t, fim: t + D.tempo + (ultimo ? D.final : 0) });
+      M.som(t, ultimo ? "impacto" : "tecla", ultimo ? 0.5 : 0.45);
+      t += D.tempo;
+    });
+    this.duracao = D.duracao || cortes[cortes.length - 1].fim;
+  },
+  quadro(t) {
+    cortes.forEach((c, i) => {
+      const ativo = t >= c.ini && (t < c.fim || i === cortes.length - 1);
+      c.caixa.style.opacity = ativo ? 1 : 0;
+      if (!ativo) return;
+      const p = M.prog(t, c.ini, 0.22, "forte");
+      c.txt.style.transform = `scale(${M.mix(1.18, 1, p)})`;
+      c.txt.style.opacity = M.limitar((t - c.ini) / 0.06);
+    });
+    M.$("#prog").style.width = M.limitar(t / this.duracao) * 100 + "%";
+    M.$(".cantos").style.opacity = M.limitar(t / 0.3);
+  },
+};
+</script>
+</body>
+</html>

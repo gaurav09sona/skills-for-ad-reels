@@ -1,0 +1,102 @@
+{
+  "project": "why-the-night-sky-is-dark",
+  "duration_s": 60,
+  "fps": 60,
+  "partial": true,
+  "note": "Illustrative excerpt: three of the nine scenes. A full plan must tile duration_s exactly.",
+  "scenes": [
+    {
+      "scene": 1,
+      "start": 0.0,
+      "end": 4.0,
+      "narration": "Look up. If the universe goes on forever, every line of sight should end on a star.",
+      "visual": "The guide looks up as the camera pulls back through an impossible sky that is almost entirely filled with stars, then snaps to black.",
+      "dominant_color": "bg_deep",
+      "background": ["nebula-plate-a", "star-field-a"],
+      "midground": ["distant-galaxies", "orbit-rings"],
+      "foreground": ["guide-body", "guide-head", "dust-particles"],
+      "character_motion": "guide tilts head up, leans back, blinks at 1.2 s",
+      "camera": "pullback 1.12 -> 0.96 over 3.4 s, ease in-out",
+      "transition_in": "hard-cut from black",
+      "transition_out": "scale into the guide's eye",
+      "sfx": ["ambient-space-bed", "soft-pop"],
+      "text": "none",
+      "loop": "opens: why would an infinite sky not be bright?",
+      "beat_after_60": "star field snaps to black at 3.4 s",
+      "sync_words": [
+        { "word": "Look", "at": 0.3, "action": "title stamp" },
+        { "word": "forever", "at": 2.0, "action": "star field fills" },
+        { "word": "star", "at": 3.3, "action": "snap to black" }
+      ],
+      "audit_boxes": ["guide", "star-caption"],
+      "audit_allow": [],
+      "image_prompts": {
+        "background": "Flat vector-inspired 2D deep-space backdrop, dense star field, deep indigo and violet, no characters, no text, layered atmosphere, large readable shapes, 16:9",
+        "characters": "Original geometric bird guide, deep purple body, light blue head, cyan wing accent, looking up, surprised, transparent background, flat vector, no outline",
+        "props": []
+      }
+    },
+    {
+      "scene": 2,
+      "start": 4.0,
+      "end": 11.0,
+      "narration": "But the night is dark. That contradiction has a name: Olbers' paradox.",
+      "visual": "The camera emerges from the eye into a quiet hilltop observatory; a sign panel assembles the term from geometric tiles.",
+      "dominant_color": "bg_violet",
+      "background": ["hill-plate-dusk", "sky-gradient"],
+      "midground": ["observatory-dome", "telescope"],
+      "foreground": ["guide-body", "skeptic-body", "sign-panel"],
+      "character_motion": "skeptic lands with overshoot, guide points at the panel, both blink",
+      "camera": "slow push-in 1.0 -> 1.06, 0.2 parallax background",
+      "transition_in": "scale from scene 1",
+      "transition_out": "object-wipe with the telescope tube",
+      "sfx": ["whoosh-soft", "pop-label"],
+      "text": "title: OLBERS' PARADOX",
+      "loop": "names the contradiction",
+      "beat_after_60": "sign panel completes at 9.6 s",
+      "sync_words": [
+        { "word": "dark", "at": 5.1, "action": "sky dims" },
+        { "word": "Olbers'", "at": 8.3, "action": "sign tiles assemble" },
+        { "word": "paradox", "at": 9.8, "action": "title locks" }
+      ],
+      "audit_boxes": ["guide", "skeptic", "title"],
+      "audit_allow": [["guide", "skeptic"]],
+      "image_prompts": {
+        "background": "Flat vector-inspired 2D hilltop at dusk, observatory silhouette, violet and indigo palette, empty center stage, no text",
+        "characters": "Two original geometric bird characters, one purple guide, one teal skeptic, full body, transparent background, flat vector",
+        "props": ["telescope on tripod, three-quarter view, isolated, flat vector, transparent background", "blank sign panel, isolated, flat vector"]
+      }
+    },
+    {
+      "scene": 3,
+      "start": 11.0,
+      "end": 20.0,
+      "narration": "The sky is not dark because light is missing. It is dark because the universe has a beginning.",
+      "visual": "A timeline ribbon extends backward from the guide, ending in a bright wall that blocks older light.",
+      "dominant_color": "primary",
+      "background": ["cosmic-timeline-plate"],
+      "midground": ["timeline-ribbon", "light-cones"],
+      "foreground": ["guide-body", "ribbon-handle"],
+      "character_motion": "guide walks left along the ribbon, stops, turns to camera on the last word",
+      "camera": "tracking shot left, background parallax 0.3",
+      "transition_in": "object-wipe from telescope",
+      "transition_out": "color-wipe to warm orange",
+      "sfx": ["footsteps-soft", "sparkle-reveal"],
+      "text": "label: 13.8 BILLION YEARS",
+      "loop": "explains why distance alone is not enough",
+      "beat_after_60": "the bright wall expands at 18.2 s",
+      "sync_words": [
+        { "word": "missing", "at": 13.8, "action": "empty ribbon pulses" },
+        { "word": "universe", "at": 16.6, "action": "ribbon extends backward" },
+        { "word": "beginning", "at": 18.6, "action": "wall expands" }
+      ],
+      "audit_boxes": ["guide", "label"],
+      "audit_allow": [],
+      "image_prompts": {
+        "background": "Flat vector-inspired 2D cosmic timeline environment, royal blue and cyan, long horizontal composition, no characters, no text",
+        "characters": "Original geometric bird guide walking left, side view, transparent background, flat vector",
+        "props": ["glowing timeline ribbon, isolated, flat vector, transparent background"]
+      }
+    }
+  ]
+}

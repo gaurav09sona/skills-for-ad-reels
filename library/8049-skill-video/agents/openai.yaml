@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Video"
+  short_description: "Make animated workflow demos from any supplied skill"
+  default_prompt: "Use $skill-video to read the skill I provide and render an animated workflow explainer in the saved reference style."

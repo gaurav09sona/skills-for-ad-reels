@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Generator"
+  short_description: "Create narrated lesson videos locally"
+  default_prompt: "Use $video-generator to generate a high-school problem explanation video from my topic or problem."

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "wiggly-format",
+  "slug": "my-pixar-story",
+  "version": "2.1.0",
+  "status": "ready-for-review",
+  "runtime": "runner.mjs",
+  "releaseFiles": [
+    ".gitignore",
+    "SKILL.md",
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "requirements.json",
+    "blueprint.json",
+    "FORMAT-REPO.json",
+    "runner.mjs",
+    "build-renderer.mjs",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "format.json",
+    "scene-contract.json",
+    "studio.json",
+    "runtime/assemble.mjs",
+    "runtime/contracts.mjs",
+    "runtime/media.mjs",
+    "runtime/mix.mjs",
+    "runtime/progress.mjs",
+    "runtime/remotion.mjs",
+    "tests/remotion.test.mjs",
+    "tests/runner.test.mjs",
+    "docs/proofs/steve-jobs-to-lisa.json",
+    "docs/proofs/marshall-mathers-to-hailie.json",
+    "PROOF-REPORT.md",
+    "runtime/providers.mjs",
+    "docs/proofs/steve-jobs-to-lisa-production.json",
+    "docs/proofs/marshall-mathers-to-hailie-production.json",
+    "proofs/steve-jobs-to-lisa.mp4",
+    "proofs/steve-jobs-to-lisa-inspection.json",
+    "proofs/steve-jobs-to-lisa-keyframes.jpg",
+    "proofs/steve-jobs-to-lisa-provenance.json",
+    "proofs/marshall-mathers-to-hailie.mp4",
+    "proofs/marshall-mathers-to-hailie-inspection.json",
+    "proofs/marshall-mathers-to-hailie-keyframes.jpg",
+    "proofs/marshall-mathers-to-hailie-provenance.json",
+    "examples/shaz-to-mia.json",
+    "examples/shaz-to-mia-production.json"
+  ],
+  "assets": [],
+  "proofs": [
+    {
+      "id": "steve-jobs-to-lisa",
+      "input": "docs/proofs/steve-jobs-to-lisa.json",
+      "output": "proofs/steve-jobs-to-lisa.mp4",
+      "inspection": "proofs/steve-jobs-to-lisa-inspection.json"
+    },
+    {
+      "id": "marshall-mathers-to-hailie",
+      "input": "docs/proofs/marshall-mathers-to-hailie.json",
+      "output": "proofs/marshall-mathers-to-hailie.mp4",
+      "inspection": "proofs/marshall-mathers-to-hailie-inspection.json"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "reviewer": null,
+    "notes": "Two public-figure proofs pass the technical gate. They use paid Muse keyframes and stock-voice Cartesia narration with stand-in camera motion; no AI video was generated (owner's instruction). Nobody has watched the films end to end yet. See PROOF-REPORT.md."
+  }
+}

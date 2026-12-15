@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dados com partículas</title>
+<link rel="stylesheet" href="../motor/estilo.css">
+<style>
+  canvas { position: absolute; inset: 0; }
+  .topo { position: absolute; left: 90px; right: 90px; top: 200px; z-index: 2; }
+  .topo .rotulo { color: var(--destaque); }
+  .numero { font-family: var(--fonte-titulo); font-weight: 900; font-size: 250px; line-height: 1; letter-spacing: -.03em; margin-top: 30px; white-space: nowrap; }
+  .legenda { font-family: var(--fonte-titulo); font-weight: 700; font-style: italic; font-size: 62px; line-height: 1.1; margin-top: 18px; }
+  .apoio { font-size: 36px; line-height: 1.4; color: var(--texto-2); margin-top: 18px; max-width: 760px; }
+  .rodape { position: absolute; left: 90px; right: 90px; bottom: 150px; z-index: 2; display: flex; justify-content: space-between; font-family: var(--fonte-mono); font-size: 24px; letter-spacing: .14em; color: rgba(255,255,255,.6); text-transform: uppercase; }
+  .barra-lateral { position: absolute; right: 70px; top: 760px; bottom: 260px; width: 16px; z-index: 2; display: flex; flex-direction: column; gap: 10px; }
+  .barra-lateral i { flex: 1; background: rgba(255,255,255,.12); border-radius: 3px; display: block; }
+</style>
+</head>
+<body>
+<div class="palco">
+  <canvas id="tela" width="1080" height="1920"></canvas>
+  <div class="faixa-ouro"></div>
+  <div class="topo">
+    <div class="rotulo" id="kicker"></div>
+    <div class="numero ouro-texto" id="numero"></div>
+    <div class="legenda" id="legenda"></div>
+    <div class="apoio" id="apoio"></div>
+  </div>
+  <div class="barra-lateral" id="barra"></div>
+  <div class="rodape"><span id="rod-esq"></span><span id="rod-dir"></span></div>
+</div>
+<script src="../motor/runtime.js"></script>
+<script>
+/* Dados: kicker, valor ("1.534"), legenda (frase curta em itálico), apoio,
+   pontos (quantos pontos desenhar, padrão 900), rodape: [esquerda, direita], semente, duracao */
+const PADRAO = {
+  kicker: "Atendimentos no mês",
+  valor: "1.534",
+  legenda: "conversas resolvidas pelo agente",
+  apoio: "Sem fila, sem espera e sem ninguém da equipe no celular.",
+  pontos: 900,
+  rodape: ["Dados do painel", "Out · 2026"],
+  semente: 11,
+  duracao: 5.5,
+};
+let D, pontos = [], ctx, barras = [];
+
+window.CENA = {
+  duracao: PADRAO.duracao,
+  preparar(dados) {
+    D = { ...PADRAO, ...dados };
+    this.duracao = D.duracao;
+    M.$("#legenda").textContent = D.legenda || "";
+    M.$("#apoio").textContent = D.apoio || "";
+    M.$("#rod-esq").textContent = (D.rodape || [])[0] || "";
+    M.$("#rod-dir").textContent = (D.rodape || [])[1] || "";
+    const n = M.$("#numero");
+    n.textContent = D.valor;
+    let tam = 250;
+    while (n.scrollWidth > n.clientWidth && tam > 110) { tam -= 10; n.style.fontSize = tam + "px"; }
+
+    // Nuvem de pontos em aglomerados, acendendo como uma onda a partir de um foco.
+    const rnd = M.aleatorio(D.semente);
+    const normal = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const centros = Array.from({ length: 11 }, () => [110 + rnd() * 860, 880 + rnd() * 780, 25 + rnd() * 95]);
+    const foco = centros[0];
+    for (let i = 0; i < D.pontos; i++) {
+      const c = centros[Math.floor(rnd() * centros.length)];
+      const x = c[0] + normal() * c[2], y = c[1] + normal() * c[2] * 0.8;
+      if (x < 40 || x > 1000 || y < 820 || y > 1700) continue;
+      pontos.push({ x, y, r: 2 + rnd() * 2.6, d: Math.hypot(x - foco[0], y - foco[1]), fase: rnd() * 6.28 });
+    }
+    const maxD = Math.max(...pontos.map((p) => p.d));
+    pontos.forEach((p) => (p.acende = 1.0 + (p.d / maxD) * 2.4 + rnd() * 0.25));
+    ctx = M.$("#tela").getContext("2d");
+    const b = M.$("#barra");
+    for (let i = 0; i < 18; i++) { const el = document.createElement("i"); b.appendChild(el); barras.push(el); }
+    M.som(1.0, "subida", 0.4);
+    M.som(3.6, "ding", 0.35);
+  },
+  quadro(t) {
+    M.digitar(M.$("#kicker"), D.kicker.toUpperCase(), t, 0.1, 32, false);
+    M.contar(M.$("#numero"), D.valor, t, 1.0, 2.6);
+    M.entra(M.$("#numero"), t, 0.8, { dist: 60 });
+    M.entra(M.$("#legenda"), t, 1.3, { dist: 40 });
+    M.entra(M.$("#apoio"), t, 3.2, { dist: 30 });
+    M.entra(M.$(".rodape"), t, 0.5, { dist: 20 });
+
+    ctx.clearRect(0, 0, 1080, 1920);
+    // grade técnica de fundo
+    ctx.strokeStyle = "rgba(255,255,255,0.05)";
+    ctx.lineWidth = 1;
+    for (let x = 90; x < 1080; x += 150) { ctx.beginPath(); ctx.moveTo(x, 780); ctx.lineTo(x, 1720); ctx.stroke(); }
+    for (let y = 800; y < 1720; y += 150) { ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(1040, y); ctx.stroke(); }
+    const ouro = getComputedStyle(document.documentElement).getPropertyValue("--destaque").trim() || "#dfac16";
+    const aparece = M.limitar(t / 0.6);
+    for (const p of pontos) {
+      const brilho = M.prog(t, p.acende, 0.35, "suave");
+      const pisca = 0.75 + Math.sin(t * 3 + p.fase) * 0.25;
+      if (brilho > 0) {
+        ctx.globalAlpha = 0.18 * brilho * pisca;
+        ctx.fillStyle = ouro;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = aparece * (0.25 + 0.75 * brilho) * (brilho > 0 ? pisca : 1);
+      ctx.fillStyle = brilho > 0.5 ? ouro : "#ffffff";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + brilho * 0.4), 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // linha de varredura
+    const vy = 800 + ((t * 260) % 940);
+    const grad = ctx.createLinearGradient(0, vy - 60, 0, vy);
+    grad.addColorStop(0, "rgba(255,255,255,0)"); grad.addColorStop(1, "rgba(255,255,255,0.07)");
+    ctx.fillStyle = grad; ctx.fillRect(40, vy - 60, 1000, 60);
+    // indicador lateral subindo junto
+    const nivel = M.prog(t, 1.0, 2.6, "forte") * barras.length;
+    barras.forEach((b, i) => { b.style.background = barras.length - 1 - i < nivel ? ouro : "rgba(255,255,255,.12)"; });
+  },
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "即梦分镜7.28"
+  short_description: "锁定画幅、视觉与连续性的AI视频分镜"
+  default_prompt: "Use $jimeng-storyboard-7-28 to turn this script and scene image into an AI-video storyboard."

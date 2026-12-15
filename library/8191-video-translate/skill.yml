@@ -1,0 +1,28 @@
+slug: video-translate
+name: Video translate
+seoTitle: "Video Translate: Dub and Subtitle Videos Into New Languages"
+summary: Translate and dub a video into one or more languages with per-speaker voices, timing checks and optional lip-sync.
+category: workflow
+tags: [translation, dubbing, localization, lip-sync]
+cover: cover.svg
+preview: preview.mp4
+adaptedBySubclip: true
+license: AGPL-3.0
+upstream: { repo: OpenMontageInc/OpenMontage, author: OpenMontageInc, license: AGPL-3.0, commit: "2e003e65fa99a0f329478a2c1cdcf26bc481933a", syncedAt: "2026-11-23" }
+addedAt: 2026-11-23
+updatedAt: 2026-11-25
+examples:
+  - file: examples/coffee-spanish-dub.mp4
+    caption: "1. Spanish dub: the coffee tutorial voiced in Spanish on the original timing, Spanish captions. Images: gpt-image-2. No video model."
+  - file: examples/coffee-french-dub.mp4
+    caption: "2. French dub: same video and timing, French voice and captions. Images: gpt-image-2. Rendered in code, no video model."
+  - file: examples/coffee-english-source.mp4
+    caption: "3. English source: the original video both dubs follow. Images: gpt-image-2. Rendered in code, no video model."
+  - file: examples/french-cue-fit.jpg
+    caption: "4. French cue fit: paper-folding cues with original timing windows and measured speech fit."
+  - file: examples/spanish-cue-fit.jpg
+    caption: "5. Spanish cue fit: paper-folding cues with original timing windows and measured speech fit."
+  - file: examples/dubbing-cue-fit.mp4
+    caption: "6. Cue fit check: French and Spanish cues appear with their original time windows and measured speech fit."
+examplesCredit: "Test outputs made with this skill in Subclip. Stills: gpt-image-2 through the Codex CLI. Voices: the free local Supertonic model. Captions: local transcription. Scenes rendered in code (HyperFrames): no video model."
+examplesKind: test

@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  repro-shuffle-sm.html — reproduction of Distill's "shuffle-sm" figure: one graph,
+  shown as ALL 24 permutations of its adjacency matrix (permutation invariance).
+  Tool test: many MatrixView instances + the new diagLabels option.
+  Render: python3 tools/render.py examples/repro-shuffle-sm.html --root . --widths 1100
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Permutation invariance (reproduction)</title>
+<link rel="stylesheet" href="../lib/theme.css" />
+<style>
+  body { margin: 0; background:#fff; }
+  #grid { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:18px; }
+  #grid > div { background:#fff; border:1px solid #eee; border-radius:6px; padding:6px; }
+</style>
+</head>
+<body>
+
+<figure class="distill-figure" id="figure">
+  <p class="fig-title">同一个图，24 种节点排列下的邻接矩阵都等价</p>
+  <div id="graph"></div>
+  <div id="grid"></div>
+  <figcaption>
+    上方是一个四节点的环图。下方是它在全部 <strong>4! = 24</strong> 种节点排序下的邻接矩阵——
+    顺序不同、图不变，这就是 GNN 需要的<strong>排列不变性</strong>。
+  </figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit, tokens } from '../lib/figure-kit.js';
+  import { MatrixView } from '../lib/matrix-view.js';
+  installKit(d3);
+
+  const NODES = ['A', 'B', 'C', 'D'];
+  const cyc = { A: 0, B: 1, C: 2, D: 3 };            // cycle A-B-C-D-A
+  const isEdge = (u, v) => { const d = Math.abs(cyc[u] - cyc[v]); return d === 1 || d === 3; };
+
+  // --- top graph: 4 nodes in a row, path edges + an arc closing A–D ---
+  const W = 640, H = 150, r = 14;
+  const xs = NODES.map((_, i) => 30 + i * (W - 60) / 3), yMid = 110;
+  const svg = d3.select('#graph').append('svg').attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('width', '100%').style('max-width', W + 'px').style('height', 'auto')
+    .style('display', 'block').style('margin', '0 auto');
+  svg.append('path').attr('d', `M${xs[0]},${yMid} Q${(xs[0] + xs[3]) / 2},10 ${xs[3]},${yMid}`)
+    .attr('fill', 'none').attr('stroke', tokens.blue).attr('stroke-width', 1.6);  // A–D arc
+  [[0, 1], [1, 2], [2, 3]].forEach(([a, b]) => svg.append('line')
+    .attr('x1', xs[a]).attr('y1', yMid).attr('x2', xs[b]).attr('y2', yMid)
+    .attr('stroke', tokens.blue).attr('stroke-width', 1.6));
+  NODES.forEach((n, i) => {
+    const g = svg.append('g').attr('transform', `translate(${xs[i]},${yMid})`);
+    g.append('circle').attr('r', r).attr('fill', '#fff')
+      .attr('stroke', (i === 0 || i === 3) ? tokens.ink : '#8a3a3a').attr('stroke-width', 1.5);
+    g.append('text').attr('text-anchor', 'middle').attr('dy', '0.34em')
+      .attr('font-size', 13).attr('font-family', tokens.font).text(n);
+  });
+
+  // --- all 24 permutations ---
+  const perms = (arr) => arr.length <= 1 ? [arr]
+    : arr.flatMap((x, i) => perms([...arr.slice(0, i), ...arr.slice(i + 1)]).map((p) => [x, ...p]));
+
+  const grid = d3.select('#grid');
+  perms(NODES).forEach((perm) => {
+    const cell = grid.append('div');
+    const adj = perm.map((u) => perm.map((v) => (isEdge(u, v) ? 1 : 0)));
+    const mv = new MatrixView(d3, { sel: cell, cell: 22, diagLabels: true,
+      rowLabels: perm, colLabels: perm,
+      colorScale: (v) => (v ? tokens.blue : '#fff') });
+    mv.setData(adj);
+  });
+</script>
+</body>
+</html>

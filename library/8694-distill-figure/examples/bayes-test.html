@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  bayes-test.html — cross-domain worked example (probability/medicine, in Chinese):
+  the base-rate fallacy. A 99%-accurate test on a rare disease still yields mostly
+  false positives — shown as 1000 people (MatrixView icon array with tooltips),
+  linked bars of who the positives really are, scenario tabs, and live sliders.
+
+  Composes: MatrixView(tooltip) + charts.bar(colorDomain/colorRange, onHover/onClick
+  linking Vega → d3 grid) + tabs() presets + three sliders + seeded determinism.
+
+  Serve from the SKILL ROOT so '../lib/…' resolves:
+    cd ~/.claude/skills/distill-figure && python3 -m http.server
+  Render:  python3 tools/render.py examples/bayes-test.html --root .
+  Probe:   python3 tools/probe.py  examples/bayes-test.html --root .
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>阳性 ≠ 患病</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@5/build/vega.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5/build/vega-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6/build/vega-embed.min.js"></script>
+<link rel="stylesheet" href="../lib/theme.css" />
+<style>
+  body { margin: 0; background: #fff; }
+  #readout .ppv-big { font-size: 44px; font-weight: 700; line-height: 1.1; }
+  #legend span.swatch { display: inline-block; width: 11px; height: 11px;
+    border-radius: 2px; margin-right: 4px; vertical-align: -1px;
+    border: 1px solid var(--fig-grid); }
+  #legend { font-size: 12.5px; color: var(--fig-ink-soft); margin-top: 6px;
+    display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  #legend .item { white-space: nowrap; }
+  #sliders { max-width: 520px; }
+  #focus-note { font-size: 12.5px; color: var(--fig-blue-dark); min-height: 18px; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<figure class="distill-figure" id="figure" style="max-width: 880px;">
+  <p class="fig-title">阳性 ≠ 患病：疾病越罕见，阳性报告越可能是假警报</p>
+
+  <div id="tabs"></div>
+  <div id="sliders"></div>
+
+  <div class="fig-row" style="align-items: flex-start;">
+    <div class="fig-panel" style="flex: 0 1 500px;">
+      <div id="grid"></div>
+      <div id="legend"></div>
+    </div>
+    <div class="fig-panel" style="flex: 1 1 280px;">
+      <div id="readout"></div>
+      <div id="bars"></div>
+      <div id="focus-note"></div>
+    </div>
+  </div>
+
+  <figcaption>
+    这 1000 个人接受同一种检测。<strong>悬停任意一个人</strong>查看 TA 的真实情况；
+    <strong>悬停/点击柱状图</strong>，在人群中找出这一类人；拖动滑块或切换场景，
+    看「阳性者真的患病的概率」如何随患病率剧烈变化——检测本身没变，变的是人群。
+  </figcaption>
+</figure>
+
+<script type="module">
+  import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+  import { installKit, tokens, makeRng, range } from '../lib/figure-kit.js';
+  import { MatrixView } from '../lib/matrix-view.js';
+  import { tabs, slider } from '../lib/controls.js';
+  import { bar } from '../lib/charts.js';
+
+  installKit(d3);
+
+  // ---- population model ----
+  const N = 1000, COLS = 40, ROWS = 25;
+  // categories: 0 TN 健康·阴性 | 1 FP 假阳性 | 2 TP 真阳性 | 3 FN 漏诊
+  const CAT_COLOR = ['#fff', tokens.yellow, tokens.red, tokens.blue];
+  const CAT_NAME = ['健康 · 检测阴性', '健康 · 检测阳性（假阳性）',
+                    '患病 · 检测阳性（真阳性）', '患病 · 检测阴性（漏诊）'];
+
+  const state = { prev: 1, sens: 99, spec: 99 };   // percentages
+  let cats = [], counts = [0, 0, 0, 0], focusCat = null;
+
+  function compute() {
+    const seed = 9000 + Math.round(state.prev * 97 + state.sens * 7 + state.spec * 13);
+    const rng = makeRng(seed);
+    const nSick = Math.max(1, Math.round(N * state.prev / 100));
+    const nTP = Math.round(nSick * state.sens / 100);
+    const nFP = Math.round((N - nSick) * (100 - state.spec) / 100);
+    // seeded shuffle → who is sick / who gets the false positive is scattered but stable
+    const idx = range(N);
+    for (let i = N - 1; i > 0; i--) { const j = rng.int(i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    cats = new Array(N).fill(0);
+    idx.slice(0, nSick).forEach((p, k) => { cats[p] = k < nTP ? 2 : 3; });
+    idx.slice(nSick, nSick + nFP).forEach((p) => { cats[p] = 1; });
+    counts = [0, 0, 0, 0];
+    cats.forEach((c) => counts[c]++);
+  }
+
+  // ---- the 1000-person grid (MatrixView as icon array, tooltip per person) ----
+  const mv = new MatrixView(d3, {
+    sel: '#grid', cell: 12,
+    colorScale: (v) => CAT_COLOR[v],
+    tooltip: (d) => {
+      const i = d.r * COLS + d.c;
+      return `<b>第 ${i + 1} 人</b><br>${CAT_NAME[d.v]}`;
+    },
+  });
+
+  function paintGrid() {
+    const matrix = range(ROWS).map((r) => range(COLS).map((c) => cats[r * COLS + c]));
+    mv.setData(matrix);
+    applyEmphasis();
+    // hover-state capture for tools/render.py: a false positive
+    d3.select('#grid').selectAll('rect.cell').filter((d) => d.v === 1)
+      .filter((d, i) => i === 0).attr('data-hover-demo', '');
+  }
+
+  // dim everyone except one category (bar hover/click → find them in the crowd)
+  function applyEmphasis(hoverCat = null) {
+    const cat = hoverCat ?? focusCat;
+    d3.select('#grid').selectAll('rect.cell')
+      .attr('opacity', (d) => (cat == null || d.v === cat) ? 1 : 0.12);
+  }
+
+  // ---- readout + linked bars ----
+  const BAR_CATS = { '真阳性（患病）': 2, '假阳性（健康）': 1 };
+  function paintPanel() {
+    const [ , fp, tp ] = [counts[0], counts[1], counts[2]];
+    const pos = tp + fp;
+    const ppv = pos ? tp / pos : 0;
+    const r = d3.select('#readout').html('');
+    r.append('div').st({ fontSize: 13, color: tokens.inkSoft })
+      .text('拿到阳性报告的人里，真正患病的比例');
+    r.append('div').attr('class', 'ppv-big')
+      .st({ color: ppv < 0.5 ? tokens.red : tokens.blueDark })
+      .text(d3.format('.1%')(ppv));
+    r.append('div').st({ fontSize: 13, color: tokens.ink, margin: '2px 0 10px' })
+      .text(`共 ${pos} 人检测阳性，其中患病 ${tp} 人、健康 ${fp} 人`);
+
+    bar(d3, {
+      sel: '#bars', height: 110, horizontal: true, legend: false,
+      data: [
+        { 人群: '真阳性（患病）', 人数: tp },
+        { 人群: '假阳性（健康）', 人数: fp },
+      ],
+      x: '人群', y: '人数', color: '人群', xTitle: '',
+      sort: ['真阳性（患病）', '假阳性（健康）'],
+      colorDomain: ['真阳性（患病）', '假阳性（健康）'],
+      colorRange: [tokens.red, tokens.yellow],
+      onHover: (d) => applyEmphasis(d ? BAR_CATS[d.人群] : null),
+      onClick: (d) => {
+        const c = d ? BAR_CATS[d.人群] : null;
+        focusCat = (focusCat === c) ? null : c;
+        d3.select('#focus-note').text(focusCat == null ? ''
+          : `已在人群中高亮：${CAT_NAME[focusCat]} · 再点一次还原`);
+        applyEmphasis();
+      },
+    });
+  }
+
+  // ---- legend ----
+  d3.select('#legend').html(
+    CAT_NAME.map((n, i) =>
+      `<span class="item"><span class="swatch" style="background:${CAT_COLOR[i]}"></span>${n}</span>`).join(''));
+
+  // ---- controls: scenario tabs + sliders ----
+  let applyingPreset = false;
+  const PRESETS = [
+    { prev: 0.1, sens: 99, spec: 99 },   // 罕见病筛查
+    { prev: 5,   sens: 99, spec: 99 },   // 流行期检测
+  ];
+  const tabsApi = tabs(d3, {
+    sel: '#tabs', items: ['罕见病筛查（0.1%）', '流行期检测（5%）', '自定义'], active: 2,
+    onChange: (i) => { if (i < 2) applyPreset(PRESETS[i]); },
+  });
+
+  const sliders = {};
+  const mkSlider = (key, label, min, max, step) => {
+    sliders[key] = slider(d3, {
+      sel: '#sliders', min, max, step, value: state[key], label,
+      onInput: (v) => {
+        state[key] = v;
+        if (!applyingPreset) tabsApi.set(2, false);   // manual edit → “自定义”
+        recompute();
+      },
+    });
+  };
+  mkSlider('prev', '患病率 %', 0.1, 10, 0.1);
+  mkSlider('sens', '敏感度 %', 80, 100, 0.5);
+  mkSlider('spec', '特异度 %', 80, 100, 0.5);
+
+  function applyPreset(p) {
+    applyingPreset = true;
+    Object.entries(p).forEach(([k, v]) => {
+      if (state[k] !== v) sliders[k].property('value', v).dispatch('input');
+    });
+    applyingPreset = false;
+  }
+
+  function recompute() { compute(); paintGrid(); paintPanel(); }
+  recompute();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Animation"
+  short_description: "Production workflows for Unity Animation"
+  default_prompt: "Use $unity-animation to improve this part of my Unity game."

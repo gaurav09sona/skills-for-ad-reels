@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/editing-videos-from-assets/transcript.schema.json",
+  "title": "Media transcript v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "asset_id", "status", "segments"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "asset_id": {"type": "string", "minLength": 1},
+    "source_fingerprint": {"type": "object"},
+    "status": {"enum": ["ok", "unavailable", "error"]},
+    "reason": {"type": "string"},
+    "model": {"type": "string"},
+    "language": {"type": ["string", "null"]},
+    "language_probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "end", "text", "words"],
+        "properties": {
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "minimum": 0},
+          "text": {"type": "string"},
+          "probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["start", "end", "text", "probability"],
+              "properties": {
+                "start": {"type": "number", "minimum": 0},
+                "end": {"type": "number", "minimum": 0},
+                "text": {"type": "string"},
+                "probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

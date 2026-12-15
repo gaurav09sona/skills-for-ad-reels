@@ -1,0 +1,11 @@
+{
+  "_sobre": "Identidade usada em toda cena, a menos que o roteiro ou a cena tragam outro 'estilo'. O instalador mantém este arquivo nas atualizações.",
+  "fundo": "#03332c",
+  "fundo2": "#07544a",
+  "fundo3": "#289a8b",
+  "texto": "#ffffff",
+  "destaque": "#dfac16",
+  "destaque2": "#ab8208",
+  "fonte_titulo": "Montserrat",
+  "fonte_texto": "DM Sans"
+}

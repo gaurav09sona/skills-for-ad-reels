@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seedance Video Generation"
+  short_description: "Generate AI videos via Seedance 2.0 API from ByteDance"
+  default_prompt: "Generate a video with Seedance: [describe what you want]"

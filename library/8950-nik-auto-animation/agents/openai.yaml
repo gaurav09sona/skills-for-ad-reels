@@ -1,0 +1,7 @@
+interface:
+  display_name: "Nik-auto animation"
+  short_description: "将SRT转成多风格、严格对时的SVG动画B-roll"
+  default_prompt: "使用 $nik-auto-animation 把这份SRT制作成严格跟随时间轴的SVG B-roll动画。"
+
+policy:
+  allow_implicit_invocation: true

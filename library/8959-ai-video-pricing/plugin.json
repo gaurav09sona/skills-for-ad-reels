@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aivideowatch",
+  "version": "1.1.0",
+  "description": "Real-time AI video API pricing index across 90 platforms, 32 canonical models (Seedance 2.5, HappyWan / Wan 4.0), and 875+ verified APIs with anti-deception billing audits and normalized output-second $/sec T2V rates via AIVideoWatch's zero-auth remote MCP server.",
+  "author": {
+    "name": "AIVideoWatch Research",
+    "email": "data@aivideowatch.com",
+    "url": "https://aivideowatch.com"
+  },
+  "homepage": "https://aivideowatch.com",
+  "repository": "https://github.com/watchingyourback1/ai-video-pricing-index",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "ai-video",
+    "video-api-pricing",
+    "seedance-2-5",
+    "happywan",
+    "wan-4-0",
+    "cost-per-clip",
+    "anti-deception",
+    "t2v-pricing",
+    "benchmark",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "aivideowatch": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

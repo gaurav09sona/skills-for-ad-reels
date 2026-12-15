@@ -1,0 +1,12 @@
+{
+  "SKILL.md": "55b36c52ab73bf7673060a4d477299a4444748c5dbe96fb2919763e7a984a082",
+  "README.md": "d796f7c15f193d84e9f587bdc44136a7bafff78ad98ec120b3df937f3e304370",
+  "reference/storyboard-spec.md": "26dd9bbcac9507a2b49f2f10638a65ef42095b91d278890a7f64d8cee237f32b",
+  "reference/backend-guide.md": "8e0e093097ea4e341b78817139ada4a55b8b1fbdb71f6c7add092dcf2b6125e6",
+  "reference/prompt-guide.md": "c1cdb5e4cd9651364a4905c9ff74207806315f61a82b0c6eb4a260b359a8adc0",
+  "reference/api-reference.md": "1701136b48e246ba5d8bea090032084bd58e1157a63ebaf8255fe19ab27e32d1",
+  "video_gen_tools.py": "f0100e641ad659f3431b7211665ff4816483e0da03271c3178579c3e116654e0",
+  "video_gen_editor.py": "4fa2a8e21850f42346a30ffd63a22cf8e7d61d0fd3c2e7675e7061104376f911",
+  "config.json.example": "b7cff2ef47560c27c1bd90ac609783b150beccd06b3baf9ebb957bca66c31bf3",
+  "requirements.txt": "bff057979879bf8d16acdc64317c6f2ac3dba4f1c4cd8df5ccd2a592fa804c95"
+}

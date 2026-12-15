@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "aspect": "16:9",
+    "brand": "AI · TALKS",
+    "headshot": null,
+    "_doc": "headshot: filename in public/ (e.g. 'speaker.jpg'). null disables the bottom-right headshot. aspect: 16:9 | 9:16 | 1:1"
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "end": 8,
+      "chapter": "开场",
+      "template": "title",
+      "props": { "title": "示例标题", "subtitle": "副标题" }
+    },
+    {
+      "start": 8,
+      "end": 30,
+      "chapter": "要点",
+      "template": "bullets",
+      "props": {
+        "title": "三个要点",
+        "items": [
+          { "label": "第一点", "color": "#10b981" },
+          { "label": "第二点", "color": "#3b82f6" },
+          { "label": "第三点", "color": "#a855f7" }
+        ]
+      }
+    }
+  ]
+}
