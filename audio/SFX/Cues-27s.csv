@@ -1,0 +1,24 @@
+File,Start sample,Start seconds,Start frame at 24 fps,Duration seconds,Gain dB from normalized WAV
+One-shots/Hook-impact.wav,0,0.0,0.0,0.38,-12.1392
+One-shots/Hook-pop.wav,400,0.008333,0.2,0.145,-14.2656
+One-shots/Opening-swish.wav,16000,0.333333,8.0,0.3375,-17.0054
+One-shots/Whoosh-27s-f066.wav,118080,2.46,59.04,0.3915,-17.7956
+One-shots/Whoosh-27s-f097.wav,180080,3.751667,90.04,0.3915,-17.7956
+One-shots/Whoosh-27s-f126.wav,238080,4.96,119.04,0.3915,-17.7956
+One-shots/Whoosh-27s-f157.wav,300080,6.251667,150.04,0.3915,-17.7956
+One-shots/Price-chime.wav,368000,7.666667,184.0,1.79,-17.3798
+One-shots/Whoosh-27s-f216.wav,418080,8.71,209.04,0.3915,-17.7956
+One-shots/Brand-pop.wav,494000,10.291667,247.0,0.145,-18.9382
+One-shots/Whoosh-27s-f264.wav,514080,10.71,257.04,0.3915,-17.7956
+One-shots/Resin-pour.wav,528000,11.0,264.0,1.666667,-19.4992
+One-shots/Whoosh-27s-f307.wav,600080,12.501667,300.04,0.3915,-17.7956
+One-shots/Bubble-low.wav,680000,14.166667,340.0,0.145,-17.4455
+One-shots/Bubble-high.wav,686000,14.291667,343.0,0.145,-22.1927
+One-shots/Gloss-sparkle.wav,724000,15.083333,362.0,1.744167,-18.1814
+One-shots/Whoosh-27s-f432.wav,850080,17.71,425.04,0.3915,-17.7956
+One-shots/Whoosh-27s-f483.wav,952080,19.835,476.04,0.3915,-17.7956
+One-shots/Clock-pop.wav,960000,20.0,480.0,0.145,-22.1927
+One-shots/Whoosh-27s-f516.wav,1018080,21.21,509.04,0.3915,-17.7956
+One-shots/Whoosh-27s-f582.wav,1150080,23.96,575.04,0.3915,-17.7956
+One-shots/Closing-chime.wav,1166000,24.291667,583.0,2.373333,-16.5569
+One-shots/CTA-pop.wav,1196000,24.916667,598.0,0.145,-20.8764
