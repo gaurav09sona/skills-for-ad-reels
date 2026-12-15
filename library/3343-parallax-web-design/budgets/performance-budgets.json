@@ -1,0 +1,13 @@
+{
+  "$comment": "Configurable performance budgets enforced by tools/build.mjs and e2e tests. Sizes in bytes unless noted.",
+  "posterMaxBytes": 256000,
+  "initialJsMaxCompressedBytes": 81920,
+  "maxConcurrentFrameRequests": 4,
+  "dprCap": 2,
+  "clsMax": 0.05,
+  "longTaskMaxMs": 50,
+  "sequenceRequestsBeforeNearViewport": 0,
+  "sequenceRequestsUnderReducedMotion": 0,
+  "decodedCacheBounded": true,
+  "networkQueueBounded": true
+}

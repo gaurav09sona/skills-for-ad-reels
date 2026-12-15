@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<title>erko-ai-video-engine — trailer timeline (TR)</title>
+<style>
+  @font-face { font-family: 'Kalam'; src: url('assets/Kalam-Bold.ttf') format('truetype'); font-weight: 700; }
+  @font-face { font-family: 'PatrickHand'; src: url('assets/PatrickHand-Regular.ttf') format('truetype'); }
+  @font-face { font-family: 'JetBrainsMono'; src: url('assets/JetBrainsMono-Bold.ttf') format('truetype'); font-weight: 700; }
+  @font-face { font-family: 'Montserrat'; src: url('assets/Montserrat-Black.ttf') format('truetype'); font-weight: 900; }
+  html, body { margin: 0; background: #0b0a09; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="canvas" width="1920" height="1080"></canvas>
+<script src="clawd_assistant.js"></script>
+<script>
+// ============================================================================
+// erko-ai-video-engine — GitHub trailer timeline (fully procedural, 32 s)
+// Produced 100% by the engine itself: studio hook -> chalk pipeline diagram ->
+// terminal commands -> feature cards -> GitHub call-to-action.
+// Rendered by scripts/render_video.js (Headless Chrome + FFmpeg).
+// ============================================================================
+"use strict";
+
+var canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const W = 1920, H = 1080;
+
+const OWNER = "ekomen77";          // <- GitHub username (single swap point)
+const DUR = 32.0;              // seconds
+const CUT1 = 7.45;             // studio -> chalk pipeline
+const CUT2 = 16.55;            // chalk -> terminal
+const CUT3 = 22.72;            // terminal -> feature cards
+const CUT4 = 27.35;            // cards -> outro
+
+// Palette — "Natural Chalk & Warm Amber"
+const INK = '#1F1B18';
+const CHALK = '#F2EFEB';
+const CHALK_MUTED = 'rgba(242,239,235,0.62)';
+const CHALK_FAINT = 'rgba(242,239,235,0.32)';
+const AMBER = '#F5A524';
+const RED = '#EF4F45';
+const GH_GREEN = '#7EE787';
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const norm = (t, t0, t1) => clamp((t - t0) / Math.max(0.0001, t1 - t0));
+const easeOutCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOutCubic = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOutBack = (x, o = 1.5) => { x = clamp(x); return 1 + (o + 1) * Math.pow(x - 1, 3) + o * Math.pow(x - 1, 2); };
+
+// Deterministic RNG -> chalk strokes never flicker between frames
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// =============================================================================
+// CHALK PRIMITIVES (progress-based & seeded)
+// =============================================================================
+function linePts(x1, y1, x2, y2) {
+  const n = Math.max(2, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 3));
+  const pts = [];
+  for (let i = 0; i <= n; i++) pts.push({ x: x1 + (x2 - x1) * i / n, y: y1 + (y2 - y1) * i / n });
+  return pts;
+}
+function ellipsePts(x, y, rx, ry, a0 = -Math.PI / 2, a1 = Math.PI * 1.5 + 0.12) {
+  const n = Math.ceil((a1 - a0) * Math.max(rx, ry) / 3);
+  const pts = [];
+  for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; pts.push({ x: x + Math.cos(a) * rx, y: y + Math.sin(a) * ry }); }
+  return pts;
+}
+function chalkStroke(c, pts, col, lw, seed, p = 1) {
+  if (p <= 0 || pts.length < 2) return;
+  const r = rng(seed);
+  const last = Math.max(1, Math.floor((pts.length - 1) * clamp(p)));
+  c.save();
+  c.strokeStyle = col; c.fillStyle = col;
+  c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.globalAlpha = 0.9;
+  c.beginPath();
+  const phase = r() * 10;
+  for (let i = 0; i <= last; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+    const wob = Math.sin(i * 0.21 + phase) * 0.7 + (r() - 0.5) * 0.8;
+    const x = pts[i].x - dy / d * wob, y = pts[i].y + dx / d * wob;
+    if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+  }
+  c.stroke();
+  // chalk dust
+  const dustN = Math.floor(pts.length * 1.1);
+  for (let k = 0; k < dustN; k++) {
+    const u = r(), s1 = r(), s2 = r(), s3 = r(), s4 = r();
+    const idx = Math.floor(u * (pts.length - 1));
+    if (idx > last) continue;
+    c.globalAlpha = 0.1 + s3 * 0.3;
+    c.beginPath();
+    c.arc(pts[idx].x + (s1 - 0.5) * lw * 2.2, pts[idx].y + (s2 - 0.5) * lw * 2.2, 0.4 + s4 * 0.9, 0, Math.PI * 2);
+    c.fill();
+  }
+  c.restore();
+}
+function chalkLine(c, x1, y1, x2, y2, col, lw, seed, p = 1) { chalkStroke(c, linePts(x1, y1, x2, y2), col, lw, seed, p); }
+function chalkBox(c, x, y, w, h, col, lw, seed, p = 1, ov = 6, dbl = false) {
+  if (p <= 0) return;
+  const sides = [
+    [x - ov, y, x + w + ov, y + 1],
+    [x + w, y - ov, x + w + 1, y + h + ov],
+    [x + w + ov, y + h, x - ov, y + h - 1],
+    [x, y + h + ov, x - 1, y - ov]
+  ];
+  sides.forEach((s, i) => chalkLine(c, s[0], s[1], s[2], s[3], col, lw, seed + i * 13, norm(p, i * 0.25, (i + 1) * 0.25)));
+  if (dbl) {
+    const o = 3;
+    const inner = [
+      [x - ov + 3, y + o, x + w + ov - 3, y + o],
+      [x + w - o, y - ov + 3, x + w - o, y + h + ov - 3],
+      [x + w + ov - 3, y + h - o, x - ov + 3, y + h - o],
+      [x + o, y + h + ov - 3, x + o, y - ov + 3]
+    ];
+    inner.forEach((s, i) => chalkLine(c, s[0], s[1], s[2], s[3], col, lw * 0.8, seed + 100 + i * 7, norm(p, 0.2 + i * 0.2, 0.2 + (i + 1) * 0.2)));
+  }
+}
+function chalkArrow(c, x1, y1, x2, y2, col, lw, seed, p = 1) {
+  chalkLine(c, x1, y1, x2, y2, col, lw, seed, norm(p, 0, 0.8));
+  const hp = norm(p, 0.8, 1);
+  if (hp <= 0) return;
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 16;
+  chalkLine(c, x2, y2, x2 - L * Math.cos(a - 0.5), y2 - L * Math.sin(a - 0.5), col, lw, seed + 1, hp);
+  chalkLine(c, x2, y2, x2 - L * Math.cos(a + 0.5), y2 - L * Math.sin(a + 0.5), col, lw, seed + 2, hp);
+}
+// Text that is "written" left -> right (mask has padding: never clips letters)
+function writeText(c, text, x, y, font, col, p = 1, align = 'left', alpha = 1) {
+  if (p <= 0) return 0;
+  c.save();
+  c.font = font;
+  c.textBaseline = 'middle';
+  const w = c.measureText(text).width;
+  const x0 = align === 'center' ? x - w / 2 : (align === 'right' ? x - w : x);
+  if (p < 0.999) {
+    c.beginPath();
+    c.rect(x0 - 8, y - 60, (w + 40) * easeOutCubic(p), 120);
+    c.clip();
+  }
+  c.globalAlpha = alpha;
+  c.fillStyle = col;
+  c.textAlign = 'left';
+  c.fillText(text, x0, y);
+  c.restore();
+  return w;
+}
+function checkMark(c, x, y, col, seed, p) {
+  chalkStroke(c, linePts(x, y, x + 9, y + 11), col, 4, seed, norm(p, 0, 0.35));
+  chalkStroke(c, linePts(x + 9, y + 11, x + 28, y - 14), col, 4, seed + 3, norm(p, 0.35, 1));
+}
+function rr(c, x, y, w, h, r, fill, stroke, lw = 2) {
+  c.beginPath(); c.roundRect(x, y, w, h, r);
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); }
+}
+function txt(c, s, x, y, font, col, align = 'left', base = 'middle') {
+  c.save(); c.font = font; c.fillStyle = col; c.textAlign = align; c.textBaseline = base; c.fillText(s, x, y); c.restore();
+}
+
+// Warm up the four webfonts immediately so canvas text never falls back to a
+// system serif on the first frames (fonts start loading the moment they are used).
+(function warmFonts() {
+  ctx.save();
+  ctx.font = "700 20px 'Kalam'"; ctx.fillText('x', -200, -200);
+  ctx.font = "400 20px 'PatrickHand'"; ctx.fillText('x', -200, -200);
+  ctx.font = "700 20px 'JetBrainsMono'"; ctx.fillText('x', -200, -200);
+  ctx.font = "900 20px 'Montserrat'"; ctx.fillText('x', -200, -200);
+  ctx.restore();
+})();
+
+// =============================================================================
+// IMAGES
+// =============================================================================
+const imgs = {};
+function loadImg(k, src) { const i = new Image(); i.src = src; imgs[k] = i; }
+loadImg('studio', 'assets/studio_background_1080p.jpg');
+loadImg('slate', 'assets/slate_chalkboard_1080p.png');
+loadImg('p02', 'assets/pose_02.png');
+loadImg('p10', 'assets/pose_10.png');
+
+function vignette(a = 0.6) {
+  const g = ctx.createRadialGradient(960, 540, 430, 960, 540, 1250);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, `rgba(0,0,0,${a})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+function drawDust(t) {
+  const r = rng(555);
+  ctx.save();
+  for (let i = 0; i < 46; i++) {
+    const x0 = r() * W, y0 = r() * H, sp = 6 + r() * 16, s = 0.8 + r() * 1.8, a = 0.04 + r() * 0.07;
+    const x = (x0 + t * sp) % W;
+    const y = y0 + Math.sin(t * 0.35 + i) * 26;
+    ctx.fillStyle = `rgba(242,239,235,${a})`;
+    ctx.beginPath(); ctx.arc(x, y, s, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+// =============================================================================
+// STUDIO (S1 — hook 0.0 .. 7.45)
+// =============================================================================
+const WB = { cx: 1272, cy: 430 };
+function wbClip() {
+  ctx.beginPath();
+  ctx.moveTo(1034, 294); ctx.lineTo(1510, 279); ctx.lineTo(1510, 580); ctx.lineTo(1034, 580);
+  ctx.closePath(); ctx.clip();
+}
+function highlighter(x, y, w, h, p, col = 'rgba(253, 224, 71, 0.62)') {
+  if (p <= 0) return;
+  ctx.save();
+  ctx.fillStyle = col;
+  ctx.beginPath();
+  const ww = w * easeOutCubic(p);
+  ctx.moveTo(x, y + 3); ctx.lineTo(x + ww, y); ctx.lineTo(x + ww - 4, y + h); ctx.lineTo(x - 3, y + h + 2);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function drawCharacter(img, footX, footY, scale, switchTime, t) {
+  if (!img || !img.complete || !img.naturalWidth) return;
+  let settle = 0; const dt = t - switchTime;
+  if (dt >= 0 && dt < 0.18) settle = Math.sin((dt / 0.18) * Math.PI) * 0.024;
+  ctx.save();
+  ctx.translate(footX, footY);
+  ctx.fillStyle = 'rgba(14, 9, 5, 0.32)';
+  ctx.beginPath(); ctx.ellipse(0, -3, 95 * scale, 18 * scale, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(10, 6, 3, 0.6)';
+  ctx.beginPath(); ctx.ellipse(-30 * scale, -2, 22 * scale, 7 * scale, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(22 * scale, -1, 22 * scale, 7 * scale, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.scale((1 - settle * 0.35) * scale, (1 + settle) * scale);
+  ctx.drawImage(img, -350, -740);
+  ctx.restore();
+}
+
+function renderStudio(t) {
+  // Camera: gentle drift -> punch-in snap zoom on the whiteboard claim -> settle
+  const zIn = easeOutBack(norm(t, 1.45, 1.85), 1.2);
+  const zOut = easeInOutCubic(norm(t, 5.3, 6.9));
+  const zoom = lerp(lerp(1.03, 1.17, zIn), 1.05, zOut);
+  const camX = lerp(lerp(950, 1020, zIn), 985, zOut);
+  const camY = lerp(lerp(575, 510, zIn), 545, zOut);
+
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(zoom, zoom);
+  ctx.translate(-camX, -camY);
+
+  if (imgs.studio.complete && imgs.studio.naturalWidth) {
+    ctx.drawImage(imgs.studio, 0, 0, W, H);
+  } else {
+    ctx.fillStyle = '#2A1E17'; ctx.fillRect(0, 0, W, H);
+  }
+
+  // fireplace glow pulse
+  const fp = 0.8 + 0.2 * Math.sin(t * 8);
+  const g = ctx.createRadialGradient(1715, 705, 15, 1715, 705, 280);
+  g.addColorStop(0, `rgba(255,150,40,${0.22 * fp})`);
+  g.addColorStop(1, 'rgba(255,60,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(1400, 420, 520, 560);
+
+  // --- whiteboard content (clipped to the native board polygon, board angle) ---
+  ctx.save();
+  wbClip();
+  ctx.translate(WB.cx, WB.cy); ctx.rotate(-0.024); ctx.translate(-WB.cx, -WB.cy);
+
+  const mFont = "900 44px 'Montserrat'";
+  writeText(ctx, 'EDİTLENMEDİ.', WB.cx, 355, mFont, INK, norm(t, 0.55, 1.35), 'center');
+
+  const p2 = norm(t, 1.9, 2.7);
+  if (p2 > 0) {
+    ctx.save(); ctx.font = mFont;
+    const w2 = ctx.measureText('DERLENDİ.').width;
+    ctx.restore();
+    highlighter(WB.cx - w2 / 2 - 12, 386, w2 + 24, 52, norm(t, 2.02, 2.45));
+    writeText(ctx, 'DERLENDİ.', WB.cx, 412, mFont, INK, p2, 'center');
+  }
+
+  writeText(ctx, 'yapay zeka ajanı, kare kare', WB.cx, 486, "700 30px 'Kalam'", 'rgba(31,27,24,0.82)', norm(t, 3.3, 4.4), 'center');
+  ctx.restore();
+
+  // character + emote
+  drawCharacter(imgs.p02, 870, 942, 0.85, 0, t);
+  if (t > 1.9) {
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, norm(t, 1.9, 2.15));
+    ctx.translate(0, -10 + Math.sin(t * 3) * 4);
+    window.drawEmote(ctx, '!', 995, 415, 46, t);
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+// =============================================================================
+// CHALK PIPELINE (S2 — CUT1 .. CUT2)
+// =============================================================================
+const NODE_T = [8.05, 8.80, 9.55, 10.30, 11.05, 11.80];
+const NODE_X = [205, 490, 775, 1060, 1345, 1630];
+const NODE_Y = 540, NW = 212, NH = 118;
+const NODE_LABEL = [
+  ['voice.mp3', 'senin ses kaydın'],
+  ['ses miksi', 'SFX + 30 fps envelope'],
+  ['canvas 2D', 'renderAtTime(t, amp)'],
+  ['headless Chrome', '1920 x 1080 çekim'],
+  ['FFmpeg', 'H.264 + AAC, faststart'],
+  ['1080p MP4', '~ 70 saniyede hazır']
+];
+
+function drawNodeIcon(i, cx, cy, p) {
+  if (p <= 0) return;
+  if (i === 0) {                          // microphone
+    chalkBox(ctx, cx - 9, cy - 20, 18, 26, CHALK, 3, 401, norm(p, 0, 0.55), 2);
+    chalkStroke(ctx, ellipsePts(cx, cy - 6, 16, 14, Math.PI * 0.12, Math.PI * 0.88), CHALK, 3, 402, norm(p, 0.4, 0.75));
+    chalkLine(ctx, cx, cy + 10, cx, cy + 18, CHALK, 3, 403, norm(p, 0.7, 0.9));
+    chalkLine(ctx, cx - 9, cy + 18, cx + 9, cy + 18, CHALK, 3, 404, norm(p, 0.85, 1));
+  } else if (i === 1) {                   // waveform
+    chalkStroke(ctx, [{ x: cx - 26, y: cy }, { x: cx - 14, y: cy - 16 }, { x: cx - 2, y: cy + 16 }, { x: cx + 10, y: cy - 12 }, { x: cx + 22, y: cy + 8 }, { x: cx + 30, y: cy }], CHALK, 3.4, 410, norm(p, 0, 0.9));
+  } else if (i === 2) {                   // canvas 2D
+    chalkBox(ctx, cx - 22, cy - 16, 44, 32, CHALK, 3, 420, norm(p, 0, 0.6), 3);
+    chalkLine(ctx, cx - 12, cy + 8, cx + 14, cy - 10, AMBER, 4.6, 421, norm(p, 0.45, 0.95));
+  } else if (i === 3) {                   // chrome window
+    chalkBox(ctx, cx - 24, cy - 16, 48, 32, CHALK, 3, 430, norm(p, 0, 0.6), 3);
+    chalkLine(ctx, cx - 24, cy - 6, cx + 24, cy - 6, CHALK, 2.4, 431, norm(p, 0.5, 0.75));
+    [0, 1, 2].forEach(k => {
+      const dp = norm(p, 0.6 + k * 0.09, 0.75 + k * 0.09);
+      if (dp > 0) { ctx.save(); ctx.fillStyle = CHALK; ctx.globalAlpha = 0.9 * dp; ctx.beginPath(); ctx.arc(cx - 16 + k * 8, cy - 11, 2.1, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+    });
+  } else if (i === 4) {                   // film strip
+    chalkBox(ctx, cx - 24, cy - 15, 48, 30, CHALK, 3, 440, norm(p, 0, 0.6), 3);
+    chalkLine(ctx, cx - 8, cy - 15, cx - 8, cy + 15, CHALK, 2.2, 441, norm(p, 0.5, 0.7));
+    chalkLine(ctx, cx + 8, cy - 15, cx + 8, cy + 15, CHALK, 2.2, 442, norm(p, 0.6, 0.8));
+  } else {                                // play button (final MP4)
+    chalkStroke(ctx, ellipsePts(cx, cy, 21, 21), AMBER, 3.2, 450, norm(p, 0, 0.8));
+    const tp = easeOutCubic(norm(p, 0.5, 0.95));
+    if (tp > 0) {
+      ctx.save();
+      ctx.globalAlpha = tp;
+      ctx.beginPath(); ctx.moveTo(cx - 6, cy - 9); ctx.lineTo(cx + 10, cy); ctx.lineTo(cx - 6, cy + 9); ctx.closePath();
+      ctx.fillStyle = AMBER; ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+
+function drawNode(i, t) {
+  const t0 = NODE_T[i];
+  const p = norm(t, t0, t0 + 0.42);
+  if (p <= 0) return;
+  const x = NODE_X[i], y = NODE_Y - NH / 2;
+  const col = (i === 5) ? AMBER : CHALK;
+  const sc = lerp(0.5, 1, easeOutBack(p, 1.6));
+  ctx.save();
+  ctx.translate(x + NW / 2, y + NH / 2);
+  ctx.scale(sc, sc);
+  ctx.translate(-(x + NW / 2), -(y + NH / 2));
+  chalkBox(ctx, x, y, NW, NH, col, 3.2, 900 + i * 37, norm(p, 0, 0.75), 5, i === 5);
+  drawNodeIcon(i, x + NW / 2, y + 44, norm(p, 0.3, 1));
+  txt(ctx, NODE_LABEL[i][0], x + NW / 2, y + 84, "700 26px 'Kalam'", col, 'center');
+  txt(ctx, NODE_LABEL[i][1], x + NW / 2, y + 103, "400 18px 'PatrickHand'", CHALK_MUTED, 'center');
+  ctx.restore();
+}
+
+function drawNodeArrows(t) {
+  for (let i = 0; i < 5; i++) {
+    const t0 = NODE_T[i] + 0.46;
+    const p = norm(t, t0, t0 + 0.40);
+    if (p <= 0) continue;
+    chalkArrow(ctx, NODE_X[i] + NW + 12, NODE_Y, NODE_X[i + 1] - 14, NODE_Y, AMBER, 3.6, 700 + i * 11, p);
+  }
+}
+
+function drawPostItTrailer(t) {
+  const p = norm(t, 13.05, 13.45);
+  if (p <= 0) return;
+  const s = easeOutBack(p, 1.6);
+  ctx.save();
+  ctx.translate(345, 852);
+  ctx.rotate(-0.055);
+  ctx.scale(s, s);
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.fillRect(-125, -68, 260, 148);
+  ctx.fillStyle = '#FDE68A';
+  ctx.fillRect(-130, -75, 260, 150);
+  ctx.fillStyle = 'rgba(0,0,0,0.06)';
+  ctx.fillRect(-130, 61, 260, 14);
+  ctx.fillStyle = 'rgba(200,195,185,0.85)';
+  ctx.save(); ctx.rotate(-0.08); ctx.fillRect(-40, -87, 80, 24); ctx.restore();
+  txt(ctx, '960 kare', 0, -24, "700 34px 'Kalam'", '#3F3A36', 'center');
+  txt(ctx, '~ 70 saniye', 0, 14, "700 30px 'Kalam'", '#B45309', 'center');
+  txt(ctx, 'render süresi', 0, 44, "400 20px 'PatrickHand'", '#3F3A36', 'center');
+  ctx.restore();
+}
+
+// Distressed rubber stamp drawn on its own layer (grain bites into the ink)
+const stampCv = document.createElement('canvas');
+stampCv.width = 560; stampCv.height = 220;
+function buildStamp() {
+  const s = stampCv.getContext('2d');
+  s.clearRect(0, 0, 560, 220);
+  s.strokeStyle = '#C81E1E'; s.fillStyle = '#C81E1E';
+  s.lineWidth = 8; s.beginPath(); s.roundRect(14, 22, 532, 176, 12); s.stroke();
+  s.lineWidth = 3; s.beginPath(); s.roundRect(30, 38, 500, 144, 7); s.stroke();
+  s.font = "700 58px 'Kalam'"; s.textAlign = 'center'; s.textBaseline = 'middle';
+  s.fillText('MONTAJ YOK', 280, 96);
+  s.font = "700 22px 'JetBrainsMono'";
+  s.fillText('100% PROSEDÜREL RENDER', 280, 152);
+  s.globalCompositeOperation = 'destination-out';
+  const r = rng(991);
+  for (let i = 0; i < 1500; i++) { s.globalAlpha = 0.4 + r() * 0.6; s.fillRect(r() * 560, r() * 220, 1 + r() * 3, 1 + r() * 2); }
+  for (let i = 0; i < 28; i++) { s.globalAlpha = 0.5; s.beginPath(); s.ellipse(r() * 560, r() * 220, 4 + r() * 16, 1 + r() * 3, r() * 3, 0, Math.PI * 2); s.fill(); }
+  s.globalCompositeOperation = 'source-over'; s.globalAlpha = 1;
+}
+let stampBuilt = false;
+function drawStampTrailer(t) {
+  const p = norm(t, 13.95, 14.12);
+  if (p <= 0) return;
+  if (!stampBuilt) { buildStamp(); stampBuilt = true; }
+  const s = lerp(1.6, 1.0, easeOutCubic(p));
+  ctx.save();
+  ctx.translate(1385, 812);
+  ctx.rotate(-0.13);
+  ctx.scale(s, s);
+  ctx.globalAlpha = clamp(p * 1.7) * 0.92;
+  ctx.drawImage(stampCv, -280, -110);
+  ctx.restore();
+}
+
+function renderChalk(t) {
+  if (imgs.slate.complete && imgs.slate.naturalWidth) ctx.drawImage(imgs.slate, 0, 0, W, H);
+  else { ctx.fillStyle = '#232220'; ctx.fillRect(0, 0, W, H); }
+  vignette(0.55);
+  drawDust(t);
+
+  const titleP = norm(t, CUT1 + 0.15, CUT1 + 0.75);
+  const tw = writeText(ctx, 'NASIL ÇALIŞIR', 150, 158, "700 58px 'Kalam'", CHALK, titleP);
+  if (titleP > 0) chalkLine(ctx, 152, 202, 152 + Math.max(tw, 340), 204, AMBER, 5, 501, norm(t, CUT1 + 0.5, CUT1 + 1.0));
+  writeText(ctx, 'tek pipeline — sıfır montaj', 154, 248, "400 30px 'PatrickHand'", CHALK_MUTED, norm(t, CUT1 + 0.7, CUT1 + 1.2));
+
+  for (let i = 0; i < 6; i++) drawNode(i, t);
+  drawNodeArrows(t);
+  drawPostItTrailer(t);
+  drawStampTrailer(t);
+
+  // Clawd cameo on a podium (bottom right)
+  if (t > CUT1 + 0.5) {
+    const cp = easeOutCubic(norm(t, CUT1 + 0.5, CUT1 + 0.95));
+    ctx.save();
+    ctx.translate(0, (1 - cp) * -46);
+    ctx.globalAlpha = cp;
+    drawClawd(ctx, 1775, 950, 10, { view: 'q', hat: 'fedora', emotion: (t > 11.8 ? 'idea' : 'thinking'), t, podium: true });
+    ctx.restore();
+  }
+}
+// =============================================================================
+// TERMINAL (S3 — CUT2 .. CUT3)
+// =============================================================================
+const TERM_TIMES = [[16.90, 18.15], [18.45, 19.60], [19.90, 20.90]];
+const CURSOR_TIMES = [[16.90, 18.15], [18.45, 19.60], [19.90, 21.15]];
+const TERM_CMDS = [
+  'npx skills@latest add ' + OWNER + '/erko-ai-video-engine',
+  'python build_audio_with_sfx.py voice.mp3 intro',
+  'node render_video.js intro'
+];
+
+function termLine(x, y, cmd, t, t0, t1) {
+  const p = norm(t, t0, t1);
+  if (p <= 0) return;
+  writeText(ctx, '$', x, y, "700 28px 'JetBrainsMono'", AMBER, norm(t, t0, t0 + 0.12));
+  ctx.save(); ctx.font = "700 28px 'JetBrainsMono'";
+  const pw = ctx.measureText('$ ').width;
+  ctx.restore();
+  writeText(ctx, cmd, x + pw, y, "700 28px 'JetBrainsMono'", CHALK, norm(t, t0 + 0.1, t1));
+}
+
+function drawTerminalCursor(t, x, y0, lh) {
+  let line = -1;
+  for (let i = 0; i < CURSOR_TIMES.length; i++) {
+    if (t >= CURSOR_TIMES[i][0] - 0.2 && t < CURSOR_TIMES[i][1] + 0.05) line = i;
+  }
+  if (line < 0) return;
+  const [t0, t1] = CURSOR_TIMES[line];
+  const p = norm(t, t0 + 0.1, t1);
+  ctx.save(); ctx.font = "700 28px 'JetBrainsMono'";
+  const pw = ctx.measureText('$ ').width;
+  const wFull = ctx.measureText(TERM_CMDS[line]).width;
+  ctx.restore();
+  const revealed = (wFull + 40) * easeOutCubic(p) - 8;
+  const blink = (Math.sin(t * 9) > -0.2) ? 0.95 : 0.2;
+  ctx.save();
+  ctx.globalAlpha = blink;
+  ctx.fillStyle = AMBER;
+  ctx.fillRect(x + pw + revealed + 6, y0 + line * lh - 16, 13, 32);
+  ctx.restore();
+}
+
+function renderTerminal(t) {
+  if (imgs.slate.complete && imgs.slate.naturalWidth) ctx.drawImage(imgs.slate, 0, 0, W, H);
+  else { ctx.fillStyle = '#232220'; ctx.fillRect(0, 0, W, H); }
+  vignette(0.62);
+
+  const x = 330, y = 250, w = 1260, h = 520;
+  const inP = easeOutCubic(norm(t, CUT2 + 0.02, CUT2 + 0.5));
+  ctx.save();
+  ctx.globalAlpha = inP;
+  ctx.translate(0, (1 - inP) * 34);
+
+  rr(ctx, x + 6, y + 9, w, h, 16, 'rgba(0,0,0,0.5)');
+  rr(ctx, x, y, w, h, 16, '#0D1117', 'rgba(242,239,235,0.22)', 3);
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(x, y, w, 60, [16, 16, 0, 0]); ctx.clip();
+  ctx.fillStyle = '#161B22'; ctx.fillRect(x, y, w, 60);
+  ctx.restore();
+  ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => {
+    ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 34 + i * 30, y + 30, 9, 0, Math.PI * 2); ctx.fill();
+  });
+  txt(ctx, 'bash — erko-ai-video-engine', x + w / 2, y + 30, "700 22px 'JetBrainsMono'", 'rgba(242,239,235,0.5)', 'center');
+  ctx.strokeStyle = 'rgba(242,239,235,0.12)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x, y + 60); ctx.lineTo(x + w, y + 60); ctx.stroke();
+
+  const lx = x + 46, ly0 = y + 132, lh = 62;
+  for (let i = 0; i < 3; i++) termLine(lx, ly0 + i * lh, TERM_CMDS[i], t, TERM_TIMES[i][0], TERM_TIMES[i][1]);
+  drawTerminalCursor(t, lx, ly0, lh);
+
+  const op = norm(t, 21.15, 21.55);
+  if (op > 0) {
+    const oy = ly0 + 3 * lh;
+    checkMark(ctx, lx, oy + 2, GH_GREEN, 1201, norm(op, 0, 0.5));
+    ctx.save(); ctx.font = "700 28px 'JetBrainsMono'";
+    const w1 = ctx.measureText('out/intro_1080p.mp4').width;
+    ctx.restore();
+    writeText(ctx, 'out/intro_1080p.mp4', lx + 44, oy, "700 28px 'JetBrainsMono'", CHALK, norm(op, 0.3, 0.7));
+    writeText(ctx, '  · 960 kare · 32 sn', lx + 44 + w1, oy, "700 28px 'JetBrainsMono'", CHALK_MUTED, norm(op, 0.55, 1));
+  }
+
+  ctx.restore();
+
+  writeText(ctx, 'üç komut. timeline yok. editör yok.', 960, 848, "400 34px 'PatrickHand'", CHALK_MUTED, norm(t, 21.7, 22.25), 'center');
+}
+
+// =============================================================================
+// FEATURE CARDS (S4 — CUT3 .. CUT4)
+// =============================================================================
+const CARD_T = [23.00, 23.35, 23.70, 24.05, 24.40, 24.75];
+const CARDS = [
+  { t1: 'ALTIN KURALLAR', t2: '20 kural: her render aynı tarzda', icon: 'star' },
+  { t1: 'KARAKTER POZLARI', t2: '13 sprite, normalize 700x780', icon: 'figure' },
+  { t1: 'FONTLAR', t2: '19 dosya, Türkçe desteği tam', icon: 'aa' },
+  { t1: 'SES HATLARI', t2: 'prosedürel SFX + RMS envelope', icon: 'wave' },
+  { t1: 'RENDER HATTI', t2: 'Canvas -> Chrome -> FFmpeg -> MP4', icon: 'film' },
+  { t1: 'MIT LİSANS', t2: 'kullan, yayınla, remiksle', icon: 'mit' }
+];
+
+function drawStarPath(c, cx, cy, R, p, col) {
+  c.save();
+  c.globalAlpha = easeOutCubic(p);
+  c.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const rad = (i % 2 === 0) ? R : R * 0.45;
+    const a = -Math.PI / 2 + i * Math.PI / 5;
+    const px = cx + Math.cos(a) * rad, py = cy + Math.sin(a) * rad;
+    if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+  }
+  c.closePath();
+  c.fillStyle = col; c.fill();
+  c.strokeStyle = INK; c.lineWidth = 2.5; c.stroke();
+  c.restore();
+}
+
+function drawFeatureIcon(kind, cx, cy, p, t) {
+  if (p <= 0) return;
+  if (kind === 'star') {
+    drawStarPath(ctx, cx, cy, 24 * (0.6 + 0.4 * easeOutBack(p)), p, AMBER);
+  } else if (kind === 'figure') {
+    chalkStroke(ctx, ellipsePts(cx, cy - 12, 8, 8), CHALK, 3, 5201, norm(p, 0, 0.4));
+    chalkLine(ctx, cx, cy - 4, cx, cy + 12, CHALK, 3, 5202, norm(p, 0.3, 0.6));
+    chalkLine(ctx, cx - 10, cy + 2, cx, cy - 2, CHALK, 3, 5203, norm(p, 0.5, 0.7));
+    chalkLine(ctx, cx + 10, cy + 2, cx, cy - 2, CHALK, 3, 5204, norm(p, 0.55, 0.75));
+    chalkLine(ctx, cx, cy + 12, cx - 8, cy + 24, CHALK, 3, 5205, norm(p, 0.7, 0.85));
+    chalkLine(ctx, cx, cy + 12, cx + 8, cy + 24, CHALK, 3, 5206, norm(p, 0.8, 1));
+  } else if (kind === 'aa') {
+    txt(ctx, 'Aa', cx, cy + 2, "700 44px 'Kalam'", CHALK, 'center');
+  } else if (kind === 'wave') {
+    chalkStroke(ctx, [{ x: cx - 26, y: cy }, { x: cx - 14, y: cy - 15 }, { x: cx - 2, y: cy + 15 }, { x: cx + 10, y: cy - 11 }, { x: cx + 24, y: cy + 6 }], AMBER, 3.6, 5210, norm(p, 0, 0.9));
+  } else if (kind === 'film') {
+    chalkBox(ctx, cx - 24, cy - 15, 48, 30, CHALK, 3, 5220, norm(p, 0, 0.6), 3);
+    chalkLine(ctx, cx - 8, cy - 15, cx - 8, cy + 15, AMBER, 2.6, 5221, norm(p, 0.5, 0.75));
+    chalkLine(ctx, cx + 8, cy - 15, cx + 8, cy + 15, AMBER, 2.6, 5222, norm(p, 0.65, 0.9));
+  } else if (kind === 'mit') {
+    chalkBox(ctx, cx - 30, cy - 16, 60, 32, AMBER, 3, 5230, norm(p, 0, 0.7), 4, true);
+    txt(ctx, 'MIT', cx, cy + 1, "700 22px 'JetBrainsMono'", AMBER, 'center');
+  }
+}
+
+function drawFeatureCard(card, i, t) {
+  const p = norm(t, CARD_T[i], CARD_T[i] + 0.45);
+  if (p <= 0) return;
+  const col = i % 3, row = Math.floor(i / 3);
+  const x = 350 + col * 416, y = 300 + row * 252, w = 372, h = 204;
+  const s = lerp(0.6, 1, easeOutBack(p, 1.5));
+  ctx.save();
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.scale(s, s);
+  ctx.translate(-(x + w / 2), -(y + h / 2));
+  chalkBox(ctx, x, y, w, h, CHALK, 3, 1500 + i * 53, norm(p, 0, 0.7), 5);
+  drawFeatureIcon(card.icon, x + 54, y + 64, norm(p, 0.25, 1), t);
+  txt(ctx, card.t1, x + 96, y + 58, "700 28px 'Kalam'", CHALK, 'left');
+  txt(ctx, card.t2, x + 32, y + 140, "400 22px 'PatrickHand'", CHALK_MUTED, 'left');
+  ctx.restore();
+}
+
+function renderFeatures(t) {
+  if (imgs.slate.complete && imgs.slate.naturalWidth) ctx.drawImage(imgs.slate, 0, 0, W, H);
+  else { ctx.fillStyle = '#232220'; ctx.fillRect(0, 0, W, H); }
+  vignette(0.6);
+
+  const tp = norm(t, CUT3 + 0.08, CUT3 + 0.6);
+  const tw2 = writeText(ctx, "İÇİNDE NELER VAR", 960, 150, "700 54px 'Kalam'", CHALK, tp, 'center');
+  if (tp > 0) chalkLine(ctx, 960 - (tw2 / 2 + 16), 192, 960 + tw2 / 2 + 16, 194, AMBER, 5, 733, norm(t, CUT3 + 0.4, CUT3 + 0.9));
+  writeText(ctx, 'hepsi tek skill klasöründe', 960, 238, "400 28px 'PatrickHand'", CHALK_MUTED, norm(t, CUT3 + 0.55, CUT3 + 1.0), 'center');
+
+  for (let i = 0; i < 6; i++) drawFeatureCard(CARDS[i], i, t);
+}
+
+// =============================================================================
+// OUTRO (S5 — CUT4 .. 32.0)
+// =============================================================================
+function drawConfetti(t) {
+  const T0 = 29.75;
+  if (t < T0) return;
+  const r = rng(4242);
+  const cols = ['#F5A524', '#D97757', '#7EE787', '#F2EFEB', '#F5A524'];
+  for (let i = 0; i < 42; i++) {
+    const x0 = 240 + r() * 1440;
+    const d = r() * 0.5;
+    const spd = 300 + r() * 260;
+    const rot0 = r() * Math.PI * 2, vr = (r() - 0.5) * 6;
+    const el = t - T0 - d;
+    if (el <= 0) continue;
+    const y = 240 + spd * el + 180 * el * el;
+    if (y > 1035) continue;
+    const alpha = clamp(1 - norm(el, 0.95, 1.3));
+    ctx.save();
+    ctx.translate(x0 + Math.sin(el * 4 + i) * 18, y);
+    ctx.rotate(rot0 + vr * el);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = cols[i % cols.length];
+    ctx.fillRect(-6, -9, 12, 18);
+    ctx.restore();
+  }
+}
+
+function renderOutro(t) {
+  if (imgs.slate.complete && imgs.slate.naturalWidth) ctx.drawImage(imgs.slate, 0, 0, W, H);
+  else { ctx.fillStyle = '#232220'; ctx.fillRect(0, 0, W, H); }
+  vignette(0.6);
+
+  chalkLine(ctx, 130, 1012, 1790, 1016, CHALK_FAINT, 4, 2211, norm(t, CUT4 + 0.15, CUT4 + 0.8));
+
+  const u1 = 'github.com/', u2 = OWNER + '/erko-ai-video-engine';
+  ctx.save(); ctx.font = "700 56px 'JetBrainsMono'";
+  const w1 = ctx.measureText(u1).width, w2 = ctx.measureText(u2).width;
+  ctx.restore();
+  const x0 = 960 - (w1 + w2) / 2;
+  writeText(ctx, u1, x0, 420, "700 56px 'JetBrainsMono'", CHALK_MUTED, norm(t, 27.70, 27.98));
+  writeText(ctx, u2, x0 + w1, 420, "700 56px 'JetBrainsMono'", CHALK, norm(t, 27.95, 28.45));
+  chalkLine(ctx, x0 - 10, 462, x0 + w1 + w2 + 10, 464, AMBER, 5, 3001, norm(t, 28.1, 28.65));
+
+  writeText(ctx, 'npx skills@latest add ' + OWNER + '/erko-ai-video-engine', 960, 545, "700 30px 'JetBrainsMono'", CHALK_MUTED, norm(t, 28.85, 29.35), 'center');
+
+  const sp = norm(t, 29.60, 30.10);
+  if (sp > 0) {
+    ctx.save(); ctx.font = "400 34px 'PatrickHand'";
+    const sTxt = 'Repoya yıldız ver — kendi videolarını üret.';
+    const sW = ctx.measureText(sTxt).width;
+    ctx.restore();
+    const sx0 = 960 - (sW + 58) / 2;
+    drawStarPath(ctx, sx0 + 18, 628, 15, sp, AMBER);
+    writeText(ctx, sTxt, sx0 + 52, 628, "400 34px 'PatrickHand'", CHALK, sp);
+  }
+
+  // characters standing on the chalk ground line
+  if (t > 27.55) {
+    ctx.save(); ctx.globalAlpha = Math.min(1, norm(t, 27.55, 28.0));
+    drawClawd(ctx, 1268, 1014, 11, { view: 'front', emotion: 'cool', t });
+    ctx.restore();
+  }
+  drawCharacter(imgs.p10, 1560, 1010, 0.92, 0, t);
+
+  drawConfetti(t);
+
+  writeText(ctx, 'TYPESCRIPT · CANVAS 2D · HEADLESS CHROME · FFMPEG · MIT', 960, 940, "700 21px 'JetBrainsMono'", 'rgba(242,239,235,0.45)', norm(t, 30.35, 30.85), 'center');
+}
+
+// =============================================================================
+// TRANSITIONS & MASTER
+// =============================================================================
+function drawSweep(t, cut) {
+  const p = norm(t, cut - 0.22, cut + 0.22);
+  if (p <= 0 || p >= 1) return;
+  let b0, b1;
+  if (p < 0.5) { b0 = -300; b1 = lerp(-300, 2300, easeInOutCubic(p / 0.5)); }
+  else { b0 = lerp(-300, 2300, easeInOutCubic((p - 0.5) / 0.5)); b1 = 2300; }
+  ctx.save();
+  ctx.fillStyle = '#262523';
+  ctx.beginPath();
+  ctx.moveTo(b0, 0); ctx.lineTo(b1, 0); ctx.lineTo(b1 - 220, H); ctx.lineTo(b0 - 220, H);
+  ctx.closePath(); ctx.fill();
+  const edge = p < 0.5 ? b1 : b0;
+  ctx.strokeStyle = 'rgba(242,239,235,0.5)'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(edge, 0); ctx.lineTo(edge - 220, H); ctx.stroke();
+  ctx.restore();
+}
+
+window.renderAtTime = function (t, amp) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  // stamp impact screen-shake
+  const sh = norm(t, 13.98, 14.30);
+  if (sh > 0 && sh < 1) ctx.translate(Math.sin(t * 90) * 7 * (1 - sh), Math.cos(t * 80) * 5 * (1 - sh));
+
+  if (t < CUT1) renderStudio(t);
+  else if (t < CUT2) renderChalk(t);
+  else if (t < CUT3) renderTerminal(t);
+  else if (t < CUT4) renderFeatures(t);
+  else renderOutro(t);
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  drawSweep(t, CUT1); drawSweep(t, CUT2); drawSweep(t, CUT3); drawSweep(t, CUT4);
+
+  // fade in / out
+  const fi = 1 - norm(t, 0, 0.40);
+  if (fi > 0) { ctx.fillStyle = `rgba(0,0,0,${fi})`; ctx.fillRect(0, 0, W, H); }
+  const fo = norm(t, DUR - 0.55, DUR);
+  if (fo > 0) { ctx.fillStyle = `rgba(0,0,0,${fo})`; ctx.fillRect(0, 0, W, H); }
+};
+
+window.addEventListener('load', () => {
+  const hm = location.hash.match(/t=([0-9.]+)/);
+  const q = (hm && hm[1]) || new URLSearchParams(location.search).get('t');
+  document.fonts.ready.then(() => setTimeout(() => window.renderAtTime(q ? parseFloat(q) : 1.0, 0.2), 400));
+});
+</script>
+</body>
+</html>

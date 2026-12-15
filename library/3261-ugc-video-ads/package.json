@@ -1,0 +1,39 @@
+{
+  "name": "evolink-ugc-video-ads",
+  "version": "1.0.0",
+  "description": "Install the UGC Video Ads with Seedance 2 on EvoLink agent skill.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "evolink-ugc-video-ads": "bin/cli.js"
+  },
+  "files": [
+    "SKILL.md",
+    "bin",
+    "README.md",
+    "README.npm.md"
+  ],
+  "keywords": [
+    "evolink",
+    "agent-skill",
+    "skills",
+    "ai",
+    "ugc-video-ads"
+  ],
+  "homepage": "https://github.com/Evolink-AI/evolink-agent-skills/tree/main/ugc-video-ads",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Evolink-AI/evolink-agent-skills.git",
+    "directory": "packages/ugc-video-ads"
+  },
+  "bugs": {
+    "url": "https://github.com/Evolink-AI/evolink-agent-skills/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check:node": "node --check bin/cli.js",
+    "smoke:install": "tmp=$(mktemp -d) && node bin/cli.js -y --path \"$tmp\" --no-open && test -f \"$tmp/.agents/skills/ugc-video-ads/SKILL.md\""
+  }
+}

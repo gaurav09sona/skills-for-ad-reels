@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  yt-subtitle:
+    build: .
+    container_name: yt-subtitle-translate
+    environment:
+      # --- AI Provider (uncomment one) ---
+      # FreeModel MiMo (free)
+      AI_API_URL: "https://api.freemodel.dev/v1/chat/completions"
+      AI_API_KEY: ""
+      AI_MODEL: "mimo/mimo-v2-pro"
+
+      # Groq (free tier, fast)
+      # AI_API_URL: "https://api.groq.com/openai/v1/chat/completions"
+      # AI_API_KEY: "gsk_xxx"
+      # AI_MODEL: "llama-3.1-70b-versatile"
+
+      # Ollama (local)
+      # AI_API_URL: "http://host.docker.internal:11434/v1/chat/completions"
+      # AI_API_KEY: "ollama"
+      # AI_MODEL: "llama3.1"
+
+      # OpenAI (paid)
+      # AI_API_URL: "https://api.openai.com/v1/chat/completions"
+      # AI_API_KEY: "sk-xxx"
+      # AI_MODEL: "gpt-4o-mini"
+    volumes:
+      - ./downloads:/app/downloads

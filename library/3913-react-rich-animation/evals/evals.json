@@ -1,0 +1,101 @@
+{
+  "skill_name": "react-rich-animation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "パーティクルが浮遊する背景コンポーネントをTypeScriptで作って。色はカスタマイズ可能で、パフォーマンスを意識した実装にしてほしい。Tailwind CSSを使用。",
+      "expected_output": "Three.js + @react-three/fiberまたはCanvas 2Dを使ったParticles背景コンポーネント。TypeScript型定義あり、color propsでカスタマイズ可能、requestAnimationFrameのクリーンアップ、Tailwind CSSクラス使用、prefers-reduced-motion対応",
+      "files": [],
+      "assertions": [
+        {
+          "text": "生成コードがTypeScript (.tsx) で書かれている",
+          "type": "programmatic"
+        },
+        {
+          "text": "React.FCまたはfunction componentとして定義されている",
+          "type": "programmatic"
+        },
+        {
+          "text": "色をpropsでカスタマイズできるインターフェースが定義されている",
+          "type": "programmatic"
+        },
+        {
+          "text": "useEffectのクリーンアップでcancelAnimationFrameまたはリソース解放が行われている",
+          "type": "programmatic"
+        },
+        {
+          "text": "Tailwind CSSのクラス名が使用されている",
+          "type": "programmatic"
+        },
+        {
+          "text": "必要な依存関係（npm installコマンド）が明示されている",
+          "type": "programmatic"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "文字が1文字ずつフェードインしながら上からスライドしてくるテキストアニメーションコンポーネントを作って。スクロールでトリガーされるようにしたい。JavaScriptで。",
+      "expected_output": "GSAPのSplitText風パターンを使った文字分割アニメーション。ScrollTriggerでスクロール連動、各文字をspanでラップ、staggerアニメーション、useGSAPまたはuseEffectでクリーンアップ",
+      "files": [],
+      "assertions": [
+        {
+          "text": "生成コードがJavaScript (.jsx) で書かれている",
+          "type": "programmatic"
+        },
+        {
+          "text": "テキストが文字単位に分割（split）されている",
+          "type": "programmatic"
+        },
+        {
+          "text": "GSAPまたはFramer MotionのScrollTrigger/whileInViewが使用されている",
+          "type": "programmatic"
+        },
+        {
+          "text": "staggerまたは遅延付きアニメーションで順次表示される",
+          "type": "programmatic"
+        },
+        {
+          "text": "コンポーネントのアンマウント時にアニメーションがクリーンアップされる",
+          "type": "programmatic"
+        },
+        {
+          "text": "必要な依存関係が明示されている",
+          "type": "programmatic"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "既存のカードコンポーネントがあるんだけど、マウスホバーで3Dチルトエフェクトと光のハイライトが追加されるようにして。TypeScriptで、Framer Motionを使って。\n\n```tsx\nconst Card = ({ title, description }: { title: string; description: string }) => {\n  return (\n    <div className=\"bg-white rounded-xl p-6 shadow-lg\">\n      <h3 className=\"text-xl font-bold\">{title}</h3>\n      <p className=\"text-gray-600 mt-2\">{description}</p>\n    </div>\n  );\n};\n```",
+      "expected_output": "既存のCardコンポーネントを拡張し、useMotionValueとuseTransformで3Dチルトを実装。マウス位置から回転角を計算、光のハイライトはグラデーションオーバーレイで表現、元のprops構造を維持",
+      "files": [],
+      "assertions": [
+        {
+          "text": "元のCardコンポーネントの構造（title, description props）が維持されている",
+          "type": "programmatic"
+        },
+        {
+          "text": "Framer Motion（motion.divなど）が使用されている",
+          "type": "programmatic"
+        },
+        {
+          "text": "マウス位置に基づく3D回転（rotateX/rotateY/perspective）が実装されている",
+          "type": "programmatic"
+        },
+        {
+          "text": "光のハイライト効果（gradientまたはopacity変化）が含まれている",
+          "type": "programmatic"
+        },
+        {
+          "text": "TypeScript型定義が適切に使用されている",
+          "type": "programmatic"
+        },
+        {
+          "text": "Tailwind CSSクラスが使用されている",
+          "type": "programmatic"
+        }
+      ]
+    }
+  ]
+}

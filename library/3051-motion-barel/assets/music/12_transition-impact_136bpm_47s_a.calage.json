@@ -1,0 +1,59 @@
+{
+ "fichier": "12_transition-impact_136bpm_47s_a.opus",
+ "duree_s": 47.16,
+ "tempo_bpm": 99.67,
+ "temps_par_mesure": 4,
+ "mesure_s": 2.408,
+ "premier_temps_s": 0.569,
+ "premier_temps_de_mesure_s": 2.375,
+ "sections": [
+  {
+   "debut_s": 0.0,
+   "fin_s": 7.19,
+   "energie_db": -19.9,
+   "role": "introduction"
+  },
+  {
+   "debut_s": 7.19,
+   "fin_s": 47.16,
+   "energie_db": -15.4,
+   "role": "temps fort"
+  }
+ ],
+ "moment_fort_s": 7.19,
+ "fin_decroissance_s": 45.35,
+ "fin_du_son_s": 47.14,
+ "confiance_tempo": "faible",
+ "tempo_alternatifs_bpm": [
+  50.0,
+  200.0
+ ],
+ "points_de_raccord_s": [
+  7.19,
+  21.64,
+  40.9
+ ],
+ "sonie_lufs": -15.1,
+ "crete_dbtp": -3.4,
+ "mesures_s": [
+  2.375,
+  4.783,
+  7.191,
+  9.599,
+  12.007,
+  14.415,
+  16.823,
+  19.23,
+  21.638,
+  24.046,
+  26.454,
+  28.862,
+  31.27,
+  33.678,
+  36.086,
+  38.494,
+  40.902,
+  43.31,
+  45.718
+ ]
+}

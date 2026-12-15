@@ -1,0 +1,4 @@
+interface:
+  display_name: "EMB Meta + TikTok Creative"
+  short_description: "Research and produce Meta and TikTok ad creative"
+  default_prompt: "Use $emb-meta-tiktok-creative to build an evidence-led Meta or TikTok creative plan or exact static, carousel or video production package, then identify the human and runtime gates still required."

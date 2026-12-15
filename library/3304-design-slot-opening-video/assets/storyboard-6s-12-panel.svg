@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <style>
+      .title { font: 700 38px "Noto Sans TC", "Microsoft JhengHei", sans-serif; fill: #3c2918; }
+      .meta { font: 600 20px "Noto Sans TC", "Microsoft JhengHei", sans-serif; fill: #594431; }
+      .panel-id { font: 700 25px Arial, sans-serif; fill: #ffffff; }
+      .time { font: 700 19px Arial, sans-serif; fill: #ffffff; }
+      .caption { font: 600 21px "Noto Sans TC", "Microsoft JhengHei", sans-serif; fill: #3c2918; }
+      .legend { font: 600 20px "Noto Sans TC", "Microsoft JhengHei", sans-serif; fill: #493620; }
+    </style>
+    <g id="blank-panel">
+      <rect width="455" height="272" rx="7" fill="#f8f5ed" stroke="#c79a42" stroke-width="3"/>
+      <rect x="3" y="3" width="449" height="217" rx="5" fill="#e8edf0" stroke="#ead8ae" stroke-width="2"/>
+      <rect x="3" y="220" width="449" height="49" fill="#fffaf0"/>
+      <rect x="10" y="10" width="54" height="38" rx="6" fill="#34291f" opacity="0.9"/>
+      <rect x="335" y="10" width="110" height="38" rx="6" fill="#34291f" opacity="0.9"/>
+      <text x="227.5" y="251" text-anchor="middle" class="caption">動作短註</text>
+    </g>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#fffdf7"/>
+  <rect x="18" y="18" width="1884" height="1044" rx="16" fill="none" stroke="#c79a42" stroke-width="4"/>
+  <text x="960" y="62" text-anchor="middle" class="title">6秒老虎機開場故事板</text>
+  <text x="1850" y="62" text-anchor="end" class="meta">總時長6秒｜明亮商業遊戲CG｜聲音設定</text>
+
+  <g transform="translate(32 102)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">01</text><text x="390" y="37" text-anchor="middle" class="time">0.0–0.5s</text></g>
+  <g transform="translate(499 102)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">02</text><text x="390" y="37" text-anchor="middle" class="time">0.5–1.0s</text></g>
+  <g transform="translate(966 102)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">03</text><text x="390" y="37" text-anchor="middle" class="time">1.0–1.5s</text></g>
+  <g transform="translate(1433 102)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">04</text><text x="390" y="37" text-anchor="middle" class="time">1.5–2.0s</text></g>
+
+  <g transform="translate(32 386)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">05</text><text x="390" y="37" text-anchor="middle" class="time">2.0–2.5s</text></g>
+  <g transform="translate(499 386)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">06</text><text x="390" y="37" text-anchor="middle" class="time">2.5–3.0s</text></g>
+  <g transform="translate(966 386)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">07</text><text x="390" y="37" text-anchor="middle" class="time">3.0–3.5s</text></g>
+  <g transform="translate(1433 386)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">08</text><text x="390" y="37" text-anchor="middle" class="time">3.5–4.0s</text></g>
+
+  <g transform="translate(32 670)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">09</text><text x="390" y="37" text-anchor="middle" class="time">4.0–4.5s</text></g>
+  <g transform="translate(499 670)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">10</text><text x="390" y="37" text-anchor="middle" class="time">4.5–5.0s</text></g>
+  <g transform="translate(966 670)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">11</text><text x="390" y="37" text-anchor="middle" class="time">5.0–5.5s</text></g>
+  <g transform="translate(1433 670)"><use href="#blank-panel"/><text x="22" y="38" class="panel-id">12</text><text x="390" y="37" text-anchor="middle" class="time">5.5–6.0s</text></g>
+
+  <g transform="translate(300 1008)">
+    <line x1="0" y1="0" x2="70" y2="0" stroke="#ed342f" stroke-width="9"/><polygon points="70,0 50,-13 50,13" fill="#ed342f"/>
+    <text x="88" y="8" class="legend">主要角色／生物</text>
+    <line x1="420" y1="0" x2="490" y2="0" stroke="#1bc8e1" stroke-width="9"/><polygon points="490,0 470,-13 470,13" fill="#1bc8e1"/>
+    <text x="508" y="8" class="legend">互動物件／能量</text>
+    <line x1="870" y1="0" x2="940" y2="0" stroke="#f1bd22" stroke-width="9"/><polygon points="940,0 920,-13 920,13" fill="#f1bd22"/>
+    <text x="958" y="8" class="legend">鏡頭／機關</text>
+  </g>
+</svg>
+

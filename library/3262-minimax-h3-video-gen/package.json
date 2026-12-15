@@ -1,0 +1,51 @@
+{
+  "name": "evolink-minimax-h3-skill",
+  "version": "1.0.0",
+  "description": "MiniMax H3 Text-to-Video, Image-to-Video, and Reference-to-Video API examples plus an installable EvoLink agent skill.",
+  "readmeFilename": "README.md",
+  "scripts": {
+    "sync": "node tools/sync-release-surfaces.mjs",
+    "test": "bash tools/verify-release.sh",
+    "pack:check": "bash scripts/publish-npm.sh --dry-run"
+  },
+  "bin": {
+    "evolink-minimax-h3-skill": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "SKILL.md",
+    "llms-install.md",
+    "_meta.json",
+    "scripts/minimax-h3-video-gen.sh",
+    "references/",
+    "docs/",
+    "examples/",
+    "assets/banner.jpg",
+    "LICENSE"
+  ],
+  "keywords": [
+    "minimax-h3",
+    "minimax",
+    "hailuo-3",
+    "video-generation",
+    "text-to-video",
+    "image-to-video",
+    "reference-to-video",
+    "evolink",
+    "api",
+    "openclaw",
+    "claude-code",
+    "opencode",
+    "ai-skill"
+  ],
+  "author": "EvoLink AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Evolink-AI/minimax-h3-video-gen-skill"
+  },
+  "homepage": "https://evolink.ai/hailuo-3?utm_source=npm&utm_medium=package&utm_campaign=minimax-h3-video-gen",
+  "engines": {
+    "node": ">=18"
+  }
+}

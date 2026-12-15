@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video to 3D"
+  short_description: "Build with calibrated multi-angle visual reference"
+  default_prompt: "Use $video-to-3d to turn my whole character reference sheet or turntable into a visually refined multi-angle Blender model."

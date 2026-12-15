@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: EvoLink API documentation
+    url: https://evolink.ai/docs/en/api-manual/video-series/minimax/minimax-h3-text-to-video
+    about: Review the current MiniMax H3 request contract.
+  - name: EvoLink account and API keys
+    url: https://evolink.ai/dashboard/keys
+    about: Manage account access and API keys without posting secrets publicly.

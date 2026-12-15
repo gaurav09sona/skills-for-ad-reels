@@ -1,0 +1,81 @@
+---
+title: "Deploy Jobs"
+description: "Register Python jobs with Gum."
+---
+
+Deploy packages your Python project and registers decorated jobs.
+
+```bash
+gum deploy
+```
+
+Run the command from a project root that has a `pyproject.toml`. The fastest way to create the project files is:
+
+```bash
+gum login
+gum init --project-id proj_live
+```
+
+`gum init` writes a local `gum.toml`:
+
+```toml
+project_id = "proj_live"
+api_base_url = "https://api.gum.cloud"
+```
+
+Keep secrets out of `gum.toml`; use `gum login` (recommended) or set `GUM_API_KEY` in your shell or deployment environment.
+
+## What deploy does
+
+Gum deploy:
+
+- scans Python files for `@gum.job(...)`
+- discovers job policies
+- packages the project into a bundle
+- uploads or registers the bundle
+- activates the deploy for future runs
+
+Project settings are resolved in this order:
+
+- CLI flags: `gum deploy --project-id proj_live --api-base-url https://api.your-gum-cloud.com`
+- environment: `GUM_PROJECT_ID`, `GUM_API_BASE_URL`
+- local config: `gum.toml`
+- defaults: `proj_dev`, `https://api.gum.cloud`
+
+## Example
+
+```python
+import gum
+
+salesforce_limit = gum.rate_limit("20/m")
+
+@gum.job(retries=5, timeout="10m", cpu=2, memory="1gb", rate_limit=salesforce_limit, concurrency=3)
+def sync_account(account_id: str):
+    salesforce.sync_account(account_id)
+```
+
+```bash
+gum deploy
+```
+
+## Shared rate-limit discovery
+
+For shared rate limits, define a module-level binding.
+
+```python
+openai_limit = gum.rate_limit("60/m")
+```
+
+Jobs using that binding share one project-scoped pool.
+
+```python
+@gum.job(rate_limit=openai_limit)
+def summarize(doc_id: str):
+    ...
+
+@gum.job(rate_limit=openai_limit)
+def embed(doc_id: str):
+    ...
+```
+
+If two files define the same pool with conflicting values, deploy fails clearly.

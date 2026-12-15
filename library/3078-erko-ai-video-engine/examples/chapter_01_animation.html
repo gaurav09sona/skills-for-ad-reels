@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>REA Chapter 1 - ekomen77 V3 Master Animation</title>
+<style>
+  @font-face {
+    font-family: 'Fredoka';
+    src: url('Fredoka-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: 'JetBrainsMono';
+    src: url('JetBrainsMono-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #14110E; overflow: hidden; font-family: 'Fredoka', 'Segoe UI', sans-serif; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const W = 1920;
+const H = 1080;
+
+// ============================================================================
+// 1. LOAD 100% PURE, UNTOUCHED CHARACTER POSES & STUDIO BACKGROUND
+// ============================================================================
+const bgImg = new Image();
+bgImg.src = 'studio_background_1080p.jpg';
+
+const poseFiles = {
+  p01: 'pure_poses/pose_01.png',
+  p02: 'pure_poses/pose_02.png',
+  p03: 'pure_poses/pose_03.png',
+  p04: 'pure_poses/pose_04.png',
+  p05: 'pure_poses/pose_05.png',
+  p06: 'pure_poses/pose_06.png',
+  p07: 'pure_poses/pose_07.png',
+  p08: 'pure_poses/pose_08.png',
+  p09: 'pure_poses/pose_09.png',
+  p10: 'pure_poses/pose_10.png',
+  p11: 'pure_poses/pose_11.png',
+  p12: 'pure_poses/pose_12.png',
+  p13: 'pure_poses/pose_13.png'
+};
+
+const poses = {};
+for (const [k, src] of Object.entries(poseFiles)) {
+  const img = new Image();
+  img.src = src;
+  poses[k] = img;
+}
+
+// ============================================================================
+// 2. COLOR PALETTE & EASING HELPERS
+// ============================================================================
+const C = {
+  ink: '#231C18',
+  plaque: '#2B221C',
+  creamBg: '#EDE5D8',
+  creamCard: '#FAF6F0',
+  podium: '#9C5A3C',
+  podiumDark: '#754027',
+  coral: '#F1825B',
+  orange: '#FF9642',
+  yellow: '#FFD13B',
+  green: '#4ADE80',
+  greenDark: '#16A34A',
+  red: '#EF4444',
+  redDark: '#991B1B',
+  cyan: '#38BDF8',
+  codeBg: '#181C24',
+  cyberBg: '#0E1218',
+  cyberCard: '#171D26',
+  white: '#FFFFFF',
+  brownMuted: '#6E5D50'
+};
+
+const WB = { x: 1044, y: 274, w: 462, h: 294, cx: 1275, cy: 421 };
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const norm = (t, t0, t1) => clamp((t - t0) / Math.max(0.0001, t1 - t0));
+
+function easeOutCubic(x) {
+  x = clamp(x);
+  return 1 - Math.pow(1 - x, 3);
+}
+function easeInOutCubic(x) {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x, overshoot = 1.5) {
+  x = clamp(x);
+  return 1 + (overshoot + 1) * Math.pow(x - 1, 3) + overshoot * Math.pow(x - 1, 2);
+}
+
+// ============================================================================
+// 3. DRAWING PRIMITIVES
+// ============================================================================
+function drawRoundRect(x, y, w, h, r, fill, stroke, lineW = 4) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+  if (stroke && lineW > 0) {
+    ctx.lineWidth = lineW;
+    ctx.strokeStyle = stroke;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+}
+
+function drawChunkyText(text, x, y, size, fill, stroke = C.ink, strokeW = 6, align = 'left', shadowOffset = 2) {
+  ctx.save();
+  ctx.font = `700 ${size}px 'Fredoka', 'Segoe UI', sans-serif`;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.miterLimit = 2;
+
+  if (shadowOffset > 0 && strokeW > 0) {
+    ctx.fillStyle = 'rgba(20, 14, 10, 0.30)';
+    ctx.fillText(text, x + shadowOffset, y + shadowOffset + 1);
+  }
+  if (stroke && strokeW > 0) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = strokeW;
+    ctx.strokeText(text, x, y);
+  }
+  ctx.fillStyle = fill;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function drawMonoText(text, x, y, size, fill, align = 'left') {
+  ctx.save();
+  ctx.font = `700 ${size}px 'JetBrainsMono', Consolas, monospace`;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = fill;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function drawAnimatedDottedLine(x1, y1, cx, cy, x2, y2, progress, t, color = C.coral, width = 5) {
+  if (progress <= 0.01) return;
+  const p = easeOutCubic(progress);
+  ctx.save();
+  ctx.beginPath();
+  const steps = Math.max(6, Math.floor(40 * p));
+  for (let i = 0; i <= steps; i++) {
+    const u = (i / 40);
+    const inv = 1 - u;
+    const px = inv * inv * x1 + 2 * inv * u * cx + u * u * x2;
+    const py = inv * inv * y1 + 2 * inv * u * cy + u * u * y2;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.setLineDash([12, 10]);
+  ctx.lineDashOffset = -t * 40;
+  ctx.stroke();
+
+  if (p > 0.85) {
+    ctx.setLineDash([]);
+    ctx.fillStyle = color;
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(x2, y2, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawStamp(x, y, text, subtext, progress, angle = -0.06, bg = C.redDark, border = C.yellow, scaleMult = 1.0) {
+  if (progress <= 0.01) return;
+  const s = easeOutBack(progress, 1.9) * scaleMult;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(s, s);
+
+  const w = 420;
+  const h = subtext ? 88 : 66;
+  drawRoundRect(-w/2 + 5, -h/2 + 6, w, h, 15, 'rgba(0,0,0,0.42)', null, 0);
+  drawRoundRect(-w/2, -h/2, w, h, 15, bg, C.ink, 5);
+  drawRoundRect(-w/2 + 7, -h/2 + 7, w - 14, h - 14, 10, null, border, 3);
+
+  drawChunkyText(text, 0, subtext ? -11 : 1, 27, C.white, C.ink, 5, 'center', 2);
+  if (subtext) {
+    drawChunkyText(subtext, 0, 22, 18, C.yellow, C.ink, 4, 'center', 1);
+  }
+  ctx.restore();
+}
+
+// ============================================================================
+// 4. PURE CHARACTER RENDERER (Zero Face Modification, Calm Natural Switching)
+// ============================================================================
+function drawPureCharacter(poseImg, footX, footY, renderScale = 0.85, switchTime = -10, t = 0, hasEasel = false) {
+  if (!poseImg || !poseImg.complete || !poseImg.naturalWidth) return;
+
+  // Single gentle settle when switching pose (no continuous wobble)
+  let settle = 0;
+  const dt = t - switchTime;
+  if (dt >= 0 && dt < 0.18) {
+    settle = Math.sin((dt / 0.18) * Math.PI) * 0.024;
+  }
+
+  const sx = (1.0 - settle * 0.35) * renderScale;
+  const sy = (1.0 + settle) * renderScale;
+
+  ctx.save();
+  ctx.translate(footX, footY);
+
+  // Grounding contact shadows under shoes
+  ctx.save();
+  ctx.fillStyle = 'rgba(14, 9, 5, 0.32)';
+  ctx.beginPath();
+  ctx.ellipse(0, -3, 95 * renderScale, 18 * renderScale, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(10, 6, 3, 0.65)';
+  ctx.beginPath();
+  ctx.ellipse(-30 * renderScale, -2, 22 * renderScale, 7 * renderScale, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(22 * renderScale, -1, 22 * renderScale, 7 * renderScale, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (hasEasel) {
+    ctx.fillStyle = 'rgba(14, 9, 5, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(390 * renderScale, -2, 120 * renderScale, 16 * renderScale, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  ctx.scale(sx, sy);
+  ctx.drawImage(poseImg, -350, -740);
+  ctx.restore();
+}
+
+// Select calm, natural talking pose using ONLY pure original sprites
+// Phrases hold a pose for ~1.4s and close mouth to pose_13 only during natural speech pauses
+function getCalmTalkPose(t, amp, mainPose, altPose, pausePose = poses.p13) {
+  if (amp < 0.12) return pausePose;
+  const phraseSlot = Math.floor(t / 1.6);
+  return (phraseSlot % 2 === 0) ? mainPose : altPose;
+}
+
+// ============================================================================
+// 5. BACKGROUNDS FOR STUDIO VS FULL-SCREEN EKOMEN77 SCENES
+// ============================================================================
+function drawStudioBase(t) {
+  if (bgImg.complete && bgImg.naturalWidth > 0) {
+    ctx.drawImage(bgImg, 0, 0, W, H);
+  } else {
+    ctx.fillStyle = '#2A1E17';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Fireplace warm glow
+  const firePulse = 0.8 + 0.2 * Math.sin(t * 8.0);
+  const fireGrad = ctx.createRadialGradient(1715, 705, 15, 1715, 705, 280);
+  fireGrad.addColorStop(0, `rgba(255, 150, 40, ${0.25 * firePulse})`);
+  fireGrad.addColorStop(1, 'rgba(255, 60, 0, 0)');
+  ctx.fillStyle = fireGrad;
+  ctx.fillRect(1400, 420, 520, 560);
+
+  // Clean whiteboard surface
+  drawRoundRect(WB.x, WB.y, WB.w, WB.h, 6, '#FAF7F2', null, 0);
+}
+
+function drawWhiteboardHeader(text, accent = C.yellow, subBadge = null) {
+  const bx = 1028, by = 220, bw = 494, bh = 48;
+  drawRoundRect(bx + 3, by + 4, bw, bh, 11, 'rgba(0,0,0,0.38)', null, 0);
+  drawRoundRect(bx, by, bw, bh, 11, C.plaque, C.ink, 4);
+  drawChunkyText(text, bx + bw / 2, by + bh / 2 + 1, 23, accent, C.ink, 5, 'center', 2);
+
+  if (subBadge) {
+    drawRoundRect(bx + bw - 106, by - 19, 102, 24, 7, C.coral, C.ink, 3);
+    drawChunkyText(subBadge, bx + bw - 55, by - 7, 13, C.white, C.ink, 3, 'center', 1);
+  }
+}
+
+// Full-Screen ekomen77 Cream Paper Background (like thumb_03.jpg)
+function drawFullScreenPaperBg(t) {
+  ctx.fillStyle = C.creamBg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle radial warm lighting
+  const grad = ctx.createRadialGradient(W / 2, H / 2, 200, W / 2, H / 2, 1100);
+  grad.addColorStop(0, 'rgba(255, 252, 245, 0.55)');
+  grad.addColorStop(1, 'rgba(210, 198, 180, 0.45)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle architectural grid dots
+  ctx.fillStyle = 'rgba(60, 45, 35, 0.08)';
+  for (let x = 60; x < W; x += 60) {
+    for (let y = 60; y < H; y += 60) {
+      ctx.beginPath();
+      ctx.arc(x, y, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+// Full-Screen ekomen77 Dark Cyber / Perspective Grid Background (like thumb_14.jpg)
+function drawFullScreenCyberBg(t) {
+  ctx.fillStyle = C.cyberBg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 3D Perspective Grid Floor (bottom half of screen, exact thumb_14.jpg look!)
+  const horizonY = 560;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, horizonY, W, H - horizonY);
+  ctx.clip();
+
+  const floorGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+  floorGrad.addColorStop(0, '#0B0E14');
+  floorGrad.addColorStop(1, '#18202C');
+  ctx.fillStyle = floorGrad;
+  ctx.fillRect(0, horizonY, W, H - horizonY);
+
+  ctx.strokeStyle = 'rgba(239, 68, 68, 0.16)';
+  ctx.lineWidth = 1.5;
+
+  // Radial perspective lines from vanishing point (W/2, horizonY - 80)
+  const vx = W / 2;
+  const vy = horizonY - 80;
+  for (let i = -18; i <= 18; i++) {
+    ctx.beginPath();
+    ctx.moveTo(vx, vy);
+    ctx.lineTo(vx + i * 150, H);
+    ctx.stroke();
+  }
+
+  // Horizontal perspective lines moving slowly forward
+  const speed = (t * 0.4) % 1;
+  for (let j = 1; j <= 14; j++) {
+    const p = Math.pow((j + speed) / 14, 2.1);
+    const y = horizonY + p * (H - horizonY);
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(W, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Horizon glow line
+  const hGlow = ctx.createLinearGradient(0, horizonY - 25, 0, horizonY + 25);
+  hGlow.addColorStop(0, 'rgba(239, 68, 68, 0)');
+  hGlow.addColorStop(0.5, 'rgba(239, 68, 68, 0.25)');
+  hGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+  ctx.fillStyle = hGlow;
+  ctx.fillRect(0, horizonY - 25, W, 50);
+}
+
+// ============================================================================
+// 6. FIVE DISTINCT SCENES (Alternating Studio & Full-Screen Motion Graphics)
+// ============================================================================
+
+// SCENE 1 (0.0s - 6.0s): STUDIO INTRO ("Yazılımcıların %90'ı...")
+function renderScene1_StudioIntro(t, amp) {
+  const camP = easeOutCubic(norm(t, 0, 3.5));
+  const zoom = lerp(1.08, 1.03, camP);
+
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(zoom, zoom);
+  ctx.translate(-1000, -545);
+
+  drawStudioBase(t);
+  drawWhiteboardHeader('BÖLÜM 1 • GÖRÜNMEYEN DUVAR', C.yellow, 'GİRİŞ');
+
+  // Whiteboard Box 1: YAZILIMCILARIN %90'I
+  const p1 = norm(t, 0.4, 0.95);
+  if (p1 > 0) {
+    const s = easeOutBack(p1, 1.35);
+    const x = 1056, y = 286, w = 438, h = 114;
+    ctx.save();
+    ctx.translate(x + w / 2, y + h / 2);
+    ctx.scale(s, s);
+    ctx.translate(-w / 2, -h / 2);
+
+    drawRoundRect(0, 0, w, h, 14, C.codeBg, C.ink, 4);
+    drawChunkyText("YAZILIMCILARIN %90'I", 20, 32, 23, C.coral, C.ink, 5, 'left', 1);
+    drawChunkyText('90%', w - 20, 32, 26, C.yellow, C.ink, 5, 'right', 1);
+
+    const fillCount = Math.floor(9 * easeOutCubic(norm(t, 0.8, 2.1)));
+    for (let i = 0; i < 10; i++) {
+      const lx = 20 + i * 40;
+      const active = i < fillCount;
+      const col = i < 7 ? C.coral : (i < 9 ? C.yellow : '#333A45');
+      drawRoundRect(lx, 60, 33, 34, 6, active ? col : '#2A303C', C.ink, 2);
+    }
+    ctx.restore();
+  }
+
+  // Whiteboard Box 2: SADECE KOD ASİSTANI MI?
+  const p2 = norm(t, 2.6, 3.15);
+  if (p2 > 0) {
+    const s = easeOutBack(p2, 1.4);
+    const x = 1056, y = 414, w = 438, h = 138;
+    ctx.save();
+    ctx.translate(x + w / 2, y + h / 2);
+    ctx.scale(s, s);
+    ctx.translate(-w / 2, -h / 2);
+
+    drawRoundRect(3, 5, w, h, 14, 'rgba(0,0,0,0.22)', null, 0);
+    drawRoundRect(0, 0, w, h, 14, C.creamCard, C.ink, 4);
+    drawChunkyText('SADECE KOD ASİSTANI MI?', 20, 36, 24, C.orange, C.ink, 5, 'left', 1);
+    drawChunkyText('PROMPT YAZ ➔ SIFIRDAN KOD ÜRET', 20, 74, 17, C.ink, null, 0, 'left', 0);
+
+    drawRoundRect(20, 96, w - 40, 28, 7, C.codeBg, C.ink, 2);
+    drawMonoText('// Yanılgı: Sadece sıfırdan kod üretimi', w / 2, 110, 13, C.yellow, 'center');
+    ctx.restore();
+
+    drawAnimatedDottedLine(935, 575, 995, 495, x, y + 65, norm(t, 2.8, 3.4), t, C.coral, 4);
+  }
+
+  // Pure Untouched Character on Wooden Floor (Single steady pose for Scene 1)
+  drawPureCharacter(poses.p10, 870, 942, 0.85, -10, t);
+
+  ctx.restore();
+}
+
+// SCENE 2 (6.0s - 13.0s): FULL-SCREEN EKOMEN77 DIAGRAM (Studio Disappears! Exact thumb_03 style!)
+function renderScene2_FullScreenCrud(t, amp) {
+  drawFullScreenPaperBg(t);
+
+  // Top Header Plaque
+  drawRoundRect(680 + 5, 48 + 6, 1120, 72, 16, 'rgba(0,0,0,0.22)', null, 0);
+  drawRoundRect(680, 48, 1120, 72, 16, C.plaque, C.ink, 5);
+  drawChunkyText('KLASİK YAPAY ZEKA GÖREVLERİ (STANDART KODLAMA)', 1240, 85, 30, C.yellow, C.ink, 6, 'center', 2);
+
+  // Left side: Pickle Presenter + Wooden Podium (exact thumb_03.jpg layout!)
+  const charPose = (t >= 10.65) ? poses.p02 : poses.p09;
+  drawPureCharacter(charPose, 330, 815, 0.95, 10.65, t);
+
+  // ekomen77 Podium Box in front of character feet
+  const podX = 140, podY = 760, podW = 380, podH = 185;
+  drawRoundRect(podX + 6, podY + 8, podW, podH, 14, 'rgba(0,0,0,0.25)', null, 0);
+  drawRoundRect(podX, podY, podW, podH, 14, C.podium, C.ink, 6);
+  drawRoundRect(podX - 16, podY - 14, podW + 32, 30, 10, C.podiumDark, C.ink, 5);
+  drawChunkyText('KLASİK AI', podX + podW / 2, podY + 95, 44, C.white, C.ink, 8, 'center', 3);
+
+  // Right side: 3 Giant Cards (A, B, C) with dashed placeholder outlines before they pop in
+  const cards = [
+    {
+      t0: 6.15, y: 155,
+      title: 'A • YENİ WEB SİTESİ KURMAK',
+      sub: 'HTML5 • CSS3 • REACT BİLEŞENLERİ',
+      badge: 'KOLAY',
+      code1: '<HeroSection />',
+      code2: 'render(page)',
+      col: C.coral
+    },
+    {
+      t0: 7.55, y: 405,
+      title: 'B • FORM & ARAYÜZ TASARLAMAK',
+      sub: 'INPUT • VALIDATION • CRUD İŞLEMLERİ',
+      badge: 'STANDART',
+      code1: 'const form = useForm()',
+      code2: 'onSubmit(data)',
+      col: C.yellow
+    },
+    {
+      t0: 8.95, y: 655,
+      title: 'C • BASİT BİR API BAĞLAMAK',
+      sub: 'REST ENDPOINT • JSON • FETCH()',
+      badge: 'HAZIR ŞABLON',
+      code1: 'await fetch("/api")',
+      code2: 'status: 200 OK',
+      col: C.green
+    }
+  ];
+
+  cards.forEach(c => {
+    const x = 680, y = c.y, w = 1120, h = 215;
+
+    // Dashed empty placeholder box before pop-in (just like thumb_03.jpg!)
+    ctx.save();
+    ctx.setLineDash([14, 10]);
+    drawRoundRect(x, y, w, h, 22, 'rgba(255,255,255,0.25)', 'rgba(35,28,24,0.28)', 4);
+    ctx.restore();
+
+    const p = norm(t, c.t0, c.t0 + 0.52);
+    if (p > 0) {
+      const s = easeOutBack(p, 1.35);
+      ctx.save();
+      ctx.translate(x + w / 2, y + h / 2);
+      ctx.scale(s, s);
+      ctx.translate(-w / 2, -h / 2);
+
+      drawRoundRect(6, 9, w, h, 22, 'rgba(25, 18, 12, 0.22)', null, 0);
+      drawRoundRect(0, 0, w, h, 22, C.creamCard, C.ink, 6);
+
+      drawChunkyText(c.title, 36, 68, 38, c.col, C.ink, 7, 'left', 3);
+      drawChunkyText(c.sub, 36, 138, 25, C.ink, null, 0, 'left', 0);
+
+      // Right mini dark code editor window (exact thumb_03.jpg look!)
+      const cw = 320, ch = 155, cx = w - cw - 30, cy = 30;
+      drawRoundRect(cx, cy, cw, ch, 14, C.codeBg, C.ink, 4);
+      drawMonoText(c.code1, cx + 24, cy + 52, 20, c.col, 'left');
+      drawMonoText(c.code2, cx + 24, cy + 102, 19, '#94A3B8', 'left');
+
+      // Top-right rotated pill badge (like "BU VİDEO" in thumb_03.jpg)
+      ctx.save();
+      ctx.translate(w - 190, 6);
+      ctx.rotate(-0.04);
+      drawRoundRect(-95, -22, 190, 44, 12, C.podium, C.ink, 4);
+      drawChunkyText(c.badge, 0, 1, 20, C.white, C.ink, 4, 'center', 1);
+      ctx.restore();
+
+      ctx.restore();
+
+      // Dotted connector from podium to card
+      drawAnimatedDottedLine(podX + podW, podY + 85, 595, y + h / 2, x, y + h / 2, norm(t, c.t0 + 0.08, c.t0 + 0.55), t, c.col, 6);
+    }
+  });
+
+  // Giant Green Stamp at t=10.65s ("Bunlar artık çocuk oyuncağı!")
+  const pStamp = norm(t, 10.65, 11.2);
+  if (pStamp > 0) {
+    drawRoundRect(665, 140, 1150, 745, 26, `rgba(237, 229, 216, ${0.42 * pStamp})`, null, 0);
+    drawStamp(1240, 512, '✔ ÇOCUK OYUNCAĞI!', 'HERKESİN YAPABİLDİĞİ STANDART İŞLER', pStamp, -0.06, C.greenDark, C.yellow, 1.35);
+  }
+}
+
+// SCENE 3 (13.0s - 24.5s): FULL-SCREEN DARK DECOMPILER / LOCKED CODE (Studio Disappears!)
+function renderScene3_FullScreenCyberLocks(t, amp) {
+  drawFullScreenCyberBg(t);
+
+  // Top Alert Banner
+  drawRoundRect(680, 48, 1120, 72, 16, '#2A1215', C.ink, 5);
+  drawRoundRect(680, 48, 1120, 72, 16, null, C.red, 3);
+  drawChunkyText('⚠ YAZILIM DÜNYASININ ASIL BÜYÜK SAVAŞI: KARA KUTULAR', 1240, 85, 28, C.yellow, C.ink, 6, 'center', 2);
+
+  // Left side: Pure Pickle Presenter (Steady Pose 06 with Red Error Laptop for entire Scene 3)
+  drawPureCharacter(poses.p06, 340, 915, 0.95, -10, t);
+
+  // Floating status card above character on left (13.2s - 24.5s)
+  const pLeft = norm(t, 13.2, 13.75);
+  if (pLeft > 0) {
+    const s = easeOutBack(pLeft, 1.35);
+    const lx = 90, ly = 135, lw = 490, lh = 165;
+    ctx.save();
+    ctx.translate(lx + lw / 2, ly + lh / 2);
+    ctx.scale(s, s);
+    ctx.translate(-lw / 2, -lh / 2);
+
+    drawRoundRect(0, 0, lw, lh, 18, C.cyberCard, C.ink, 5);
+    drawChunkyText('SIFIRDAN KOD YAZMAK', lw / 2, 52, 29, C.coral, C.ink, 5, 'center', 2);
+    drawChunkyText('ASIL SAVAŞ BURADA DEĞİL!', lw / 2, 118, 23, C.white, C.ink, 4, 'center', 1);
+
+    const strikeP = easeOutCubic(norm(t, 14.6, 15.1));
+    if (strikeP > 0) {
+      ctx.strokeStyle = C.red;
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(45, 52);
+      ctx.lineTo(45 + (lw - 90) * strikeP, 52);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Right side: Either Decompiler Intro Terminal (13.0s - 17.3s) OR 3 Giant Locked Vault Cards (17.3s - 24.5s)
+  if (t < 17.3) {
+    const pTerm = norm(t, 13.4, 14.0);
+    if (pTerm > 0) {
+      const s = easeOutBack(pTerm, 1.3);
+      const tx = 680, ty = 180, tw = 1120, th = 680;
+      ctx.save();
+      ctx.translate(tx + tw / 2, ty + th / 2);
+      ctx.scale(s, s);
+      ctx.translate(-tw / 2, -th / 2);
+
+      drawRoundRect(0, 0, tw, th, 20, '#141922', C.ink, 6);
+      drawRoundRect(0, 0, tw, 58, 20, '#232B3A', C.ink, 4);
+      // Window traffic lights
+      ['#EF4444', '#F59E0B', '#10B981'].forEach((col, idx) => {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(36 + idx * 28, 29, 9, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      drawMonoText('target_system.exe — DECOMPILER_PRO (ACCESS DENIED)', tw / 2, 29, 18, '#94A3B8', 'center');
+
+      const hexLines = [
+        '0x00401000  55 8B EC 83 EC 40  MOV EBP, ESP          ; [LOCKED ENTRYPOINT]',
+        '0x00401006  8B 45 08 35 DF 59  XOR EAX, 0x5F3759DF   ; [ENCRYPTED PAYLOAD]',
+        '0x0040100C  74 1A 8D 4D FC E8  JZ  loc_401028        ; [SYMBOL TABLE STRIPPED]',
+        '0x00401012  FF 15 C0 20 40 00  CALL dword_4020C0     ; [UNKNOWN PROPRIETARY API]',
+        '0x00401018  85 C0 0F 84 89 00  TEST EAX, EAX         ; [OBFUSCATED CONTROL FLOW]',
+        '0x0040101E  B8 03 01 00 80 C9  MOV EAX, 0x80000103   ; [ERR_SOURCE_LOCKED]'
+      ];
+      hexLines.forEach((line, idx) => {
+        const lp = norm(t, 13.8 + idx * 0.35, 14.2 + idx * 0.35);
+        if (lp > 0) {
+          ctx.globalAlpha = lp;
+          drawMonoText(line, 44, 115 + idx * 56, 20, idx === 5 ? C.red : '#64748B', 'left');
+        }
+      });
+      ctx.globalAlpha = 1.0;
+
+      // Giant Red Error Modal inside terminal at 15.0s
+      const pModal = norm(t, 15.0, 15.5);
+      if (pModal > 0) {
+        const ms = easeOutBack(pModal, 1.5);
+        ctx.save();
+        ctx.translate(tw / 2, th / 2 + 60);
+        ctx.scale(ms, ms);
+        drawRoundRect(-340, -110, 680, 220, 18, C.redDark, C.ink, 6);
+        drawRoundRect(-330, -100, 660, 200, 14, null, C.yellow, 3);
+        drawChunkyText('🔒 FATAL ERROR 403: CLOSED SOURCE', 0, -35, 32, C.yellow, C.ink, 6, 'center', 2);
+        drawChunkyText('KAYNAK KODU KİLİTLİ & ŞİFRELENMİŞ!', 0, 35, 26, C.white, C.ink, 5, 'center', 2);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+  } else {
+    // 17.3s - 24.5s: 3 Huge Locked Vault Cards on Right
+    const locks = [
+      {
+        t0: 17.35, y: 155, icon: '🔒',
+        title: '1 • KAYNAK KODU KİLİTLİ',
+        sub: 'SADECE DERLENMİŞ MAKİNE KODU (.EXE / .DLL)',
+        code1: 'source_code: LOCKED',
+        code2: 'error: 403 FORBIDDEN',
+        col: C.red
+      },
+      {
+        t0: 19.25, y: 405, icon: '📄',
+        title: '2 • DÖKÜMANTASYON YOK',
+        sub: 'SIFIR AÇIKLAMA • SIFIR MİMARİ ŞEMA',
+        code1: 'docs/: 404 NOT FOUND',
+        code2: 'comments: 0 lines',
+        col: C.orange
+      },
+      {
+        t0: 21.25, y: 655, icon: '👁️',
+        title: '3 • ARKASINDA NE DÖNDÜĞÜ GİZLİ',
+        sub: 'OBFUSCATED • KARMAŞIKLAŞTIRILMIŞ MANTIK',
+        code1: 'fn _0x8f3a(_0x1c)',
+        code2: '[BLACK BOX WALL]',
+        col: C.yellow
+      }
+    ];
+
+    locks.forEach(lk => {
+      const p = norm(t, lk.t0, lk.t0 + 0.5);
+      if (p > 0) {
+        const s = easeOutBack(p, 1.4);
+        const x = 680, y = lk.y, w = 1120, h = 215;
+        ctx.save();
+        ctx.translate(x + w / 2, y + h / 2);
+        ctx.scale(s, s);
+        ctx.translate(-w / 2, -h / 2);
+
+        drawRoundRect(6, 9, w, h, 22, 'rgba(0,0,0,0.45)', null, 0);
+        drawRoundRect(0, 0, w, h, 22, C.cyberCard, C.ink, 6);
+        drawRoundRect(0, 0, w, h, 22, null, lk.col, 2);
+
+        // Left icon box
+        drawRoundRect(28, 32, 150, 150, 18, '#232C3B', C.ink, 4);
+        drawChunkyText(lk.icon, 103, 108, 64, C.white, null, 0, 'center', 0);
+
+        drawChunkyText(lk.title, 205, 72, 35, lk.col, C.ink, 6, 'left', 2);
+        drawChunkyText(lk.sub, 205, 140, 22, '#E2E8F0', C.ink, 4, 'left', 1);
+
+        // Right terminal snippet
+        const cw = 310, ch = 150, cx = w - cw - 28, cy = 32;
+        drawRoundRect(cx, cy, cw, ch, 14, '#0B0E14', C.ink, 4);
+        drawMonoText(lk.code1, cx + 20, cy + 50, 19, lk.col, 'left');
+        drawMonoText(lk.code2, cx + 20, cy + 100, 18, '#94A3B8', 'left');
+
+        ctx.restore();
+
+        drawAnimatedDottedLine(460, 680, 570, y + h / 2, x, y + h / 2, norm(t, lk.t0 + 0.1, lk.t0 + 0.55), t, lk.col, 5);
+      }
+    });
+  }
+}
+
+// SCENE 4 (24.5s - 37.2s): RETURN TO STUDIO & WHITEBOARD FORMULAS ("Geliştirmek istediğiniz o oyunun...")
+function renderScene4_StudioFormulas(t, amp) {
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(1.10, 1.10);
+  ctx.translate(-1050, -540);
+
+  drawStudioBase(t);
+  drawWhiteboardHeader('GİZLİ FORMÜLLER & ALGORİTMALAR', C.yellow, 'SORU İŞARETİ');
+
+  // Whiteboard Formula 1 (24.9s)
+  const p1 = norm(t, 24.9, 25.45);
+  if (p1 > 0) {
+    const s = easeOutBack(p1, 1.35);
+    const x = 1054, y = 284, w = 442, h = 126;
+    ctx.save();
+    ctx.translate(x + w / 2, y + h / 2);
+    ctx.scale(s, s);
+    ctx.translate(-w / 2, -h / 2);
+
+    drawRoundRect(0, 0, w, h, 14, C.creamCard, C.ink, 4);
+    drawChunkyText('🎮 OYUNUN GİZLİ HASAR FORMÜLÜ?', 18, 32, 21, C.coral, C.ink, 5, 'left', 1);
+    drawRoundRect(16, 58, w - 32, 52, 9, C.codeBg, C.ink, 3);
+    drawMonoText('dmg = base * [0x8F4A_SECRET] ??', 28, 84, 15, C.yellow, 'left');
+    ctx.restore();
+  }
+
+  // Whiteboard Formula 2 (29.1s)
+  const p2 = norm(t, 29.1, 29.65);
+  if (p2 > 0) {
+    const s = easeOutBack(p2, 1.35);
+    const x = 1054, y = 424, w = 442, h = 126;
+    ctx.save();
+    ctx.translate(x + w / 2, y + h / 2);
+    ctx.scale(s, s);
+    ctx.translate(-w / 2, -h / 2);
+
+    drawRoundRect(0, 0, w, h, 14, C.creamCard, C.ink, 4);
+    drawChunkyText('🏢 ŞİRKETİN KAPALI ALGORİTMASI?', 18, 32, 21, C.cyan, C.ink, 5, 'left', 1);
+    drawRoundRect(16, 58, w - 32, 52, 9, C.codeBg, C.ink, 3);
+    drawMonoText('core_engine.dll ➔ [ENCRYPTED]', 28, 84, 15, C.cyan, 'left');
+    ctx.restore();
+  }
+
+  // Stamp at 33.6s ("İşte burada geleneksel yöntemler tamamen kilitlenir")
+  const pLock = norm(t, 33.6, 34.15);
+  if (pLock > 0) {
+    drawRoundRect(WB.x + 4, WB.y + 4, WB.w - 8, WB.h - 8, 6, `rgba(250, 247, 242, ${0.46 * pLock})`, null, 0);
+    drawStamp(WB.cx, WB.cy, '❌ GELENEKSEL YÖNTEMLER', 'TAMAMEN KİLİTLENDİ!', pLock, -0.06, C.redDark, C.yellow, 0.95);
+  }
+
+  // Pure Untouched Character (Single steady Shrugging Pose 07 for Scene 4)
+  drawPureCharacter(poses.p07, 870, 942, 0.85, -10, t);
+
+  // Floating ? badges around shrugging pickle
+  const qs = [
+    { x: 720, y: 495, r: -0.15, c: C.yellow, d: 0.0 },
+    { x: 985, y: 490, r: 0.15,  c: C.coral,  d: 0.2 }
+  ];
+  qs.forEach((q, idx) => {
+    const sp = easeOutBack(norm(t, 24.8 + q.d, 25.3 + q.d), 1.7);
+    if (sp > 0) {
+      ctx.save();
+      ctx.translate(q.x, q.y + Math.sin(t * 3.5 + idx) * 4);
+      ctx.rotate(q.r);
+      ctx.scale(sp, sp);
+      drawRoundRect(-24, -24, 48, 48, 13, q.c, C.ink, 4);
+      drawChunkyText('?', 0, 2, 30, C.ink, null, 0, 'center', 0);
+      ctx.restore();
+    }
+  });
+
+  ctx.restore();
+}
+
+// SCENE 5 (37.2s - 54.47s):
+//   5A (37.2s - 40.5s): Studio Eureka Lightbulb (Pose 05)
+//   5B (40.5s - 54.47s): Full-Screen R.E.A. Hero Blueprint with Untouched Pose 08 ("THE PLAN" Easel)!
+function renderScene5_ReaHero(t, amp) {
+  if (t < 40.5) {
+    // 5A: Studio Eureka Moment
+    const pZoom = easeOutBack(norm(t, 37.2, 37.55), 1.3);
+    const zoom = lerp(1.10, 1.18, pZoom);
+
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-1010, -525);
+
+    drawStudioBase(t);
+    drawWhiteboardHeader('⚡ YENİ TEKNOLOJİ DOĞUYOR!', C.green, 'KEŞİF');
+
+    // Golden aura behind lightbulb
+    const g = ctx.createRadialGradient(870, 440, 10, 870, 440, 220);
+    g.addColorStop(0, 'rgba(255, 230, 80, 0.50)');
+    g.addColorStop(1, 'rgba(255, 200, 0, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(630, 200, 480, 480);
+
+    const pBirth = norm(t, 37.3, 37.85);
+    if (pBirth > 0) {
+      const s = easeOutBack(pBirth, 1.4);
+      const x = 1056, y = 330, w = 438, h = 175;
+      ctx.save();
+      ctx.translate(x + w / 2, y + h / 2);
+      ctx.scale(s, s);
+      ctx.translate(-w / 2, -h / 2);
+
+      drawRoundRect(0, 0, w, h, 16, C.codeBg, C.ink, 4);
+      drawChunkyText('💡 YENİ BİR TEKNOLOJİ DOĞDU!', w / 2, 52, 25, C.yellow, C.ink, 5, 'center', 2);
+      drawChunkyText('KAPALI SİSTEMLERİ ÇÖZEN AJAN', w / 2, 98, 20, C.white, C.ink, 4, 'center', 1);
+      drawRoundRect(45, 124, w - 90, 32, 8, '#263040', C.ink, 2);
+      drawMonoText('INITIALIZING R.E.A. ENGINE...', w / 2, 140, 14, C.green, 'center');
+      ctx.restore();
+    }
+
+    // Pure Untouched Pose 05 (Eureka Lightbulb!)
+    drawPureCharacter(poses.p05, 870, 942, 0.85, 37.2, t);
+    ctx.restore();
+  } else {
+    // 5B (40.5s - 54.47s): FULL-SCREEN R.E.A. HERO BLUEPRINT (Studio Disappears!)
+    // On Left: 100% Untouched Pose 08 (Pickle + his "THE PLAN" easel board!)
+    // On Right: Giant R - E - A Architecture Cards & Live Decompile Pipeline!
+    drawFullScreenPaperBg(t);
+
+    // Top Hero Header Plaque
+    drawRoundRect(820 + 5, 48 + 6, 1020, 74, 16, 'rgba(0,0,0,0.22)', null, 0);
+    drawRoundRect(820, 48, 1020, 74, 16, C.plaque, C.ink, 5);
+    drawChunkyText('⚡ YENİ TEKNOLOJİ: R • E • A (TERSİNE MÜHENDİSLİK AJANI)', 1330, 86, 28, C.yellow, C.ink, 6, 'center', 2);
+
+    // Left Side: Pure Untouched Pose 08 (with its built-in "THE PLAN" easel board!)
+    // In pure_poses/pose_08.png (1050x780), character is at x=350 and easel extends to x=960.
+    // With footX = 285 and renderScale = 0.82, character + easel spans x=115..785 cleanly!
+    drawPureCharacter(poses.p08, 285, 885, 0.82, 40.5, t, true);
+
+    // Right Side Row 1 (y = 160): Three Giant [R] [E] [A] Interlocking Pillars (x = 820..1840)
+    const pillars = [
+      { l: 'R', word: 'REVERSE', tr: 'TERSİNE', t0: 40.6, col: C.coral },
+      { l: 'E', word: 'ENGINEERING', tr: 'MÜHENDİSLİK', t0: 41.4, col: C.yellow },
+      { l: 'A', word: 'AGENT', tr: 'AJANI', t0: 42.2, col: C.green }
+    ];
+
+    pillars.forEach((item, idx) => {
+      const p = norm(t, item.t0, item.t0 + 0.5);
+      if (p > 0) {
+        const s = easeOutBack(p, 1.4);
+        const x = 820 + idx * 350;
+        const y = 160;
+        const w = 320, h = 290;
+        ctx.save();
+        ctx.translate(x + w / 2, y + h / 2);
+        ctx.scale(s, s);
+        ctx.translate(-w / 2, -h / 2);
+
+        drawRoundRect(6, 8, w, h, 22, 'rgba(25,18,12,0.22)', null, 0);
+        drawRoundRect(0, 0, w, h, 22, C.creamCard, C.ink, 6);
+        drawRoundRect(18, 18, w - 36, 130, 16, item.col, C.ink, 4);
+        drawChunkyText(item.l, w / 2, 85, 86, C.white, C.ink, 8, 'center', 3);
+        drawChunkyText(item.word, w / 2, 192, 32, C.ink, null, 0, 'center', 0);
+        drawChunkyText(item.tr, w / 2, 242, 24, C.brownMuted, null, 0, 'center', 0);
+        ctx.restore();
+      }
+    });
+
+    // Right Side Row 2 (y = 490): Giant Transformation Pipeline Card (x = 820, w = 1020, h = 395)
+    const pPipe = norm(t, 46.2, 46.8);
+    if (pPipe > 0) {
+      const s = easeOutBack(pPipe, 1.32);
+      const x = 820, y = 490, w = 1020, h = 395;
+      ctx.save();
+      ctx.translate(x + w / 2, y + h / 2);
+      ctx.scale(s, s);
+      ctx.translate(-w / 2, -h / 2);
+
+      drawRoundRect(6, 9, w, h, 24, 'rgba(25,18,12,0.28)', null, 0);
+      drawRoundRect(0, 0, w, h, 24, C.codeBg, C.ink, 6);
+
+      // 3 Pipeline Nodes inside the dark card
+      // Node 1: KAPALI KOD
+      drawRoundRect(36, 42, 270, 145, 16, '#26181B', C.red, 3);
+      drawChunkyText('🔒 KAPALI KOD', 171, 88, 26, C.red, C.ink, 5, 'center', 2);
+      drawMonoText('binary.exe (0x8F4A)', 171, 142, 16, '#FCA5A5', 'center');
+
+      // Arrow 1
+      drawChunkyText('➔', 343, 114, 42, C.yellow, C.ink, 6, 'center', 2);
+
+      // Node 2: REA AI ENGINE
+      drawRoundRect(380, 42, 260, 145, 16, '#242B18', C.yellow, 3);
+      drawChunkyText('⚡ R.E.A. MOTORU', 510, 88, 26, C.yellow, C.ink, 5, 'center', 2);
+      drawMonoText('AI ANALİZ & ÇÖZÜM', 510, 142, 16, '#FEF08A', 'center');
+
+      // Arrow 2
+      drawChunkyText('➔', 677, 114, 42, C.green, C.ink, 6, 'center', 2);
+
+      // Node 3: TEMİZ AÇIK KOD
+      drawRoundRect(714, 42, 270, 145, 16, '#14291E', C.green, 3);
+      drawChunkyText('🔓 AÇIK MANTIK', 849, 88, 26, C.green, C.ink, 5, 'center', 2);
+      drawMonoText('clean_source.py', 849, 142, 16, '#86EFAC', 'center');
+
+      // Animated Decompile Progress Bar (47.0s - 51.5s)
+      const prog = easeOutCubic(norm(t, 47.0, 51.2));
+      drawRoundRect(36, 225, w - 72, 64, 14, '#0B0E14', C.ink, 4);
+      if (prog > 0.02) {
+        drawRoundRect(42, 231, (w - 84) * prog, 52, 10, C.greenDark, null, 0);
+      }
+      drawMonoText(`KAPALI KOD DEŞİFRE & ANALİZ: ${Math.round(prog * 100)}% (SANİYELER İÇİNDE ÇÖZÜLDÜ!)`, w / 2, 257, 20, C.white, 'center');
+
+      // Bottom tagline
+      drawChunkyText('KAPALI KAPILAR ARDINDAKİ KODLAR SANİYELER İÇİNDE AÇIĞA ÇIKIYOR!', w / 2, 342, 24, C.yellow, C.ink, 5, 'center', 2);
+
+      ctx.restore();
+    }
+  }
+}
+
+// ============================================================================
+// 7. KINETIC SUBTITLES
+// ============================================================================
+const SUBTITLES = [
+  { t0: 0.0, t1: 3.1, text: "Yazılımcıların %90'ı yapay zekayı", hi: "%90'ı" },
+  { t0: 3.1, t1: 6.0, text: "sadece sıfırdan yeni kod yazan bir asistan sanıyor.", hi: "sıfırdan yeni kod" },
+  { t0: 6.0, t1: 10.6, text: "Yeni bir websitesi kurmak, bir form tasarlamak ya da basit bir API bağlamak...", hi: "basit bir API" },
+  { t0: 10.6, t1: 13.0, text: "Bunlar artık çocuk oyuncağı!", hi: "çocuk oyuncağı!" },
+  { t0: 13.0, t1: 17.5, text: "Ama yazılım dünyasının asıl büyük savaşı sıfırdan kod yazarken değil;", hi: "asıl büyük savaşı" },
+  { t0: 17.5, t1: 24.5, text: "kaynak kodu kilitli, dökümantasyonu olmayan ve gizlenen sistemlerle karşılaşınca başlar.", hi: "kaynak kodu kilitli," },
+  { t0: 24.5, t1: 29.0, text: "Geliştirmek istediğiniz o oyunun gizli hasar formülü nerede saklı?", hi: "gizli hasar formülü" },
+  { t0: 29.0, t1: 33.6, text: "Bir şirketin yıllardır koruduğu o kapalı algoritma gerçekte nasıl çalışıyor?", hi: "kapalı algoritma" },
+  { t0: 33.6, t1: 37.2, text: "İşte burada geleneksel yöntemler tamamen kilitlenir.", hi: "tamamen kilitlenir." },
+  { t0: 37.2, t1: 40.5, text: "Tam bu noktada sessiz sedasız yeni bir teknoloji doğdu:", hi: "yeni bir teknoloji" },
+  { t0: 40.5, t1: 46.8, text: "R.E.A. — yani Reverse Engineering Agent (Tersine Mühendislik Ajanı).", hi: "Reverse Engineering Agent" },
+  { t0: 46.8, t1: 53.6, text: "Bu video, kapalı kapılar ardındaki kodların yapay zekayla nasıl saniyeler içinde çözüldüğünün hikayesi.", hi: "saniyeler içinde çözüldüğünün" }
+];
+
+function drawSubtitles(t) {
+  const active = SUBTITLES.find(s => t >= s.t0 && t < s.t1);
+  if (!active) return;
+
+  const enterP = easeOutCubic(norm(t, active.t0, active.t0 + 0.15));
+  ctx.save();
+  ctx.translate(W / 2, 1022 + (1 - enterP) * 14);
+  ctx.globalAlpha = enterP;
+
+  ctx.font = `700 26px 'Fredoka', 'Segoe UI', sans-serif`;
+  const tw = ctx.measureText(active.text).width;
+  const pw = Math.max(500, tw + 64);
+  const ph = 54;
+
+  drawRoundRect(-pw / 2, -ph / 2, pw, ph, 15, 'rgba(22, 16, 12, 0.94)', C.ink, 4);
+  drawRoundRect(-pw / 2 + 10, -ph / 2 + 11, 6, ph - 22, 3, C.yellow, null, 0);
+
+  const parts = active.text.split(active.hi);
+  if (parts.length === 2) {
+    const w1 = ctx.measureText(parts[0]).width;
+    const wHi = ctx.measureText(active.hi).width;
+    const totalW = ctx.measureText(active.text).width;
+    let startX = -totalW / 2;
+
+    drawChunkyText(parts[0], startX, 1, 26, C.white, C.ink, 4, 'left', 1);
+    startX += w1;
+    drawChunkyText(active.hi, startX, 1, 26, C.yellow, C.ink, 4, 'left', 1);
+    startX += wHi;
+    drawChunkyText(parts[1], startX, 1, 26, C.white, C.ink, 4, 'left', 1);
+  } else {
+    drawChunkyText(active.text, 0, 1, 26, C.white, C.ink, 4, 'center', 1);
+  }
+
+  ctx.restore();
+}
+
+// ============================================================================
+// 8. MASTER FRAME RENDERER WITH CRISP SCENE TRANSITIONS
+// ============================================================================
+window.renderAtTime = function(t, amp = 0.2) {
+  ctx.clearRect(0, 0, W, H);
+
+  if (t < 6.0) {
+    renderScene1_StudioIntro(t, amp);
+  } else if (t < 13.0) {
+    renderScene2_FullScreenCrud(t, amp);
+  } else if (t < 24.5) {
+    renderScene3_FullScreenCyberLocks(t, amp);
+  } else if (t < 37.2) {
+    renderScene4_StudioFormulas(t, amp);
+  } else {
+    renderScene5_ReaHero(t, amp);
+  }
+
+  // Subtle transition flash/wipe at scene cuts (6.0s, 13.0s, 24.5s, 40.5s)
+  for (const cutT of [6.0, 13.0, 24.5, 40.5]) {
+    const dt = Math.abs(t - cutT);
+    if (dt < 0.12) {
+      const a = (1.0 - dt / 0.12) * 0.35;
+      ctx.fillStyle = `rgba(255, 248, 235, ${a})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  drawSubtitles(t);
+};
+
+window.addEventListener('load', () => {
+  setTimeout(() => window.renderAtTime(9.5, 0.4), 200);
+});
+</script>
+</body>
+</html>

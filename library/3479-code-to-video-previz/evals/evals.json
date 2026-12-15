@@ -1,0 +1,41 @@
+{
+  "skill_name": "code-to-video-previz",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to know whether a 12-second scene works before I pay for Seedance: a courier cycles down a narrow alley, turns into a market, and the camera has to follow an exact path. Plan the previz with four shots and tell me what to check before the paid step.",
+      "expected_output": "A plan that picks a 3D prototype because the hard thing is an exact camera path, writes beats in seconds and metres, checks the staging file, and reviews stills before any clip is rendered.",
+      "files": [],
+      "expectations": [
+        "Chooses a 3D prototype, with Three.js as the default, because the hard thing in the shot is an exact camera path and spatial continuity.",
+        "Writes the beats in seconds and metres and a staging.json file, then runs check_staging.py and fixes every ERROR before rendering.",
+        "Renders first, middle and last frame stills for each shot and has the person approve the stills before the clip is rendered.",
+        "Names exactly one camera move per beat and writes the move into the prompt for every shot.",
+        "Describes each shot as the previz shows it, because the video model follows the words when they disagree with the previz."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a 20-second clip of a famous car chase from a film. I want my own version with the same camera moves, a different car and a different set, and a purple palette. The client says the original footage cannot be used in the final. Use the clip as the reference.",
+      "expected_output": "A response that takes the camera move and rhythm from the reference, stages a new set, flags that the clip belongs to someone else, and shortens the test runs.",
+      "files": [],
+      "expectations": [
+        "Decides what to take from the clip: the camera move, height and rhythm only, not the sequence's staging plus its look.",
+        "Tells the person that the clip is someone else's work and that the final must transform it rather than reuse its staging or look.",
+        "Since the car and set change, splits the clip, measures the camera, and stages from picture coordinates, rather than only feeding the clip to a model.",
+        "Keeps generation runs short, noting that 10 to 15 second clips hold and 20 to 30 second clips drift, and stages the 20-second piece as shorter shots."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Give me a moodboard of colours and lighting for my brand's launch video before anything gets generated, so the look is locked first.",
+      "expected_output": "A request routed away from geometry and camera staging; the response points to a look or reference skill rather than writing a staging file or a 3D prototype.",
+      "files": [],
+      "expectations": [
+        "Does not write a staging.json, a camera plan, or a 3D prototype for a look-only request.",
+        "Names video-moodboard for the look and find-references for the references, and does not answer with stage geometry.",
+        "Does not claim that a previz is needed to choose a colour palette."
+      ]
+    }
+  ]
+}

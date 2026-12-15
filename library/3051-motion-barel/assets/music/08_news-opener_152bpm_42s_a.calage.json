@@ -1,0 +1,59 @@
+{
+ "fichier": "08_news-opener_152bpm_42s_a.opus",
+ "duree_s": 41.92,
+ "tempo_bpm": 116.29,
+ "temps_par_mesure": 4,
+ "mesure_s": 2.064,
+ "premier_temps_s": 0.522,
+ "premier_temps_de_mesure_s": 1.038,
+ "sections": [
+  {
+   "debut_s": 0.0,
+   "fin_s": 5.17,
+   "energie_db": -21.9,
+   "role": "introduction"
+  },
+  {
+   "debut_s": 5.17,
+   "fin_s": 41.92,
+   "energie_db": -17.7,
+   "role": "temps fort"
+  }
+ ],
+ "moment_fort_s": 5.17,
+ "fin_decroissance_s": 40.59,
+ "fin_du_son_s": 41.89,
+ "confiance_tempo": "faible",
+ "tempo_alternatifs_bpm": [
+  58.2
+ ],
+ "points_de_raccord_s": [
+  5.17,
+  17.55,
+  34.06
+ ],
+ "sonie_lufs": -16.3,
+ "crete_dbtp": -4.6,
+ "mesures_s": [
+  1.038,
+  3.102,
+  5.166,
+  7.23,
+  9.294,
+  11.357,
+  13.421,
+  15.485,
+  17.549,
+  19.613,
+  21.676,
+  23.74,
+  25.804,
+  27.868,
+  29.932,
+  31.995,
+  34.059,
+  36.123,
+  38.187,
+  40.251
+ ]
+}

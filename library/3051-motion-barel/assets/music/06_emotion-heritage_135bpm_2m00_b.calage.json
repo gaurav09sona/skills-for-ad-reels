@@ -1,0 +1,133 @@
+{
+ "fichier": "06_emotion-heritage_135bpm_2m00_b.opus",
+ "duree_s": 119.92,
+ "tempo_bpm": 90.37,
+ "temps_par_mesure": 4,
+ "mesure_s": 2.656,
+ "premier_temps_s": 0.151,
+ "premier_temps_de_mesure_s": 2.143,
+ "sections": [
+  {
+   "debut_s": 0.0,
+   "fin_s": 7.45,
+   "energie_db": -25.0,
+   "role": "introduction"
+  },
+  {
+   "debut_s": 7.45,
+   "fin_s": 28.7,
+   "energie_db": -17.2,
+   "role": "temps fort"
+  },
+  {
+   "debut_s": 28.7,
+   "fin_s": 39.32,
+   "energie_db": -24.4,
+   "role": "corps"
+  },
+  {
+   "debut_s": 39.32,
+   "fin_s": 49.95,
+   "energie_db": -20.5,
+   "role": "temps fort"
+  },
+  {
+   "debut_s": 49.95,
+   "fin_s": 87.13,
+   "energie_db": -16.0,
+   "role": "temps fort"
+  },
+  {
+   "debut_s": 87.13,
+   "fin_s": 103.06,
+   "energie_db": -21.9,
+   "role": "corps"
+  },
+  {
+   "debut_s": 103.06,
+   "fin_s": 108.37,
+   "energie_db": -18.2,
+   "role": "temps fort"
+  },
+  {
+   "debut_s": 108.37,
+   "fin_s": 113.68,
+   "energie_db": -25.7,
+   "role": "corps"
+  },
+  {
+   "debut_s": 113.68,
+   "fin_s": 119.92,
+   "energie_db": -37.5,
+   "role": "fin"
+  }
+ ],
+ "moment_fort_s": 7.45,
+ "fin_decroissance_s": 116.03,
+ "fin_du_son_s": 117.96,
+ "confiance_tempo": "faible",
+ "tempo_alternatifs_bpm": [
+  179.0
+ ],
+ "points_de_raccord_s": [
+  7.45,
+  23.39,
+  28.7,
+  39.32,
+  44.63,
+  49.95,
+  65.88,
+  87.13,
+  103.06,
+  108.37
+ ],
+ "sonie_lufs": -17.5,
+ "crete_dbtp": -4.2,
+ "mesures_s": [
+  2.143,
+  4.798,
+  7.454,
+  10.11,
+  12.766,
+  15.421,
+  18.077,
+  20.733,
+  23.389,
+  26.044,
+  28.7,
+  31.356,
+  34.012,
+  36.667,
+  39.323,
+  41.979,
+  44.635,
+  47.29,
+  49.946,
+  52.602,
+  55.258,
+  57.913,
+  60.569,
+  63.225,
+  65.881,
+  68.536,
+  71.192,
+  73.848,
+  76.504,
+  79.159,
+  81.815,
+  84.471,
+  87.127,
+  89.782,
+  92.438,
+  95.094,
+  97.75,
+  100.405,
+  103.061,
+  105.717,
+  108.373,
+  111.028,
+  113.684,
+  116.34,
+  118.996
+ ]
+}

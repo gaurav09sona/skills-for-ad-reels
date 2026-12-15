@@ -1,0 +1,4 @@
+interface:
+  display_name: "UseMo Talking-Head Video"
+  short_description: "Create lip-synced talking-head MP4 videos (150 cr per 15 s)"
+  default_prompt: "Use $usemo-talking-head-video to check my workspace credits, quote a talking-head video, and render it with an idempotency key after confirmation."

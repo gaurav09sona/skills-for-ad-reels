@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vanilla fixture</title>
+    <link rel="stylesheet" href="/templates/parallax-vanilla/parallax-splash.css" />
+    <script src="./instrument.js"></script>
+  </head>
+  <body>
+    <section class="splash-sequence" id="splash">
+      <div class="sequence-background-wrapper">
+        <img class="sequence-poster" alt="" aria-hidden="true" />
+        <canvas class="sequence-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="splash-copy-layer">
+        <h1 class="splash-title">Fixture headline</h1>
+        <p class="splash-support">Fixture supporting copy.</p>
+        <a class="splash-cta" href="#next">Get started</a>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">Scroll</div>
+    </section>
+    <main id="next" style="height: 4000px">
+      <h2>Content below</h2>
+      <p>Long content so the splash can scroll fully offscreen.</p>
+    </main>
+
+    <script type="module">
+      globalThis.__PARALLAX_NO_AUTOINIT__ = true;
+      const { createParallaxController } =
+        await import("/templates/parallax-vanilla/parallax-splash.js");
+      const q = new URLSearchParams(location.search);
+      const controller = createParallaxController({
+        manifestUrl: q.get("manifest") || "./frames/sequence-manifest.json",
+        posterSrc: q.get("noposter") ? undefined : "./frames/poster.png",
+        motionPreference: q.get("motion") || "auto",
+        dprCap: q.get("dprCap") ? Number(q.get("dprCap")) : undefined,
+        memoryBudgetBytes: q.get("budget") ? Number(q.get("budget")) : undefined,
+        onProfileSelected: (name) => { window.__profiles = (window.__profiles || []).concat(name); },
+        onError: (err) => { window.__errors = (window.__errors || []).concat(String(err.message)); },
+        onReady: (mode) => { window.__readyMode = mode; },
+      });
+      window.__parallax = controller;
+      window.__destroy = () => controller.destroy();
+      await controller.mount(document.getElementById("splash"));
+      window.__mounted = true;
+    </script>
+  </body>
+</html>

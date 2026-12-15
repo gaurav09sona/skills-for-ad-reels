@@ -1,0 +1,25 @@
+name: Verify release surfaces
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install command-line dependencies
+        run: sudo apt-get update && sudo apt-get install -y jq
+      - name: Run static and dry-run tests
+        run: npm test
+      - name: Verify generated release surfaces are synchronized
+        run: npm run sync && git diff --exit-code
+      - name: Verify npm package payload
+        run: npm run pack:check

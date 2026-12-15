@@ -1,0 +1,53 @@
+{
+  "name": "evolink-seedance-2-5",
+  "version": "1.0.0",
+  "description": "Seedance 2.5 text, image, and reference video API examples plus an installable EvoLink agent skill.",
+  "readmeFilename": "README.md",
+  "scripts": {
+    "check": "node --check bin/cli.js && node --check examples/javascript/complete-flow.mjs && bash -n scripts/seedance-2-5-video-gen.sh && python3 -m py_compile examples/python/complete_flow.py",
+    "test": "bash tests/run-dry-runs.sh",
+    "check:availability": "bash scripts/seedance-2-5-video-gen.sh --check-availability",
+    "pack:check": "npm pack --dry-run --json --ignore-scripts"
+  },
+  "bin": {
+    "evolink-seedance-2-5": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "SKILL.md",
+    "llms-install.md",
+    "_meta.json",
+    "scripts/seedance-2-5-video-gen.sh",
+    "references/",
+    "docs/",
+    "examples/",
+    "assets/",
+    "LICENSE"
+  ],
+  "keywords": [
+    "seedance-2.5",
+    "seedance-video",
+    "text-to-video",
+    "image-to-video",
+    "video-to-video",
+    "evolink",
+    "api",
+    "openclaw",
+    "claude-code",
+    "opencode",
+    "ai-skill"
+  ],
+  "author": "EvoLink AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Evolink-AI/seedance-2-5-video-generate-api-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Evolink-AI/seedance-2-5-video-generate-api-skill/issues"
+  },
+  "homepage": "https://evolink.ai/seedance-2-5?utm_source=npm&utm_medium=package&utm_campaign=seedance-2-5-video-gen",
+  "engines": {
+    "node": ">=16"
+  }
+}

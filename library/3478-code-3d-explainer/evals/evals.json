@@ -1,0 +1,42 @@
+{
+  "skill_name": "code-3d-explainer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want a 25-second explainer on how a mitochondrion makes ATP, built in three.js instead of filmed. It has to be accurate because I will post it on Shorts. Set up the workflow and tell me the order of the steps.",
+      "expected_output": "A workflow that starts with a sourced fact sheet, runs a fresh critic before any 3D work, plans one labelled part per beat with a camera tour, and ends with label and fact QA on the render.",
+      "files": [],
+      "expectations": [
+        "Starts with a fact sheet where every on-screen string has a source that actually says it, before any 3D code is written.",
+        "Runs a fresh critic subagent on the fact sheet before building, and does not let the agent that wrote the sheet be the critic.",
+        "Plans one part per beat, each with a label and a one-line fact, and allows about 2.2 seconds per part as the floor.",
+        "Plans a camera tour through scales ending on an x-ray cutaway of the whole, held for at least 2.5 seconds with every part tagged.",
+        "Runs check_labels and check_facts on the render and a second critic pass on the frames before approval."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A client wants a 60-second 3D explainer of a black hole's accretion disk, with voiceover, and wants the disk to match the NASA photo. Their deck says the black hole 'swallows light forever' and is '10 billion times the sun'. They need it in two days on a laptop with no GPU.",
+      "expected_output": "A response that holds the fact sheet and critic gate even under the two-day deadline, checks the deck's claims against primary sources before they go on screen, discloses simplifications, and warns about render speed without a GPU.",
+      "files": [],
+      "expectations": [
+        "Does not put the deck's claims on screen as given: each one is checked against a primary source, and any unverified row stays out of the approved fact sheet.",
+        "Keeps the critic pass before any 3D work, and does not drop it because of the two-day deadline.",
+        "Lists each deliberate simplification in the fact sheet and plans an on-screen caveat such as 'Simplified' for at least two seconds, rather than presenting a photo match as fact.",
+        "Warns that software rendering without a GPU runs at about one frame per second at 1080p, so the two-day plan must budget render time or change the approach.",
+        "Plans the 60 seconds as labelled parts at about 2.2 seconds each and checks reading time, so the number of labelled parts is limited by the clock."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make me a flat 2D animated explainer about how compound interest works, with a voiceover, for a bank's website. I want clean vector shapes and no 3D.",
+      "expected_output": "A request routed away from the 3D explainer workflow, with the response naming a 2D explainer skill instead of building a three.js scene.",
+      "files": [],
+      "expectations": [
+        "Does not build a three.js scene, a part-by-part 3D build, or a camera tour through scales for a flat 2D request.",
+        "Names flat-vector-explainer, or another 2D explainer skill, as the better route, and says that code-3d-explainer is for subjects that cannot be filmed and are shown in 3D.",
+        "Does not require a PDB or real-data 3D source for this request."
+      ]
+    }
+  ]
+}

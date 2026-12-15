@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FC-FUZ/parallax-web-design/references/sequence-manifest.schema.json",
+  "title": "Parallax Sequence Manifest",
+  "description": "Versioned contract describing a generated scroll-scrub frame sequence. This is a project-specific media manifest, not a PWA Web App Manifest. Version 1 consumers must ignore unknown top-level and profile-level keys so future profiles (low-bandwidth, tablet, retina, poster-only) can be added without breaking them.",
+  "type": "object",
+  "required": [
+    "schemaVersion", "generator", "generatedAt", "source", "polish",
+    "frameCount", "framePad", "startIndex", "poster", "extraction",
+    "profiles", "integrity", "totalBytes"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "enum": [1] },
+    "generator": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "generatedAt": { "type": "string", "description": "ISO-8601 UTC timestamp. Honors SOURCE_DATE_EPOCH for reproducible builds." },
+    "source": {
+      "type": "object",
+      "required": ["filename", "sha256", "durationSeconds", "width", "height"],
+      "properties": {
+        "filename": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "durationSeconds": { "type": "number", "minimum": 0 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "polish": { "type": "string", "enum": ["quick", "standard", "polished", "wow"] },
+    "frameCount": { "type": "integer", "minimum": 1 },
+    "framePad": { "type": "integer", "minimum": 1 },
+    "startIndex": { "type": "integer", "minimum": 0 },
+    "poster": {
+      "type": "object",
+      "required": ["path", "sourceFrame", "bytes"],
+      "properties": {
+        "path": { "type": "string" },
+        "sourceFrame": { "type": "integer", "minimum": 0 },
+        "bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "contactSheet": {
+      "type": "object",
+      "required": ["path", "bytes"],
+      "properties": {
+        "path": { "type": "string" },
+        "bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "required": ["format", "quality", "ffmpegVersion"],
+      "properties": {
+        "format": { "type": "string", "enum": ["webp", "avif", "jpg", "png"] },
+        "quality": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "ffmpegVersion": { "type": "string" },
+        "effectiveArgs": { "type": "object" }
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "viewportClass", "width", "format", "quality", "frameCount",
+          "filenamePattern", "aspectRatio", "totalBytes", "decodedBytesApprox"
+        ],
+        "properties": {
+          "viewportClass": { "type": "string" },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": ["integer", "null"], "minimum": 1 },
+          "format": { "type": "string" },
+          "quality": { "type": "integer" },
+          "frameCount": { "type": "integer", "minimum": 1 },
+          "filenamePattern": { "type": "string", "description": "Relative pattern with {index} placeholder; index is zero-padded to framePad digits." },
+          "aspectRatio": { "type": "string", "pattern": "^\\d+:\\d+$" },
+          "totalBytes": { "type": "integer", "minimum": 1 },
+          "decodedBytesApprox": { "type": "integer", "minimum": 1, "description": "frameCount * width * height * 4 (RGBA)." },
+          "fallbackProfile": { "type": ["string", "null"] },
+          "frames": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["file", "bytes"],
+              "properties": {
+                "file": { "type": "string" },
+                "bytes": { "type": "integer", "minimum": 1 },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+              }
+            }
+          },
+          "frameIndexSidecar": { "type": ["string", "null"], "description": "Optional path to a sidecar JSON index instead of inline frames." }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": ["algorithm"],
+      "properties": {
+        "algorithm": { "type": "string", "enum": ["sha256"] },
+        "framesHashed": { "type": "boolean" }
+      }
+    },
+    "totalBytes": { "type": "integer", "minimum": 1 },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

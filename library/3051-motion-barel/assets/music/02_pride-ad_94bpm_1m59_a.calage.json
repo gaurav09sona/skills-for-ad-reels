@@ -1,0 +1,115 @@
+{
+ "fichier": "02_pride-ad_94bpm_1m59_a.opus",
+ "duree_s": 118.6,
+ "tempo_bpm": 94.07,
+ "temps_par_mesure": 4,
+ "mesure_s": 2.551,
+ "premier_temps_s": 0.598,
+ "premier_temps_de_mesure_s": 1.874,
+ "sections": [
+  {
+   "debut_s": 0.0,
+   "fin_s": 6.98,
+   "energie_db": -19.9,
+   "role": "introduction"
+  },
+  {
+   "debut_s": 6.98,
+   "fin_s": 12.08,
+   "energie_db": -15.8,
+   "role": "temps fort"
+  },
+  {
+   "debut_s": 12.08,
+   "fin_s": 37.59,
+   "energie_db": -18.9,
+   "role": "corps"
+  },
+  {
+   "debut_s": 37.59,
+   "fin_s": 103.93,
+   "energie_db": -14.9,
+   "role": "temps fort"
+  },
+  {
+   "debut_s": 103.93,
+   "fin_s": 109.03,
+   "energie_db": -20.3,
+   "role": "corps"
+  },
+  {
+   "debut_s": 109.03,
+   "fin_s": 118.6,
+   "energie_db": -16.8,
+   "role": "temps fort"
+  }
+ ],
+ "moment_fort_s": 6.98,
+ "fin_decroissance_s": 116.01,
+ "fin_du_son_s": 118.56,
+ "confiance_tempo": "faible",
+ "tempo_alternatifs_bpm": [
+  188.0
+ ],
+ "points_de_raccord_s": [
+  6.98,
+  12.08,
+  22.28,
+  37.59,
+  42.69,
+  63.1,
+  83.51,
+  103.93,
+  109.03
+ ],
+ "sonie_lufs": -15.0,
+ "crete_dbtp": -1.3,
+ "mesures_s": [
+  1.874,
+  4.425,
+  6.976,
+  9.527,
+  12.079,
+  14.63,
+  17.181,
+  19.733,
+  22.284,
+  24.835,
+  27.386,
+  29.938,
+  32.489,
+  35.04,
+  37.592,
+  40.143,
+  42.694,
+  45.246,
+  47.797,
+  50.348,
+  52.899,
+  55.451,
+  58.002,
+  60.553,
+  63.105,
+  65.656,
+  68.207,
+  70.758,
+  73.31,
+  75.861,
+  78.412,
+  80.964,
+  83.515,
+  86.066,
+  88.617,
+  91.169,
+  93.72,
+  96.271,
+  98.823,
+  101.374,
+  103.925,
+  106.477,
+  109.028,
+  111.579,
+  114.13,
+  116.682
+ ]
+}

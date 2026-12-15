@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "demo-builder": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/gofastercloud/demo-builder",
+        "demo-builder-mcp"
+      ]
+    }
+  }
+}

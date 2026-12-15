@@ -1,0 +1,93 @@
+---
+title: "Quickstart"
+description: "Define, deploy, enqueue, and inspect your first Gum job."
+---
+
+## 1. Install the SDK
+
+```bash
+pip install usegum
+```
+
+## 2. Log in once
+
+```bash
+gum login
+```
+
+This stores your API key locally for the CLI/SDK.
+
+## 3. Initialize a Gum project
+
+Run `gum init` from the project root. It creates `gum.toml`, `.env.example`, a minimal `pyproject.toml` if one does not exist, and a starter `jobs.py`.
+
+```bash
+gum init --project-id proj_live
+```
+
+`gum.toml` stores non-secret project defaults.
+
+```toml
+project_id = "proj_live"
+api_base_url = "https://api.gum.cloud"
+```
+
+You can still override API URL per-project:
+
+```bash
+gum init --project-id proj_live --api-base-url https://api.your-gum-cloud.com
+```
+
+## 4. Write a function
+
+Create `jobs.py`.
+
+```python
+import gum
+
+openai_limit = gum.rate_limit("60/m")
+
+@gum.job(retries=5, timeout="5m", cpu=2, memory="1gb", rate_limit=openai_limit, concurrency=5, key="customer_id")
+def sync_customer(customer_id: str):
+    crm.sync(customer_id)
+```
+
+## 5. Deploy to Gum
+
+Run deploy from the project root.
+
+```bash
+gum deploy
+```
+
+Gum discovers decorated functions, packages your code, and registers the deploy.
+
+## 6. Enqueue work
+
+Call `.enqueue(...)` from application code.
+
+```python
+run = sync_customer.enqueue(customer_id="cus_123")
+print(run.id, run.status)
+
+# delay execution by 10 minutes
+sync_customer.enqueue(customer_id="cus_123", delay="10m")
+```
+
+If another enqueue uses the same `customer_id` while the key is active, Gum returns the existing run instead of creating duplicate work.
+
+## 7. Inspect the run
+
+```bash
+gum get run_123
+gum logs run_123
+gum replay run_123
+```
+
+For operators:
+
+```bash
+gum admin
+```
+
+Want the full day-1 to production path in one page? See [Zero To Production](/guides/zero-to-production).

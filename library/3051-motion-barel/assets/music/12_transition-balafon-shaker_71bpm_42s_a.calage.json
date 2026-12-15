@@ -1,0 +1,51 @@
+{
+ "fichier": "12_transition-balafon-shaker_71bpm_42s_a.opus",
+ "duree_s": 42.4,
+ "tempo_bpm": 105.99,
+ "temps_par_mesure": 4,
+ "mesure_s": 2.264,
+ "premier_temps_s": 0.122,
+ "premier_temps_de_mesure_s": 0.122,
+ "sections": [
+  {
+   "debut_s": 0.0,
+   "fin_s": 42.4,
+   "energie_db": -16.9,
+   "role": "corps"
+  }
+ ],
+ "moment_fort_s": 11.44,
+ "fin_decroissance_s": 40.33,
+ "fin_du_son_s": 42.38,
+ "confiance_tempo": "moyenne",
+ "tempo_alternatifs_bpm": [
+  53.0,
+  212.0
+ ],
+ "points_de_raccord_s": [
+  18.24
+ ],
+ "sonie_lufs": -15.5,
+ "crete_dbtp": -4.1,
+ "mesures_s": [
+  0.122,
+  2.386,
+  4.651,
+  6.915,
+  9.179,
+  11.444,
+  13.708,
+  15.972,
+  18.237,
+  20.501,
+  22.766,
+  25.03,
+  27.294,
+  29.559,
+  31.823,
+  34.087,
+  36.352,
+  38.616,
+  40.88
+ ]
+}

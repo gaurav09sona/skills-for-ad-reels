@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Layered Parallax — CSS scroll-driven</title>
+    <link rel="stylesheet" href="./parallax-layers.css" />
+  </head>
+  <body>
+    <!--
+      Native CSS scroll-driven parallax. Zero JavaScript.
+      Layers translate at different speeds while the section scrolls through
+      the viewport (continuously scrubbed via view-timeline), and the copy
+      fades in once (a scroll-triggered, time-based reveal — a distinct
+      technique, driven here by animation-range on the same timeline).
+
+      Browsers without scroll-driven animation support get the static layout
+      declared outside @supports: everything readable, nothing animated.
+    -->
+    <header class="site-header">
+      <nav aria-label="Main">
+        <a class="brand" href="/">Your brand</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+    </header>
+
+    <section class="layered-hero" aria-labelledby="hero-title">
+      <!-- Back-to-front decorative layers. Replace the gradients with your
+           own transparent PNGs/WebPs (sky, mountains, foreground). -->
+      <div class="layer layer-background" aria-hidden="true"></div>
+      <div class="layer layer-middle" aria-hidden="true"></div>
+      <div class="layer layer-foreground" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-title">Replace this headline.</h1>
+        <p class="hero-support">
+          Replace this supporting line with a sentence about what you offer
+          and why it matters.
+        </p>
+        <a class="hero-cta" href="#features">See how it works</a>
+      </div>
+    </section>
+
+    <main id="features" class="after-hero">
+      <h2>The page continues here</h2>
+      <p>
+        Content below the hero reads normally. The hero above never traps
+        scrolling — it is a normal section that happens to animate while it
+        passes through the viewport.
+      </p>
+    </main>
+  </body>
+</html>

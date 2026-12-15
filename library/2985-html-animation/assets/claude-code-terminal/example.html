@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="h2v-duration" content="13s">
+  <meta name="h2v-viewport" content="1920x1080">
+  <title>Claude Code terminal: example session</title>
+  <!--
+    Example for the claude-code-terminal component (seek-driven). All transcript text is copied from
+    a real Claude Code session recording (see reference/): prompt, assistant lines, the styles.css
+    diff, "Called playwright 2 times", "Worked for 1m 36s · done 3:34 PM".
+    Opened from disk it loads claude-code.css / .js / the font next to it. For a single-file
+    animation, inline them (see README.md, "Inlining").
+  -->
+  <link rel="stylesheet" href="claude-code.css">
+  <style>
+    :root {
+      --bg: #101114;
+      --surface: #1a1b20;
+      --border: #2a2b31;
+      --border2: #3f3f46;
+      --text: #e4e4e7;
+      --muted: #8c8c8c;
+      --accent: #3b82f6;
+      --cc-hl: color-mix(in srgb, var(--accent) 34%, transparent);   /* host maps the wash to its accent */
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+    #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #term { position: absolute; left: 460px; top: 90px; }
+
+    .controls { position: fixed; top: 16px; right: 16px; display: flex; gap: 6px; z-index: 100; }
+    .ctrl-btn {
+      padding: 8px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      color: var(--muted); font-size: 12px; cursor: pointer; font-family: monospace;
+    }
+    .ctrl-btn:hover { color: var(--text); border-color: var(--border2); }
+  </style>
+</head>
+<body>
+  <div class="controls" data-h2v-hide>
+    <button class="ctrl-btn" onclick="location.reload()">↺ Reset</button>
+  </div>
+  <div id="stage"><div id="term"></div></div>
+
+  <script src="claude-code.js"></script>
+  <script>
+    const DURATION = 13000;
+    const stage = document.getElementById('stage');
+    const fit = () => { stage.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
+    addEventListener('resize', fit); fit();
+
+    const term = ClaudeCode.create(document.getElementById('term'), {
+      width: 1000, height: 900, fontSize: 18,
+      cwd: '~/Projects/task-list-app', plan: 'Claude Team',
+    });
+
+    const PROMPT = `The app is already running. Make these changes to the Task List view:
+
+1. Make the Description, Due Date and Creation Date columns sortable, and sort by Creation Date (newest first) by default.
+2. Make overdue tasks (due date before today) stand out visually in the grid, and show "Today" instead of the date for tasks due today.
+3. Don't allow picking a due date in the past.
+4. Pressing Enter in the description field should create the task.
+5. Include the task's description in the "Task added" notification.`;
+
+    term.script([
+      { at: 0, type: 'header' },
+      { at: 500, type: 'prompt', mode: 'paste', text: PROMPT, submitAt: 1500, id: 'prompt' },
+      { at: 1500, type: 'title', text: '◐ Task List view changes' },
+      { at: 1600, type: 'spinner', end: 10200, verbs: [[1600, 'Polishing'], [5200, 'Bootstrapping']],
+        elapsed: [0, 96], tokens: [0, 5300], ease: 'inOut' },
+
+      { at: 2500, type: 'text',
+        text: "The text color works, but the cell background var isn't picked up at cell level. Switching to a direct background color." },
+      { at: 3500, type: 'tool', name: 'Update', args: 'src/main/resources/META-INF/resources/styles.css', resultAt: 4300,
+        result: [
+          { html: '<span class="cc-g">Updated </span><span class="cc-b">src/main/resources/META-INF/resources/styles.css</span><span class="cc-g"> (+2 -2)</span>' },
+          { n: 31, sign: ' ', code: '/* Overdue tasks in the task list */' },
+          { n: 32, sign: ' ', code: 'vaadin-grid::part(overdue) {' },
+          { n: 33, sign: '-', code: '    --vaadin-grid-cell-background: color-mix(in srgb, var(--aura-red, #e5484d) 12%, transparent);' },
+          { n: 34, sign: '-', code: '    color: var(--aura-red-text, #c62a2f);' },
+          { n: 33, sign: '+', code: '    background-color: color-mix(in srgb, var(--aura-red) 12%, transparent);' },
+          { n: 34, sign: '+', code: '    color: var(--aura-red-text);' },
+          { n: 35, sign: ' ', code: '    font-weight: var(--aura-font-weight-semibold);' },
+          { n: 36, sign: ' ', code: '}' },
+        ] },
+      { at: 5600, type: 'text', text: 'Now testing the background, the Enter key, and the notification together.' },
+      { at: 6500, type: 'summary', text: 'Called playwright 2 times' },
+      { at: 8000, type: 'text', id: 'answer',
+        text: `All five changes are live in the running app, and I checked each one in the browser. The full test suite passes after I updated two of its tests (see the last section).
+
+**What changed:**
+1. **Sorting:** you can now sort by Description, Due Date and Creation Date. The grid starts sorted by Creation Date, newest first.
+2. **Overdue and "Today":** overdue rows get a light red background with bold red text, and tasks due today show "Today". The colors come from the theme's red, added in \`styles.css\`.` },
+      { at: 10200, type: 'done', id: 'done', verb: 'Worked', secs: 96, suffix: ' · done 3:34 PM' },
+      { at: 10200, type: 'title', text: '✳ Task List view changes' },
+      { at: 10900, type: 'highlight', target: 'done', dim: 0.45 },
+    ]);
+
+    // Window entrance (host-side choreography; the component only draws the terminal's contents)
+    const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    function draw(ms) {   // not named `seek`: a top-level function seek would be window.seek itself
+      const p = easeOut(clamp01(ms / 700));
+      term.root.style.opacity = p;
+      term.root.style.transform = `translateY(${(1 - p) * 18}px)`;
+      term.render(ms);
+    }
+    window.seek = async ms => { await ClaudeCode.ready; draw(ms); };
+    draw(0);
+    if (!window.__SCRUB__) ClaudeCode.ready.then(() => {
+      let start = null;
+      requestAnimationFrame(function tick(now) {
+        if (start === null) start = now;
+        const ms = Math.min(now - start, DURATION);
+        draw(ms);
+        if (ms < DURATION) requestAnimationFrame(tick);
+      });
+    });
+  </script>
+</body>
+</html>

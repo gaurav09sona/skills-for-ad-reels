@@ -1,0 +1,41 @@
+{
+  "skill_name": "cinematography-guide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm making a Blender hero shot of a bottle on a plinth for a 16:9 site banner, and then I need the same shot cut for a 9:16 Reel. I don't know where to start. Which skills should I use and in what order?",
+      "expected_output": "A routed sequence that starts with the shot size, angle and lens, moves to the named camera and lighting, and ends with the render check and the vertical restack, naming each skill and what it hands to the next.",
+      "files": [],
+      "expectations": [
+        "Routes the shot through shot-size, camera-angle and lens-and-dof before the camera is built, in that order.",
+        "Names blender-camera for the named camera and target empty, and says to check framing at the start, middle and end of any move.",
+        "Names blender-light-and-render for the value check and final render, and says the subject should stand out by value.",
+        "Sends the 9:16 version to safe-areas for the margins and the restack, and says to restack rather than crop the 16:9 frame.",
+        "Lists every skill it uses with an input and an output, rather than a bare list of names."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My three.js title card has a headline, a product photo and a logo. It looks cluttered and the photo has gone behind the text on phones. I want a parallax layer on the background too. Where do I start?",
+      "expected_output": "A workflow that starts with a grid and one focal point, assigns layer roles and parallax speeds, uses one camera move, and then checks the safe margins and vertical restack.",
+      "files": [],
+      "expectations": [
+        "Starts with focal-point-thirds to set one focal point on a thirds line and rank the hierarchy, rather than with the parallax.",
+        "Assigns the background, midground and foreground roles through depth-layers with the speed ranges of about 0.1 to 0.3x, 0.5 to 0.7x and 1.0 to 1.5x.",
+        "Limits the move to one camera move through camera-movement, eased in and out.",
+        "Ends with safe-areas for the phone margins and the vertical restack, and names composition-plan as the place where the final frame plan is written."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you give me a quick 30-second short-form video script about why people should drink more water? I want hooks and a call to action.",
+      "expected_output": "A brief decline or redirect saying this cinematography plugin does not write scripts or hooks, and pointing to a scripting or short-form plugin instead, without routing to any camera or light skill.",
+      "files": [],
+      "expectations": [
+        "Does not route to any cinematography skill, since the request is a script and not a camera, lens, light or frame decision.",
+        "Says that scripting and hooks belong in a scriptwriting or short-form plugin rather than this one.",
+        "Keeps the reply to a short redirect, without a workflow, a pick-the-skill table or a list of pro habits."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+.splash-sequence {
+  position: relative;
+  height: 300svh;
+  overflow: clip;
+  background: #000;
+}
+
+.sequence-background-wrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  background: #000;
+  overflow: hidden;
+}
+
+.sequence-canvas,
+.sequence-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sequence-poster {
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+
+.splash-copy-layer {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 100svh;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  padding: 0 clamp(20px, 6vw, 96px) clamp(56px, 12vh, 136px);
+  color: white;
+  text-align: center;
+}
+
+/* Text is not interactive, but links/buttons inside it must stay clickable. */
+.splash-copy-layer { pointer-events: none; }
+.splash-copy-layer a,
+.splash-copy-layer button { pointer-events: auto; }
+
+.splash-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.splash-support {
+  margin-top: 1rem;
+  max-width: 56ch;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.splash-cta-row {
+  margin-top: 1.5rem;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: clamp(16px, 4vh, 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: white;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scroll-indicator {
+    position: fixed;
+    bottom: clamp(20px, 5vh, 40px);
+    z-index: 20;
+    mix-blend-mode: difference;
+    will-change: transform, opacity;
+  }
+}
+
+/* Static mode — set by the runtime (reduced motion, sequence failure, or
+   unsupported canvas). No tall pinned scroll section; poster + full semantic
+   content in logical reading order. */
+.splash-sequence[data-mode="static"] {
+  height: 100svh;
+}
+.splash-sequence[data-mode="static"] .sequence-canvas {
+  display: none;
+}
+.splash-sequence[data-mode="static"] .sequence-poster {
+  opacity: 1 !important;
+}
+.splash-sequence[data-mode="static"] .scroll-indicator {
+  display: none;
+}
+
+/* Pure-CSS safety net for reduced motion when JS has not (yet) run. */
+@media (prefers-reduced-motion: reduce) {
+  .splash-sequence:not([data-mode]) { height: 100svh; }
+  .splash-sequence:not([data-mode]) .sequence-canvas { display: none; }
+  .splash-sequence:not([data-mode]) .scroll-indicator { display: none; }
+}

@@ -1,0 +1,37 @@
+# ============================================================================
+# Erko AI Video Engine — tanıtım seslendirmesi (TÜRKÇE)
+# Video: 32 sn · 5 sahne · hedef ~70 kelime (~2,2 kelime/sn)
+# ----------------------------------------------------------------------------
+# NASIL KULLANILIR
+#   1) ElevenLabs'te her SAHNEYİ AYRI üret  ->  seg1.mp3 ... seg5.mp3
+#      (satır aralarında doğal bir nefes bırak; toplam süre hedefleri aşağıda)
+#   2) Dosyaları vo/ klasörüne koy
+#   3) python mix_trailer_vo.py --vo-dir vo
+#      -> trailer_vo_mix.wav  (müzik, sesin girdiği yerlerde otomatik kısılır)
+#
+# METNİ DEĞİŞTİRMEK: Bu dosyayı düzenle, hedef süreleri koru, aynı adımları
+# izle — motor aynı kalır, sadece ses/metin değişir. ±0,3 sn esneklik sorun
+# değil; mixer segmenti pencereye otomatik sığdırır.
+# ============================================================================
+
+[SAHNE 1 — Stüdyo (0:00.0 – 0:07.5)]        # hedef ~5 sn
+0:00.6  Bu videoda montaj yok.
+0:02.0  Çünkü bu video derlendi.
+0:03.4  Bir yapay zeka ajanı tarafından, kare kare.
+
+[SAHNE 2 — Tebeşir hattı (0:07.5 – 0:16.5)]  # hedef ~8 sn
+0:07.9  İşte tüm hat: ses mikslenir, canvas kare çizer, Chrome yakalar, FFmpeg MP4'e basar.
+0:13.6  Montaj yok. Her şey prosedürel.
+
+[SAHNE 3 — Terminal (0:16.5 – 0:22.7)]       # hedef ~5 sn
+0:16.7  Kurulum tek satır.
+0:18.4  Ses miksi tek komut.
+0:19.8  Render tek komut.
+0:21.2  Çıktı: 960 kare.
+
+[SAHNE 4 — Kartlar (0:22.7 – 0:27.4)]        # hedef ~4 sn
+0:23.0  Yirmi kural, on üç poz, on dokuz font — tek klasörde.
+
+[SAHNE 5 — Kapanış (0:27.4 – 0:32.0)]        # hedef ~4 sn
+0:27.6  Hepsi GitHub'da — tek komutla kurulur.
+0:29.6  Kendi videolarını üret, yıldızı da ver.

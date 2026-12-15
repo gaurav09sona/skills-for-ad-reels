@@ -1,0 +1,44 @@
+{
+ "fichier": "12_transition-riser_136bpm_35s_a.opus",
+ "duree_s": 34.8,
+ "tempo_bpm": 89.99,
+ "temps_par_mesure": 4,
+ "mesure_s": 2.667,
+ "premier_temps_s": 0.557,
+ "premier_temps_de_mesure_s": 1.891,
+ "sections": [
+  {
+   "debut_s": 0.0,
+   "fin_s": 34.8,
+   "energie_db": -18.4,
+   "role": "corps"
+  }
+ ],
+ "moment_fort_s": 20.56,
+ "fin_decroissance_s": 33.72,
+ "fin_du_son_s": 34.76,
+ "confiance_tempo": "faible",
+ "tempo_alternatifs_bpm": [
+  180.0
+ ],
+ "points_de_raccord_s": [
+  23.23
+ ],
+ "sonie_lufs": -17.6,
+ "crete_dbtp": -5.5,
+ "mesures_s": [
+  1.891,
+  4.558,
+  7.225,
+  9.892,
+  12.559,
+  15.226,
+  17.893,
+  20.56,
+  23.226,
+  25.893,
+  28.56,
+  31.227,
+  33.894
+ ]
+}

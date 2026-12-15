@@ -1,0 +1,37 @@
+# ============================================================================
+# Erko AI Video Engine — trailer voiceover (ENGLISH)
+# Video: 32 s · 5 scenes · ~70 words target (~2.2 words/sec)
+# ----------------------------------------------------------------------------
+# HOW TO USE
+#   1) In ElevenLabs generate EACH SCENE SEPARATELY -> seg1.mp3 ... seg5.mp3
+#      (leave a natural breath between lines; total duration targets below)
+#   2) Put the files into a vo/ folder
+#   3) python mix_trailer_vo.py --vo-dir vo
+#      -> trailer_vo_mix.wav (music auto-ducks under the voice)
+#
+# TO CHANGE THE SCRIPT: edit this file, keep the duration targets, follow the
+# same steps — the engine stays the same, only text/voice change. ±0.3 s of
+# slack is fine; the mixer auto-fits each segment into its window.
+# ============================================================================
+
+[SCENE 1 — Studio (0:00.0 – 0:07.5)]        # target ~5 s
+0:00.6  No editing here.
+0:02.0  Because this video was compiled.
+0:03.4  By an AI agent, frame by frame.
+
+[SCENE 2 — Chalk pipeline (0:07.5 – 0:16.5)]  # target ~8 s
+0:07.9  The full pipeline: your voice gets mixed, canvas draws every frame, Chrome captures it, FFmpeg writes the MP4.
+0:14.0  No editing. Fully procedural.
+
+[SCENE 3 — Terminal (0:16.5 – 0:22.7)]       # target ~5 s
+0:16.7  Install in one line.
+0:18.4  Audio in one command.
+0:19.8  Render in one command.
+0:21.2  Output: 960 frames.
+
+[SCENE 4 — Feature cards (0:22.7 – 0:27.4)]  # target ~4 s
+0:23.0  Twenty rules, thirteen poses, nineteen fonts — one folder.
+
+[SCENE 5 — Outro (0:27.4 – 0:32.0)]          # target ~4 s
+0:27.6  It's all on GitHub — one command to install.
+0:29.6  Build your own videos. Star the repo.

@@ -1,0 +1,7 @@
+interface:
+  display_name: "老虎機開場影片導演"
+  short_description: "設計注意力編排、Seedance／即夢描述與六秒故事板"
+  default_prompt: "Use $design-slot-opening-video to create a non-template six-second slot-game opening and format it for Seedance or 即夢."
+policy:
+  allow_implicit_invocation: true
+

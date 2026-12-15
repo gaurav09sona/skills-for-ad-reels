@@ -1,0 +1,64 @@
+{
+  "name": "ui-animation-polish",
+  "version": "1.2.0",
+  "description": "Production-grade rules, tokens, and static motion auditor for UI animations, CSS transitions, and Framer Motion",
+  "type": "module",
+  "main": "scripts/mcp-server.mjs",
+  "license": "MIT",
+  "bin": {
+    "ui-animation-polish": "scripts/audit-motion.mjs",
+    "audit-motion": "scripts/audit-motion.mjs",
+    "ui-animation-mcp": "scripts/mcp-server.mjs"
+  },
+  "files": [
+    "scripts",
+    "assets",
+    "references",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "animation",
+    "ui-animation",
+    "motion",
+    "micro-interactions",
+    "framer-motion",
+    "css-transitions",
+    "linter",
+    "agent-skill",
+    "claude-code",
+    "design-tokens",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hasanify/ui-animation-polish.git"
+  },
+  "homepage": "https://hasanify.github.io/ui-animation-polish/",
+  "bugs": {
+    "url": "https://github.com/hasanify/ui-animation-polish/issues"
+  },
+  "scripts": {
+    "start": "node scripts/mcp-server.mjs",
+    "mcp": "node ./scripts/mcp-server.mjs",
+    "test": "node --test",
+    "audit": "node scripts/audit-motion.mjs",
+    "audit:examples": "node scripts/audit-motion.mjs examples",
+    "audit:assets": "node scripts/audit-motion.mjs assets"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/git": "^11.0.1",
+    "semantic-release": "^25.0.9"
+  }
+}

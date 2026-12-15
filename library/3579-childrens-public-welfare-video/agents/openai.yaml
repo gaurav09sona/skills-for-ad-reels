@@ -1,0 +1,4 @@
+interface:
+  display_name: "Children's Public-Welfare Video"
+  short_description: "Create consistent four-part AI video prompts"
+  default_prompt: "Use $childrens-public-welfare-video to turn this children's public-welfare story into a consistent four-part AI video prompt package."

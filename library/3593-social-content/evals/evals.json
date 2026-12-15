@@ -1,0 +1,68 @@
+{
+  "skill_name": "social-content",
+  "description": "Trigger eval per la skill Compasso del Costruttore (social-content). Verifica che scatti su query di contenuto social organico — e mantenga i confini con content-strategy (strategy generale, Atlante del Narratore), copywriting (copy landing, Lira dell'Aedo), ad-creative (ad copy paid, Ballerina dei Mercati), cold-email (outreach 1-to-1, Veleno della Pergamena), email-sequence (email lifecycle, Lettera del Corriere).",
+  "should_trigger": [
+    {
+      "query": "Aiutami a costruire un content calendar settimanale per LinkedIn e Twitter",
+      "reason": "Calendar editoriale social — caso centrale Compasso"
+    },
+    {
+      "query": "Scrivimi 5 hook per Reels Instagram nel mio settore food italiano",
+      "reason": "Hook Reels italiani — caso centrale"
+    },
+    {
+      "query": "Come trasformo il mio blog post in post LinkedIn + thread Twitter + Reel?",
+      "reason": "Repurposing pillar content — sezione esplicita"
+    },
+    {
+      "query": "Compasso del Costruttore, mi consigli uno schema per LinkedIn carosello?",
+      "reason": "Trigger personaggio diretto"
+    },
+    {
+      "query": "Voglio crescere su TikTok Italia per il mio brand B2C, da dove inizio?",
+      "reason": "TikTok Italia + crescita audience — italiano specifico"
+    },
+    {
+      "query": "How do I write a viral Twitter thread about SaaS pricing?",
+      "reason": "Thread X — trigger inglese"
+    },
+    {
+      "query": "Reverse engineering dei top creator italiani su LinkedIn nel mio settore",
+      "reason": "Reverse engineering framework — sezione esplicita"
+    },
+    {
+      "query": "Mi serve uno script per Reel di 30 secondi con hook + CTA",
+      "reason": "Script Reel — short-form video esplicito"
+    },
+    {
+      "query": "Quali hashtag uso per il mio brand di moda italiana su Instagram?",
+      "reason": "Hashtag strategy + brand italiano"
+    },
+    {
+      "query": "Frequenza ottimale di post su LinkedIn per founder italiano in fase iniziale",
+      "reason": "Strategia frequenza posting + audience italiana"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "query": "Pianifica i topic cluster e content pillar del prossimo anno per il mio blog",
+      "reason": "Content strategy generale → content-strategy (Atlante del Narratore). L'Atlante pianifica i pillar; il Compasso li distribuisce social."
+    },
+    {
+      "query": "Scrivi la headline e la value proposition della mia homepage",
+      "reason": "Copywriting per landing → copywriting (Lira dell'Aedo). La Lira scrive copy persuasivo per pagine; il Compasso contenuto social organico."
+    },
+    {
+      "query": "Genera 20 varianti di Google Ads headline per la mia campagna paid",
+      "reason": "Ad copy paid → ad-creative (Ballerina dei Mercati). Il Compasso fa contenuto organico; la Ballerina fa creatività paid."
+    },
+    {
+      "query": "Scrivimi una cold email per un prospect B2B enterprise che non mi conosce",
+      "reason": "Cold email outbound 1-to-1 → cold-email (Veleno della Pergamena). Social = pubblico 1-to-many; cold email = privato 1-to-1."
+    },
+    {
+      "query": "Costruisci una sequence di benvenuto per i nuovi iscritti alla mia newsletter",
+      "reason": "Email sequence lifecycle → email-sequence (Lettera del Corriere). Social ≠ email, mestieri diversi."
+    }
+  ]
+}

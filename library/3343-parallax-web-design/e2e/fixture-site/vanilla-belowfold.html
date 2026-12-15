@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vanilla below-fold fixture</title>
+    <link rel="stylesheet" href="/templates/parallax-vanilla/parallax-splash.css" />
+    <script src="./instrument.js"></script>
+  </head>
+  <body>
+    <header style="height: 3000px; background: #223">
+      <h1>Intro content above the splash</h1>
+    </header>
+    <section class="splash-sequence" id="splash">
+      <div class="sequence-background-wrapper">
+        <img class="sequence-poster" alt="" aria-hidden="true" />
+        <canvas class="sequence-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="splash-copy-layer">
+        <h2 class="splash-title">Below-fold splash</h2>
+      </div>
+    </section>
+    <footer style="height: 1500px"></footer>
+
+    <script type="module">
+      globalThis.__PARALLAX_NO_AUTOINIT__ = true;
+      const { createParallaxController } =
+        await import("/templates/parallax-vanilla/parallax-splash.js");
+      const controller = createParallaxController({
+        manifestUrl: "./frames/sequence-manifest.json",
+        posterSrc: "./frames/poster.png",
+      });
+      window.__parallax = controller;
+      await controller.mount(document.getElementById("splash"));
+      window.__mounted = true;
+    </script>
+  </body>
+</html>

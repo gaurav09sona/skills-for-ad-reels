@@ -1,0 +1,11 @@
+{
+  "name": "@ai-labs-skills/storyboard-manager",
+  "version": "1.0.0",
+  "description": "AI skill: storyboard-manager",
+  "main": "index.js",
+  "files": [
+    "."
+  ],
+  "license": "MIT",
+  "author": "AI Labs"
+}

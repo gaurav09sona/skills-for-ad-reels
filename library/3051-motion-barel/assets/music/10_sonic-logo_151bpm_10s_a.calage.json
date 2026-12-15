@@ -1,0 +1,34 @@
+{
+ "fichier": "10_sonic-logo_151bpm_10s_a.opus",
+ "duree_s": 9.6,
+ "tempo_bpm": 137.93,
+ "temps_par_mesure": 4,
+ "mesure_s": 1.74,
+ "premier_temps_s": 0.383,
+ "premier_temps_de_mesure_s": 1.688,
+ "sections": [
+  {
+   "debut_s": 0.0,
+   "fin_s": 9.6,
+   "energie_db": -18.5,
+   "role": "corps"
+  }
+ ],
+ "moment_fort_s": null,
+ "fin_decroissance_s": 8.78,
+ "fin_du_son_s": 9.57,
+ "confiance_tempo": "faible",
+ "tempo_alternatifs_bpm": [
+  69.0
+ ],
+ "points_de_raccord_s": [],
+ "sonie_lufs": -18.0,
+ "crete_dbtp": -6.0,
+ "mesures_s": [
+  1.688,
+  3.428,
+  5.168,
+  6.908,
+  8.648
+ ]
+}

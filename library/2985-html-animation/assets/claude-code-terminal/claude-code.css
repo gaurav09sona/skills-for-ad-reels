@@ -1,0 +1,117 @@
+/* Claude Code terminal: a faithful recreation of a Claude Code session in a macOS terminal window.
+   Colors, font, header, prompt block, tool-call bullets, spinner and status bar were sampled from
+   real Claude Code screen recordings (see reference/). Pair with claude-code.js.
+   Every color is a custom property: a host can remap them (e.g. to brand tokens) on :root or .cc.
+   Sizes scale from --cc-k (= fontSize / 16), set by claude-code.js on each .cc root. */
+@font-face {
+  font-family: 'CC Mono';
+  src: url('JetBrainsMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+:root {
+  --cc-bg: #1e1f2a;            /* terminal ground */
+  --cc-titlebar: #1a1d28;
+  --cc-edge: rgb(255 255 255 / 0.11);
+  --cc-shadow: rgb(0 0 0 / 0.55);
+  --cc-light: #43454f;         /* traffic lights (unfocused window) */
+  --cc-text: #f2f4f7;
+  --cc-gray: #9a9da2;          /* secondary text, tool results */
+  --cc-dim: #6c6f78;           /* running-tool bullet, faint text */
+  --cc-prompt-bg: #393a3e;     /* submitted prompt block */
+  --cc-green: #00c165;         /* tool-call bullet (success), diff + */
+  --cc-red: #ff6488;           /* failed tool bullet, diff - */
+  --cc-orange: #e17a57;        /* spinner */
+  --cc-mascot: #e67a56;
+  --cc-pink: #f96182;          /* bypass permissions */
+  --cc-purple: #af87ff;        /* accept edits */
+  --cc-teal: #48968c;          /* plan mode */
+  --cc-rule: #73767c;          /* input box rules */
+  --cc-cursor: #ca7ce0;
+  --cc-code: #b6c0fd;          /* inline code / file names in assistant text */
+  --cc-add: #0b3d10;           /* diff added line */
+  --cc-del: #4a0b0f;           /* diff removed line */
+  --cc-hl: rgb(59 130 246 / 0.34);   /* highlight wash (host: map to its accent) */
+  --cc-title-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+/* Light variant: NOT sampled from a recording (Claude Code's light theme in a light terminal,
+   approximated). Check against a real capture before relying on it. */
+.cc[data-cc-theme="light"] {
+  --cc-bg: #ffffff;
+  --cc-titlebar: #f3f3f3;
+  --cc-edge: rgb(0 0 0 / 0.14);
+  --cc-shadow: rgb(0 0 0 / 0.22);
+  --cc-light: #d4d4d4;
+  --cc-text: #1a1a1a;
+  --cc-gray: #666666;
+  --cc-dim: #9a9a9a;
+  --cc-prompt-bg: #ececec;
+  --cc-green: #2c7a39;
+  --cc-red: #ab2b3f;
+  --cc-orange: #d77757;
+  --cc-mascot: #d77757;
+  --cc-pink: #d70087;
+  --cc-purple: #8700ff;
+  --cc-teal: #006666;
+  --cc-rule: #999999;
+  --cc-cursor: #8a3ca8;
+  --cc-code: #5769f7;
+  --cc-add: #c7f0cf;
+  --cc-del: #fbd3da;
+}
+
+.cc {
+  --cc-k: 1; --cc-fs: 16px; --cc-lh: 22px;
+  position: relative; box-sizing: border-box; overflow: hidden;
+  background: var(--cc-bg); border-radius: calc(12px * var(--cc-k));
+  box-shadow: inset 0 0 0 1px var(--cc-edge), 0 calc(24px * var(--cc-k)) calc(60px * var(--cc-k)) var(--cc-shadow);
+  font-family: 'CC Mono', 'JetBrains Mono', Menlo, monospace;
+  font-size: var(--cc-fs); line-height: var(--cc-lh); letter-spacing: 0; color: var(--cc-text);
+  -webkit-font-smoothing: antialiased; font-variant-ligatures: none; text-align: left;
+}
+.cc * { box-sizing: border-box; }
+.cc-title {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(34px * var(--cc-k)); z-index: 2;
+  background: var(--cc-titlebar); box-shadow: inset 0 -1px 0 var(--cc-edge);
+  display: flex; align-items: center; gap: calc(8px * var(--cc-k)); padding-left: calc(13px * var(--cc-k));
+  font-family: var(--cc-title-font); font-size: calc(13px * var(--cc-k)); font-weight: 600; color: var(--cc-gray);
+  white-space: nowrap;
+}
+.cc-title i { width: calc(12px * var(--cc-k)); height: calc(12px * var(--cc-k)); border-radius: 50%; background: var(--cc-light); display: block; flex: none; }
+.cc-title .cc-keys { margin-left: calc(8px * var(--cc-k)); font-family: 'CC Mono', monospace; font-size: calc(12px * var(--cc-k)); }
+.cc-title .cc-name { margin-left: calc(10px * var(--cc-k)); color: var(--cc-text); opacity: 0.85; }
+
+.cc-view { position: absolute; left: 0; right: 0; overflow: hidden; }
+.cc-scroll { position: absolute; left: 0; right: 0; top: 0; }
+.cc-item { overflow: hidden; padding: 0 calc(14px * var(--cc-k)); }
+.cc-ln { height: var(--cc-lh); white-space: pre; overflow: hidden; }
+.cc-bottom { position: absolute; left: calc(14px * var(--cc-k)); right: calc(14px * var(--cc-k)); bottom: calc(12px * var(--cc-k)); }
+.cc-rule { height: 1px; background: var(--cc-rule); margin: calc(10px * var(--cc-k)) 0; }
+
+/* Submitted prompt: full-bleed gray block */
+.cc-blk { background: var(--cc-prompt-bg); margin: 0 calc(-14px * var(--cc-k)); padding: 0 calc(14px * var(--cc-k)); }
+/* Diff rows */
+.cc-add { background: var(--cc-add); }
+.cc-del { background: var(--cc-del); }
+
+/* Text roles */
+.cc-w { color: var(--cc-text); }
+.cc-g { color: var(--cc-gray); }
+.cc-d { color: var(--cc-dim); }
+.cc-b { font-weight: 700; }
+.cc-ok { color: var(--cc-green); }
+.cc-err { color: var(--cc-red); }
+.cc-or { color: var(--cc-orange); }
+.cc-pk { color: var(--cc-pink); }
+.cc-pu { color: var(--cc-purple); }
+.cc-te { color: var(--cc-teal); }
+.cc-code { color: var(--cc-code); }
+.cc-cur { display: inline-block; width: 0.6em; height: 2px; background: var(--cc-cursor); vertical-align: -0.2em; }
+.cc-hlt { border-radius: 2px; }
+
+/* Header: pixel mascot + version / model / cwd */
+.cc-head { position: relative; }
+.cc-head svg { position: absolute; left: calc(18px * var(--cc-k)); top: calc(6px * var(--cc-k)); width: calc(78px * var(--cc-k)); height: calc(50px * var(--cc-k)); }
+.cc-head svg rect { fill: var(--cc-mascot); }
+.cc-head svg rect.eye { fill: var(--cc-bg); }
+.cc-head .cc-htxt { position: absolute; left: calc(114px * var(--cc-k)); top: 0; right: 0; }

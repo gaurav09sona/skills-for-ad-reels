@@ -1,0 +1,53 @@
+{
+  "name": "pretext-skill",
+  "version": "0.3.1",
+  "description": "Installer CLI for the Pretext Frontend Motion multi-platform skill bundle",
+  "keywords": [
+    "pretext",
+    "text-metrics",
+    "frontend",
+    "typography",
+    "ai-agent",
+    "agent-skills",
+    "codex",
+    "claude-code",
+    "cursor",
+    "typescript"
+  ],
+  "homepage": "https://github.com/Jackson-Loyns/pretext-frontend-motion#readme",
+  "bugs": {
+    "url": "https://github.com/Jackson-Loyns/pretext-frontend-motion/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jackson-Loyns/pretext-frontend-motion.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "pretext-skill": "bin/pretext-skill.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "assets",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "test": "node --test ../../tests/cli.test.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "typescript": "^7.0.2"
+  }
+}

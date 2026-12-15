@@ -1,0 +1,100 @@
+{
+ "fichier": "05_neutral-voice-bed_72bpm_1m59_a.opus",
+ "duree_s": 119.2,
+ "tempo_bpm": 90.01,
+ "temps_par_mesure": 4,
+ "mesure_s": 2.666,
+ "premier_temps_s": 0.11,
+ "premier_temps_de_mesure_s": 0.11,
+ "sections": [
+  {
+   "debut_s": 0.0,
+   "fin_s": 26.77,
+   "energie_db": -19.3,
+   "role": "introduction"
+  },
+  {
+   "debut_s": 26.77,
+   "fin_s": 101.43,
+   "energie_db": -14.9,
+   "role": "temps fort"
+  },
+  {
+   "debut_s": 101.43,
+   "fin_s": 112.1,
+   "energie_db": -19.1,
+   "role": "corps"
+  },
+  {
+   "debut_s": 112.1,
+   "fin_s": 119.2,
+   "energie_db": -24.7,
+   "role": "fin"
+  }
+ ],
+ "moment_fort_s": 26.77,
+ "fin_decroissance_s": 115.24,
+ "fin_du_son_s": 118.86,
+ "confiance_tempo": "moyenne",
+ "tempo_alternatifs_bpm": [
+  180.0
+ ],
+ "points_de_raccord_s": [
+  21.44,
+  26.77,
+  42.77,
+  64.1,
+  85.43,
+  101.43,
+  106.77
+ ],
+ "sonie_lufs": -16.0,
+ "crete_dbtp": -3.1,
+ "mesures_s": [
+  0.11,
+  2.777,
+  5.443,
+  8.109,
+  10.776,
+  13.442,
+  16.109,
+  18.775,
+  21.441,
+  24.108,
+  26.774,
+  29.44,
+  32.107,
+  34.773,
+  37.439,
+  40.106,
+  42.772,
+  45.439,
+  48.105,
+  50.771,
+  53.438,
+  56.104,
+  58.77,
+  61.437,
+  64.103,
+  66.77,
+  69.436,
+  72.102,
+  74.769,
+  77.435,
+  80.101,
+  82.768,
+  85.434,
+  88.101,
+  90.767,
+  93.433,
+  96.1,
+  98.766,
+  101.432,
+  104.099,
+  106.765,
+  109.431,
+  112.098,
+  114.764,
+  117.431
+ ]
+}

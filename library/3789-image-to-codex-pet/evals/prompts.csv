@@ -1,0 +1,12 @@
+id,should_trigger,prompt
+trigger-01,true,"把我上传的角色图做成 Codex 桌宠"
+trigger-02,true,"Use this PNG to create a custom Codex Pet"
+trigger-03,true,"把这张猫咪照片转换成 spritesheet.webp 和 pet.json"
+trigger-04,true,"根据附件图片孵化一个桌面宠物，保持原画风"
+trigger-05,true,"Create a full nine-state Codex pet from @mascot.webp"
+trigger-06,true,"用这两张参考图做 Codex Pet，第一张定角色，第二张定画风"
+no-trigger-01,false,"帮我给这张照片去背景"
+no-trigger-02,false,"把图片放大到 4K"
+no-trigger-03,false,"用 Electron 写一个能在桌面走动的宠物应用"
+no-trigger-04,false,"给我生成一个静态头像"
+no-trigger-05,false,"修改现有 spritesheet 的饱和度"

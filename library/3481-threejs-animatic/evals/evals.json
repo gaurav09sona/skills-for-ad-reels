@@ -1,0 +1,42 @@
+{
+  "skill_name": "threejs-animatic",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a 12-shot, 24-second vertical music video at 120 BPM, with two locations: a rooftop and a stairwell. I want a 3D previz before I pay for Seedance. Set it up from the starter, key the cameras for each shot, and export a camera plan. Give me the steps and the first file to edit.",
+      "expected_output": "A step-by-step plan that copies the starter into a project folder, writes the brief and shot list with cuts on bar lines at 120 BPM, builds one master set per location, keys each shot's cameras, reviews the set map and exports camera_plan files, and says no generation is paid for yet.",
+      "files": [],
+      "expectations": [
+        "The response copies the starter into a project folder with cp -r and runs bun serve.ts for the review UI, rather than starting from an empty scene.",
+        "The brief is written first in brief.md, and the shot list puts cuts on bar lines because the project has music at 120 BPM.",
+        "One master set is built for each location (rooftop and stairwell) from one master plate, in real metres.",
+        "Each shot has a START and END camera key with a lens in mm and an ease, and the top-down set map is reviewed for frustum warnings.",
+        "The response runs bun tools/check.ts, looks at checks/sheet.png, exports camera_plan.md and camera_plan.json, and does not spend on Seedance before the final step."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My previz has a mannequin as tall as my car, and a camera sitting inside a wall. In the 9:16 frame someone's head is cut off. Also I want to turn the animatic into the final film with HTML title cards on top. What do I do?",
+      "expected_output": "A fix list that corrects the scale with a 1.8 m mannequin beside vehicles, moves the camera out of the geometry, reframes the head with the narrow-frame formula, and uses the HyperFrames render path for HTML text.",
+      "files": [],
+      "expectations": [
+        "The response requires real metres and a 1.8 m mannequin beside every vehicle, to fix the giant-mannequin scale problem.",
+        "It tells the user to act on the camera-inside-geometry warning and the top-down frustum map, and to fix the head crop by checking the horizontal half-FOV with the narrow-frame formula.",
+        "For the HTML title cards it uses render path B, running bun tools/make_hf.ts and then npx hyperframes render hf, rather than path A alone.",
+        "It notes that the HyperFrames root needs data-duration and that heavy setup goes on window.__hf.buildReady.",
+        "The response says the look blockout is turned on only after the camera and blocking are approved."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Create a 3D product explainer of a jet engine's internal parts, rotating in a cutaway with labels, scaling from a single bearing up to the whole fan.",
+      "expected_output": "A response that does not build a storyboard-based animatic with mannequins and camera keys, and that routes the engine explainer to the skill built for things that cannot be filmed.",
+      "files": [],
+      "expectations": [
+        "The response does not set up mannequins, shot-by-shot camera keys or a camera_plan export for this request.",
+        "It names code-3d-explainer as the skill for a 3D explainer of something that cannot be filmed, such as an engine.",
+        "No starter folder copy or bun tools/capture.ts step is given as the plan."
+      ]
+    }
+  ]
+}

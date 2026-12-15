@@ -1,0 +1,27 @@
+{
+  "fps": 30,
+  "holdFrames": 40,
+  "clips": [
+    {"name": "Hook · vendiendo sin mover un dedo", "start": 2.77, "end": 6.48, "punch": 1},
+    {"name": "Hook · te quedas loco (punch)", "start": 6.87, "end": 7.71, "punch": 1.18},
+    {"name": "Repo · se llama Harvey", "start": 9.09, "end": 14.56, "punch": 1.08, "punches": [[12.45, 1.18]]},
+    {"name": "Agente autónomo", "start": 25.4, "end": 27.65, "punch": 1},
+    {"name": "Claude Code · clientes", "start": 27.88, "end": 31.55, "punch": 1.08},
+    {"name": "Cómo funciona", "start": 33.135, "end": 34.71, "punch": 1},
+    {"name": "Tu agencia · vender ya", "start": 36.02, "end": 40.97, "punch": 1.08, "punches": [[38.95, 1.2]]},
+    {"name": "Horas buscando", "start": 42.645, "end": 45.9, "punch": 1},
+    {"name": "Escribiendo correos", "start": 48.14, "end": 49.29, "punch": 1.08},
+    {"name": "Harvey busca", "start": 53.47, "end": 59.09, "punch": 1, "punches": [[55.85, 1.12]]},
+    {"name": "Analiza webs", "start": 60.91, "end": 63.89, "punch": 1.08},
+    {"name": "IA redacta correos", "start": 65.1, "end": 68.4, "punch": 1},
+    {"name": "Para cada empresa", "start": 69.13, "end": 71.54, "punch": 1.08},
+    {"name": "Pero no termina ahí", "start": 73.41, "end": 74.69, "punch": 1, "zoomAt": 73.45},
+    {"name": "Campañas", "start": 81.21, "end": 82.94, "punch": 1.08},
+    {"name": "Respuestas (take 3)", "start": 85.56, "end": 88.15, "punch": 1},
+    {"name": "Reuniones", "start": 88.96, "end": 93.63, "punch": 1.08},
+    {"name": "Suscripción · una joya", "start": 99.22, "end": 106.04, "punch": 1, "zoomAt": 104.9, "punches": [[101.6, 1.1]]},
+    {"name": "Configurar (take 2)", "start": 116.02, "end": 120.11, "punch": 1.08, "punches": [[118.7, 1.0]]},
+    {"name": "Open source = gratis", "start": 122.75, "end": 126.24, "punch": 1.14},
+    {"name": "CTA (take 4)", "start": 153.07, "end": 157.16, "punch": 1.0, "zoomAt": 154.2}
+  ]
+}

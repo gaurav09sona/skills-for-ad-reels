@@ -1,0 +1,18 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "higgsfield-game-generation",
+  "title": "Higgsfield Game Generation",
+  "version": "1.0.0",
+  "description": "| Build and iterate playable browser games, or create game-specific sprites, textures, animated 3D assets, music, SFX, and voice with Higgsfield CLI. Use when: \"make a game\", \"build a browser game\", \"create game assets\", \"make a spritesheet\", \"generate a tileable texture\", \"animate a 3D game character\", or \"deploy/publish my game\". Supports solo, local multiplayer, and online multiplayer games. NOT for: ordinary image/video generation, game trailers, native mobile/desktop builds, or editing a ga",
+  "od": {
+    "kind": "skill",
+    "context": {
+      "skills": [
+        {
+          "path": "./SKILL.md"
+        }
+      ]
+    }
+  }
+}

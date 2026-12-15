@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "viral-video-short-form",
+  "owner": "josiahsiegel",
+  "repo": "claude-plugin-marketplace",
+  "path": "plugins/viral-video-master/skills/viral-video-short-form",
+  "branch": "main",
+  "sha": "9abca9759cf03cc2cf3541f21718833c0d14b98b",
+  "source": "manual"
+}

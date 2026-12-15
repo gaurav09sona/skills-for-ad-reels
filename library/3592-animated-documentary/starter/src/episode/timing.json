@@ -1,0 +1,113 @@
+{
+ "fps": 30,
+ "total": 339,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Long Beach, 1947. One man, one very wooden idea.",
+   "src": "vo/l00.mp3",
+   "at": 15,
+   "end": 107,
+   "words": [
+    15,
+    25,
+    34,
+    44,
+    53,
+    63,
+    73,
+    82,
+    92
+   ],
+   "wt": [
+    "Long",
+    "Beach,",
+    "1947.",
+    "One",
+    "man,",
+    "one",
+    "very",
+    "wooden",
+    "idea."
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "The Army wanted a plane made of metal. The answer: wood.",
+   "src": "vo/l01.mp3",
+   "at": 118,
+   "end": 230,
+   "words": [
+    118,
+    128,
+    137,
+    147,
+    156,
+    166,
+    176,
+    185,
+    195,
+    204,
+    214
+   ],
+   "wt": [
+    "The",
+    "Army",
+    "wanted",
+    "a",
+    "plane",
+    "made",
+    "of",
+    "metal.",
+    "The",
+    "answer:",
+    "wood."
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Out of what?",
+   "src": "vo/l02.mp3",
+   "at": 264,
+   "end": 299,
+   "words": [
+    264,
+    274,
+    283
+   ],
+   "wt": [
+    "Out",
+    "of",
+    "what?"
+   ]
+  }
+ ],
+ "subs": [
+  {
+   "at": 15,
+   "end": 44,
+   "text": "Long Beach, 1947."
+  },
+  {
+   "at": 44,
+   "end": 113,
+   "text": "One man, one very wooden idea."
+  },
+  {
+   "at": 118,
+   "end": 195,
+   "text": "The Army wanted a plane made of metal."
+  },
+  {
+   "at": 195,
+   "end": 236,
+   "text": "The answer: wood."
+  },
+  {
+   "at": 264,
+   "end": 305,
+   "text": "Out of what?"
+  }
+ ],
+ "example": true
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "舒老师内容实验室"
+  short_description: "拆解舒老师式短视频文案、选题与账号运营方法"
+  default_prompt: "Use $shu-laoshi-content-lab to turn my topic into a short-form script and account operation plan inspired by the analyzed sample library."

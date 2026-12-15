@@ -1,0 +1,7 @@
+{
+  "skill_name": "sprite-forge",
+  "evals": [
+    {"id": 1, "prompt": "/sprite-forge --plan a gold coin currency icon for my cricket game, casual glossy", "expected_output": "Icon rundown: 256x256 canvas (or 512 hero), 256 PPU, transparent background, casual-glossy preset, 2 candidates, ~4 generations, call list naming an icon model and photoroom background removal, importer settings, no generation.", "files": [], "expectations": ["Class icon with a 256 or 512 square canvas and transparent background", "Two candidates then a pick", "Call list names an icon-capable model id and RemoveSpriteBackground", "Generation estimate with breakdown and the blocking warning", "No generation call made"]},
+    {"id": 2, "prompt": "plan only: pixel art 8-frame walk cycle for a 32px tall kid batsman sprite", "expected_output": "Spritesheet rundown: pixel preset, 32 px sprite, Point filter, uncompressed, palette limit, GenerateSpritesheet with a walk-cycle motion prompt and 8 frames, non-generative conversion to .anim, checker expects 8 slices.", "files": [], "expectations": ["Pixel preset with Point filter and no compression", "Spritesheet stage with 8 frames and a walk motion prompt", "Converter to AnimationClip named", "No generation call made"]}
+  ]
+}

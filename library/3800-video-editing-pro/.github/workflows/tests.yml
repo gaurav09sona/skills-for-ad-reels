@@ -1,0 +1,18 @@
+# Optional CI: unit + render tests with a real ffmpeg on Linux (synthetic media only; nothing is downloaded).
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  pytest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ffmpeg (Ubuntu 24.04 ships 6.1 with libass, libx264, vid.stab, zscale)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fontconfig
+      - run: ffmpeg -hide_banner -version | head -1
+      - run: pip install pytest jsonschema
+      - run: python -m pytest -q tests

@@ -1,0 +1,39 @@
+{
+ "fichier": "12_transition-riser_107bpm_22s_b.opus",
+ "duree_s": 22.4,
+ "tempo_bpm": 107.17,
+ "temps_par_mesure": 4,
+ "mesure_s": 2.239,
+ "premier_temps_s": 0.325,
+ "premier_temps_de_mesure_s": 2.005,
+ "sections": [
+  {
+   "debut_s": 0.0,
+   "fin_s": 22.4,
+   "energie_db": -16.7,
+   "role": "corps"
+  }
+ ],
+ "moment_fort_s": 13.2,
+ "fin_decroissance_s": 20.9,
+ "fin_du_son_s": 22.36,
+ "confiance_tempo": "faible",
+ "tempo_alternatifs_bpm": [
+  53.5
+ ],
+ "points_de_raccord_s": [],
+ "sonie_lufs": -16.3,
+ "crete_dbtp": -4.1,
+ "mesures_s": [
+  2.005,
+  4.244,
+  6.484,
+  8.723,
+  10.962,
+  13.202,
+  15.441,
+  17.681,
+  19.92,
+  22.16
+ ]
+}

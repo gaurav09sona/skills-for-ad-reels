@@ -1,0 +1,14 @@
+{
+  "note": "Synthetic observation. Not a real advertiser or ad.",
+  "observed_via": "public ad transparency search",
+  "observation": {
+    "advertiser_ref": "COMPETITOR-X",
+    "ad_ref": "PUBLIC-AD-77",
+    "first_seen": "2026-02-11",
+    "still_active_on": "2026-08-21",
+    "format": "single video",
+    "apparent_angle": "speed of setup, shown as an unbroken clip",
+    "available_metrics": "none; the public record shows no spend, impressions or outcome for a commercial ad in this market"
+  },
+  "user_question": "This ad has been running for six months, so it must be their best performer. Copy that structure for us."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "parallax-remotion-sequence",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Remotion composition that renders scroll-scrub frame sequences for the parallax-web-design pipeline. Build-time generator only — nothing here ships to the browser.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:desktop": "remotion render src/index.ts SplashDesktop out/desktop --sequence --image-format=png",
+    "render:mobile": "remotion render src/index.ts SplashMobile out/mobile --sequence --image-format=png"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  }
+}

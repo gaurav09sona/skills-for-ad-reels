@@ -1,0 +1,4 @@
+interface:
+  display_name: "DaVinci Resolve Editor"
+  short_description: "Perform approved Resolve edits, QA, backups, and renders"
+  default_prompt: "Use $resolve-editor only for the Resolve inspection or operation I explicitly request, preserve my manual edits, and pass the file and Resolve write gates before making changes."

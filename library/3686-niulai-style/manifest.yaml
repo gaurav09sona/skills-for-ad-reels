@@ -1,0 +1,23 @@
+name: niulai-style
+slug: niulai-style
+version: 1.3.0
+description: 生成《牛来》动画风格的图像与视频。提供两种视觉风格：水墨海报风（官方宣传质感）与粗糙低多边形动画风（影片本身的低成本 3D 观感）。
+author: GoodTime
+category: 内容创作
+tags:
+  - 图像生成
+  - 视频生成
+  - 风格化
+  - AI绘画
+triggers:
+  - 牛来风格
+  - 牛来海报
+  - 牛来动画
+  - NiuLai style
+  - 生成牛来图片
+  - 牛来风格视频
+license: MIT
+homepage: https://github.com/GoodTimeGGB/niulai-style
+permissions:
+  - image_generation
+  - video_generation

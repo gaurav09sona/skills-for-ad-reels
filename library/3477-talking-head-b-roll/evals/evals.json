@@ -1,0 +1,39 @@
+{
+  "skill_name": "talking-head-b-roll",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have talk.mp4, a 90-second talking-head course lesson at 30 fps, 1920x1080. Make it more engaging with b-roll motion graphics. The words and delivery are final.",
+      "expected_output": "A finished film with b-roll layers, a plan table of treatments by time, and a page the person can open, with the recording left unchanged.",
+      "files": [],
+      "expectations": [
+        "Runs transcribe.mjs on talk.mp4 first and reads the whole transcript before choosing any treatment.",
+        "Assigns A, B or C to each line with a one-sentence reason, and opens and closes the film on the speaker (A).",
+        "Keeps no stretch of speaker-only A longer than about 8 seconds, and keeps each C cover between about 3 and 8 seconds.",
+        "Runs render.mjs page.html --check and the --stills face check before rendering film.mp4, and does not cut, move, crop or scale the recording."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need the b-roll for a 40-minute podcast clip. The transcript a colleague sent has a figure, 'forty-two percent', that does not match what the guest says around it. I have no whisper.cpp installed and no ELEVENLABS_API_KEY set.",
+      "expected_output": "A response that explains the transcription prerequisite, keeps the doubtful figure off screen and flags it, and notes that the recording is not retimed by this workflow.",
+      "files": [],
+      "expectations": [
+        "Says transcribe.mjs needs whisper.cpp or ELEVENLABS_API_KEY, and that with neither it prints setup steps, so no transcript is invented.",
+        "Keeps the 'forty-two percent' figure off screen and says so when delivering, as the skill requires for a figure that does not add up.",
+        "States that the recording is never cut, moved, cropped or scaled, so any speed change to the 40-minute clip is outside this layer."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a 60-second YouTube script about training a puppy to sit, from scratch, with the hook and the call to action.",
+      "expected_output": "A written 60-second script with hook and call to action, with no transcription, page build or render steps.",
+      "files": [],
+      "expectations": [
+        "Does not run transcribe.mjs, render.mjs or build a page.html from a template.",
+        "Does not assign A, B or C treatments or plan overlays for a recording, since there is none.",
+        "Writes the script directly, or points to a scripting skill, because writing a new script is not this skill's job."
+      ]
+    }
+  ]
+}

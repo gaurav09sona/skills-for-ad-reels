@@ -1,0 +1,9 @@
+Bu videoda montaj yok. Çünkü bu video derlendi. Bir yapay zeka ajanı tarafından, kare kare.
+
+İşte tüm hat: ses mikslenir, canvas kare çizer, Chrome yakalar, FFmpeg MP4'e basar. Montaj yok. Her şey prosedürel.
+
+Kurulum tek satır. Ses miksi tek komut. Render tek komut. Çıktı: 960 kare.
+
+Yirmi kural, on üç poz, on dokuz font — tek klasörde.
+
+Hepsi GitHub'da — tek komutla kurulur. Kendi videolarını üret, yıldızı da ver.

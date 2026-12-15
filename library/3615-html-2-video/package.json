@@ -1,0 +1,11 @@
+{
+  "name": "html-2-video",
+  "version": "1.0.0",
+  "description": "Render any browser animation to video with alpha channel via clock spoofing",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0"
+  }
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: EvoLink API documentation
+    url: https://evolink.ai/docs/en/api-manual/video-series/seedance2.5/seedance-2.5-text-to-video
+    about: Check the current official Seedance 2.5 contract and availability before filing an integration issue

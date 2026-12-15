@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image to Codex Pet"
+  short_description: "Turn reference images into Codex desktop pets"
+  default_prompt: "Use $image-to-codex-pet to turn the attached image into a Codex-compatible animated desktop pet while preserving the character's identity and visual style."

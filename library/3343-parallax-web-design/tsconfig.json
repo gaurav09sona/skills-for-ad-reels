@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["node"]
+  },
+  "include": [
+    "templates/parallax-react/**/*.ts",
+    "templates/parallax-react/**/*.tsx",
+    "tests/js/**/*.ts",
+    "e2e/**/*.ts",
+    "tools/**/*.mjs"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

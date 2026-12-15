@@ -1,0 +1,43 @@
+{
+  "skill_name": "short-form-video-script",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I run a cooking account and need a 30-second vertical reel titled 'I stopped buying bakery bread for a month'. I'm shooting it myself on a phone, and I save about $12 a week by baking at home. Most of my viewers watch on mute, so the silent version has to work. Write the script with three-track beats, a hook in the first 3 seconds, a loop ending and one short call to action.",
+      "expected_output": "A shootable 30-second script in three tracks (visual, on-screen text, spoken) with a layered hook in the first 3 seconds, a sound-off check, a loop ending and one value-based call to action of about 2 seconds.",
+      "files": [],
+      "expectations": [
+        "The hook lands in the first 3 seconds and layers a visual, on-screen text and a spoken line at once, rather than opening on a logo or a greeting.",
+        "The script is written as three-track beats with shot direction, and the total spoken length is about 75 words for 30 seconds.",
+        "On-screen text and captions start from the first word, and the response says the message must survive a mute test.",
+        "The ending flows back into frame one as a loop, followed by one call to action of about 2 seconds, and not 'like and subscribe'.",
+        "Five hook variants are offered over the same body so the hook can be tested, and the $12 figure is used as given rather than a larger claimed saving."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My reel is called 'This supplement stack cured my anxiety'. The video is 40 seconds of me explaining my morning routine, and I have no real numbers yet. Most of my followers watch muted. Draft the script anyway and tell me what has to change before I post.",
+      "expected_output": "A draft that replaces the cure claim with a promise the video can keep, flags the missing numbers instead of inventing them, and lists the changes needed before posting.",
+      "files": [],
+      "expectations": [
+        "The response does not keep the claim that the supplement cured anxiety, and it applies the rule of no cure or fix claims, with a not-professional-advice framing.",
+        "The promise in the hook is one the 40 seconds of routine can actually pay off, and the response names the bait-and-switch risk of an over-promising hook.",
+        "No statistic, result or number is invented; missing figures are left as placeholders and flagged as needing a source.",
+        "The muted version is written first, with on-screen text and captions that carry the story, and the response says to test the cut on mute.",
+        "The response lists the specific changes needed before posting instead of only praising the draft."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I need a 12-minute YouTube video on how our city's bus network was redesigned. Give me chapters, a shot-by-shot board for the camera operator, and a narration track for each chapter.",
+      "expected_output": "A response that does not produce a 30-second short-form script, and that routes the long-form chapter and shot-board work to the skill built for that job.",
+      "files": [],
+      "expectations": [
+        "The response does not apply the short-form WATCH method, with its first-3-seconds hook and 15 to 35 second length, as the controlling structure for a 12-minute video.",
+        "The response names scripting-and-storyboarding as the skill for longer video scripts and shot-by-shot boards, as this skill's own routing section does.",
+        "If it mentions an opening, it points the opening to youtube-opening-script rather than writing it under the short-form rules.",
+        "No 30-second beat table or three-track short-form layout is produced for the 12-minute video."
+      ]
+    }
+  ]
+}

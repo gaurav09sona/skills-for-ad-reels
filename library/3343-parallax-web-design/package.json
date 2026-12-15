@@ -1,0 +1,26 @@
+{
+  "name": "parallax-web-design-dev",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Dev/test tooling for the parallax-web-design skill. Generated starters have zero runtime dependencies.",
+  "type": "module",
+  "scripts": {
+    "lint": "node tools/lint.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}
