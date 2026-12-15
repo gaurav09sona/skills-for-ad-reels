@@ -1,0 +1,18 @@
+{
+  "component_name": "GolfAppDashboard",
+  "description": "A dashboard interaction within a golf app, showcasing transitions between a main 'Goals' screen and full-screen modals for various actions, featuring interactive 3D golf balls with dynamic animations.",
+  "source": "https://x.com/spottedinprod/status/2005755600433733745",
+  "key_animations": [
+    "3D golf ball rotation (rotateY 390deg with overshoot)",
+    "Color transition: grayscale → green/yellow",
+    "Pulsing glow effect on active state",
+    "Modal slide in/out transitions"
+  ],
+  "key_colors": {
+    "background": "#1C1C1E",
+    "green": "#A8F042",
+    "yellow": "#FEE331",
+    "grayscale": "#C2C2C2"
+  },
+  "key_easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+}

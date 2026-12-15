@@ -1,0 +1,30 @@
+{
+  "id": "whiteboard",
+  "name": "Whiteboard explainer",
+  "version": "1.1.0",
+  "description": "An explainer drawn live on one glossy dry-erase board: handwriting written stroke by stroke, floating markers, a magnet coin, a felt eraser and a camera that travels across the board. Ships a foley generator for the marker sounds.",
+  "family": "explainer",
+  "dim": "2d",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "inspired_by": [
+    {
+      "repo": "github.com/lemomo-ai/lemo-opuscar (styles/whiteboard)",
+      "licence": "MIT",
+      "what": "stroke-by-stroke single-line lettering, floating pens, magnets, eraser and travelling camera concepts; engine rewritten as classic script"
+    }
+  ],
+  "read_first": [
+    "STYLE.md"
+  ],
+  "entry": "TEMPLATES.md"
+}

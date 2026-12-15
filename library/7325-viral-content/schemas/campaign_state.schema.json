@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "campaign_state.schema.json",
+  "title": "Campaign State",
+  "type": "object",
+  "required": ["campaign_id", "mode", "status", "brief", "artifacts", "assumptions", "evidence", "decisions", "open_risks"],
+  "properties": {
+    "campaign_id": {"type": "string"},
+    "mode": {"enum": ["full_strategy", "production", "diagnostic", "repurpose", "rapid_lab", "learning_loop"]},
+    "status": {"enum": ["intake", "research", "concept", "production", "review", "experiment", "published", "analysis", "blocked", "complete"]},
+    "brief": {"type": ["object", "null"]},
+    "artifacts": {"type": "object"},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "claim", "source"],
+        "properties": {
+          "type": {"enum": ["observed", "reported", "inferred", "hypothesis"]},
+          "claim": {"type": "string"},
+          "source": {"type": "string"},
+          "date": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision", "reason"],
+        "properties": {
+          "decision": {"type": "string"},
+          "reason": {"type": "string"},
+          "alternative_rejected": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "open_risks": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"enum": ["low", "medium", "high"]},
+    "next_agent": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

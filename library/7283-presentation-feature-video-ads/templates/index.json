@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "pack_name": "Presentation Feature Templates",
+  "selection_rule": "Read this compact file first. Shortlist up to 3 templates from metadata and visual preview cues, matching product context, input language, layout variety, and motion tempo. Read only those preview docs. Read exactly one design doc after selection.",
+  "template_count": 6,
+  "delivery_model": {
+    "presentation_file": "single_html",
+    "css_js_mode": "inline",
+    "dependency_policy": "zero_dependencies"
+  },
+  "visual_preview_surface": "templates/*/preview.md",
+  "format_targets": [
+    "16:9",
+    "9:16"
+  ],
+  "templates": [
+    {
+      "id": "presentation-feature-core",
+      "title": "Presentation Feature Core",
+      "status": "ready",
+      "is_default": true,
+      "use_when": "You want the strongest adaptive video-ad default: an input-derived micro-scene inventory, contextual modern product UI/mockups, full-bleed reveals, proof-grid moments, input-led language, layered motion with varied families, minimal player-like transport, and closed dual-aspect QA.",
+      "avoid_when": "You need a quieter or more print-led editorial aesthetic or a text-heavy keynote feel.",
+      "style_authority": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ],
+      "preview_doc": "templates/presentation-feature-core/preview.md",
+      "design_doc": "templates/presentation-feature-core/design.md",
+      "reference_examples": [
+        "templates/presentation-feature-core/examples/about-us-brief.md",
+        "templates/presentation-feature-core/examples/pricing-brief.md"
+      ],
+      "generation_refs": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ]
+    },
+    {
+      "id": "soft-editorial",
+      "title": "Soft Editorial",
+      "status": "ready",
+      "is_default": false,
+      "use_when": "You want a warm editorial layer on top of the current base style, with calmer centered statements, soft paper contrast, and sparse copy.",
+      "avoid_when": "You need darker, more forceful commercial contrast or dense copy blocks.",
+      "style_authority": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ],
+      "preview_doc": "templates/soft-editorial/preview.md",
+      "design_doc": "templates/soft-editorial/design.md",
+      "reference_examples": [],
+      "generation_refs": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ]
+    },
+    {
+      "id": "emerald-editorial",
+      "title": "Emerald Editorial",
+      "status": "ready",
+      "is_default": false,
+      "use_when": "You want magazine-cover enterprise confidence with richer masthead rhythm, premium contrast, concise copy, and strong proof-grid or stat-wall scenes.",
+      "avoid_when": "You need casual, playful, or low-formality motion, or a text-heavy layout.",
+      "style_authority": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ],
+      "preview_doc": "templates/emerald-editorial/preview.md",
+      "design_doc": "templates/emerald-editorial/design.md",
+      "reference_examples": [],
+      "generation_refs": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ]
+    },
+    {
+      "id": "vellum",
+      "title": "Vellum",
+      "status": "ready",
+      "is_default": false,
+      "use_when": "You want a dark, quiet, scholarly editorial variant with very sparse, near-textless beats, full-bleed atmospherics, and slow-breathing motion.",
+      "avoid_when": "You need brighter pop color, louder CTA energy, or lots of on-screen copy.",
+      "style_authority": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ],
+      "preview_doc": "templates/vellum/preview.md",
+      "design_doc": "templates/vellum/design.md",
+      "reference_examples": [],
+      "generation_refs": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ]
+    },
+    {
+      "id": "capsule",
+      "title": "Capsule",
+      "status": "ready",
+      "is_default": false,
+      "use_when": "You want modular rounded cards, friendlier commercial energy, short labels, clean multi-card UI states, and structured proof-grid comparisons.",
+      "avoid_when": "You need austere or highly institutional formality or a paragraph-led layout.",
+      "style_authority": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ],
+      "preview_doc": "templates/capsule/preview.md",
+      "design_doc": "templates/capsule/design.md",
+      "reference_examples": [],
+      "generation_refs": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ]
+    },
+    {
+      "id": "cobalt-grid",
+      "title": "Cobalt Grid",
+      "status": "ready",
+      "is_default": false,
+      "use_when": "You want sharp design-research typography, high structure, centered analytic beats, and label-light motion.",
+      "avoid_when": "You need soft warmth, playful expressiveness, or a text-heavy narrative.",
+      "style_authority": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ],
+      "preview_doc": "templates/cobalt-grid/preview.md",
+      "design_doc": "templates/cobalt-grid/design.md",
+      "reference_examples": [],
+      "generation_refs": [
+        "reference/STYLE_GUIDE.md",
+        "reference/scene-grammar.json"
+      ]
+    }
+  ]
+}

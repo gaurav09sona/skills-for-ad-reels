@@ -1,0 +1,49 @@
+{
+  "name": "nexora-animation-engine",
+  "version": "1.9.0",
+  "private": true,
+  "description": "Consolidated anime 3D production skill and runtime: Whisper ASR, Rhubarb lip cues, VRM/VRMA, motion capture, emotional dialogue direction, cinematic camera, Runway/OpenAI adapters, DaVinci FCPXML and automatic QC.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "setup": "bash scripts/setup_runtime.sh",
+    "doctor": "python scripts/doctor.py",
+    "create:video": "python scripts/create_and_produce.py",
+    "produce:video": "python scripts/produce.py",
+    "render:3d": "node scripts/render_3d.mjs",
+    "qa:video": "python scripts/quality_check.py",
+    "lipsync:analyze": "python scripts/lipsync_from_audio.py",
+    "validate:motion": "python scripts/validate_motion_plan.py",
+    "install:rhubarb": "python scripts/install_rhubarb.py",
+    "voices": "python scripts/download_voice_models.py",
+    "self-test": "python scripts/self_test.py",
+    "transcribe": "python scripts/transcribe_whisper.py",
+    "voice:direct": "python scripts/emotional_voice_direction.py",
+    "mocap:extract": "python scripts/mocap_extract.py",
+    "mocap:retarget": "python scripts/mocap_retarget.py",
+    "provider:runway": "python scripts/providers/runway_client.py",
+    "provider:image": "python scripts/providers/openai_image.py",
+    "davinci:export": "python scripts/davinci_fcpxml.py",
+    "qc:automatic": "python scripts/automatic_quality_control.py",
+    "install:whisper": "bash scripts/install_optional_tools.sh whisper",
+    "install:mocap": "bash scripts/install_optional_tools.sh mocap",
+    "install:optional": "bash scripts/install_optional_tools.sh all",
+    "qc:full": "python scripts/automatic_quality_control.py",
+    "provider:openai-image": "python scripts/providers/openai_image.py",
+    "release:audit": "python scripts/release_audit.py",
+    "test:offline": "python scripts/self_test.py --duration 18 --language id-ID"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "@pixiv/three-vrm": "3.6.0",
+    "@pixiv/three-vrm-animation": "3.6.0",
+    "playwright": "1.65.1"
+  },
+  "nexoraRelease": {
+    "releaseDate": "2026-11-29",
+    "claudeSkillFormat": "single-skill-root-SKILL.md",
+    "dependencyVerification": "docs/DEPENDENCIES_VERIFIED_2026-11-29.md"
+  }
+}

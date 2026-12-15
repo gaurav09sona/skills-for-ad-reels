@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rigged 3D Character"
+  short_description: "Create, rig, animate, and preview 3D characters"
+  default_prompt: "Use $rigged-3d-character to create a rigged, animated 3D character from this idea: a desert guardian with articulated wings."

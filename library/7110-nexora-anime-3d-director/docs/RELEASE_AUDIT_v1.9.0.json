@@ -1,0 +1,93 @@
+{
+  "release": "NEXORA 1.9.0",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "required-source-files",
+      "status": "passed",
+      "missing": []
+    },
+    {
+      "name": "package-version-and-pinned-dependencies",
+      "status": "passed",
+      "version": "1.9.0",
+      "mismatches": {}
+    },
+    {
+      "name": "root-and-nested-director-skill-match",
+      "status": "passed"
+    },
+    {
+      "name": "no-secrets-model-weights-or-runtime-vendor-folders",
+      "status": "passed",
+      "unexpected": []
+    },
+    {
+      "name": "python-source-count",
+      "status": "passed",
+      "count": 26
+    },
+    {
+      "name": "python-compileall",
+      "status": "passed",
+      "returncode": 0,
+      "detail": ""
+    },
+    {
+      "name": "node-check:web/cinematic-camera.js",
+      "status": "passed",
+      "returncode": 0,
+      "detail": ""
+    },
+    {
+      "name": "node-check:web/main.js",
+      "status": "passed",
+      "returncode": 0,
+      "detail": ""
+    },
+    {
+      "name": "node-check:web/motion.js",
+      "status": "passed",
+      "returncode": 0,
+      "detail": ""
+    },
+    {
+      "name": "node-check:web/phoneme-viseme.js",
+      "status": "passed",
+      "returncode": 0,
+      "detail": ""
+    },
+    {
+      "name": "node-check:scripts/render_3d.mjs",
+      "status": "passed",
+      "returncode": 0,
+      "detail": ""
+    },
+    {
+      "name": "node-check:scripts/render_args.mjs",
+      "status": "passed",
+      "returncode": 0,
+      "detail": ""
+    },
+    {
+      "name": "bash-check:scripts/setup_runtime.sh",
+      "status": "passed",
+      "returncode": 0,
+      "detail": ""
+    },
+    {
+      "name": "bash-check:scripts/install_optional_tools.sh",
+      "status": "passed",
+      "returncode": 0,
+      "detail": ""
+    },
+    {
+      "name": "bash-check:RUN_NEXORA.sh",
+      "status": "passed",
+      "returncode": 0,
+      "detail": ""
+    }
+  ],
+  "checkCount": 15,
+  "failedCount": 0
+}

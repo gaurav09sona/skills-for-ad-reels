@@ -1,0 +1,24 @@
+{
+  "score_inputs": {
+    "audience_relevance": 0.4,
+    "hook_clarity": 0.3,
+    "promise_payoff_alignment": 0.3,
+    "retention_architecture": 0.4,
+    "audio_motion_congruence": 0.4,
+    "density": 0.5,
+    "social_transmission": 0.2,
+    "originality": 0.3,
+    "platform_fit": 0.4,
+    "accessibility": 0.5,
+    "testability": 0.2
+  },
+  "penalties": {
+    "promise_mismatch": false,
+    "unverified_fact": false,
+    "rights_risk": false,
+    "premature_cta": true,
+    "multi_variable_test": true,
+    "superficial_copy": false,
+    "blocked": false
+  }
+}

@@ -1,0 +1,109 @@
+/* video-studio — title layer (HyperFrames, transparent overlay). Default = the Theuws Consulting house style; per brand,
+   spec.brand overrides the tokens below (titles.js sets them as CSS variables on #root).
+   One stylesheet for 9:16 and 16:9: titles.js puts .portrait or .landscape on #root. */
+@font-face { font-family: "Fraunces"; src: url("fonts/Fraunces.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 100 800; }
+@font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-SemiBold.otf") format("opentype"); font-weight: 600; }
+@font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-Bold.otf") format("opentype"); font-weight: 700; }
+
+:root { --font-head: "Fraunces"; --font-ui: "Inter Display"; --font-mono: "JetBrains Mono";
+  --plate: rgba(15,76,74,0.86); --teal: #0F4C4A; --amber: #D97A2C; --glow: #E8913F; --paper: #FBF8F3; --ink: #1F2B2A; --muted: #6B7A78; --sage: #B9CFCB;
+  /* shape tokens (override per brand via spec.brand): corner radius, shadow, card vignette, heading weight */
+  --radius: 26px; --shadow: 0 12px 70px rgba(0,0,0,0.55); --vignette: rgba(60,45,30,0.22); --head-weight: 900; --border: none; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; background: transparent; }
+#root { position: relative; overflow: hidden; }
+.w { display: inline-block; }
+
+/* ── cards (full frame, paper) ── */
+.card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0) 40%, var(--vignette) 100%),
+    var(--paper); }
+.kicker { font: 600 26px/1.2 var(--font-ui); letter-spacing: 0.2em; color: var(--sage); }
+.card .kicker { color: var(--muted); }
+.head { font: var(--head-weight) 84px/1.02 var(--font-head); color: var(--teal); margin: 14px 0 44px; text-wrap: balance; }
+.head b { color: var(--amber); }
+.panel { background: rgba(255,255,255,0.96); border-left: 10px solid var(--teal); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 48px 56px; }
+.code { font: 400 34px/1.42 var(--font-mono); color: var(--ink); }
+.code .pw { position: relative; }
+.code .cur { position: absolute; left: 100%; color: var(--teal); }
+.count { display: flex; align-items: baseline; gap: 18px; margin-top: 56px; }
+.count .n { font: var(--head-weight) 160px/1 var(--font-head); color: var(--amber); font-variant-numeric: tabular-nums; }
+.count .lbl { font: 700 44px/1 var(--font-ui); color: var(--teal); }
+.foot { margin-top: 48px; }
+.foot .rule { width: 170px; border: 0; border-top: 4px solid var(--teal); margin-bottom: 36px; }
+.foot p { font: 700 42px/1.25 var(--font-ui); color: var(--ink); }
+.foot p + p { color: var(--teal); margin-top: 18px; }
+
+/* ── plates (teal glass) ── */
+.plate { position: absolute; background: var(--plate); border-radius: var(--radius); border: var(--border);
+  box-shadow: var(--shadow); padding: 52px 62px; }
+.plate .title { font: var(--head-weight) 68px/1.08 var(--font-head); color: var(--paper); text-wrap: balance; }
+.plate .title.small { font-size: 60px; }
+.plate .quote { font: 700 46px/1.3 var(--font-mono); color: var(--paper); margin: 10px 0 34px; text-wrap: balance; }
+.plate hr { border: 0; border-top: 2px solid rgba(185,207,203,0.35); margin: 0 0 30px; }
+
+/* ── 9:16: plates in the upper band (safe zone), full width ── */
+.portrait .card { padding: 0 90px; }
+.portrait .plate { left: 70px; right: 70px; top: 250px; }
+
+/* ── 16:9: plates in the left third, cards in two columns ──
+   Never centre with transform: GSAP animates transform. Use inset + margin:auto + height:fit-content. */
+.landscape .plate { left: 90px; width: 820px; top: 0; bottom: 60px; margin: auto 0; height: fit-content; }
+.landscape .plate .title { font-size: 58px; } .landscape .plate .title.small { font-size: 50px; }
+.landscape .plate .quote { font-size: 40px; }
+.landscape .card { display: grid; grid-template-columns: 640px 1fr; column-gap: 90px; align-content: center; padding: 0 140px; }
+.landscape .card > :not(.panel) { grid-column: 1; }
+.landscape .card > .panel { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+.landscape .card.nopanel { grid-template-columns: 1fr; }
+.landscape .code { font-size: 30px; }
+.landscape .count .n { font-size: 140px; }
+
+/* ── EU AI label (Art. 50): small, inside the safe band, never over a plate ── */
+.ailabel { position: absolute; display: flex; align-items: center; gap: 14px; font-family: var(--font-ui, 'Inter Display', 'Inter', sans-serif); font-weight: 600;
+  color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.5); opacity: 0; }
+.ailabel img { height: 100%; width: auto; display: block; filter: drop-shadow(0 1px 3px rgba(0,0,0,.45)); }
+.ailabel.dark { color: #111; text-shadow: none; } .ailabel.dark img { filter: none; }
+.portrait .ailabel { left: 70px; bottom: 330px; height: 56px; font-size: 26px; }
+.landscape .ailabel { right: 72px; bottom: 56px; height: 48px; font-size: 22px; }
+
+/* ── end credits (credit): small lines without a plate, on a calm end frame (leader tail, end card).
+   9:16: centred in the upper band (the app UI sits at the bottom); 16:9: bottom left, mirroring the AI label. ── */
+.credit { position: absolute; opacity: 0; color: var(--paper); text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.credit.dark { color: var(--teal); text-shadow: none; }
+.credit p { font: 700 40px/1.3 var(--font-ui); }
+.credit p + p { font: 500 32px/1.3 var(--font-mono); color: inherit; opacity: .8; margin-top: 8px; }
+.portrait .credit { left: 70px; right: 70px; top: 260px; text-align: center; }
+.landscape .credit { left: 72px; bottom: 50px; }
+.landscape .credit p { font-size: 32px; } .landscape .credit p + p { font-size: 26px; }
+
+/* ── source line inside a plate, plate at the bottom ── */
+.plate .bron { font: 500 26px/1.3 var(--font-mono); color: var(--sage); margin-top: 18px; letter-spacing: 0.02em; }
+.portrait .plate.onder { top: auto; bottom: 400px; }
+.landscape .plate.onder { top: auto; bottom: 56px; left: 0; right: 0; width: fit-content; max-width: 1500px; margin: 0 auto; height: fit-content; }
+.landscape .plate .bron { font-size: 22px; }
+
+/* ── key-figure card: paper, left-aligned, big number ── */
+.figure { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; background: var(--paper); padding: 0 90px; }
+.figure .num { font: var(--head-weight) 300px/0.9 var(--font-head); color: var(--teal); font-variant-numeric: tabular-nums; }
+.figure .num .noemer { font: 600 64px/1 var(--font-ui); color: var(--ink); margin-left: 24px; }
+.figure .label { font: var(--head-weight) 68px/1.12 var(--font-head); color: var(--ink); margin-top: 48px; text-wrap: balance; max-width: 900px; }
+.figure .bron { font: 500 28px/1.3 var(--font-mono); color: var(--muted); margin-top: 56px; padding-top: 22px; border-top: 2px solid var(--muted); width: fit-content; }
+.landscape .figure { padding: 0 160px; }
+.landscape .figure .num { font-size: 260px; } .landscape .figure .label { font-size: 60px; max-width: 1300px; }
+
+/* ── credit top right (16:9: a mid-film CTA, scenario.md S-PR07) ── */
+.landscape .credit.boven { left: auto; right: 72px; bottom: auto; top: 56px; text-align: right; }
+.portrait .credit.boven { top: 140px; }
+
+/* ── subtitle (sub, Extended): bottom centre, max. 2 lines, black box at 80%. 9:16 above the app UI and the AI label;
+   16:9 above the AI label (bottom right). Readable on white (screen recordings of documents) and on dark footage. ── */
+.sub { position: absolute; left: 60px; right: 60px; opacity: 0; display: flex; justify-content: center; pointer-events: none; }
+.sub p { background: rgba(0,0,0,0.80); color: #fff; font: 600 44px/1.28 var(--font-ui); padding: 10px 22px 12px; border-radius: 6px;
+  text-align: center; white-space: pre; max-width: 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* white-space: pre — only the line breaks from the spec; the browser never wraps by itself (2 lines became 4 in QA),
+   and a line that is too long runs out of frame and so gets caught by the layout gate (check-titles.sh). Max. 42 chars per line. */
+.landscape .sub { bottom: 120px; }
+.portrait .sub { bottom: 420px; } .portrait .sub p { font-size: 44px; }   /* 42 characters ≈ 980 px: fits within 1080 */

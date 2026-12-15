@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content_brief.schema.json",
+  "title": "Content Brief",
+  "type": "object",
+  "required": ["objective", "audience", "promise", "platforms", "language", "evidence_assets"],
+  "properties": {
+    "objective": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": {"enum": ["reach", "selection", "retention", "shares", "saves", "comments", "follows", "conversion"]},
+        "secondary": {"type": "array", "items": {"type": "string"}},
+        "conversion_event": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "audience": {
+      "type": "object",
+      "required": ["segment", "context", "problem_or_desire"],
+      "properties": {
+        "segment": {"type": "string", "minLength": 3},
+        "context": {"type": "string"},
+        "problem_or_desire": {"type": "string"},
+        "awareness_level": {"enum": ["unaware", "problem_aware", "solution_aware", "expert", "mixed"]},
+        "market": {"type": "string"}
+      }
+    },
+    "promise": {"type": "string", "minLength": 5},
+    "proof": {"type": "string"},
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["tiktok", "instagram_reels", "youtube_shorts", "other"]}
+    },
+    "language": {"type": "string"},
+    "duration_target_seconds": {"type": ["number", "null"], "minimum": 3, "maximum": 180},
+    "tone": {"type": "array", "items": {"type": "string"}},
+    "brand_constraints": {"type": "array", "items": {"type": "string"}},
+    "evidence_assets": {"type": "array", "items": {"type": "string"}},
+    "production_assets": {"type": "array", "items": {"type": "string"}},
+    "rights_status": {"enum": ["confirmed", "partial", "unknown"]},
+    "deadline": {"type": ["string", "null"], "format": "date-time"},
+    "baseline": {"type": ["object", "null"]},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

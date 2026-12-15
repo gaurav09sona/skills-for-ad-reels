@@ -1,0 +1,63 @@
+{
+  "archive": "NEXORA-Reference-Inputs-Original.zip",
+  "purpose": "Byte-for-byte preservation of files uploaded by the user for NEXORA review. Original contents were not rewritten or merged into the new plugin source.",
+  "created_utc": "2026-11-28T13:34:26.496288+00:00",
+  "files": [
+    {
+      "archive_path": "original-uploads/1001060807.mp4",
+      "uploaded_filename": "1001060807.mp4",
+      "bytes": 6021554,
+      "sha256": "b748f9e972b5831f13345a2aa6cbf23b0b35e85b421ab644f82ec6b2f38bb91e",
+      "preserved_unchanged": true
+    },
+    {
+      "archive_path": "original-uploads/audio_master (1).wav",
+      "uploaded_filename": "audio_master (1).wav",
+      "bytes": 4320044,
+      "sha256": "4023dd8dc747b3d51269f29bc72c7e0947566d7a5235e6e32eeda7afcb333761",
+      "preserved_unchanged": true
+    },
+    {
+      "archive_path": "original-uploads/motion_plan (1).json",
+      "uploaded_filename": "motion_plan (1).json",
+      "bytes": 18605,
+      "sha256": "d95f358afe7d29c676be5b96ccb23d088cfef1e14ec4062c47b7f84079966ce3",
+      "preserved_unchanged": true
+    },
+    {
+      "archive_path": "original-uploads/cartoon-short-kit.zip",
+      "uploaded_filename": "cartoon-short-kit.zip",
+      "bytes": 444936,
+      "sha256": "784c07e36df5e91ddf93c78a1dde6b98b3aa3e3c37cadff03c5603d3971ce788",
+      "preserved_unchanged": true
+    },
+    {
+      "archive_path": "original-uploads/SKILL (1).md",
+      "uploaded_filename": "SKILL (1).md",
+      "bytes": 14934,
+      "sha256": "2ac0bf5f2ab7a689b3751050df664920d7763392a9287b0ce8d7254ea4cfc2ed",
+      "preserved_unchanged": true
+    },
+    {
+      "archive_path": "original-uploads/SKILL.md",
+      "uploaded_filename": "SKILL.md",
+      "bytes": 6138,
+      "sha256": "b94d543b9a921a4544b5c2a659ff06eafe83f4b6b61c8c63e60b381917c1e23d",
+      "preserved_unchanged": true
+    },
+    {
+      "archive_path": "original-uploads/buat-video-ai (2).zip",
+      "uploaded_filename": "buat-video-ai (2).zip",
+      "bytes": 14201,
+      "sha256": "438c6fb5f464ffbd4c5982597297a3b33ec2752c5c79f6d6e66a8ca47a30af9c",
+      "preserved_unchanged": true
+    },
+    {
+      "archive_path": "original-uploads/buat-video-ai.skill",
+      "uploaded_filename": "buat-video-ai.skill",
+      "bytes": 13886,
+      "sha256": "738fbbcdadb394cb4440ea6a37047d375ebd8a63d35a70c33c2444d2babb6ef2",
+      "preserved_unchanged": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "component_name": "Pokemon_Card_Collection_App",
+  "description": "A mobile application showcasing a collection of Pokemon cards with interactive 3D rotation, and smooth transitions between a grid view and a detailed card view.",
+  "source": "https://x.com/spottedinprod/status/1997660108076056613",
+  "key_animations": [
+    "3D card rotation loop (rotateY ±15deg continuous)",
+    "Grid-to-detail hero transition with scale",
+    "Card scales from 0.357 → 1.0 with translate",
+    "Bounce easing for playful feel"
+  ],
+  "key_colors": {
+    "background": "#F8F8FA",
+    "card_shadow": "rgba(0, 0, 0, 0.1)",
+    "blue_accent": "#007BFF"
+  },
+  "key_easing": "cubic-bezier(0.68, -0.55, 0.265, 1.55)"
+}

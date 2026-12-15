@@ -1,0 +1,53 @@
+version: 1.0.0
+language_policy:
+  respond_in_user_language: true
+  technical_fields: english
+
+router:
+  default_mode: full_strategy
+  trend_research_required_when_current: true
+  integrity_review_required: true
+  adversarial_critic_required: true
+  experiment_plan_required_for_publish: true
+
+production:
+  default_aspect_ratio: "9:16"
+  default_resolution: "1080x1920"
+  default_hook_variants: 5
+  default_concept_variants: 4
+  max_final_hooks: 3
+  sound_off_fallback_required: true
+  captions_required: true
+
+scoring:
+  weights:
+    audience_relevance: 12
+    hook_clarity: 12
+    promise_payoff_alignment: 12
+    retention_architecture: 14
+    audio_motion_congruence: 10
+    density: 8
+    social_transmission: 10
+    originality: 8
+    platform_fit: 6
+    accessibility: 4
+    testability: 4
+  penalties:
+    promise_mismatch: 20
+    unverified_fact: 15
+    rights_risk: 15
+    premature_cta: 5
+    multi_variable_test: 5
+    superficial_copy: 10
+
+quality_gates:
+  minimum_publishable_score: 70
+  minimum_integrity_score: 4
+  minimum_proof_score: 3
+  block_overrides_score: true
+
+experiments:
+  one_dominant_variable: true
+  require_metric_definition: true
+  require_baseline: false
+  max_next_tests: 3

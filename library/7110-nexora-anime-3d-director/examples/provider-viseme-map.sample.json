@@ -1,0 +1,7 @@
+{
+  "events": [
+    {"startSeconds": 0.35, "endSeconds": 0.48, "viseme": "MBP", "characterId": "char-protagonist"},
+    {"startSeconds": 0.48, "endSeconds": 0.66, "viseme": "AA", "characterId": "char-protagonist"},
+    {"startSeconds": 1.80, "endSeconds": 1.94, "viseme": "EE", "characterId": "char-guardian"}
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "davinci-resolve-ui-click-map/v1",
+  "updated_at": "2026-07-08T00:00:00Z",
+  "window_profile": {
+    "title_hint": "DaVinci Resolve Studio",
+    "layout_hint": "edit",
+    "reference_width": 1703,
+    "reference_height": 1015
+  },
+  "points": {
+    "effects.search_box": {
+      "x": 660,
+      "y": 102,
+      "nx": 0.387552,
+      "ny": 0.100493,
+      "reference_width": 1703,
+      "reference_height": 1015,
+      "kind": "click",
+      "group": "effects",
+      "notes": "Search field in the Edit-page effects library"
+    },
+    "effects.video_transitions.category": {
+      "x": 522,
+      "y": 181,
+      "nx": 0.306518,
+      "ny": 0.178325,
+      "reference_width": 1703,
+      "reference_height": 1015,
+      "kind": "click",
+      "group": "effects",
+      "notes": "Video Transitions category in the left effects browser"
+    },
+    "effects.resolve_fx.filters": {
+      "x": 496,
+      "y": 343,
+      "nx": 0.29125,
+      "ny": 0.338424,
+      "reference_width": 1703,
+      "reference_height": 1015,
+      "kind": "click",
+      "group": "effects",
+      "notes": "Resolve FX > Filters section"
+    },
+    "effects.transition_list.dissolvenza_incrociata": {
+      "x": 706,
+      "y": 267,
+      "nx": 0.414563,
+      "ny": 0.263054,
+      "reference_width": 1703,
+      "reference_height": 1015,
+      "kind": "click",
+      "group": "effects",
+      "notes": "Cross dissolve row in the visible transition list"
+    },
+    "effects.transition_list.stacco_dolce": {
+      "x": 706,
+      "y": 383,
+      "nx": 0.414563,
+      "ny": 0.37734,
+      "reference_width": 1703,
+      "reference_height": 1015,
+      "kind": "click",
+      "group": "effects",
+      "notes": "Soft cut row in the visible transition list"
+    },
+    "timeline.selected_clip_center": {
+      "x": 323,
+      "y": 745,
+      "nx": 0.189665,
+      "ny": 0.734975,
+      "reference_width": 1703,
+      "reference_height": 1015,
+      "kind": "drop-zone",
+      "group": "timeline",
+      "notes": "Generic selected-clip drop area for effect application"
+    },
+    "timeline.cut_line_primary": {
+      "x": 393,
+      "y": 745,
+      "nx": 0.230769,
+      "ny": 0.734975,
+      "reference_width": 1703,
+      "reference_height": 1015,
+      "kind": "drop-zone",
+      "group": "timeline",
+      "notes": "Generic cut point for a transition drop"
+    }
+  },
+  "effect_bindings": {
+    "Dissolvenza incrociata": {
+      "source_point": "effects.transition_list.dissolvenza_incrociata",
+      "drop_point": "timeline.cut_line_primary",
+      "notes": "Drag the transition from the list to a cut point"
+    },
+    "Stacco dolce": {
+      "source_point": "effects.transition_list.stacco_dolce",
+      "drop_point": "timeline.cut_line_primary",
+      "notes": "Alternative softer transition at the cut"
+    }
+  }
+}

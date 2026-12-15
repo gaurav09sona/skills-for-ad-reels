@@ -1,0 +1,6 @@
+start,end,spoken_line,on_screen_text,visual_action,audio_cue,narrative_function,retention_risk
+0,2.2,"Questo messaggio sembra educato, ma chiede al prospect di fare quattro lavori.",4 lavori mentali,Quattro highlight sul messaggio.,Quattro click brevi.,selection,Gli highlight devono essere leggibili su mobile.
+2.2,7.0,"Deve capire chi sei, valutare la proposta, scegliere un orario e scrivere una risposta.",capire · valutare · scegliere · scrivere,Le parole sostituiscono gli highlight.,"Bed discreto, accenti sulle quattro parole.",orientation,Non superare due righe di testo.
+7.0,14.5,Riduci la richiesta a una decisione semplice e dimostra che hai già fatto il lavoro.,1 decisione,Il vecchio messaggio scorre fuori; appare la riscrittura.,Whoosh corto sulla transizione.,continuation,La riscrittura deve apparire abbastanza a lungo.
+14.5,20.5,"Per esempio: ho notato X. Ti mando due righe con l'idea, oppure non è una priorità adesso?","Sì, mandami l'idea / Non ora",Cursor evidenzia le due opzioni.,Musica quasi assente durante la prova.,payoff,"Mantenere la frase naturale, non manipolatoria."
+20.5,24.0,Salvalo e controlla quante decisioni stai chiedendo nel prossimo messaggio.,Conta le decisioni,Le quattro parole iniziali collassano in una.,Raccordo con il primo click.,transmission,CTA breve e successiva al payoff.

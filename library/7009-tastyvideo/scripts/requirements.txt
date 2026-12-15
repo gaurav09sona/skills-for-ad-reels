@@ -1,0 +1,6 @@
+# Core tier: sound effects, the mix, subtitles, contact sheets, QA. Install: sh scripts/setup.sh core
+numpy
+scipy
+soundfile
+soxr
+pillow

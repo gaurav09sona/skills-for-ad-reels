@@ -1,0 +1,3 @@
+# Music tier: audio/pluck.py (numba). audio/sampler.py needs only the core tier plus sample libraries you download yourself
+# (see scripts/README.md, "Sampled instruments"). Install: sh scripts/setup.sh music
+numba

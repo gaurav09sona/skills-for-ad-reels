@@ -1,0 +1,224 @@
+{
+  "component_name": "3D_Notification_Deck_Shuffle",
+  "description": "A floating 3D card stack that cycles through content items with a depth-based shuffle animation, topped by a floating notification badge.",
+  "container": {
+    "width": "400px (viewport estimation)",
+    "height": "400px (viewport estimation)",
+    "perspective": "1200px",
+    "background": "transparent",
+    "display": "flex",
+    "flex_direction": "column",
+    "align_items": "center",
+    "justify_content": "center",
+    "gap": "20px"
+  },
+  "elements": [
+    {
+      "name": "notification_badge",
+      "type": "container",
+      "styles": {
+        "height": "36px",
+        "padding": "4px 12px 4px 4px",
+        "background": "#2D3436",
+        "border_radius": "20px",
+        "display": "flex",
+        "align_items": "center",
+        "gap": "8px",
+        "box_shadow": "0 8px 16px rgba(0,0,0,0.2)",
+        "color": "#FFFFFF",
+        "font_family": "Inter, system-ui, sans-serif",
+        "font_weight": "600",
+        "font_size": "14px",
+        "z_index": "100"
+      },
+      "children": [
+        {
+          "name": "badge_icon",
+          "type": "icon_container",
+          "styles": {
+            "width": "28px",
+            "height": "28px",
+            "background": "#4B5563",
+            "border_radius": "50%",
+            "display": "flex",
+            "align_items": "center",
+            "justify_content": "center"
+          }
+        },
+        {
+          "name": "badge_count",
+          "type": "text",
+          "content": "25"
+        }
+      ]
+    },
+    {
+      "name": "deck_wrapper",
+      "type": "container",
+      "styles": {
+        "width": "180px",
+        "height": "240px",
+        "position": "relative",
+        "transform_style": "preserve-3d",
+        "transform": "rotateX(15deg) rotateY(0deg) rotateZ(-5deg)"
+      }
+    },
+    {
+      "name": "card_item",
+      "type": "card",
+      "styles": {
+        "width": "100%",
+        "height": "100%",
+        "position": "absolute",
+        "background": "#FFFFFF",
+        "border_radius": "16px",
+        "box_shadow": "0 4px 20px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.05)",
+        "overflow": "hidden",
+        "border": "1px solid rgba(0,0,0,0.05)",
+        "top": "0",
+        "left": "0",
+        "backface_visibility": "hidden"
+      },
+      "states": {
+        "front": {
+          "transform": "translate3d(0, 0, 0) scale(1)",
+          "opacity": "1",
+          "filter": "brightness(100%)"
+        },
+        "middle": {
+          "transform": "translate3d(15px, 15px, -40px) scale(0.95)",
+          "opacity": "1",
+          "filter": "brightness(95%)"
+        },
+        "back": {
+          "transform": "translate3d(30px, 30px, -80px) scale(0.90)",
+          "opacity": "0.8",
+          "filter": "brightness(90%)"
+        }
+      }
+    }
+  ],
+  "typography": {
+    "header_card": {
+      "font_family": "Merriweather, Georgia, serif",
+      "font_size": "18px",
+      "line_height": "1.3",
+      "font_weight": "700",
+      "color": "#111827"
+    },
+    "sub_text": {
+      "font_family": "Inter, sans-serif",
+      "font_size": "10px",
+      "color": "#6B7280",
+      "text_transform": "uppercase",
+      "letter_spacing": "0.5px"
+    }
+  },
+  "colors": {
+    "badge_bg": "#2D3436",
+    "badge_text": "#FFFFFF",
+    "badge_icon_bg": "#505860",
+    "card_bg": "#FFFFFF",
+    "text_primary": "#000000",
+    "text_secondary": "#6B7280",
+    "shadow_color": "rgba(0, 0, 0, 0.15)"
+  },
+  "animations": [
+    {
+      "name": "badge_float",
+      "trigger": "loop",
+      "sequence": [
+        {
+          "target": "notification_badge",
+          "property": "transform",
+          "from": "translateY(0px)",
+          "to": "translateY(-8px)",
+          "duration_ms": 2000,
+          "easing": "ease-in-out",
+          "notes": "Infinite yoyo loop to simulate levitation"
+        }
+      ]
+    },
+    {
+      "name": "card_cycle",
+      "trigger": "auto_interval",
+      "sequence": [
+        {
+          "target": "active_card (front)",
+          "property": "transform",
+          "from": "translate3d(0, 0, 0)",
+          "to": "translate3d(-150%, 20%, 0) rotateZ(-15deg)",
+          "duration_ms": 400,
+          "easing": "cubic-bezier(0.4, 0.0, 0.2, 1)"
+        },
+        {
+          "target": "active_card (front)",
+          "property": "z-index",
+          "from": "3",
+          "to": "0",
+          "duration_ms": 0,
+          "delay_ms": 400
+        },
+        {
+          "target": "active_card (moving_to_back)",
+          "property": "transform",
+          "from": "translate3d(-150%, 20%, 0) rotateZ(-15deg)",
+          "to": "translate3d(30px, 30px, -80px) scale(0.90)",
+          "duration_ms": 400,
+          "delay_ms": 400,
+          "easing": "cubic-bezier(0.4, 0.0, 0.2, 1)"
+        }
+      ]
+    },
+    {
+      "name": "card_advancement",
+      "trigger": "concurrent_with_card_cycle",
+      "sequence": [
+        {
+          "target": "middle_card",
+          "property": "transform",
+          "from": "translate3d(15px, 15px, -40px) scale(0.95)",
+          "to": "translate3d(0, 0, 0) scale(1)",
+          "duration_ms": 500,
+          "delay_ms": 100,
+          "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+        },
+        {
+          "target": "back_card",
+          "property": "transform",
+          "from": "translate3d(30px, 30px, -80px) scale(0.90)",
+          "to": "translate3d(15px, 15px, -40px) scale(0.95)",
+          "duration_ms": 500,
+          "delay_ms": 100,
+          "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+        }
+      ]
+    }
+  ],
+  "interaction_flow": [
+    {
+      "step": 1,
+      "state": "Idle",
+      "description": "Card 1 is Front, Card 2 Middle, Card 3 Back. Badge is bobbing gently."
+    },
+    {
+      "step": 2,
+      "trigger": "Timer (every 3s) or Click",
+      "action": "Shuffle",
+      "description": "Front card swipes left and retreats to back stack position. Middle and Back cards spring forward to fill the gap."
+    },
+    {
+      "step": 3,
+      "state": "New Order",
+      "description": "Card 2 is now Front. Card 3 is Middle. Card 1 is Back."
+    }
+  ],
+  "implementation_notes": [
+    "Use CSS 'transform-style: preserve-3d' on the deck_wrapper to ensure Z-axis translations work correctly.",
+    "The 'spring' effect on the cards moving forward (middle -> front) is crucial. Use a cubic-bezier with values > 1 (e.g., 0.34, 1.56, 0.64, 1) to create a slight overshoot.",
+    "The front card exiting should feel like a swipe: fast start, linear exit.",
+    "The badge should have its own separate floating animation loop (using sine wave easing) that is independent of the card shuffle.",
+    "For the card content, apply 'backface-visibility: hidden' to prevent rendering glitches during the 3D transforms.",
+    "The background grid in the video is decoration, but subtle shadows on the cards are essential to sell the depth. Use darker shadows for cards further back."
+  ]
+}

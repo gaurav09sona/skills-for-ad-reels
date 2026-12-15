@@ -1,0 +1,30 @@
+{
+  "id": "stick-metaphor",
+  "name": "Stick-figure metaphor Short",
+  "version": "1.0.0",
+  "description": "Vertical-first silent motivational Short: white round-head stick figures on pure black, grey props, one yellow accent for the point, six separate 4 s metaphors and a looping reversal question.",
+  "family": "stick",
+  "dim": "2d",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "read_first": [
+    "STYLE.md"
+  ],
+  "inspired_by": [
+    {
+      "repo": "genre: stick-figure metaphor Shorts (no channel assets)",
+      "licence": "ideas only",
+      "what": "motion grammar and beat structure of the genre; all characters, palette, type and code are original"
+    }
+  ],
+  "entry": "TEMPLATES.md"
+}

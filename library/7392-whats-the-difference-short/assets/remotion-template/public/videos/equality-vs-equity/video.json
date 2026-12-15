@@ -1,0 +1,48 @@
+{
+  "id": "equality-vs-equity",
+  "title": "Equality vs. Equity",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "captionsEnabled": false,
+  "captions": [],
+  "scenes": [
+    {
+      "id": "scene-01",
+      "image": "videos/equality-vs-equity/images/scene-01.png",
+      "durationInSeconds": 2.3,
+      "fit": "cover",
+      "transition": { "type": "cut" }
+    },
+    {
+      "id": "scene-02",
+      "image": "videos/equality-vs-equity/images/scene-02.png",
+      "durationInSeconds": 2.3,
+      "fit": "cover",
+      "transition": { "type": "cut" }
+    },
+    {
+      "id": "scene-03",
+      "image": "videos/equality-vs-equity/images/scene-03.png",
+      "durationInSeconds": 2,
+      "fit": "cover",
+      "transition": { "type": "pop" }
+    },
+    {
+      "id": "scene-04",
+      "image": "videos/equality-vs-equity/images/scene-04.png",
+      "durationInSeconds": 5,
+      "fit": "cover",
+      "transition": { "type": "cut" },
+      "motion": { "type": "zoom", "from": 1, "to": 1.02 }
+    },
+    {
+      "id": "scene-05",
+      "image": "videos/equality-vs-equity/images/scene-05.png",
+      "durationInSeconds": 5,
+      "fit": "cover",
+      "transition": { "type": "cut" },
+      "motion": { "type": "zoom", "from": 1, "to": 1.02 }
+    }
+  ]
+}

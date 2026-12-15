@@ -1,0 +1,4 @@
+interface:
+  display_name: "DaVinci Resolve Video Editor"
+  short_description: "Edit, sync, and QC polished Resolve videos."
+  default_prompt: "Use $davinci-resolve-video-editor to build or revise a polished Resolve video with non-destructive timelines, AI-human safety checks, and final QC."

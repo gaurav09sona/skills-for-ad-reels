@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "performance_report.schema.json",
+  "title": "Performance Report",
+  "type": "object",
+  "required": ["platform", "published_at", "metric_definitions", "metrics", "diagnosis", "confidence"],
+  "properties": {
+    "platform": {"type": "string"},
+    "published_at": {"type": "string", "format": "date-time"},
+    "window": {"type": "string"},
+    "metric_definitions": {"type": "object"},
+    "metrics": {"type": "object"},
+    "retention_curve": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["elapsed_ratio", "value"],
+        "properties": {
+          "elapsed_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+          "value": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "baseline_comparison": {"type": ["object", "null"]},
+    "qualitative_signals": {"type": "array", "items": {"type": "string"}},
+    "diagnosis": {
+      "type": "object",
+      "required": ["primary", "alternatives", "evidence", "cannot_conclude"],
+      "properties": {
+        "primary": {"type": "string"},
+        "alternatives": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"type": "array", "items": {"type": "string"}},
+        "cannot_conclude": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "next_tests": {"type": "array", "maxItems": 3, "items": {"type": "string"}},
+    "confidence": {"enum": ["low", "medium", "high"]}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Viral Content"
+  short_description: "Build measurable creator content systems."
+  default_prompt: "Use $viral-content to turn this brief into a production packet, quality gates, and a measurable experiment plan."

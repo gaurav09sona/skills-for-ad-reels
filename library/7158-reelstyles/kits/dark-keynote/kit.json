@@ -1,0 +1,31 @@
+{
+  "id": "dark-keynote",
+  "name": "Dark Keynote",
+  "version": "1.0.0",
+  "description": "Software-launch film on a dark navy stage: hairline grid, one mint accent, UI windows that snap to a grid on the beat, a giant number from glyph noise.",
+  "family": "ui",
+  "dim": "2d",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "inspired_by": [
+    {
+      "repo": "lemo-opuscar/styles/dark-keynote",
+      "licence": "MIT",
+      "what": "style grammar only (stage, snap grid, light reveal, number scramble); all code and palette rewritten"
+    }
+  ],
+  "read_first": [
+    "STYLE.md",
+    "STORY.md"
+  ],
+  "entry": "TEMPLATES.md"
+}

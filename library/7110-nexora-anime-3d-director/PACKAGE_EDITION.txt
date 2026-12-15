@@ -1,0 +1,1 @@
+NEXORA v1.9.0 — Claude single-Skill upload edition. Root SKILL.md is the entry point. Historical release ZIPs, original source-media archive, intermediate snapshots, design boards, and old demo artifacts are intentionally kept in the Full Source Archive edition.

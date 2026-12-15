@@ -1,0 +1,33 @@
+{
+  "name": "whats-the-difference-shorts-project",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "sync": "python scripts/sync_registry.py --project .",
+    "dev": "npm run sync && remotion studio --no-open",
+    "render": "npm run sync && remotion render",
+    "lint": "eslint src && tsc",
+    "validate:sample": "python scripts/validate_video.py --project . --video-id equality-vs-equity --allow-missing-audio",
+    "test": "npm run sync && npm run lint && npm run validate:sample"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.488",
+    "@remotion/cli": "4.0.488",
+    "@remotion/media": "4.0.488",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.488"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.488",
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "eslint": "9.19.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

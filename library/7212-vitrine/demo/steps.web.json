@@ -1,0 +1,15 @@
+{
+  "type": "web",
+  "url": "http://127.0.0.1:8899",
+  "viewport": { "width": 1440, "height": 900 },
+  "device_scale_factor": 2,
+  "steps": [
+    { "action": "goto", "url": "/" },
+    { "action": "wait", "ms": 1100 },
+    { "action": "click", "selector": "#tab-90", "pause_ms": 1500 },
+    { "action": "click", "selector": "#nav-customers", "pause_ms": 1700 },
+    { "action": "click", "selector": "#btn-new-report", "pause_ms": 1100 },
+    { "action": "type", "selector": "#report-name", "text": "Q3 revenue review", "delay_ms": 52, "pause_ms": 800 },
+    { "action": "click", "selector": "#btn-create", "pause_ms": 1600 }
+  ]
+}

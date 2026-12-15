@@ -1,0 +1,6 @@
+interface:
+  display_name: "话题到数字人口播视频"
+  short_description: "把具体话题推进为有证据、有字幕、有封面的数字人口播成片"
+  default_prompt: "使用 $topic-to-digital-human-video 把这个具体话题制作成有事实依据的完整数字人口播视频。"
+policy:
+  allow_implicit_invocation: true

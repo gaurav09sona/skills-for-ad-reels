@@ -1,0 +1,175 @@
+/* 首页「让图动起来」：变量与字号沿用 picker.html 内联样式。标签与按钮一律不透明底，避免背景浮图透过来影响文字 */
+
+.motion-sec { padding-bottom: 8px; }
+.motion-body { min-width: 0; }
+
+.motion-fig { margin: 0; min-width: 0; }
+.motion-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: #070B11; border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+}
+.motion-frame img, .motion-frame video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.motion-frame img.broken { visibility: hidden; }
+.motion-tag {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  padding: 4px 10px; font: 600 13px/1.4 var(--sans); color: var(--strong);
+  background: var(--bg); border-bottom-right-radius: 5px; pointer-events: none;
+}
+.motion-cap { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--mut); min-height: 40px; display: flex; align-items: center; }
+.motion-play { min-width: 112px; background: var(--bg); }
+
+.motion-note, .motion-hint, .motion-status { margin-top: 8px; font-size: 14px; line-height: 1.65; color: var(--mut); }
+.motion-status:empty { display: none; }
+.motion-status { color: var(--strong); }
+.motion-hint { font-size: 13px; }
+
+/* 画风库「会动」角标：纯展示，不接收指针事件，点击仍落在画风卡上 */
+.motion-badge {
+  position: absolute; right: 8px; bottom: 8px; z-index: 2; pointer-events: none;
+  padding: 2px 8px; font: 600 12px/1.5 var(--sans); color: var(--strong);
+  background: var(--bg); border: 1px solid var(--green); border-radius: 5px;
+}
+.motion-lib-item .thumb { position: relative; }
+.motion-lib-item .thumb .motion-lib-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  pointer-events: none; opacity: 0; transition: opacity .25s;
+}
+.motion-lib-item.is-moving .thumb .motion-lib-video { opacity: 1; }
+
+/* 详情页动态缩略图 */
+.motion-dlg { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); min-width: 0; }
+.motion-dlg-title { margin-bottom: 8px; font-size: 13px; color: var(--mut); }
+.motion-dlg .motion-frame { max-width: 320px; }
+.motion-dlg .motion-cap { min-height: 0; }
+
+@media (max-width: 640px) {
+  .motion-compare { gap: 8px; }
+  .motion-title-text { font-size: 17px; }
+  .motion-play { width: 100%; min-width: 0; padding: 6px 8px; }
+  .motion-cap { font-size: 13px; }
+  .motion-dlg .motion-frame { max-width: 100%; }
+  .motion-badge { right: 6px; bottom: 6px; }
+  .motion-group-name { min-width: 0; width: 100%; }
+}
+
+/* 减少动态效果：只显示海报帧，不出播放按钮、角标和动态画面 */
+@media (prefers-reduced-motion: reduce) {
+  .motion-play, .motion-hint, .motion-fig-dyn, .motion-badge, .motion-lib-video { display: none !important; }
+  .motion-compare { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+}
+
+/* 作品直接上墙：小原图、大动态，同一张卡片内对照。 */
+.motion-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 24px; margin-top:24px; }
+.motion-card { min-width:0; padding:12px; border:1px solid var(--line); border-radius:18px; background:var(--bg); }
+.motion-intro { margin:12px 0 0; max-width:55em; color:var(--mut); font-size:15px; line-height:1.8; }
+.motion-card>.motion-frame { border:0; border-radius:9px; aspect-ratio:16/9; }
+.motion-original { position:relative; flex:0 0 90px; height:74px; padding:4px; overflow:hidden; border:1px solid var(--line); border-radius:6px; background:var(--bg); }
+.motion-original img { display:block; width:100%; height:100%; object-fit:contain; }
+.motion-original .motion-tag { font-size:10px; padding:1px 5px; }
+.motion-pair .motion-frame { border:0; border-radius:9px; }
+.motion-pair video { object-fit:contain; }
+.motion-card .motion-tag { top:8px; left:8px; border-radius:20px; padding:4px 8px; font-size:11px; }
+.motion-tag-live::before { content:''; display:inline-block; width:6px; height:6px; background:var(--green); border-radius:50%; margin-right:5px; }
+.motion-card-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px 2px 2px; }
+.motion-card-foot h3 { margin:0; font:600 15px/1.5 var(--sans); }
+.motion-actions { display:flex; flex-shrink:0; gap:12px; }
+.motion-toggle,.motion-enlarge { appearance:none; border:0; background:none; color:var(--mut); cursor:pointer; font:12px/1.5 var(--sans); padding:4px 0; }
+.motion-toggle:hover,.motion-enlarge:hover { color:var(--strong); }
+.motion-toggle:focus-visible,.motion-enlarge:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+.motion-lightbox { padding:16px; border:1px solid var(--line); border-radius:16px; color:var(--strong); background:var(--bg); width:min(1100px,92vw); max-height:94vh; }
+.motion-lightbox::backdrop { background:rgba(0,0,0,.8); }
+.motion-lightbox>button { display:block; margin:0 0 12px auto; }
+.motion-lightbox video { display:block; max-width:100%; max-height:78vh; margin:auto; }
+@media(max-width:900px) { .motion-gallery { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:480px) { .motion-card { padding:8px; border-radius:12px; } .motion-card-foot { align-items:flex-start; } .motion-card-foot h3 { font-size:13px; } .motion-tag { font-size:10px; } }
+@media(prefers-reduced-motion:reduce) { .motion-tag-live::before { display:none; } }
+.motion-card-foot { gap:12px; min-height:96px; }
+.motion-caption { min-width:0; }
+.motion-caption h3 { margin:0; font-size:18px; line-height:1.5; color:var(--strong); }
+.motion-caption p { margin:6px 0 0; font-size:12px; color:var(--mut); }
+.motion-actions { display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; padding:6px 2px 2px; }
+.motion-actions button,.motion-actions a { padding:4px 0; border:0; background:var(--bg); font:500 13px/1.6 var(--sans); color:var(--mut); text-decoration:none; cursor:pointer; }
+.motion-actions a:nth-last-child(2) { margin-left:auto; }
+.motion-actions button:hover,.motion-actions a:hover { color:var(--green); }
+.motion-actions button:focus-visible,.motion-actions a:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+.motion-brand { margin-top:28px; border-top:1px solid var(--line); padding-top:20px; color:var(--mut); }
+.motion-brand summary { cursor:pointer; font-size:14px; }
+.motion-brand-gallery { max-width:800px; grid-template-columns:minmax(0,1fr); }
+@media(max-width:480px) { .motion-caption h3 { font-size:16px; } .motion-original { flex-basis:72px; height:64px; } .motion-actions { gap:5px 13px; } }
+
+/* 单支横版展示：原图保持实际画幅，未选作品不挂载媒体。 */
+.motion-choices { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 16px; }
+.motion-choices[hidden] { display:none; }
+.motion-choices button { appearance:none; padding:10px 16px; border:1px solid var(--line); border-radius:24px; background:var(--bg); color:var(--mut); cursor:pointer; font:500 14px/1.5 var(--sans); }
+.motion-choices button[aria-selected="true"] { border-color:var(--green); color:var(--green); }
+.motion-choices button:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+.motion-exhibit .motion-card { padding:20px; }
+.motion-pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,3.4fr); align-items:end; gap:20px; }
+.motion-source { min-width:0; margin:0; }
+.motion-source a { display:block; }
+.motion-source img { display:block; width:100%; height:auto; border-radius:6px; }
+.motion-source figcaption { margin-top:10px; color:var(--mut); font:12px/1.6 var(--sans); }
+.motion-pair .motion-frame img,.motion-pair .motion-frame video { object-fit:contain; }
+.motion-frame .motion-gif[hidden] { display:none; }
+.motion-gif { z-index:1; }
+.motion-card>.motion-caption { margin:20px 0 12px; }
+.motion-brand-gallery { margin-top:20px; }
+@media(max-width:640px) {
+  .motion-exhibit .motion-card { padding:12px; }
+  .motion-pair { display:flex; flex-direction:column-reverse; align-items:stretch; gap:14px; }
+  .motion-source { width:34%; }
+  .motion-card>.motion-caption { margin-top:16px; }
+  .motion-choices { gap:7px; }
+  .motion-choices button { padding:8px 12px; font-size:12px; }
+}
+
+/* 分类作品墙：画面为主，原文与下载在展开层。 */
+.motion-filter-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:24px; }
+.motion-filter-bar .motion-choices { margin:0; }
+.motion-pause-all { flex-shrink:0; appearance:none; border:1px solid var(--line); border-radius:24px; padding:10px 16px; color:var(--mut); background:var(--bg); font:500 14px/1.5 var(--sans); cursor:pointer; }
+.motion-pause-all:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+.motion-category-description { color:var(--mut); font:15px/1.8 var(--sans); margin:16px 0 0; }
+.motion-exhibit.motion-gallery { margin-top:24px; gap:32px 28px; }
+.motion-exhibit .motion-card { padding:0 0 16px; border:0; border-radius:0; }
+.motion-pair { position:relative; grid-template-columns:minmax(0,1fr) minmax(0,3.16fr); gap:8px; align-items:end; }
+.motion-source { position:relative; }
+.motion-pair-legend { display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; color:var(--mut); font:12px/1.6 var(--sans); }
+.motion-legend-live::before { content:''; display:inline-block; width:6px; height:6px; margin-right:6px; border-radius:50%; background:var(--green); }
+.motion-card .motion-source figcaption { display:none; }
+.motion-source img,.motion-pair .motion-frame { border-radius:12px; }
+.motion-source figcaption { position:absolute; top:8px; left:8px; right:8px; width:fit-content; margin:0; border-radius:20px; padding:3px 8px; font:11px/1.4 var(--sans); color:var(--strong); background:var(--bg); }
+.motion-arrow { position:absolute; z-index:3; top:50%; left:24%; transform:translate(-50%,-50%); width:30px; height:30px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--bg); color:var(--strong); font:22px/1 var(--sans); pointer-events:none; }
+.motion-pair-wide .motion-arrow { top:auto; bottom:18px; }
+.motion-caption p { font-size:14px; line-height:1.7; }
+.motion-card>.motion-caption { margin:16px 0 6px; }
+.motion-actions { gap:18px; }
+.motion-details { margin-top:10px; color:var(--mut); font:13px/1.8 var(--sans); }
+.motion-details summary { cursor:pointer; width:fit-content; }
+.motion-detail-content { padding:12px 0 4px; color:var(--mut); font:14px/1.85 var(--sans); }
+.motion-detail-content p { margin:6px 0; }
+.motion-context-title { color:var(--strong); font-weight:600; }
+.motion-detail-content blockquote { margin:12px 0; padding:4px 0 4px 16px; border-left:2px solid var(--green); }
+.motion-meta { font-size:12px; }
+.motion-downloads { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:12px; }
+.motion-downloads a,.motion-gif-toggle { color:var(--green); }
+.motion-gif-toggle { appearance:none; border:0; background:var(--bg); padding:8px 0; font:13px/1.6 var(--sans); cursor:pointer; }
+.motion-lightbox { width:min(1280px,94vw); padding:16px 20px; overflow:auto; }
+.motion-lightbox video { width:100%; max-height:68vh; object-fit:contain; }
+.motion-modal-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding-top:12px; }
+.motion-modal-controls h3 { margin:0 auto 0 0; font:600 18px/1.5 var(--sans); }
+.motion-lightbox .motion-detail-content { max-width:70em; }
+@media(max-width:1199px) { .motion-exhibit.motion-gallery { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:640px) {
+  .motion-filter-bar { align-items:flex-start; flex-wrap:wrap; gap:12px; }
+  .motion-pause-all { font-size:12px; padding:7px 12px; }
+  .motion-exhibit .motion-card { padding:0 0 14px; }
+  .motion-pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,3.16fr); gap:6px; }
+  .motion-arrow { display:grid; width:22px; height:22px; font-size:16px; }
+  .motion-source { width:auto; }
+  .motion-source figcaption { top:4px; left:4px; right:4px; font-size:9px; padding:2px 5px; }
+  .motion-caption p,.motion-category-description { font-size:13px; }
+  .motion-lightbox { padding:10px; }
+  .motion-modal-controls h3 { width:100%; }
+}

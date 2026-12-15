@@ -1,0 +1,4 @@
+interface:
+  display_name: "HappyWan Prompt Writing"
+  short_description: "Turn briefs and references into HappyWan video prompts"
+  default_prompt: "Use $happywan-pe-en to turn my scene idea or reference media into a ready-to-use HappyWan prompt."

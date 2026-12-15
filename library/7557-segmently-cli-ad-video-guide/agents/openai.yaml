@@ -1,0 +1,7 @@
+interface:
+  display_name: "Segmently CLI Ad Video Guide"
+  short_description: "Plan, fix, render and download ad creative videos through Segmently CLI"
+  default_prompt: "Use $segmently-cli-ad-video-guide to plan, fix or render my ad creative video with the Segmently CLI."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+{
+  "fps": 24,
+  "voiceSensitivity": 1.5,
+  "musicSensitivity": 1.1,
+  "motionSensitivity": 1.2,
+  "noiseFloor": 0.012,
+  "attackMs": 55,
+  "releaseMs": 190,
+  "mapping": {
+    "voice": ["mouthOpen", "jawIntensity", "expressionIntensity", "bodySway"],
+    "music": ["bodySway", "cameraShake", "particleEmission", "beatPulse"]
+  },
+  "note": "RMS amplitude drives approximate mouth opening; phoneme-accurate visemes require alignment data."
+}

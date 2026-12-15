@@ -1,0 +1,257 @@
+{
+  "component_name": "PokemonCardHeroTransition",
+  "description": "A seamless shared-element transition from a grid view to an immersive, gyro-responsive 3D detail view with holographic glare effects.",
+  "container": {
+    "width": "393px",
+    "height": "852px",
+    "border_radius": "40px",
+    "background": "#F2F2F7",
+    "padding": "0",
+    "display": "block",
+    "position": "relative"
+  },
+  "elements": [
+    {
+      "name": "grid_container",
+      "type": "container",
+      "styles": {
+        "display": "grid",
+        "grid_template_columns": "repeat(3, 1fr)",
+        "gap": "10px",
+        "padding": "16px",
+        "background": "#FFFFFF"
+      }
+    },
+    {
+      "name": "card_element",
+      "type": "image/div",
+      "styles": {
+        "aspect_ratio": "0.718",
+        "border_radius": "6px",
+        "background_size": "cover",
+        "position": "relative",
+        "transform_style": "preserve-3d",
+        "will_change": "transform, width, height, top, left"
+      },
+      "states": {
+        "grid": {
+          "width": "110px",
+          "height": "153px",
+          "border_radius": "6px",
+          "box_shadow": "0 2px 4px rgba(0,0,0,0.1)"
+        },
+        "detail": {
+          "width": "300px",
+          "height": "418px",
+          "border_radius": "14px",
+          "box_shadow": "0 20px 50px rgba(0,0,0,0.3)"
+        }
+      }
+    },
+    {
+      "name": "holo_overlay",
+      "type": "overlay",
+      "styles": {
+        "position": "absolute",
+        "top": "0",
+        "left": "0",
+        "width": "100%",
+        "height": "100%",
+        "border_radius": "inherit",
+        "background": "linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.4) 35%, rgba(255, 255, 255, 0.2) 40%, transparent 50%)",
+        "mix_blend_mode": "overlay",
+        "opacity": "0",
+        "pointer_events": "none",
+        "z_index": "2"
+      }
+    },
+    {
+      "name": "detail_backdrop",
+      "type": "container",
+      "styles": {
+        "position": "fixed",
+        "top": "0",
+        "left": "0",
+        "width": "100%",
+        "height": "100%",
+        "z_index": "10",
+        "opacity": "0",
+        "pointer_events": "none"
+      },
+      "states": {
+        "active": {
+          "opacity": "1",
+          "background": "#DED6F0"
+        }
+      }
+    },
+    {
+      "name": "bottom_sheet",
+      "type": "container",
+      "styles": {
+        "position": "absolute",
+        "bottom": "0",
+        "left": "0",
+        "width": "100%",
+        "height": "auto",
+        "background": "#FFFFFF",
+        "border_top_left_radius": "24px",
+        "border_top_right_radius": "24px",
+        "padding": "24px 24px 40px 24px",
+        "transform": "translateY(100%)",
+        "box_shadow": "0 -10px 30px rgba(0,0,0,0.05)"
+      }
+    },
+    {
+      "name": "card_title",
+      "type": "text",
+      "styles": {
+        "font_family": "system-ui, -apple-system, sans-serif",
+        "font_size": "24px",
+        "font_weight": "700",
+        "color": "#333333",
+        "letter_spacing": "0.3px"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "name": "open_card_transition",
+      "trigger": "click",
+      "sequence": [
+        {
+          "target": "card_element",
+          "property": "layout",
+          "from": "grid_rect",
+          "to": "center_screen_rect",
+          "duration_ms": 500,
+          "delay_ms": 0,
+          "easing": "cubic-bezier(0.19, 1, 0.22, 1)"
+        },
+        {
+          "target": "detail_backdrop",
+          "property": "opacity",
+          "from": "0",
+          "to": "1",
+          "duration_ms": 300,
+          "delay_ms": 0,
+          "easing": "ease-out"
+        },
+        {
+          "target": "bottom_sheet",
+          "property": "transform",
+          "from": "translateY(100%)",
+          "to": "translateY(0%)",
+          "duration_ms": 400,
+          "delay_ms": 100,
+          "easing": "cubic-bezier(0.19, 1, 0.22, 1)"
+        }
+      ]
+    },
+    {
+      "name": "3d_tilt_idle",
+      "trigger": "device_orientation_or_mouse_move",
+      "sequence": [
+        {
+          "target": "card_element",
+          "property": "transform",
+          "from": "rotateX(0deg) rotateY(0deg)",
+          "to": "dynamic based on cursor/gyro (-15deg to 15deg)",
+          "duration_ms": 0,
+          "delay_ms": 0,
+          "easing": "linear (immediate response)"
+        },
+        {
+          "target": "holo_overlay",
+          "property": "background-position",
+          "from": "0%",
+          "to": "dynamic based on tilt",
+          "duration_ms": 0,
+          "delay_ms": 0,
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "name": "close_card_transition",
+      "trigger": "drag_down_or_close_btn",
+      "sequence": [
+        {
+          "target": "card_element",
+          "property": "layout",
+          "from": "center_screen_rect",
+          "to": "grid_rect",
+          "duration_ms": 350,
+          "delay_ms": 0,
+          "easing": "cubic-bezier(0.32, 0, 0.67, 0)"
+        },
+        {
+          "target": "detail_backdrop",
+          "property": "opacity",
+          "from": "1",
+          "to": "0",
+          "duration_ms": 250,
+          "delay_ms": 50,
+          "easing": "ease-in"
+        },
+        {
+          "target": "bottom_sheet",
+          "property": "transform",
+          "from": "translateY(0%)",
+          "to": "translateY(100%)",
+          "duration_ms": 200,
+          "delay_ms": 0,
+          "easing": "ease-in"
+        }
+      ]
+    }
+  ],
+  "interaction_flow": [
+    {
+      "step": 1,
+      "trigger": "User taps 'Jolteon' card in grid (00:09)",
+      "animations_triggered": [
+        "open_card_transition"
+      ],
+      "state_changes": [
+        "card_element:grid->detail",
+        "detail_backdrop:hidden->visible",
+        "bottom_sheet:hidden->visible"
+      ]
+    },
+    {
+      "step": 2,
+      "trigger": "User tilts phone or drags finger over card (00:13-00:15)",
+      "animations_triggered": [
+        "3d_tilt_idle"
+      ],
+      "state_changes": [
+        "card_element:transform_update",
+        "holo_overlay:opacity_update"
+      ]
+    },
+    {
+      "step": 3,
+      "trigger": "User swipes down or taps close (00:16)",
+      "animations_triggered": [
+        "close_card_transition"
+      ],
+      "state_changes": [
+        "card_element:detail->grid",
+        "detail_backdrop:visible->hidden",
+        "bottom_sheet:visible->hidden"
+      ]
+    }
+  ],
+  "css_keyframes": {
+    "shimmer": "@keyframes shimmer { 0% { background-position: 200% center; } 100% { background-position: -200% center; } }"
+  },
+  "implementation_notes": [
+    "Use Framer Motion 'layoutId' or View Transitions API for the card expansion. This is the critical part of the effect.",
+    "The 3D tilt requires 'perspective: 1000px' on the container.",
+    "The glare effect is a child div with a gradient. Translate this div opposite to the card's rotation to simulate light reflection physics.",
+    "For the Jolteon background (00:13), extract the dominant color (#DED6F0) and apply it to the backdrop with opacity: 1 during the expanded state.",
+    "Notice the Z-Index handling: The active card must jump to the highest z-index immediately upon click so it renders above neighboring grid items.",
+    "The easing 'cubic-bezier(0.19, 1, 0.22, 1)' is an 'inverse expo' curve that feels very premium\u2014starts fast and lands softly."
+  ]
+}

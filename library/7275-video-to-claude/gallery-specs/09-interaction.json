@@ -1,0 +1,247 @@
+{
+  "component_name": "TriageCardStack",
+  "description": "A Tinder-style swipeable card stack for email/notification triage with spring-physics transitions and depth scaling.",
+  "container": {
+    "width": "393px",
+    "height": "852px",
+    "border_radius": "0px",
+    "background": "#F2F4F6",
+    "box_shadow": "none",
+    "padding": "120px 24px 0 24px",
+    "display": "flex",
+    "gap": "0px"
+  },
+  "elements": [
+    {
+      "name": "instruction_overlay",
+      "type": "container",
+      "styles": {
+        "position": "absolute",
+        "top": "80px",
+        "width": "100%",
+        "text_align": "center",
+        "z_index": "0"
+      },
+      "states": {
+        "default": {
+          "opacity": "1"
+        },
+        "empty_state": {
+          "opacity": "0"
+        }
+      }
+    },
+    {
+      "name": "instruction_pill",
+      "type": "text",
+      "styles": {
+        "font_family": "SF Pro Text, -apple-system, sans-serif",
+        "font_size": "15px",
+        "font_weight": "500",
+        "color": "#1A1A1A",
+        "border": "1.5px solid #1A1A1A",
+        "border_radius": "20px",
+        "padding": "4px 10px",
+        "display": "inline-block",
+        "margin": "0 4px"
+      }
+    },
+    {
+      "name": "card",
+      "type": "container",
+      "styles": {
+        "width": "345px",
+        "height": "220px",
+        "background": "#FFFFFF",
+        "background_image": "url('noise-texture.png') /* opacity 0.03 mix-blend-mode: multiply */",
+        "border_radius": "24px",
+        "box_shadow": "0px 8px 40px rgba(0, 0, 0, 0.08), 0px 2px 8px rgba(0, 0, 0, 0.04)",
+        "border": "1px solid rgba(0,0,0,0.06)",
+        "padding": "24px",
+        "position": "absolute",
+        "transform_origin": "50% 100%"
+      }
+    },
+    {
+      "name": "card_avatar",
+      "type": "image",
+      "styles": {
+        "width": "40px",
+        "height": "40px",
+        "border_radius": "8px",
+        "object_fit": "cover"
+      }
+    },
+    {
+      "name": "card_header_text",
+      "type": "text",
+      "styles": {
+        "font_family": "SF Pro Display, sans-serif",
+        "font_size": "17px",
+        "font_weight": "600",
+        "color": "#000000",
+        "letter_spacing": "-0.01em"
+      }
+    },
+    {
+      "name": "card_subtext",
+      "type": "text",
+      "styles": {
+        "font_family": "SF Pro Text, sans-serif",
+        "font_size": "13px",
+        "font_weight": "400",
+        "color": "#8E8E93",
+        "margin_top": "2px"
+      }
+    },
+    {
+      "name": "summary_pill",
+      "type": "container",
+      "styles": {
+        "background": "#F2F2F7",
+        "border_radius": "6px",
+        "padding": "4px 8px",
+        "font_size": "12px",
+        "color": "#8E8E93",
+        "display": "inline-flex",
+        "align_items": "center",
+        "gap": "4px",
+        "margin_top": "16px"
+      }
+    },
+    {
+      "name": "scribble_loader",
+      "type": "svg",
+      "styles": {
+        "stroke": "#8E8E93",
+        "stroke_width": "2px",
+        "fill": "none",
+        "width": "120px",
+        "opacity": "0"
+      },
+      "states": {
+        "loading": {
+          "opacity": "1"
+        }
+      }
+    }
+  ],
+  "animations": [
+    {
+      "name": "card_drag",
+      "trigger": "pan",
+      "sequence": [
+        {
+          "target": "card (top)",
+          "property": "transform",
+          "from": "translateX(0px) rotate(0deg)",
+          "to": "translateX({deltaX}px) rotate({deltaX * 0.05}deg)",
+          "duration_ms": 0,
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "name": "card_dismiss_left",
+      "trigger": "release (deltaX < -100)",
+      "sequence": [
+        {
+          "target": "card (top)",
+          "property": "transform",
+          "from": "current position",
+          "to": "translateX(-400px) rotate(-15deg)",
+          "duration_ms": 400,
+          "easing": "cubic-bezier(0.165, 0.84, 0.44, 1)"
+        },
+        {
+          "target": "card (top)",
+          "property": "opacity",
+          "from": "1",
+          "to": "0",
+          "duration_ms": 300,
+          "delay_ms": 100,
+          "easing": "ease-out"
+        }
+      ]
+    },
+    {
+      "name": "stack_refill",
+      "trigger": "card_dismiss_left completes",
+      "sequence": [
+        {
+          "target": "card (2nd in stack)",
+          "property": "transform",
+          "from": "scale(0.92) translateY(12px)",
+          "to": "scale(1) translateY(0px)",
+          "duration_ms": 500,
+          "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+        },
+        {
+          "target": "card (3rd in stack)",
+          "property": "transform",
+          "from": "scale(0.84) translateY(24px)",
+          "to": "scale(0.92) translateY(12px)",
+          "duration_ms": 500,
+          "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+        }
+      ]
+    },
+    {
+      "name": "empty_state_reveal",
+      "trigger": "stack length == 0",
+      "sequence": [
+        {
+          "target": "scribble_loader",
+          "property": "stroke-dashoffset",
+          "from": "100%",
+          "to": "0%",
+          "duration_ms": 1200,
+          "easing": "ease-in-out"
+        }
+      ]
+    }
+  ],
+  "interaction_flow": [
+    {
+      "step": 1,
+      "trigger": "User drags top card left",
+      "animations_triggered": [
+        "card_drag"
+      ],
+      "state_changes": [
+        "card:active"
+      ]
+    },
+    {
+      "step": 2,
+      "trigger": "User releases card past threshold (-100px)",
+      "animations_triggered": [
+        "card_dismiss_left",
+        "stack_refill"
+      ],
+      "state_changes": [
+        "stack_index:decrement"
+      ]
+    },
+    {
+      "step": 3,
+      "trigger": "Last card dismissed",
+      "animations_triggered": [
+        "empty_state_reveal"
+      ],
+      "state_changes": [
+        "view:loading"
+      ]
+    }
+  ],
+  "css_keyframes": {
+    "scribble_write": "@keyframes scribble { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }"
+  },
+  "implementation_notes": [
+    "Texture: The premium feel comes from a subtle noise texture (grain) overlaying the white cards. Use a semi-transparent PNG pattern or CSS radial-gradient noise.",
+    "Stack Depth: Use 'z-index' combined with 'transform: scale()' and 'translateY()'. The scale reduction should be around 0.08 per card, and Y-offset around 12px per card.",
+    "Spring Physics: The refill animation (next card moving up) must have a high bounce (cubic-bezier over 1.0) to feel like physical cards snapping into place.",
+    "Rotation on Drag: The rotation calculation should be `deltaX * 0.05` to feel natural. Too much rotation looks cartoonish; too little feels stiff.",
+    "Instruction Pills: Ensure the background instructions are visually behind the stack (z-index -1) but clearly readable."
+  ]
+}

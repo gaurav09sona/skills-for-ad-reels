@@ -1,0 +1,110 @@
+{
+  "id": "ui-launch",
+  "family": "ui-type-abstract",
+  "title": "UI launch",
+  "tagline": "A floating dashboard card with a rising chart, KPI chips and a primary button, soft gradient, cursor about to click.",
+  "best": "App and product launches, SaaS explainers.",
+  "avoid": "Anything that is not software.",
+  "stack": [
+    "Canvas 2D (kit/story-kit.js)",
+    "FFmpeg"
+  ],
+  "alternatives": [
+    "HyperFrames",
+    "HTML + CSS"
+  ],
+  "cost": "free, local",
+  "motion": "Cards float in with a spring, the chart draws, KPIs count up, the cursor moves on a curve and clicks.",
+  "rules": [
+    "White cards on a saturated gradient, large radii.",
+    "Soft, wide shadows.",
+    "One dark primary button."
+  ],
+  "pitfalls": [
+    "Use real UI only if you have rights. Draw your own.",
+    "Keep text readable at 9:16."
+  ],
+  "sources": [
+    "HyperFrames motion graphics blocks"
+  ],
+  "authorTested": false,
+  "inferred": false,
+  "direction": {
+    "concept": "If reaching orbit were an app. Six screens, one cursor, no setting without a consequence.",
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "use": "cards"
+      },
+      {
+        "hex": "#14162b",
+        "use": "text and primary button"
+      },
+      {
+        "hex": "#4a5cff",
+        "use": "brand blue"
+      },
+      {
+        "hex": "#ff5c8a",
+        "use": "rocket pink"
+      },
+      {
+        "hex": "#3bb8ff",
+        "use": "oxygen"
+      },
+      {
+        "hex": "#ffa63d",
+        "use": "fuel"
+      },
+      {
+        "hex": "#1fb978",
+        "use": "success"
+      }
+    ],
+    "type": "Segoe UI Variable: 22 px labels, 34 px titles, 60 px values. Caption white on the gradient.",
+    "light": "Interface light: cards float with a 40 px soft shadow.",
+    "material": "White cards with a 28 px radius on a moving blue-violet-pink gradient.",
+    "camera": "Locked; the card tilts up to 3 degrees with the cursor.",
+    "transition": "The next screen slides in from the right, 0.45 s.",
+    "sound": "Lo-fi bed at 108 bpm, pops for controls, chime for success.",
+    "hero": 6.9,
+    "scenes": [
+      {
+        "beat": "pad",
+        "shot": "Card Liftoff with a picture of the rocket and a field Where to?",
+        "action": "orbit is typed, the cursor clicks How?",
+        "camera": "Locked"
+      },
+      {
+        "beat": "tanks",
+        "shot": "Card Fuel with the open rocket and a donut",
+        "action": "The donut closes to 90%, bars Oxygen and Fuel fill, tag Full",
+        "camera": "Locked"
+      },
+      {
+        "beat": "liftoff",
+        "shot": "Card Launch with a height chart",
+        "action": "The button turns green, the rocket draws the chart line as it climbs out of the card",
+        "camera": "Card shakes 4 px"
+      },
+      {
+        "beat": "turn",
+        "shot": "Card Direction with a dial",
+        "action": "The cursor drags the handle from 0 to 80 degrees, the switch jumps to Sideways",
+        "camera": "Locked"
+      },
+      {
+        "beat": "staging",
+        "shot": "Card Parts with two rows",
+        "action": "Drop is clicked on Stage 1, the row falls out of the card, the speed chart bends upward",
+        "camera": "Locked"
+      },
+      {
+        "beat": "orbit",
+        "shot": "Card Orbit with a small Earth",
+        "action": "The switch Keep falling turns on, message You are in orbit",
+        "camera": "Locked, holds"
+      }
+    ]
+  }
+}

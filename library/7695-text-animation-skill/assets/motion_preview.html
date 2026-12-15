@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Animation Skill - motion preview</title>
+<!-- Needs the Inter font. If Inter is installed on your PC it is used automatically; otherwise the official CDN below loads it (needs internet). -->
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+  :root { color-scheme: light dark; --bg:#f4f4f4; --fg:#111; --card:#fff; --line:#d8d8d8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161616; --fg:#eee; --card:#222; --line:#3a3a3a; } }
+  body { margin:0; padding:20px; background:var(--bg); color:var(--fg); font:14px/1.4 system-ui, sans-serif; }
+  h1 { font-size:18px; margin:0 0 4px; } p.sub { margin:0 0 14px; opacity:.7; }
+  .wrap { max-width:900px; margin:0 auto; }
+  canvas { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+  textarea { width:100%; box-sizing:border-box; padding:8px; font:13px/1.4 ui-monospace, Consolas, monospace; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:6px; }
+  button, select { padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--fg); cursor:pointer; }
+  input[type=range] { flex:1; min-width:200px; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size:12px; opacity:.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Text Animation Skill - motion preview</h1>
+  <p class="sub">Plays the reference animation for your own text. One phrase per line (or separate with <b>//</b>). Put <b>*asterisks*</b> around the keyword. Add <b>:seconds</b> to force a start time.</p>
+  <canvas id="c" width="860" height="446"></canvas>
+  <div class="row">
+    <button id="play">Pause</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0">
+    <span id="tl" class="mono">0.00s</span>
+    <select id="theme"><option value="light">Light background</option><option value="dark">Dark background</option></select>
+    <select id="size"><option value="860x446">Landscape 860x446</option><option value="540x960">Portrait 540x960</option></select>
+  </div>
+  <textarea id="txt" rows="4">*Brands* to motion
+Motion Designer
+Freelance</textarea>
+</div>
+<script>
+/* ===== Reference constants (same values as scripts/plan_animation.py) ===== */
+const R = {
+  anchorX:.50, anchorY:.58, maxLineW:.84, fillSingle:.36, fillTwo:.54, fillLong:.84, emMin:.050, emMax:.105,
+  tracking:-0.03, popScaleShort:1.40, popDurShort:.27, popScale:1.06, popDur:.17,
+  riseEm:.54, riseDur:.37, fadeStart:.13, stagger:.233,
+  zoomFrom:.49, zoomDur:.40, wipeDelay:.067, wipeDur:.33, boxPadX:.20, boxH:.92, tailGap:.13, aloneFill:.64,
+  rcDelay:.07, rcDur:.57, tailStart:.10, typePer:.035,
+  amber:"#FEB101", hopDwell:.067, hopDwellTail:.085, hopSlow:.25, sweepGap:.03, clearAfter:.13, skipEvery:4,
+  capH:.727, gapBetweenBeats:.1, phraseGap:.3
+};
+const easeOut = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const easeInOut = x => { x = Math.min(1, Math.max(0, x)); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; };
+const lerp = (a,b,t) => a + (b-a)*t;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let W = cv.width, H = cv.height;
+
+/* ===== text metrics (canvas, per-weight, tracking applied) ===== */
+function setFont(weight, px){ ctx.font = `${weight} ${px}px Inter, "Inter Variable", system-ui, sans-serif`; ctx.letterSpacing = (R.tracking*px)+'px'; }
+function wEm(text, weight){ setFont(weight, 100); return ctx.measureText(text).width/100; }   // width in em (tracking included)
+function fitEm(totalEm, fill){ const em = fill*W/totalEm; return Math.max(R.emMin*W, Math.min(R.emMax*W, em)); }
+
+/* ===== parsing ===== */
+function parse(text){
+  const raw = text.split(/\s*\/\/\s*|\n/).map(s=>s.trim()).filter(Boolean); const out=[]; let t=0.4;
+  for(const p of raw){ const m = p.match(/\s:(\d+(?:\.\d+)?)\s*$/); let s=p; if(m){ t=parseFloat(m[1]); s=p.slice(0,m.index).trim(); } out.push({s,t}); t+=R.phraseGap; }
+  return out;
+}
+function splitBeats(s){
+  const w = s.split(/\s+/); const ki = w.findIndex(x=>x.startsWith('*')); const beats=[];
+  if(ki<0) return [{kind: w.length===1?'single':'accumulate', words:w}];
+  if(ki>0){ const lead=w.slice(0,ki).map(x=>x.replace(/\*/g,'')); beats.push({kind: lead.length===1?'single':'accumulate', words:lead}); }
+  beats.push({kind:'keyword', words:w.slice(ki).map(x=>x.replace(/\*/g,''))});
+  return beats;
+}
+
+/* ===== beat builders: return {dur, draw(t, theme)} ===== */
+function hopSchedule(n, start, typeEnd, dwell){ dwell=dwell||R.hopDwell; const s=[]; let t=start; for(let k=0;k<n;k++){ s.push(t); t += (typeEnd!=null && t>=typeEnd)? R.hopSlow : dwell; } return {s, end:t}; }
+function activeHop(sched, end, t){ // index of amber letter at time t, or -1
+  for(let k=sched.length-1;k>=0;k--){ if(t>=sched[k]){ const off = (k===sched.length-1)? end : sched[k+1]; return t<off ? k : -1; } } return -1; }
+
+function drawLetters(text, weight, px, leftX, baseY, colorFn, alpha=1, visibleCount=1e9, scale=1, pivot=null, dy=0){
+  setFont(weight, px); ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+  let idx=0;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i]; if(ch===' ') continue; idx++;
+    if(i>=visibleCount) break;
+    const x = leftX + ctx.measureText(text.slice(0,i)).width;
+    ctx.save(); ctx.globalAlpha=alpha; ctx.fillStyle=colorFn(i);
+    if(pivot){ ctx.translate(pivot.x,pivot.y); ctx.scale(scale,scale); ctx.translate(-pivot.x,-pivot.y); }
+    ctx.fillText(ch, x, baseY+dy); ctx.restore();
+  }
+}
+
+function buildSingle(word){
+  const em = fitEm(wEm(word,800), R.fillSingle), short = word.length<=2;
+  const s0 = short?R.popScaleShort:R.popScale, dur = short?R.popDurShort:R.popDur;
+  const cx=R.anchorX*W, cy=R.anchorY*H, base = cy + R.capH*em/2;
+  return {dur, hold:0, draw(t, th){
+    const s = lerp(s0,1,easeOut(t/dur)); setFont(800,em); const w=ctx.measureText(word).width;
+    drawLetters(word,800,em,cx-w/2,base,()=>th.ink,1,1e9,s,{x:cx,y:cy});
+  }};
+}
+
+function buildAccumulate(words){
+  const total = wEm(words.join(' '),800), n=words.length;
+  const em = fitEm(total, Math.min(R.maxLineW, R.fillTwo+0.15*Math.max(0,n-2)));
+  // greedy wrap (extrapolation)
+  const lines=[]; let cur=[]; for(const w of words){ if(cur.length && wEm((cur.concat(w)).join(' '),800)*em > R.maxLineW*W){ lines.push(cur); cur=[w]; } else cur.push(w); } lines.push(cur);
+  const lh=1.05*em, blockH=lh*(lines.length-1), cx=R.anchorX*W, cy=R.anchorY*H;
+  let wi=0, revealEnd=0; const items=[], letterRefs=[];
+  lines.forEach((ln,li)=>{
+    const text=ln.join(' '); setFont(800,em); const lw=ctx.measureText(text).width, left=cx-lw/2, yc=cy-blockH/2+li*lh; let pos=0;
+    ln.forEach(w=>{ const x0=left+ctx.measureText(text.slice(0,pos)).width; items.push({w,x0,yc,ts:wi*R.stagger}); revealEnd=Math.max(revealEnd,wi*R.stagger+R.riseDur); pos+=w.length+1; wi++; });
+    const idxs=[]; for(let i=0;i<text.length;i++) if(text[i]!==' ') idxs.push(i);
+    letterRefs.push({text,left,yc,idxs});
+  });
+  // hop schedule (first letter of beat never amber, skip every 4th, always hit the last)
+  let t=revealEnd+R.sweepGap; const hops=[];
+  letterRefs.forEach((L,li)=>{ let ids=L.idxs.slice(li===0?1:0); const vis=ids.filter((_,j)=> (j%R.skipEvery)!==R.skipEvery-1 || j===ids.length-1); const hs=hopSchedule(vis.length,t); vis.forEach((id,k)=>hops.push({line:li,id,t:hs.s[k]})); t=hs.end; });
+  const sweepEnd=t+R.clearAfter;
+  return {dur:sweepEnd, hold:0, draw(tt, th){
+    const active=hops.filter((h,k)=>{ const next=hops[k+1]; return tt>=h.t && tt < (next? next.t : sweepEnd-R.clearAfter+R.hopDwell); });
+    const hop = active.length? active[active.length-1] : null;
+    items.forEach(it=>{
+      if(tt<it.ts) return; const lin=Math.min(1,(tt-it.ts)/R.riseDur), a=easeOut(lin);
+      const alpha=lerp(R.fadeStart,1,lin), dy=(1-a)*R.riseEm*em; const base=it.yc+R.capH*em/2;
+      const L=letterRefs.find(L=>L.yc===it.yc);
+      // draw word letter by letter so one letter can be amber
+      setFont(800,em); const startIdx=L.text.indexOf(it.w, 0); // word start inside the line
+      let off=0; // find actual start index for this word
+      { let p=0; for(const ww of lines[letterRefs.indexOf(L)]){ if(ww===it.w && Math.abs(L.left+ctx.measureText(L.text.slice(0,p)).width - it.x0)<0.5){ off=p; break; } p+=ww.length+1; } }
+      for(let i=0;i<it.w.length;i++){
+        const gi=off+i, x=L.left+ctx.measureText(L.text.slice(0,gi)).width;
+        const isAmber = hop && letterRefs[hop.line]===L && hop.id===gi;
+        ctx.save(); ctx.globalAlpha=alpha; ctx.fillStyle=isAmber?R.amber:th.ink; ctx.fillText(it.w[i],x,base+dy); ctx.restore();
+      }
+    });
+  }};
+}
+
+function buildKeyword(words){
+  const kw=words[0], tail=words.slice(1).join(' ');
+  const kwEm=wEm(kw,800), tailEm=tail?wEm(tail,700):0, boxEm=kwEm+2*R.boxPadX;
+  const totalEm=boxEm+(tail?R.tailGap+tailEm:0), em=fitEm(totalEm, tail?R.fillLong:R.aloneFill);
+  const aloneEm=R.aloneFill*W/boxEm, A=tail?Math.min(aloneEm/em,2):1;
+  const cx=R.anchorX*W, cy=R.anchorY*H, base=cy+R.capH*em/2;
+  const lineW=totalEm*em, left=cx-lineW/2, boxW=boxEm*em, boxH=R.boxH*em, boxCxFinal=left+boxW/2;
+  const tZoomEnd=R.zoomDur, tW0=tZoomEnd+R.wipeDelay, tW1=tW0+R.wipeDur, tR0=tW1+R.rcDelay, tR1=tR0+R.rcDur, tT0=tW1+R.tailStart, tT1=tT0+R.typePer*Math.max(1,tail.length);
+  const tailLeft=left+boxW+R.tailGap*em;
+  let hopS=[], hopEnd=tW1;
+  const tailIdx=[]; for(let i=0;i<tail.length;i++) if(tail[i]!==' ') tailIdx.push(i);
+  if(tail){ const hs=hopSchedule(tailIdx.length,tT0,tT1,R.hopDwellTail); hopS=hs.s; hopEnd=hs.end; }
+  const dur=(tail?hopEnd+R.clearAfter:tW1);
+  return {dur, hold:0, draw(t, th){
+    // keyword + box transform (alone state -> final)
+    let sc, cxk;
+    const zoom = t<tZoomEnd ? lerp(R.zoomFrom,1,easeOut(t/tZoomEnd)) : 1;
+    if(tail && t>=tR0){ const p=easeOut((t-tR0)/R.rcDur); sc=lerp(A,1,p); cxk=lerp(cx,boxCxFinal,p); } else { sc=A*zoom; cxk=cx; }
+    if(!tail){ sc=zoom; cxk=cx; }
+    // box wipe (left edge fixed in alone state)
+    let bw=0;
+    if(t>=tW0-0.067){ const p= t<tW0 ? 0.0 : easeInOut((t-tW0)/R.wipeDur); bw = t<tW0 ? 3 : Math.max(3, p*boxW); }
+    ctx.save(); ctx.translate(cxk,cy); ctx.scale(sc,sc); ctx.translate(-cxk,-cy);
+    // inside this transform the box is drawn at FINAL size around (cxk,cy)
+    if(bw>0){ ctx.fillStyle=R.amber; ctx.fillRect(cxk-boxW/2, cy-boxH/2+ (R.capH*em/2 - R.capH*em/2), bw, boxH); }
+    setFont(800,em); const kwW=ctx.measureText(kw).width;
+    ctx.fillStyle='#000'; ctx.textBaseline='alphabetic'; ctx.textAlign='left'; ctx.fillText(kw, cxk-boxW/2+R.boxPadX*em, base);
+    ctx.restore();
+    if(tail && t>=tT0){
+      const vis = Math.floor((t-tT0)/R.typePer)+1; const k=activeHop(hopS,hopEnd,t); const ai = k>=0? tailIdx[k] : -1;
+      setFont(700,em);
+      for(let i=0;i<Math.min(vis,tail.length);i++){ if(tail[i]===' ') continue; const x=tailLeft+ctx.measureText(tail.slice(0,i)).width; ctx.fillStyle = (i===ai)?R.amber:th.ink; ctx.fillText(tail[i],x,base); }
+    }
+  }};
+}
+
+/* ===== timeline ===== */
+let timeline=[], total=1, playing=true, t0=performance.now(), tNow=0;
+function themeObj(){ return document.getElementById('theme').value==='dark' ? {bg:'#000', ink:'#fff'} : {bg:'#fff', ink:'#000'}; }
+function build(){
+  const dims=document.getElementById('size').value.split('x').map(Number); cv.width=W=dims[0]; cv.height=H=dims[1];
+  timeline=[]; let end=0;
+  for(const ph of parse(document.getElementById('txt').value)){
+    let t=ph.t;
+    for(const b of splitBeats(ph.s)){
+      const beat = b.kind==='single'?buildSingle(b.words[0]) : b.kind==='accumulate'?buildAccumulate(b.words) : buildKeyword(b.words);
+      timeline.push({t0:t, dur:beat.dur, beat}); t += beat.dur + R.gapBetweenBeats; end=Math.max(end,t);
+    }
+  }
+  total=Math.max(end+0.6,1);
+}
+function render(t){
+  const th=themeObj(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,W,H); ctx.fillStyle=th.bg; ctx.fillRect(0,0,W,H);
+  // hard swap-cut: only the beat whose window contains t is drawn (previous beat vanishes instantly)
+  let cur=null; for(const b of timeline){ if(t>=b.t0) cur=b; }
+  if(cur) cur.beat.draw(t-cur.t0, th);
+  document.getElementById('tl').textContent=t.toFixed(2)+'s';
+  document.getElementById('scrub').value=Math.round(t/total*1000);
+}
+function loop(now){ if(playing){ tNow=((now-t0)/1000)%total; render(tNow);} requestAnimationFrame(loop); }
+document.getElementById('play').onclick=e=>{ playing=!playing; e.target.textContent=playing?'Pause':'Play'; if(playing) t0=performance.now()-tNow*1000; };
+document.getElementById('scrub').oninput=e=>{ playing=false; document.getElementById('play').textContent='Play'; tNow=e.target.value/1000*total; render(tNow); };
+['txt','theme','size'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{ build(); render(tNow); }));
+window.renderAt = t => { playing=false; tNow=t; render(t); };      // used for automated checks
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(()=>{ build(); requestAnimationFrame(loop); });
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "creative_blueprint.schema.json",
+  "title": "Creative Blueprint",
+  "type": "object",
+  "required": ["concept", "viewer_contract", "hook", "payoff", "timeline", "transmission_trigger", "score_inputs"],
+  "properties": {
+    "concept": {"type": "string", "minLength": 5},
+    "viewer_contract": {"type": "string", "minLength": 5},
+    "hook": {
+      "type": "object",
+      "required": ["spoken", "first_frame", "first_motion", "first_audio_event", "promised_payoff"],
+      "properties": {
+        "spoken": {"type": "string"},
+        "on_screen_text": {"type": "string"},
+        "first_frame": {"type": "string"},
+        "first_motion": {"type": "string"},
+        "first_audio_event": {"type": "string"},
+        "promised_payoff": {"type": "string"},
+        "sound_off_version": {"type": "string"},
+        "mismatch_risk": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "payoff": {"type": "string", "minLength": 5},
+    "proof_assets": {"type": "array", "items": {"type": "string"}},
+    "timeline": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "narrative_function"],
+        "properties": {
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "exclusiveMinimum": 0},
+          "spoken_line": {"type": "string"},
+          "on_screen_text": {"type": "string"},
+          "visual_action": {"type": "string"},
+          "audio_cue": {"type": "string"},
+          "narrative_function": {"enum": ["selection", "orientation", "continuation", "micro_payoff", "payoff", "transmission", "relationship"]},
+          "retention_risk": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "transmission_trigger": {"type": "string"},
+    "cta": {"type": ["string", "null"]},
+    "originality_note": {"type": "string"},
+    "platform_versions": {"type": "array", "items": {"type": "object"}},
+    "risk_review": {"type": ["object", "null"]},
+    "score_inputs": {
+      "type": "object",
+      "required": ["audience_relevance", "hook_clarity", "promise_payoff_alignment", "retention_architecture", "audio_motion_congruence", "density", "social_transmission", "originality", "platform_fit", "accessibility", "testability"],
+      "properties": {
+        "audience_relevance": {"type": "number", "minimum": 0, "maximum": 1},
+        "hook_clarity": {"type": "number", "minimum": 0, "maximum": 1},
+        "promise_payoff_alignment": {"type": "number", "minimum": 0, "maximum": 1},
+        "retention_architecture": {"type": "number", "minimum": 0, "maximum": 1},
+        "audio_motion_congruence": {"type": "number", "minimum": 0, "maximum": 1},
+        "density": {"type": "number", "minimum": 0, "maximum": 1},
+        "social_transmission": {"type": "number", "minimum": 0, "maximum": 1},
+        "originality": {"type": "number", "minimum": 0, "maximum": 1},
+        "platform_fit": {"type": "number", "minimum": 0, "maximum": 1},
+        "accessibility": {"type": "number", "minimum": 0, "maximum": 1},
+        "testability": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "penalties": {
+      "type": "object",
+      "properties": {
+        "promise_mismatch": {"type": "boolean"},
+        "unverified_fact": {"type": "boolean"},
+        "rights_risk": {"type": "boolean"},
+        "premature_cta": {"type": "boolean"},
+        "multi_variable_test": {"type": "boolean"},
+        "superficial_copy": {"type": "boolean"},
+        "blocked": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "confidence": {"enum": ["low", "medium", "high"]}
+  },
+  "additionalProperties": false
+}

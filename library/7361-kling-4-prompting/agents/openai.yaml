@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kling AI Video Prompting"
+  short_description: "English video prompts for Kling 4.5 Preview, 4.0 and 4.0 Flash"
+  default_prompt: "Use $kling-4-prompting to turn my idea and references into an English Kling AI video prompt."

@@ -1,0 +1,15 @@
+/* look.css: the one look of this video (EDIT.md step 3 writes it from look.json). Change only these values.
+   Fonts: copy the kit's font files into fonts/ and add an @font-face here; never link Google Fonts. */
+:root {
+  --bg: #0d1117;        /* full-card background */
+  --panel: #161c26;     /* card and lower-third surface */
+  --text: #f2f4f8;
+  --dim: rgba(242,244,248,.72);
+  --accent: #ffc247;    /* marker, numbers, bullets */
+  --ink: #1a1305;       /* text on the accent */
+  --f-head: "Inter", Arial, sans-serif;
+  --f-body: "Inter", Arial, sans-serif;
+  --head-weight: 800;
+  --radius: 28;         /* card corners, px at 1080 */
+  --card: 1;            /* 1 = card surface with shadow, 0 = type on the background only */
+}

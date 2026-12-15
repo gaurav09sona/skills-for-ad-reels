@@ -1,0 +1,30 @@
+{
+  "id": "text-story",
+  "name": "Chat text story",
+  "version": "1.2.0",
+  "description": "A story told through a chat: the phone stands lit in a real place (desk, kitchen, bedside; grade per mood, one key light, depth layers, dust, grain) while the conversation floats beside it in big readable bubbles; typing dots, spring-in messages, code-drawn photos and a full-frame twist card. A phone-ready 9:16 template puts the phone whole at 30-60% of the frame with the chat in 64 px bubbles above or below it, 72 px headline captions, five places (desk, bedside, kitchen, hall, sofa) and a new picture every 2 s. STORY PACK (STORY.md): four acting avatar people (child, woman, man, elder: walk, run, sit, fall, point, wave, hug, phone, seven faces), seven places with parallax and a key light, the chat inside every shot (frosted glass chat slab, the lit phone in a blurred foreground, phone close-ups, lock-screen time jumps), camera sizes, moves and cuts as one-line shot fields, word-level subtitles, and a 36 s story demo (templates/story-v.js).",
+  "family": "chat",
+  "dim": "2d",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "read_first": [
+    "STYLE.md"
+  ],
+  "inspired_by": [
+    {
+      "repo": "genre: chat text-story videos",
+      "licence": "n/a",
+      "what": "the format only (messages arriving, typing dots, twist card); original UI, code and type"
+    }
+  ],
+  "entry": "TEMPLATES.md"
+}

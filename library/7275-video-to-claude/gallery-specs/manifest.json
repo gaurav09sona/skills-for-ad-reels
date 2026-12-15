@@ -1,0 +1,66 @@
+{
+  "title": "video-to-claude Gallery",
+  "description": "Micro-interactions reverse-engineered with Gemini and built by Claude",
+  "interactions": [
+    {
+      "id": "01",
+      "name": "3D Notification Deck Shuffle",
+      "gif_url": "https://d2w9rnfcy7mm78.cloudfront.net/23840188/original_6f9638104ad46818e6e2f9b812796537.gif",
+      "spec_file": "01-star-rating.json"
+    },
+    {
+      "id": "02",
+      "name": "Particle Burst Interest Tag",
+      "gif_url": "https://d2w9rnfcy7mm78.cloudfront.net/38732256/original_7e867a2a59cc64b27ca7d9f2926a6cd6.gif",
+      "spec_file": "02-interaction.json"
+    },
+    {
+      "id": "03",
+      "name": "Credit Card Reveal Button",
+      "gif_url": "https://d2w9rnfcy7mm78.cloudfront.net/35165383/original_36e25a89b9ca0d63c88e71ebcbaea24e.gif",
+      "spec_file": "03-interaction.json"
+    },
+    {
+      "id": "04",
+      "name": "AI Status Indicator Toast",
+      "gif_url": "https://d2w9rnfcy7mm78.cloudfront.net/42459684/original_d335894ddfa4989f3e09be88f249326d.gif",
+      "spec_file": "04-interaction.json"
+    },
+    {
+      "id": "05",
+      "name": "3D Style Ref Folder",
+      "gif_url": "https://d2w9rnfcy7mm78.cloudfront.net/41527102/original_5fd69fbfd03a0dc1ed662a4a4d52b81e.gif",
+      "spec_file": "05-interaction.json"
+    },
+    {
+      "id": "06",
+      "name": "Multi-Step Invite Input",
+      "gif_url": "https://d2w9rnfcy7mm78.cloudfront.net/40186180/original_f6a57d088e6095f52b6510951e982d61.gif",
+      "spec_file": "06-interaction.json"
+    },
+    {
+      "id": "07",
+      "name": "Threads Birthday Scratch Card",
+      "gif_url": "https://d2w9rnfcy7mm78.cloudfront.net/29487932/original_75fb8f350f1c3a64a6148ddba68946bd.gif",
+      "spec_file": "07-interaction.json"
+    },
+    {
+      "id": "08",
+      "name": "LoFi CD Player",
+      "gif_url": "https://d2w9rnfcy7mm78.cloudfront.net/27607785/original_f5967ea911e040d6a7feb7823ceb20e5.gif",
+      "spec_file": "08-interaction.json"
+    },
+    {
+      "id": "09",
+      "name": "Triage Card Stack",
+      "gif_url": "https://d2w9rnfcy7mm78.cloudfront.net/27474713/original_c3c36b5aaa18e9944751c84d01e57bb4.gif",
+      "spec_file": "09-interaction.json"
+    },
+    {
+      "id": "10",
+      "name": "Voice Context Search",
+      "gif_url": "https://d2w9rnfcy7mm78.cloudfront.net/32371485/original_0636d2c116d761f2ddd3ffa082dcbbf9.gif",
+      "spec_file": "10-interaction.json"
+    }
+  ]
+}

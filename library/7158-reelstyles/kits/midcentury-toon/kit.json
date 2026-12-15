@@ -1,0 +1,30 @@
+{
+  "id": "midcentury-toon",
+  "name": "Mid-century cartoon",
+  "version": "1.2.0",
+  "description": "1950s limited-animation how-to look: colour printed off its broken ink line, held-body presenters, colour-plane rooms, numbered medallions, round call-outs and starbursts.",
+  "family": "cartoon",
+  "dim": "2d",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "inspired_by": [
+    {
+      "repo": "lemomo-ai/lemo-opuscar (styles/midcentury-toon)",
+      "licence": "MIT",
+      "what": "off-register cel engine, ink ribbon, icon set and presenter drawing (ported and extended)"
+    }
+  ],
+  "read_first": [
+    "STYLE.md"
+  ],
+  "entry": "TEMPLATES.md"
+}

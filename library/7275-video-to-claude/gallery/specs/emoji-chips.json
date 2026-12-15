@@ -1,0 +1,208 @@
+{
+  "component_name": "InterestTag_Explosion_Selector",
+  "description": "A multi-select tag interface where clicking a pill triggers a 3D particle explosion of the specific interest's icon, accompanied by a toast counter update.",
+  "container": {
+    "width": "375px (mobile viewport)",
+    "height": "auto",
+    "border_radius": "0px",
+    "background": "#FFFFFF",
+    "padding": "20px 16px",
+    "display": "flex",
+    "gap": "12px",
+    "flex_wrap": "wrap",
+    "position": "relative"
+  },
+  "elements": [
+    {
+      "name": "header_text",
+      "type": "text",
+      "styles": {
+        "font_family": "SF Pro Display, Inter, -apple-system, sans-serif",
+        "font_size": "22px",
+        "font_weight": "700",
+        "color": "#111827",
+        "margin_bottom": "16px",
+        "width": "100%"
+      }
+    },
+    {
+      "name": "interest_tag",
+      "type": "button",
+      "styles": {
+        "height": "44px",
+        "padding": "0 16px 0 12px",
+        "border_radius": "22px",
+        "background": "#F3F4F6",
+        "display": "flex",
+        "align_items": "center",
+        "gap": "8px",
+        "cursor": "pointer",
+        "border": "1px solid transparent",
+        "transition": "all 0.2s ease",
+        "overflow": "visible",
+        "position": "relative",
+        "transform_style": "preserve-3d"
+      },
+      "states": {
+        "default": {
+          "background": "#F3F4F6",
+          "color": "#374151"
+        },
+        "hover": {
+          "background": "#E5E7EB"
+        },
+        "active_selected": {
+          "background": "#EFF6FF",
+          "border": "1px solid #BFDBFE",
+          "color": "#1D4ED8"
+        }
+      }
+    },
+    {
+      "name": "tag_icon",
+      "type": "icon/emoji",
+      "styles": {
+        "font_size": "20px",
+        "width": "20px",
+        "height": "20px",
+        "line_height": "20px"
+      }
+    },
+    {
+      "name": "tag_label",
+      "type": "text",
+      "styles": {
+        "font_size": "15px",
+        "font_weight": "500",
+        "letter_spacing": "-0.01em"
+      }
+    },
+    {
+      "name": "counter_toast",
+      "type": "container",
+      "styles": {
+        "position": "fixed",
+        "bottom": "32px",
+        "left": "50%",
+        "transform": "translateX(-50%)",
+        "background": "#FFFFFF",
+        "padding": "12px 24px",
+        "border_radius": "30px",
+        "box_shadow": "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05)",
+        "font_weight": "600",
+        "font_size": "15px",
+        "color": "#374151",
+        "z_index": "100"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "name": "particle_explosion",
+      "trigger": "click",
+      "description": "Generates 3 clones of the icon that fly upward and outward",
+      "sequence": [
+        {
+          "target": "particle_1",
+          "property": "transform",
+          "from": "translate3d(0,0,0) scale(0.5) rotate(0deg)",
+          "to": "translate3d(-40px, -120px, 50px) scale(2.5) rotate(-25deg)",
+          "duration_ms": 800,
+          "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+        },
+        {
+          "target": "particle_2",
+          "property": "transform",
+          "from": "translate3d(0,0,0) scale(0.5) rotate(0deg)",
+          "to": "translate3d(0px, -150px, 100px) scale(3.0) rotate(10deg)",
+          "duration_ms": 900,
+          "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+        },
+        {
+          "target": "particle_3",
+          "property": "transform",
+          "from": "translate3d(0,0,0) scale(0.5) rotate(0deg)",
+          "to": "translate3d(40px, -110px, 50px) scale(2.2) rotate(45deg)",
+          "duration_ms": 850,
+          "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+        },
+        {
+          "target": "all_particles",
+          "property": "opacity",
+          "from": "1",
+          "to": "0",
+          "duration_ms": 300,
+          "delay_ms": 500,
+          "easing": "ease-out"
+        }
+      ]
+    },
+    {
+      "name": "button_press",
+      "trigger": "active",
+      "sequence": [
+        {
+          "target": "interest_tag",
+          "property": "transform",
+          "from": "scale(1)",
+          "to": "scale(0.95)",
+          "duration_ms": 100,
+          "easing": "ease-in-out"
+        }
+      ]
+    },
+    {
+      "name": "counter_update",
+      "trigger": "click",
+      "sequence": [
+        {
+          "target": "counter_toast",
+          "property": "transform",
+          "from": "translateX(-50%) scale(1)",
+          "to": "translateX(-50%) scale(1.1)",
+          "duration_ms": 150,
+          "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+        },
+        {
+          "target": "counter_toast",
+          "property": "transform",
+          "from": "translateX(-50%) scale(1.1)",
+          "to": "translateX(-50%) scale(1)",
+          "duration_ms": 200,
+          "delay_ms": 150,
+          "easing": "ease-out"
+        }
+      ]
+    }
+  ],
+  "interaction_flow": [
+    {
+      "step": 1,
+      "trigger": "User Clicks Tag",
+      "animations_triggered": [
+        "button_press",
+        "particle_explosion",
+        "counter_update"
+      ],
+      "state_changes": [
+        "interest_tag:default->active_selected"
+      ]
+    }
+  ],
+  "css_keyframes": {
+    "floatUpAndOut": "@keyframes floatUpAndOut { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(var(--s)) rotate(var(--r)); opacity: 0; } }"
+  },
+  "implementation_notes": [
+    "The particles must have z-index: 999 to float OVER neighboring buttons.",
+    "Use a high-quality 3D emoji set (like Microsoft Fluent Emojis or Apple Emojis) for the particles to match the video's depth.",
+    "The explosion origin point must be exactly center of the clicked button.",
+    "Crucial: The particles should not just move X/Y, they need a slight Z-axis scale or CSS perspective on the parent container to feel like they are popping 'towards' the user.",
+    "The timing is snappy: The particles appear instantly (0 delay) but fade out slowly."
+  ],
+  "_meta": {
+    "id": "emoji-chips",
+    "title": "Emoji Choice Chips",
+    "original_url": "https://d2w9rnfcy7mm78.cloudfront.net/38732256/original_7e867a2a59cc64b27ca7d9f2926a6cd6.gif",
+    "creator": "Denis Kopylov"
+  }
+}

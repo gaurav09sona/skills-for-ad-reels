@@ -1,0 +1,152 @@
+{
+  "component_name": "AI_Status_Indicator_Toast",
+  "description": "A top-docked, dynamic island-style status indicator that cycles through development states with 3D voxel icon animations and text updates.",
+  "container": {
+    "width": "340px",
+    "height": "auto (approx 68px)",
+    "border_radius": "0px 0px 16px 16px",
+    "background": "#09090b",
+    "box_shadow": "0px 12px 24px -8px rgba(0, 0, 0, 0.5), 0px 4px 8px -4px rgba(0, 0, 0, 0.3)",
+    "padding": "10px 16px 12px 16px",
+    "display": "flex",
+    "flex_direction": "column",
+    "position": "fixed",
+    "top": "0",
+    "left": "50%",
+    "transform": "translateX(-50%)",
+    "z_index": "50"
+  },
+  "elements": [
+    {
+      "name": "secondary_text_row",
+      "type": "text",
+      "styles": {
+        "font_family": "Inter, system-ui, sans-serif",
+        "font_size": "12px",
+        "font_weight": "400",
+        "color": "#71717a",
+        "line_height": "1.4",
+        "margin_bottom": "4px",
+        "letter_spacing": "0.01em",
+        "white_space": "nowrap",
+        "overflow": "hidden",
+        "text_overflow": "ellipsis"
+      }
+    },
+    {
+      "name": "primary_content_row",
+      "type": "container",
+      "styles": {
+        "display": "flex",
+        "align_items": "center",
+        "gap": "10px"
+      }
+    },
+    {
+      "name": "status_icon",
+      "type": "icon (animated)",
+      "parent": "primary_content_row",
+      "styles": {
+        "width": "20px",
+        "height": "20px",
+        "display": "block",
+        "background_size": "contain",
+        "background_repeat": "no-repeat"
+      }
+    },
+    {
+      "name": "primary_text",
+      "type": "text",
+      "parent": "primary_content_row",
+      "styles": {
+        "font_family": "Inter, system-ui, sans-serif",
+        "font_size": "15px",
+        "font_weight": "500",
+        "color": "#fafafa",
+        "line_height": "1.2"
+      }
+    }
+  ],
+  "colors": {
+    "background_default": "#09090b",
+    "text_primary": "#fafafa",
+    "text_secondary": "#71717a",
+    "icon_thinking_glow": "rgba(255, 165, 0, 0.5)",
+    "icon_reading_glow": "rgba(59, 130, 246, 0.5)"
+  },
+  "animations": [
+    {
+      "name": "icon_spin",
+      "trigger": "continuous",
+      "sequence": [
+        {
+          "target": "status_icon",
+          "property": "transform",
+          "from": "rotateY(0deg)",
+          "to": "rotateY(360deg)",
+          "duration_ms": 2000,
+          "delay_ms": 0,
+          "easing": "linear (infinite)"
+        }
+      ]
+    },
+    {
+      "name": "text_update_slide",
+      "trigger": "state_change",
+      "sequence": [
+        {
+          "target": "secondary_text_row",
+          "property": "opacity, transform",
+          "from": "0, translateY(-5px)",
+          "to": "1, translateY(0)",
+          "duration_ms": 300,
+          "easing": "cubic-bezier(0.2, 0, 0.2, 1)"
+        }
+      ]
+    }
+  ],
+  "interaction_flow": [
+    {
+      "step": 1,
+      "state": "Thinking",
+      "visuals": {
+        "icon": "Orange/Red Voxel Cube",
+        "primary_text": "Thinking",
+        "secondary_text": "Read app-sidebar.tsx 219 lines"
+      }
+    },
+    {
+      "step": 2,
+      "state": "Reading",
+      "visuals": {
+        "icon": "Blue Voxel Folder/File",
+        "primary_text": "Reading file",
+        "secondary_text": "Read dropdown-menu.tsx 257 lines"
+      }
+    },
+    {
+      "step": 3,
+      "state": "Reading Input",
+      "visuals": {
+        "icon": "Brown Voxel Terminal",
+        "primary_text": "Reading input.tsx",
+        "secondary_text": "Read tooltip.tsx 63 lines"
+      }
+    },
+    {
+      "step": 4,
+      "state": "Prototype Generation",
+      "visuals": {
+        "icon": "Multi-colored Voxel Plus/Cross",
+        "primary_text": "Creating prototype",
+        "secondary_text": "Read sidebar.tsx 741 lines"
+      }
+    }
+  ],
+  "implementation_notes": [
+    "The 'Voxel' icons are the defining feature. Implementation should use either a Sprite Sheet animation (steps()) or a small WebGL/Canvas canvas to render a rotating 3D pixel model to achieve the exact retro-futuristic feel. A simple SVG rotation will NOT look correct.",
+    "The container is 'hung' from the top of the viewport. Ensure border-radius is ONLY on the bottom corners (0px 0px 16px 16px) to make it feel attached to the physical bezel.",
+    "Text transitions should happen independently. The secondary text (top line) updates rapidly (approx every 800ms) while the primary state (Thinking -> Reading) persists longer.",
+    "Font smoothing (antialiasing) must be enabled for the white text on black background to keep it crisp."
+  ]
+}

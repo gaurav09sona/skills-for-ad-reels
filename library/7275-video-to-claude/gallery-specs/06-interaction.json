@@ -1,0 +1,313 @@
+{
+  "component_name": "MultiStepInviteInput",
+  "description": "A fluid, multi-step input component contained within a bottom sheet that morphs layout between text entry and toggle selection with masked slide transitions.",
+  "container": {
+    "width": "360px",
+    "height": "auto",
+    "border_radius": "32px (Sheet) / 16px (Input Container)",
+    "background": "#FFFFFF",
+    "box_shadow": "0px 4px 24px rgba(0, 0, 0, 0.06)",
+    "padding": "24px 24px 40px 24px",
+    "display": "flex",
+    "gap": "16px (between Label and Input Row)"
+  },
+  "elements": [
+    {
+      "name": "sheet_title",
+      "type": "text",
+      "styles": {
+        "font_family": "SF Pro Display, Inter, sans-serif",
+        "font_size": "22px",
+        "font_weight": "700",
+        "color": "#111111",
+        "margin_bottom": "20px",
+        "letter_spacing": "-0.01em"
+      }
+    },
+    {
+      "name": "input_wrapper_row",
+      "type": "container",
+      "styles": {
+        "position": "relative",
+        "display": "flex",
+        "align_items": "center",
+        "width": "100%",
+        "height": "64px"
+      }
+    },
+    {
+      "name": "back_button",
+      "type": "icon_button",
+      "styles": {
+        "position": "absolute",
+        "left": "0",
+        "width": "40px",
+        "height": "40px",
+        "display": "flex",
+        "align_items": "center",
+        "justify_content": "center",
+        "cursor": "pointer",
+        "opacity": "0"
+      },
+      "states": {
+        "default": {
+          "color": "#1F2937",
+          "transform": "translateX(-10px)"
+        },
+        "active": {
+          "opacity": "1",
+          "transform": "translateX(0)"
+        }
+      }
+    },
+    {
+      "name": "gray_background_pill",
+      "type": "container",
+      "styles": {
+        "position": "absolute",
+        "right": "0",
+        "height": "100%",
+        "background": "#F3F4F6",
+        "border_radius": "16px",
+        "z_index": "0",
+        "transition": "left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)"
+      },
+      "states": {
+        "step_1": {
+          "left": "0px",
+          "width": "100%"
+        },
+        "step_2_3": {
+          "left": "48px",
+          "width": "calc(100% - 48px)"
+        }
+      }
+    },
+    {
+      "name": "content_carousel_mask",
+      "type": "container",
+      "styles": {
+        "position": "relative",
+        "z_index": "1",
+        "height": "100%",
+        "width": "100%",
+        "overflow": "hidden",
+        "display": "flex",
+        "align_items": "center",
+        "padding_right": "100px"
+      }
+    },
+    {
+      "name": "input_text",
+      "type": "text_input",
+      "styles": {
+        "font_family": "SF Pro Text, Inter",
+        "font_size": "17px",
+        "background": "transparent",
+        "border": "none",
+        "color": "#111111",
+        "width": "100%",
+        "height": "100%",
+        "padding_left": "20px",
+        "padding_right": "10px"
+      },
+      "states": {
+        "placeholder": {
+          "color": "#9CA3AF"
+        }
+      }
+    },
+    {
+      "name": "toggle_row",
+      "type": "container",
+      "styles": {
+        "display": "flex",
+        "align_items": "center",
+        "justify_content": "space-between",
+        "width": "100%",
+        "padding_left": "20px"
+      }
+    },
+    {
+      "name": "action_button",
+      "type": "button",
+      "styles": {
+        "position": "absolute",
+        "right": "8px",
+        "top": "8px",
+        "bottom": "8px",
+        "height": "48px",
+        "background": "#111111",
+        "border_radius": "24px",
+        "padding": "0 20px",
+        "display": "flex",
+        "align_items": "center",
+        "gap": "8px",
+        "color": "#FFFFFF",
+        "font_weight": "600",
+        "font_size": "15px",
+        "z_index": "10",
+        "cursor": "pointer"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "name": "step_transition",
+      "trigger": "click_next",
+      "sequence": [
+        {
+          "target": "current_content",
+          "property": "transform",
+          "from": "translateX(0)",
+          "to": "translateX(-30px)",
+          "duration_ms": 350,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+        },
+        {
+          "target": "current_content",
+          "property": "opacity",
+          "from": "1",
+          "to": "0",
+          "duration_ms": 200,
+          "easing": "ease-out"
+        },
+        {
+          "target": "next_content",
+          "property": "transform",
+          "from": "translateX(30px)",
+          "to": "translateX(0)",
+          "duration_ms": 350,
+          "delay_ms": 50,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+        },
+        {
+          "target": "next_content",
+          "property": "opacity",
+          "from": "0",
+          "to": "1",
+          "duration_ms": 250,
+          "delay_ms": 50,
+          "easing": "ease-out"
+        }
+      ]
+    },
+    {
+      "name": "reveal_back_button",
+      "trigger": "step_1_to_2",
+      "sequence": [
+        {
+          "target": "gray_background_pill",
+          "property": "left",
+          "from": "0px",
+          "to": "48px",
+          "duration_ms": 400,
+          "easing": "cubic-bezier(0.2, 0.9, 0.3, 1)"
+        },
+        {
+          "target": "back_button",
+          "property": "opacity",
+          "from": "0",
+          "to": "1",
+          "duration_ms": 300,
+          "delay_ms": 100,
+          "easing": "ease-out"
+        },
+        {
+          "target": "back_button",
+          "property": "transform",
+          "from": "translateX(-10px)",
+          "to": "translateX(0)",
+          "duration_ms": 400,
+          "delay_ms": 100,
+          "easing": "cubic-bezier(0.175, 0.885, 0.32, 1.275)"
+        }
+      ]
+    },
+    {
+      "name": "morph_next_to_done",
+      "trigger": "step_2_to_3",
+      "sequence": [
+        {
+          "target": "action_button_text",
+          "property": "opacity",
+          "from": "1",
+          "to": "0",
+          "duration_ms": 150,
+          "easing": "ease-in"
+        },
+        {
+          "target": "action_button_text",
+          "property": "content",
+          "from": "'Next'",
+          "to": "'Done'",
+          "duration_ms": 0,
+          "delay_ms": 150,
+          "easing": "step-end"
+        },
+        {
+          "target": "action_button_text",
+          "property": "opacity",
+          "from": "0",
+          "to": "1",
+          "duration_ms": 150,
+          "delay_ms": 160,
+          "easing": "ease-out"
+        },
+        {
+          "target": "action_button",
+          "property": "width",
+          "from": "auto",
+          "to": "auto (recalculate)",
+          "duration_ms": 300,
+          "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+        }
+      ]
+    }
+  ],
+  "interaction_flow": [
+    {
+      "step": 1,
+      "state_name": "Name Input",
+      "layout": "Full width gray pill. No back button. Button says 'Next' with Arrow."
+    },
+    {
+      "step": 2,
+      "trigger": "Click Next",
+      "animations_triggered": [
+        "step_transition",
+        "reveal_back_button"
+      ],
+      "state_name": "Email Input",
+      "layout": "Gray pill shrinks right. Back button fades in left. Button says 'Next'."
+    },
+    {
+      "step": 3,
+      "trigger": "Click Next",
+      "animations_triggered": [
+        "step_transition",
+        "morph_next_to_done"
+      ],
+      "state_name": "Toggle Option",
+      "layout": "Gray pill stays right. Content changes to Text + Toggle. Button says 'Done' with Checkmark."
+    },
+    {
+      "step": 4,
+      "trigger": "Click Back",
+      "animations_triggered": [
+        "reverse_step_transition",
+        "morph_done_to_next"
+      ],
+      "state_changes": [
+        "Return to Step 2"
+      ]
+    }
+  ],
+  "implementation_notes": [
+    "The 'gray background pill' must be a separate absolute element behind the text/content but above the white sheet background. The inputs themselves should be transparent.",
+    "The 'Next/Done' button visually floats on top of the gray background. Ensure the gray background has right-padding or the content container has right-padding (~90px) so text doesn't slide under the button in a weird way.",
+    "In Step 3 (Toggle), the toggle switch must be positioned carefully so it sits to the left of the 'Done' button, not underneath it.",
+    "The easing is critical: use `cubic-bezier(0.2, 0.8, 0.2, 1)` for position/dimensions to give it that premium iOS 'weighty' feel.",
+    "The text transitions are masked. The text should appear to slide 'through' the input box, disappearing immediately at the edges."
+  ]
+}

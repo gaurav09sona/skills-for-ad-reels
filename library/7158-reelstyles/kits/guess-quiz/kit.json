@@ -1,0 +1,31 @@
+{
+  "id": "guess-quiz",
+  "name": "Countdown guessing quiz",
+  "version": "1.0.0",
+  "description": "Bright game-show quiz film: a drawn item per round on a gradient stage, a 3-second ring timer, a colour-fill reveal with a spring name pop and a ticking score bar, four difficulty bands with full-screen title cards.",
+  "family": "quiz",
+  "dim": "2d",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "inspired_by": [
+    {
+      "repo": "genre: countdown guessing quiz (no channel assets)",
+      "licence": "ideas only",
+      "what": "round structure and pacing of the genre; all drawings, palette, type and code are original"
+    }
+  ],
+  "read_first": [
+    "STYLE.md",
+    "STORY.md"
+  ],
+  "entry": "TEMPLATES.md"
+}

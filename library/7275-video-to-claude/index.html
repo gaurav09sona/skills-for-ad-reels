@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>video-to-claude</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0a;
+      color: #fafafa;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 24px 40px;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: #fafafa;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .hero .subtitle {
+      font-size: 16px;
+      color: #52525b;
+      line-height: 1.6;
+    }
+    .github-star-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      background: #18181b;
+      border-radius: 10px;
+      border: 1px solid #27272a;
+      padding: 0 12px 0 8px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+      transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+      font-family: 'Nunito', sans-serif;
+    }
+    .github-star-btn:hover { background: #27272a; border-color: #3f3f46; }
+    .github-star-btn .icon-wrapper { width: 20px; height: 20px; margin-right: 6px; }
+    .github-star-btn .star-icon { width: 100%; height: 100%; animation: gentleSpin 3s linear infinite; }
+    .github-star-btn .label { font-size: 13px; font-weight: 600; color: #a1a1aa; margin-right: 10px; }
+    .github-star-btn .divider { width: 1px; height: 16px; background: #3f3f46; }
+    .github-star-btn .counter-wrapper { margin-left: 10px; }
+    .github-star-btn .counter-num { font-size: 13px; font-weight: 600; color: #FFD040; }
+
+    /* Install */
+    .install-section {
+      max-width: 600px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+    }
+    .install-box {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .install-box h2 {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #71717a;
+      margin-bottom: 16px;
+    }
+    .code-block {
+      background: #09090b;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    .code-block .comment { color: #6b7280; }
+    .code-block .cmd { color: #a78bfa; }
+    .code-block .flag { color: #22c55e; }
+    .code-block .url { color: #60a5fa; }
+    .install-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #71717a;
+    }
+    .install-note code {
+      background: #27272a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+    .install-note a { color: #a78bfa; }
+
+    /* Gallery */
+    .gallery-header {
+      text-align: center;
+      padding: 60px 24px 32px;
+    }
+    .gallery-header h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #71717a;
+    }
+    .gallery-header p {
+      color: #52525b;
+      font-size: 14px;
+    }
+    .gallery-header a { color: #71717a; }
+
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      padding: 0 24px 120px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .interaction {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .interaction { grid-template-columns: 1fr; }
+    }
+
+    .interaction-header {
+      grid-column: 1 / -1;
+      margin-bottom: 8px;
+    }
+    .interaction-title {
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .interaction-title .number {
+      color: #3f3f46;
+      font-weight: 500;
+    }
+
+    .panel {
+      background: #18181b;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #27272a;
+    }
+    .panel-header {
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #71717a;
+      border-bottom: 1px solid #27272a;
+    }
+    .panel-content {
+      padding: 32px;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .panel-content img {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 8px;
+    }
+
+    .demo-container {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .demo-light { background: #f5f5f5; border-radius: 12px; }
+    .demo-dark { background: #09090b; border-radius: 12px; }
+
+    /* Disclosure */
+    .info-disclosure { grid-column: 1 / -1; margin-top: 8px; }
+    .disclosure-toggle {
+      background: none;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #71717a;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      width: 100%;
+      text-align: left;
+    }
+    .disclosure-toggle:hover { background: #18181b; color: #a1a1aa; }
+    .disclosure-toggle .arrow { transition: transform 0.2s ease; }
+    .disclosure-toggle.open .arrow { transform: rotate(90deg); }
+    .disclosure-content {
+      display: none;
+      margin-top: 12px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .disclosure-content.open { display: block; }
+    .disclosure-tabs { display: flex; border-bottom: 1px solid #27272a; }
+    .disclosure-tab {
+      padding: 12px 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #71717a;
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.2s ease;
+    }
+    .disclosure-tab:hover { color: #a1a1aa; }
+    .disclosure-tab.active { color: #fafafa; border-bottom-color: #a78bfa; }
+    .disclosure-panel {
+      display: none;
+      padding: 16px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .disclosure-panel.active { display: block; }
+    .disclosure-panel pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #a1a1aa;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 60px 24px;
+      color: #52525b;
+      font-size: 14px;
+    }
+    .footer a { color: #71717a; }
+
+    /* ========== INTERACTIONS ========== */
+
+    /* Star Button */
+    .star-button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 48px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0px 8px 20px -4px rgba(0, 0, 0, 0.08), 0px 2px 6px -1px rgba(0, 0, 0, 0.04);
+      padding: 0 16px 0 12px;
+      cursor: pointer;
+      user-select: none;
+      overflow: visible;
+      transition: background-color 0.15s ease-out;
+      font-family: 'Nunito', sans-serif;
+    }
+    .star-button.flash { animation: flashBg 0.45s ease-out; }
+    @keyframes flashBg {
+      0% { background-color: #FFFFFF; }
+      30% { background-color: #FFF8D1; }
+      100% { background-color: #FFFFFF; }
+    }
+    .icon-wrapper {
+      width: 28px; height: 28px; margin-right: 8px;
+      perspective: 500px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .star-icon {
+      width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      animation: gentleSpin 3s linear infinite;
+      transition: transform 0.2s cubic-bezier(0.6, -0.28, 0.735, 0.045), opacity 0.2s ease-out;
+    }
+    @keyframes gentleSpin { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
+    .star-button.active .star-icon { transform: scale(0) rotateY(180deg); opacity: 0; animation: none; }
+    .star-icon svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 4px rgba(255, 200, 0, 0.3)); }
+    .star-button .label { font-size: 18px; font-weight: 700; color: #2D2D2D; letter-spacing: -0.02em; margin-right: 16px; min-width: 58px; }
+    .star-button .divider { width: 1px; height: 24px; background: #E5E5E5; }
+    .counter-wrapper { height: 20px; overflow: hidden; margin-left: 14px; }
+    .counter-reel { display: flex; flex-direction: column; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .counter-num { height: 20px; line-height: 20px; font-size: 18px; font-weight: 600; color: #9EA0A5; text-align: center; }
+    .star-button.active .counter-reel { transform: translateY(-20px); }
+    .star-button.active .counter-num { color: #FFD040; }
+    .star-particle { position: absolute; right: 16px; top: 8px; font-size: 14px; font-weight: 800; color: #FFD040; opacity: 0; pointer-events: none; }
+    .star-particle.animate { animation: floatUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    @keyframes floatUp {
+      0% { transform: translateY(5px) scale(0.8); opacity: 0; }
+      40% { opacity: 1; transform: translateY(-8px) scale(1.1); }
+      100% { transform: translateY(-25px) scale(1); opacity: 0; }
+    }
+
+    /* Card Number Reveal - Improved */
+    .card-input-container {
+      width: 340px;
+      height: 56px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05), 0px 1px 3px rgba(0, 0, 0, 0.02);
+      padding: 0 10px 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .card-number-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 500;
+      color: #1F2937;
+      letter-spacing: 1.5px;
+      display: flex;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-number-text .digit-group { transition: color 0.2s ease, filter 0.3s ease, opacity 0.3s ease; }
+    .card-number-text .masked-digits { color: #9CA3AF; }
+    .card-number-text .revealed-digits { color: #1F2937; }
+    .card-number-text .blurring { filter: blur(4px); opacity: 0.5; }
+    .card-number-text .unblurring { animation: unblur 0.3s ease-out forwards; }
+    @keyframes unblur {
+      0% { filter: blur(8px); opacity: 0; }
+      100% { filter: blur(0px); opacity: 1; }
+    }
+
+    .action-btn-wrapper {
+      width: 36px;
+      height: 36px;
+      position: relative;
+    }
+    .action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+    }
+    .action-btn.btn-eye { background: #EEF2FF; }
+    .action-btn.btn-copy { background: #DCFCE7; transform: scale(0); }
+    .action-btn.btn-check { background: #22C55E; transform: scale(0); }
+    .action-btn.btn-check svg { color: white; }
+
+    .action-btn.shrink-out { transform: scale(0); }
+    .action-btn.pop-in { transform: scale(1); }
+    .action-btn.press { transform: scale(0.9); }
+    .action-btn.bounce { animation: btnBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes btnBounce {
+      0% { transform: scale(0.9); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* Ring animation */
+    .ring-animation {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    .ring-animation circle {
+      fill: none;
+      stroke: #22C55E;
+      stroke-width: 2;
+      stroke-dasharray: 138;
+      stroke-dashoffset: 138;
+      transform-origin: center;
+      transform: rotate(-90deg);
+    }
+    .ring-animation.animate circle {
+      animation: ringDraw 0.5s ease-out forwards;
+    }
+    @keyframes ringDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Interest Tags - Improved with press, bigger particles, category colors */
+    .tags-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 24px; }
+    .interest-tag {
+      height: 44px; padding: 0 16px 0 12px; border-radius: 22px; border: none;
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+      position: relative; overflow: visible; background: #FFFFFF;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.06), 0px 4px 12px rgba(0,0,0,0.04);
+      transition: transform 0.1s ease, background-color 0.2s ease;
+      font-family: inherit; font-size: 16px; font-weight: 500; color: #1C1C1E;
+    }
+    .interest-tag:hover { background: #F9FAFB; }
+    .interest-tag.pressing { transform: scale(0.96); }
+    .interest-tag.selected { animation: tagPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .interest-tag[data-tag="kites"].selected { background: #E5F1FF; color: #007AFF; }
+    .interest-tag[data-tag="desserts"].selected { background: #FFF5E5; color: #FF9500; }
+    .interest-tag[data-tag="boardgames"].selected { background: #EAEAEA; color: #333333; }
+    .interest-tag[data-tag="bubbletea"].selected { background: #FFF0E5; color: #FF6B00; }
+    @keyframes tagPop {
+      0% { transform: scale(0.96); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    .tag-icon { font-size: 20px; line-height: 1; }
+    /* Particles - larger scale, more rotation */
+    .particle {
+      position: fixed; font-size: 28px; pointer-events: none; z-index: 1000; opacity: 0;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    }
+    .particle.animate { animation: particleBurst 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+    @keyframes particleBurst {
+      0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+      60% { opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(var(--scale)) rotate(var(--rotate)); opacity: 0; }
+    }
+
+    /* Deck - Improved with dot grid, shadow morphing, overshoot */
+    .deck-demo-bg {
+      width: 100%;
+      height: 100%;
+      background-color: #F2F4F8;
+      background-image: radial-gradient(#E1E4E8 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+    }
+    .deck-container { width: 300px; height: 320px; perspective: 1200px; display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 20px; position: relative; }
+    .notification-badge { height: 36px; padding: 4px 12px 4px 4px; background: #374151; border-radius: 20px; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); color: #FFFFFF; font-weight: 600; font-size: 14px; animation: badgeFloat 2s ease-in-out infinite alternate; }
+    @keyframes badgeFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+    .badge-icon { width: 28px; height: 28px; background: #4B5563; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .deck-wrapper { width: 180px; height: 220px; position: relative; transform-style: preserve-3d; transform: rotateX(10deg) rotateZ(-3deg); cursor: pointer; }
+    .deck-card {
+      width: 100%; height: 100%; position: absolute; background: #FFFFFF; border-radius: 24px;
+      border: 4px solid #FFFFFF; padding: 16px; backface-visibility: hidden;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease, filter 0.45s ease;
+    }
+    .deck-card:nth-child(1) { transform: translate3d(0, 0, 0) scale(1); z-index: 3; box-shadow: 0px 20px 40px -10px rgba(0,0,0,0.25); }
+    .deck-card:nth-child(2) { transform: translate3d(25px, -25px, -30px) scale(0.92); filter: brightness(0.95); z-index: 2; box-shadow: 0px 15px 30px -10px rgba(0,0,0,0.15); }
+    .deck-card:nth-child(3) { transform: translate3d(50px, -50px, -60px) scale(0.84); filter: brightness(0.9); z-index: 1; box-shadow: 0px 10px 20px -10px rgba(0,0,0,0.1); }
+    /* Anticipation: move up/right first, then tuck behind */
+    .deck-wrapper.shuffling .deck-card:nth-child(1) {
+      transform: translate3d(60px, -60px, -60px) scale(0.84) rotateZ(5deg);
+      filter: brightness(0.9);
+      box-shadow: 0px 10px 20px -10px rgba(0,0,0,0.1);
+    }
+    /* Overshoot: scale to 1.02 before settling */
+    .deck-wrapper.shuffling .deck-card:nth-child(2) {
+      transform: translate3d(0, 0, 0) scale(1.02);
+      filter: brightness(1);
+      box-shadow: 0px 20px 40px -10px rgba(0,0,0,0.25);
+    }
+    .deck-wrapper.shuffling .deck-card:nth-child(3) {
+      transform: translate3d(25px, -25px, -30px) scale(0.92);
+      filter: brightness(0.95);
+      box-shadow: 0px 15px 30px -10px rgba(0,0,0,0.15);
+    }
+    .deck-card-header { font-family: Georgia, serif; font-size: 14px; font-weight: 700; color: #111827; line-height: 1.3; margin-bottom: 12px; }
+    .deck-card-meta { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #6B7280; }
+    .deck-card-img { width: 100%; height: 100px; background: linear-gradient(135deg, #f0f0f0, #e0e0e0); border-radius: 8px; margin-top: 12px; }
+
+    /* AI Toast */
+    .ai-toast { width: 340px; border-radius: 0 0 16px 16px; background: #09090b; box-shadow: 0 12px 24px -8px rgba(0,0,0,0.5); padding: 10px 16px 12px; }
+    .ai-toast-secondary { font-size: 12px; color: #71717a; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ai-toast-primary { display: flex; align-items: center; gap: 10px; }
+    .ai-toast-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 16px; animation: iconSpin 2s linear infinite; }
+    @keyframes iconSpin { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
+    .ai-toast-text { font-size: 15px; font-weight: 500; color: #fafafa; }
+
+    /* Triage - Improved with instruction pills, 3 directions, depth stacking */
+    .triage-wrapper { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .triage-instructions { display: flex; flex-direction: column; gap: 8px; align-items: center; font-size: 14px; color: #808080; }
+    .triage-instructions span { display: inline-flex; align-items: center; gap: 6px; }
+    .triage-pill { background: #F0F0F0; color: #606060; border-radius: 999px; padding: 4px 10px; font-weight: 500; font-size: 13px; transition: all 0.15s ease; }
+    .triage-pill.highlight { background: #E6F0FF; color: #007AFF; }
+    .triage-container { width: 280px; height: 200px; position: relative; perspective: 1000px; }
+    .triage-card {
+      width: 100%; height: 100%; position: absolute; background: #FFFFFF; border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 20px; cursor: grab;
+      transition: transform 0.3s ease-out, opacity 0.25s ease-out;
+      transform-origin: 50% 100%;
+    }
+    .triage-card:nth-child(1) { z-index: 3; transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+    .triage-card:nth-child(2) { z-index: 2; transform: translate3d(0, 20px, -10px) scale(0.98); opacity: 0.8; }
+    .triage-card:nth-child(3) { z-index: 1; transform: translate3d(0, 40px, -20px) scale(0.96); opacity: 0.6; }
+    .triage-card.swiping-left { transform: translate3d(-380px, 0, 0) rotate(-10deg); opacity: 0; }
+    .triage-card.swiping-right { transform: translate3d(380px, 0, 0) rotate(10deg); opacity: 0; }
+    .triage-card.swiping-up { transform: translate3d(0, -400px, 0); opacity: 0; }
+    .triage-card-sender { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .triage-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); }
+    .triage-sender-info { display: flex; flex-direction: column; }
+    .triage-card-title { font-size: 15px; font-weight: 500; color: #000000; margin-bottom: 2px; }
+    .triage-card-email { font-size: 13px; color: #808080; }
+    .triage-card-desc { font-size: 14px; color: #333333; line-height: 1.5; }
+    .triage-actions { display: flex; gap: 16px; margin-top: 16px; }
+    .triage-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid; background: white; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease, background 0.2s ease; }
+    .triage-btn:hover { transform: scale(1.1); }
+    .triage-btn.left { border-color: #007AFF; color: #007AFF; }
+    .triage-btn.up { border-color: #FF3B30; color: #FF3B30; }
+    .triage-btn.right { border-color: #34C759; color: #34C759; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <a href="https://github.com/rohunvora/video-to-claude" target="_blank" class="github-star-btn" id="githubStarBtn">
+      <div class="icon-wrapper">
+        <div class="star-icon">
+          <svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="starGrad2" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE566"/><stop offset="100%" stop-color="#FFB800"/></linearGradient></defs><path d="M12 2L14.9 8.6L22 9.3L17 14.1L18.2 21.2L12 17.8L5.8 21.2L7 14.1L2 9.3L9.1 8.6L12 2Z" fill="url(#starGrad2)" stroke="#E5A800" stroke-width="0.5"/></svg>
+        </div>
+      </div>
+      <span class="label">Star</span>
+      <div class="divider"></div>
+      <div class="counter-wrapper"><div class="counter-reel"><span class="counter-num" id="starCount">--</span></div></div>
+    </a>
+    <h1>video-to-claude examples</h1>
+  </header>
+
+  <section class="install-section">
+    <div class="install-box">
+      <h2>Install</h2>
+      <div class="code-block">
+        git clone https://github.com/rohunvora/video-to-claude ~/.claude/skills/video-to-claude
+      </div>
+      <p class="install-note">
+        Requires <code>GEMINI_API_KEY</code> in your environment. <a href="https://aistudio.google.com/apikey" target="_blank">Get one free</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="install-section">
+    <div class="install-box">
+      <h2>Then just say</h2>
+      <div class="code-block">
+        "Build what's in this video: <span class="url">https://youtube.com/watch?v=...</span>"<br><br>
+        "Clone this interaction: <span class="url">https://dribbble.com/shots/...</span>"<br><br>
+        "Turn this screen recording into a spec"
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-header">
+    <h2>Examples</h2>
+    <p>GIFs from <a href="https://www.are.na/frank-zvx_rhub2fk/interactions-xvgz8zb10qm" target="_blank">Are.na</a> → Gemini extracted specs → Claude built working clones</p>
+  </section>
+
+  <main class="gallery">
+
+    <!-- 00. Star Button -->
+    <section class="interaction">
+      <div class="interaction-header">
+        <h2 class="interaction-title"><span class="number">00</span> Star Button</h2>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Original</div>
+        <div class="panel-content">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/23960101/original_00a5143675f98f307e35d0b776d356d6.gif" alt="Original">
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Clone</div>
+        <div class="panel-content demo-container demo-light">
+          <div class="star-button" id="starBtn">
+            <div class="icon-wrapper">
+              <div class="star-icon">
+                <svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="starGrad" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE566"/><stop offset="100%" stop-color="#FFB800"/></linearGradient></defs><path d="M12 2L14.9 8.6L22 9.3L17 14.1L18.2 21.2L12 17.8L5.8 21.2L7 14.1L2 9.3L9.1 8.6L12 2Z" fill="url(#starGrad)" stroke="#E5A800" stroke-width="0.5"/></svg>
+              </div>
+            </div>
+            <span class="label">Star</span>
+            <div class="divider"></div>
+            <div class="counter-wrapper"><div class="counter-reel"><span class="counter-num">38</span><span class="counter-num">39</span></div></div>
+            <div class="star-particle" id="starParticle">+1</div>
+          </div>
+        </div>
+      </div>
+      <div class="info-disclosure">
+        <button class="disclosure-toggle" onclick="toggleDisclosure(this)"><span class="arrow">▶</span> View Gemini extraction & prompt</button>
+        <div class="disclosure-content">
+          <div class="disclosure-tabs">
+            <button class="disclosure-tab active" onclick="switchTab(this, 'spec')">Gemini Output</button>
+            <button class="disclosure-tab" onclick="switchTab(this, 'prompt')">Prompt Used</button>
+          </div>
+          <div class="disclosure-panel active" data-panel="spec"><pre>{"component_name":"StarButton","container":{"height":"48px","border_radius":"14px","background":"#FFFFFF","box_shadow":"0px 8px 20px -4px rgba(0,0,0,0.08)"},"animations":[{"name":"icon_spin","duration_ms":3000,"easing":"linear"},{"name":"counter_roll","duration_ms":300,"easing":"cubic-bezier(0.34, 1.56, 0.64, 1)"},{"name":"background_flash","keyframes":{"30%":"#FFF8D1"},"duration_ms":450}],"colors":{"flash":"#FFF8D1","particle":"#FFD040","star_gradient":["#FFE566","#FFB800"]}}</pre></div>
+          <div class="disclosure-panel" data-panel="prompt"><pre>You are a senior motion designer reverse-engineering a UI micro-interaction for EXACT 1:1 recreation.
+
+Extract EVERY detail:
+- Container: dimensions, border-radius, background color (hex), box-shadow
+- Typography: font-family, sizes, weights, colors per state
+- Colors: exact hex codes for all states
+- Animations: property, start→end values, duration (ms), easing (cubic-bezier)
+- State transitions: what changes between default/hover/active
+
+Output as JSON with component_name, container, elements, animations, colors, implementation_notes.</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Deck -->
+    <section class="interaction">
+      <div class="interaction-header">
+        <h2 class="interaction-title"><span class="number">01</span> 3D Card Deck Shuffle</h2>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Original</div>
+        <div class="panel-content">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/23840188/original_6f9638104ad46818e6e2f9b812796537.gif" alt="Original">
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Clone</div>
+        <div class="panel-content demo-container">
+          <div class="deck-demo-bg">
+            <div class="deck-container">
+              <div class="notification-badge"><div class="badge-icon">📬</div><span>25</span></div>
+              <div class="deck-wrapper" id="deck1">
+                <div class="deck-card"><div class="deck-card-meta">DESIGN</div><div class="deck-card-header">The Future of UI Animation</div><div class="deck-card-img"></div></div>
+                <div class="deck-card"><div class="deck-card-meta">TECH</div><div class="deck-card-header">WebGL Best Practices</div><div class="deck-card-img"></div></div>
+                <div class="deck-card"><div class="deck-card-meta">NEWS</div><div class="deck-card-header">AI Transforms Design</div><div class="deck-card-img"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="info-disclosure">
+        <button class="disclosure-toggle" onclick="toggleDisclosure(this)"><span class="arrow">▶</span> View Gemini extraction & prompt</button>
+        <div class="disclosure-content">
+          <div class="disclosure-tabs">
+            <button class="disclosure-tab active" onclick="switchTab(this, 'spec')">Gemini Output</button>
+            <button class="disclosure-tab" onclick="switchTab(this, 'prompt')">Prompt Used</button>
+          </div>
+          <div class="disclosure-panel active" data-panel="spec"><pre>{"component_name":"IsometricCardStackShuffle","description":"Depth-based carousel with spring physics and shadow morphing","container":{"background":"#F2F4F8 with 1px dot grid pattern","perspective":"1000px"},"delight_details":{"shadow_morphing":"Shadows change blur radius (10px→40px) as cards move forward","overshoot":"Card coming to front scales to 1.02 before settling at 1.0","anticipation":"Top card moves up/right first before tucking behind","brightness_filter":"Back cards: 95% and 90% brightness for depth"},"animations":[{"name":"shuffle_top_to_back","duration_ms":450,"easing":"cubic-bezier(0.34, 1.56, 0.64, 1)"},{"name":"badge_float","duration_ms":2000,"easing":"ease-in-out"}]}</pre></div>
+          <div class="disclosure-panel" data-panel="prompt"><pre>You are a senior motion designer reverse-engineering a UI micro-interaction for EXACT 1:1 recreation.
+
+## VISUAL SPECIFICATIONS
+- Container: dimensions, border-radius, background (hex), box-shadow
+- Typography: font-family, sizes, weights, colors per state
+- Colors: exact hex codes for all states
+
+## ANIMATION SPECIFICATIONS
+For EACH animated property:
+- Property, start→end values, duration (ms), easing (cubic-bezier)
+
+## DELIGHT DETAILS (critical for premium feel)
+- Ring/border animations (SVG stroke-dasharray)
+- Pulse & glow effects
+- Text effects (shimmer, blur-to-sharp, scramble)
+- Overshoot/bounce, elastic effects
+- Particles, confetti, sparkles
+
+CHECKLIST for each state:
+[ ] Background change? [ ] Border/ring animation?
+[ ] Glow/shadow? [ ] Scale/rotation?
+[ ] Text effect? [ ] Particles?
+
+Output as JSON with container, elements, animations, interaction_flow.</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Interest Tags -->
+    <section class="interaction">
+      <div class="interaction-header">
+        <h2 class="interaction-title"><span class="number">02</span> Particle Burst Tags</h2>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Original</div>
+        <div class="panel-content">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/38732256/original_7e867a2a59cc64b27ca7d9f2926a6cd6.gif" alt="Original">
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Clone</div>
+        <div class="panel-content demo-container demo-light">
+          <div class="tags-container">
+            <button class="interest-tag" data-tag="kites"><span class="tag-icon">🪁</span><span>Kites</span></button>
+            <button class="interest-tag" data-tag="desserts"><span class="tag-icon">🍰</span><span>Desserts</span></button>
+            <button class="interest-tag" data-tag="boardgames"><span class="tag-icon">🎲</span><span>Board Games</span></button>
+            <button class="interest-tag" data-tag="bubbletea"><span class="tag-icon">🧋</span><span>Bubble Tea</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="info-disclosure">
+        <button class="disclosure-toggle" onclick="toggleDisclosure(this)"><span class="arrow">▶</span> View Gemini extraction & prompt</button>
+        <div class="disclosure-content">
+          <div class="disclosure-tabs">
+            <button class="disclosure-tab active" onclick="switchTab(this, 'spec')">Gemini Output</button>
+            <button class="disclosure-tab" onclick="switchTab(this, 'prompt')">Prompt Used</button>
+          </div>
+          <div class="disclosure-panel active" data-panel="spec"><pre>{"component_name":"JoyfulInterestChip","description":"Pill-shaped toggle with 3D emoji particle explosion","container":{"height":"44px","border_radius":"22px","background":"#FFFFFF","box_shadow":"0px 2px 6px rgba(0,0,0,0.06)"},"delight_details":{"press_animation":"Scale to 0.96 on mousedown before release","particle_physics":"3-5 particles with random rotation (-60 to 60deg), scale overshoot (1.5x-1.8x)","category_colors":{"kites":"#E5F1FF bg / #007AFF text","desserts":"#FFF5E5 bg / #FF9500 text"}},"animations":[{"name":"chip_press","duration_ms":100,"to":"scale(0.96)"},{"name":"particle_explosion","duration_ms":700,"easing":"cubic-bezier(0.175, 0.885, 0.32, 1.275)"}],"implementation_notes":["Particles need z-index higher than UI to float above","Use 3D rendered emoji style for particles"]}</pre></div>
+          <div class="disclosure-panel" data-panel="prompt"><pre>You are a senior motion designer reverse-engineering a UI micro-interaction for EXACT 1:1 recreation.
+
+## VISUAL SPECIFICATIONS
+- Container: dimensions, border-radius, background (hex), box-shadow
+- Typography: font-family, sizes, weights, colors per state
+- Colors: exact hex codes for all states
+
+## ANIMATION SPECIFICATIONS
+For EACH animated property:
+- Property, start→end values, duration (ms), easing (cubic-bezier)
+
+## DELIGHT DETAILS (critical for premium feel)
+- Ring/border animations (SVG stroke-dasharray)
+- Pulse & glow effects
+- Text effects (shimmer, blur-to-sharp, scramble)
+- Overshoot/bounce, elastic effects
+- Particles, confetti, sparkles
+
+CHECKLIST for each state:
+[ ] Background change? [ ] Border/ring animation?
+[ ] Glow/shadow? [ ] Scale/rotation?
+[ ] Text effect? [ ] Particles?
+
+Output as JSON with container, elements, animations, interaction_flow.</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Card Number Reveal -->
+    <section class="interaction">
+      <div class="interaction-header">
+        <h2 class="interaction-title"><span class="number">03</span> Card Number Reveal</h2>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Original</div>
+        <div class="panel-content">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/35165383/original_36e25a89b9ca0d63c88e71ebcbaea24e.gif" alt="Original">
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Clone</div>
+        <div class="panel-content demo-container demo-light">
+          <div class="card-input-container" id="cardContainer">
+            <div class="card-number-text">
+              <span class="digit-group">4485</span>
+              <span class="digit-group masked-digits" id="digits1">xxxx</span>
+              <span class="digit-group masked-digits" id="digits2">xxxx</span>
+              <span class="digit-group">7516</span>
+            </div>
+            <div class="action-btn-wrapper">
+              <svg class="ring-animation" id="ringAnim" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"/></svg>
+              <button class="action-btn btn-eye" id="btnEye">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button class="action-btn btn-copy" id="btnCopy">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+              <button class="action-btn btn-check" id="btnCheck">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="info-disclosure">
+        <button class="disclosure-toggle" onclick="toggleDisclosure(this)"><span class="arrow">▶</span> View Gemini extraction & prompt</button>
+        <div class="disclosure-content">
+          <div class="disclosure-tabs">
+            <button class="disclosure-tab active" onclick="switchTab(this, 'spec')">Gemini Output</button>
+            <button class="disclosure-tab" onclick="switchTab(this, 'prompt')">Prompt Used</button>
+          </div>
+          <div class="disclosure-panel active" data-panel="spec"><pre>{"component_name":"SecureCardRevealer","description":"A secure data reveal with decrypting text scramble and elastic button transitions","container":{"width":"340px","height":"56px","border_radius":"12px"},"animations":[{"name":"text_decrypt","effect":"scramble random digits before settling","duration_ms":600},{"name":"button_swap","from":"scale(1)","to":"scale(0) then new button scale(0)->scale(1.1)->scale(1)","easing":"cubic-bezier(0.34, 1.56, 0.64, 1)"},{"name":"ring_draw","property":"stroke-dashoffset","from":"138","to":"0","duration_ms":500}],"delight_details":["Icons overshoot scale (0.5 -> 1.1 -> 1) for bouncy feel","Button press scales to 0.9 before action","Ring draws around button on success","Text scrambles through random digits before revealing"]}</pre></div>
+          <div class="disclosure-panel" data-panel="prompt"><pre>You are a senior motion designer reverse-engineering a UI micro-interaction for EXACT 1:1 recreation.
+
+## VISUAL SPECIFICATIONS
+- Container: dimensions, border-radius, background (hex), box-shadow
+- Typography: font-family, sizes, weights, colors per state
+- Colors: exact hex codes for all states
+
+## ANIMATION SPECIFICATIONS
+For EACH animated property:
+- Property, start→end values, duration (ms), easing (cubic-bezier)
+
+## DELIGHT DETAILS (critical for premium feel)
+- Ring/border animations (SVG stroke-dasharray)
+- Pulse & glow effects
+- Text effects (shimmer, blur-to-sharp, scramble)
+- Overshoot/bounce, elastic effects
+- Particles, confetti, sparkles
+
+CHECKLIST for each state:
+[ ] Background change? [ ] Border/ring animation?
+[ ] Glow/shadow? [ ] Scale/rotation?
+[ ] Text effect? [ ] Particles?
+
+Output as JSON with container, elements, animations, interaction_flow.</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. AI Toast -->
+    <section class="interaction">
+      <div class="interaction-header">
+        <h2 class="interaction-title"><span class="number">04</span> AI Status Toast</h2>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Original</div>
+        <div class="panel-content">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/42459684/original_d335894ddfa4989f3e09be88f249326d.gif" alt="Original">
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Clone</div>
+        <div class="panel-content demo-container demo-dark" style="align-items: flex-start; padding-top: 0;">
+          <div class="ai-toast" id="aiToast">
+            <div class="ai-toast-secondary">Read app-sidebar.tsx 219 lines</div>
+            <div class="ai-toast-primary">
+              <div class="ai-toast-icon">🧊</div>
+              <div class="ai-toast-text">Thinking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="info-disclosure">
+        <button class="disclosure-toggle" onclick="toggleDisclosure(this)"><span class="arrow">▶</span> View Gemini extraction & prompt</button>
+        <div class="disclosure-content">
+          <div class="disclosure-tabs">
+            <button class="disclosure-tab active" onclick="switchTab(this, 'spec')">Gemini Output</button>
+            <button class="disclosure-tab" onclick="switchTab(this, 'prompt')">Prompt Used</button>
+          </div>
+          <div class="disclosure-panel active" data-panel="spec"><pre>{"component_name":"AI_Status_Indicator_Toast","description":"Dynamic island-style status indicator with voxel icon animations","container":{"width":"340px","border_radius":"0 0 16px 16px","background":"#09090b"},"colors":{"text_primary":"#fafafa","text_secondary":"#71717a"},"animations":[{"name":"icon_spin","duration_ms":2000,"easing":"linear"},{"name":"text_slide","duration_ms":300,"easing":"cubic-bezier(0.2, 0, 0.2, 1)"}],"interaction_flow":[{"state":"Thinking","icon":"🧊","text":"Thinking"},{"state":"Reading","icon":"📁","text":"Reading file"},{"state":"Creating","icon":"✨","text":"Creating prototype"}],"implementation_notes":["Top-docked (border-radius only on bottom)","Voxel icons are key to the retro-futuristic feel"]}</pre></div>
+          <div class="disclosure-panel" data-panel="prompt"><pre>You are a senior motion designer reverse-engineering a UI micro-interaction for EXACT 1:1 recreation.
+
+## VISUAL SPECIFICATIONS
+- Container: dimensions, border-radius, background (hex), box-shadow
+- Typography: font-family, sizes, weights, colors per state
+- Colors: exact hex codes for all states
+
+## ANIMATION SPECIFICATIONS
+For EACH animated property:
+- Property, start→end values, duration (ms), easing (cubic-bezier)
+
+## DELIGHT DETAILS (critical for premium feel)
+- Ring/border animations (SVG stroke-dasharray)
+- Pulse & glow effects
+- Text effects (shimmer, blur-to-sharp, scramble)
+- Overshoot/bounce, elastic effects
+- Particles, confetti, sparkles
+
+CHECKLIST for each state:
+[ ] Background change? [ ] Border/ring animation?
+[ ] Glow/shadow? [ ] Scale/rotation?
+[ ] Text effect? [ ] Particles?
+
+Output as JSON with container, elements, animations, interaction_flow.</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. Triage -->
+    <section class="interaction">
+      <div class="interaction-header">
+        <h2 class="interaction-title"><span class="number">05</span> Triage Card Stack</h2>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Original</div>
+        <div class="panel-content">
+          <img src="https://d2w9rnfcy7mm78.cloudfront.net/27474713/original_c3c36b5aaa18e9944751c84d01e57bb4.gif" alt="Original">
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">Clone</div>
+        <div class="panel-content demo-container demo-light" style="padding: 24px;">
+          <div class="triage-wrapper">
+            <div class="triage-instructions">
+              <span>Swipe up to <span class="triage-pill" id="pillBlock">block</span></span>
+              <span>Swipe left for <span class="triage-pill" id="pillLeft">human conversations</span></span>
+              <span>Swipe right for <span class="triage-pill" id="pillRight">reads</span></span>
+            </div>
+            <div class="triage-container" id="triageContainer">
+              <div class="triage-card">
+                <div class="triage-card-sender"><div class="triage-avatar"></div><div class="triage-sender-info"><div class="triage-card-title">Figma</div><div class="triage-card-email">notifications@figma.com</div></div></div>
+                <div class="triage-card-desc">Someone commented on your design file "Dashboard v2"...</div>
+              </div>
+              <div class="triage-card">
+                <div class="triage-card-sender"><div class="triage-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);"></div><div class="triage-sender-info"><div class="triage-card-title">Linear</div><div class="triage-card-email">updates@linear.app</div></div></div>
+                <div class="triage-card-desc">Issue LIN-421 was assigned to you by Sarah...</div>
+              </div>
+              <div class="triage-card">
+                <div class="triage-card-sender"><div class="triage-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);"></div><div class="triage-sender-info"><div class="triage-card-title">Vercel</div><div class="triage-card-email">ship@vercel.com</div></div></div>
+                <div class="triage-card-desc">Your deployment to production is complete...</div>
+              </div>
+            </div>
+            <div class="triage-actions">
+              <button class="triage-btn left" id="triageLeft">←</button>
+              <button class="triage-btn up" id="triageUp">↑</button>
+              <button class="triage-btn right" id="triageRight">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="info-disclosure">
+        <button class="disclosure-toggle" onclick="toggleDisclosure(this)"><span class="arrow">▶</span> View Gemini extraction & prompt</button>
+        <div class="disclosure-content">
+          <div class="disclosure-tabs">
+            <button class="disclosure-tab active" onclick="switchTab(this, 'spec')">Gemini Output</button>
+            <button class="disclosure-tab" onclick="switchTab(this, 'prompt')">Prompt Used</button>
+          </div>
+          <div class="disclosure-panel active" data-panel="spec"><pre>{"component_name":"SwipeCardInbox","description":"Mobile triage for categorizing emails by swiping left (conversations), right (reads), or up (block)","container":{"width":"340px","perspective":"1000px"},"delight_details":{"instruction_pills":"Highlight blue (#E6F0FF/#007AFF) when swiping in that direction","card_depth":"Stack with 20px offset, 0.98 scale, 0.8 opacity per level","pivot_rotation":"transform-origin: 50% 100% for bottom-center rotation","swipe_physics":"10deg rotation on horizontal swipes, straight up for block"},"animations":[{"name":"swipe","duration_ms":300,"easing":"ease-out"},{"name":"card_advance","duration_ms":250,"delay_ms":150,"easing":"ease-out"}]}</pre></div>
+          <div class="disclosure-panel" data-panel="prompt"><pre>You are a senior motion designer reverse-engineering a UI micro-interaction for EXACT 1:1 recreation.
+
+## VISUAL SPECIFICATIONS
+- Container: dimensions, border-radius, background (hex), box-shadow
+- Typography: font-family, sizes, weights, colors per state
+- Colors: exact hex codes for all states
+
+## ANIMATION SPECIFICATIONS
+For EACH animated property:
+- Property, start→end values, duration (ms), easing (cubic-bezier)
+
+## DELIGHT DETAILS (critical for premium feel)
+- Ring/border animations (SVG stroke-dasharray)
+- Pulse & glow effects
+- Text effects (shimmer, blur-to-sharp, scramble)
+- Overshoot/bounce, elastic effects
+- Particles, confetti, sparkles
+
+CHECKLIST for each state:
+[ ] Background change? [ ] Border/ring animation?
+[ ] Glow/shadow? [ ] Scale/rotation?
+[ ] Text effect? [ ] Particles?
+
+Output as JSON with container, elements, animations, interaction_flow.</pre></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="https://github.com/rohunvora/video-to-claude" target="_blank">GitHub</a> ·
+    Built with Gemini + Claude
+  </footer>
+
+  <script>
+    function toggleDisclosure(btn) {
+      btn.classList.toggle('open');
+      btn.nextElementSibling.classList.toggle('open');
+    }
+    function switchTab(btn, panel) {
+      const c = btn.closest('.disclosure-content');
+      c.querySelectorAll('.disclosure-tab').forEach(t => t.classList.remove('active'));
+      c.querySelectorAll('.disclosure-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      c.querySelector(`[data-panel="${panel}"]`).classList.add('active');
+    }
+
+    // Star button
+    const starBtn = document.getElementById('starBtn');
+    const starLabel = starBtn.querySelector('.label');
+    const starParticle = document.getElementById('starParticle');
+    let isStarred = false;
+    starBtn.onclick = () => {
+      isStarred = !isStarred;
+      if (isStarred) {
+        starBtn.classList.add('active');
+        starLabel.textContent = 'Starred';
+        starBtn.classList.remove('flash'); void starBtn.offsetWidth; starBtn.classList.add('flash');
+        starParticle.classList.remove('animate'); void starParticle.offsetWidth; starParticle.classList.add('animate');
+      } else {
+        starBtn.classList.remove('active');
+        starLabel.textContent = 'Star';
+      }
+    };
+
+    // Deck shuffle - improved with proper class and overshoot settling
+    const deck = document.getElementById('deck1');
+    deck.onclick = () => {
+      if (deck.classList.contains('shuffling')) return;
+      deck.classList.add('shuffling');
+      setTimeout(() => {
+        deck.appendChild(deck.querySelector('.deck-card'));
+        deck.classList.remove('shuffling');
+      }, 450);
+    };
+    // Also auto-shuffle every 4s
+    setInterval(() => {
+      if (!deck.classList.contains('shuffling')) {
+        deck.classList.add('shuffling');
+        setTimeout(() => {
+          deck.appendChild(deck.querySelector('.deck-card'));
+          deck.classList.remove('shuffling');
+        }, 450);
+      }
+    }, 4000);
+
+    // Interest tags - improved with press animation and bigger particles
+    document.querySelectorAll('.interest-tag').forEach(tag => {
+      tag.onmousedown = () => tag.classList.add('pressing');
+      tag.onmouseup = () => tag.classList.remove('pressing');
+      tag.onmouseleave = () => tag.classList.remove('pressing');
+      tag.onclick = () => {
+        tag.classList.toggle('selected');
+        if (tag.classList.contains('selected')) {
+          const icon = tag.querySelector('.tag-icon').textContent;
+          const rect = tag.getBoundingClientRect();
+          // Spawn 5 particles with bigger scale and more rotation
+          for (let i = 0; i < 5; i++) {
+            const p = document.createElement('span');
+            p.className = 'particle';
+            p.textContent = icon;
+            const angle = (i / 5) * Math.PI * 2 - Math.PI/2; // Spread evenly
+            const distance = 60 + Math.random() * 40;
+            const x = Math.cos(angle) * distance + (Math.random() - 0.5) * 30;
+            const y = Math.sin(angle) * distance - 20 + (Math.random() - 0.5) * 20;
+            p.style.cssText = `left:${rect.left + rect.width/2}px;top:${rect.top + rect.height/2}px;--x:${x}px;--y:${y}px;--scale:${1.5 + Math.random() * 0.8};--rotate:${(Math.random()-0.5)*120}deg`;
+            document.body.appendChild(p);
+            setTimeout(() => p.classList.add('animate'), i * 30); // Stagger
+            setTimeout(() => p.remove(), 800);
+          }
+        }
+      };
+    });
+
+    // Card reveal - improved with scramble, ring, and button transitions
+    const btnEye = document.getElementById('btnEye');
+    const btnCopy = document.getElementById('btnCopy');
+    const btnCheck = document.getElementById('btnCheck');
+    const digits1 = document.getElementById('digits1');
+    const digits2 = document.getElementById('digits2');
+    const ringAnim = document.getElementById('ringAnim');
+    let cardState = 0;
+
+    function scrambleText(el, finalValue, duration = 600) {
+      const chars = '0123456789';
+      const interval = 40;
+      const iterations = duration / interval;
+      let i = 0;
+      // Start blurred
+      el.classList.add('blurring');
+      const scramble = setInterval(() => {
+        el.textContent = Array(4).fill(0).map(() => chars[Math.floor(Math.random() * chars.length)]).join('');
+        i++;
+        if (i >= iterations) {
+          clearInterval(scramble);
+          el.textContent = finalValue;
+          el.classList.remove('masked-digits', 'blurring');
+          el.classList.add('revealed-digits', 'unblurring');
+        }
+      }, interval);
+    }
+
+    btnEye.onclick = () => {
+      if (cardState !== 0) return;
+      cardState = 1;
+      // Shrink eye button
+      btnEye.classList.add('shrink-out');
+      // Scramble text
+      scrambleText(digits1, '1996');
+      scrambleText(digits2, '2057');
+      // Pop in copy button
+      setTimeout(() => {
+        btnCopy.classList.add('pop-in');
+      }, 150);
+    };
+
+    btnCopy.onclick = () => {
+      if (cardState !== 1) return;
+      cardState = 2;
+      navigator.clipboard?.writeText('4485 1996 2057 7516');
+      // Press effect
+      btnCopy.classList.add('press');
+      setTimeout(() => {
+        btnCopy.classList.remove('press');
+        btnCopy.classList.remove('pop-in');
+        btnCopy.classList.add('shrink-out');
+        // Pop in check
+        setTimeout(() => {
+          btnCheck.classList.add('pop-in');
+          btnCheck.classList.add('bounce');
+          // Ring animation
+          ringAnim.classList.add('animate');
+        }, 100);
+      }, 100);
+    };
+
+    // AI Toast
+    const aiToast = document.getElementById('aiToast');
+    const states = [
+      { icon: '🧊', text: 'Thinking', secondary: 'Read app-sidebar.tsx 219 lines' },
+      { icon: '📁', text: 'Reading file', secondary: 'Read dropdown-menu.tsx 257 lines' },
+      { icon: '📝', text: 'Reading input.tsx', secondary: 'Read tooltip.tsx 63 lines' },
+      { icon: '✨', text: 'Creating prototype', secondary: 'Read sidebar.tsx 741 lines' }
+    ];
+    let idx = 0;
+    setInterval(() => {
+      idx = (idx + 1) % states.length;
+      aiToast.querySelector('.ai-toast-icon').textContent = states[idx].icon;
+      aiToast.querySelector('.ai-toast-text').textContent = states[idx].text;
+      aiToast.querySelector('.ai-toast-secondary').textContent = states[idx].secondary;
+    }, 2000);
+
+    // Triage - 3 directions with pill highlighting
+    const triageContainer = document.getElementById('triageContainer');
+    const pillBlock = document.getElementById('pillBlock');
+    const pillLeft = document.getElementById('pillLeft');
+    const pillRight = document.getElementById('pillRight');
+
+    function triageSwipe(dir) {
+      const cards = triageContainer.querySelectorAll('.triage-card:not(.swiping-left):not(.swiping-right):not(.swiping-up)');
+      if (!cards.length) return;
+
+      // Highlight corresponding pill
+      const pill = dir === 'left' ? pillLeft : dir === 'right' ? pillRight : pillBlock;
+      pill.classList.add('highlight');
+      setTimeout(() => pill.classList.remove('highlight'), 400);
+
+      // Swipe card
+      cards[0].classList.add(`swiping-${dir}`);
+      setTimeout(() => {
+        cards[0].remove();
+        const remaining = triageContainer.querySelectorAll('.triage-card');
+        remaining.forEach((c, i) => {
+          c.style.zIndex = 3 - i;
+          c.style.transform = `translate3d(0, ${i * 20}px, ${-i * 10}px) scale(${1 - i * 0.02})`;
+          c.style.opacity = 1 - i * 0.2;
+        });
+      }, 300);
+    }
+    document.getElementById('triageLeft').onclick = () => triageSwipe('left');
+    document.getElementById('triageUp').onclick = () => triageSwipe('up');
+    document.getElementById('triageRight').onclick = () => triageSwipe('right');
+
+    // Fetch GitHub star count
+    fetch('https://api.github.com/repos/rohunvora/video-to-claude')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('starCount').textContent = data.stargazers_count || 0;
+      })
+      .catch(e => console.error('GitHub API error:', e));
+  </script>
+</body>
+</html>

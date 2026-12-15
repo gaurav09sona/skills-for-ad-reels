@@ -1,0 +1,508 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
+import { place, shape } from '../../blockout/scripts/prompt.mjs'
+import { renderSvg } from '../../blockout/scripts/render.mjs'
+import { regionsOf } from '../../blockout/scripts/scene.mjs'
+import { moveEnd, reach, SHOT_SIZES, shotSize } from '../../blockout/scripts/scene/camera.mjs'
+import { GENERATED_DIR } from '../../blockout/scripts/generated.mjs'
+import { parentRound } from '../../design-loop/scripts/changes.mjs'
+import { readRound } from '../../blockout/scripts/screens.mjs'
+import { checkShot, checkVoiceName, hasFootage, hasMotion, lockedFields, motionPrompt, MUSIC_FADE, MUSIC_HOLD, MUSIC_LEVELS, MUSIC_RAMP, MUSIC_RELEASE, PACE, parseMove, pictureText, readBoards, readBrief, seconds, shotChanges, spokenLine, timeShots, TRANSITION_EASE, transitionName, TRANSITIONS, voMeter } from './board.mjs'
+import { checkBoard, colourShares, safeZonesShown } from './checks.mjs'
+import { filmStamp, fontUrl, musicBed, planFilm, readFilms } from './film.mjs'
+import { cardSvg, overlaySvg, screenshotUrl, shotMarks, thumbnail, withScreenshot } from './frames.mjs'
+import { attemptsOf, chosenClip, clipsFor, cutFor, pictureKey, readClips, readClipUse, readMusic, readTakes, readUse, spentOn, takeShown, takesFor, takeStale } from './media.mjs'
+import { builtCompositions, compositionOf, motionFolders, onSketch, renderComposition, stillSvg } from './motion.mjs'
+import { approvedFile, castShown, readCast, readLooks } from './people.mjs'
+import { readPicks } from './picks.mjs'
+import { checkPrompt, joinParts, pictureParts, shotReferences } from './picture.mjs'
+import { plainShot } from './plain.mjs'
+import { cardsOf, handCutWords, linePhrases, refitTakes, subtitleBoxShown, subtitleState, subtitleTrack } from './subtitles.mjs'
+import { hearTake, localSpeech } from './take.mjs'
+import { clipSeconds, CLIP_MARGIN, DEFAULT_DIRECTION, DEFAULT_VIDEO_MODEL, DEFAULT_VOICE, findVideoModel, findVoiceModel, HOOK_CLIP, isHook, MUSIC_PARTS, musicModelChoices, SPEECH_MODEL, takeText, VIDEO_MODELS, videoModelChoices, videoMusicModel, VOICE_MODEL, VOICE_MODELS } from './video-models.mjs'
+
+// Reads one storyboard round the way round.mjs packs it and verify.mjs and export.mjs check it: the
+// brief, every board with its shots timed, each shot's frame as drawn (a blockout SVG or 3D scene,
+// the real screenshot put in, or a card when it has none), its regions, prompts and timeline
+// picture, what changed since the round before, and every problem and warning. browser is a
+// launched Chromium; it draws the frames.
+
+const sizeText = size => size.join('x')
+
+export async function analyseRound(roundDir, browser) {
+  const videoDir = dirname(roundDir)
+  const round = basename(roundDir)
+  const stage = round.startsWith('concepts') ? 'concepts' : 'round'
+  const brief = readBrief(videoDir)
+  const problems = []
+  const warnings = []
+  if (!brief.exists) problems.push('brief.md: there is none. Write the brief first')
+  else if (!brief.output) problems.push('brief.md: no "Output: 1920x1080" line, so no frame size')
+  if (brief.exists && !brief.length) warnings.push('timing: brief.md has no "Length: 30 s" line, so the runtime has no target')
+  if (stage === 'round' && brief.exists && !brief.look) warnings.push('prompt: brief.md has no Look paragraph, so every start-frame prompt opens with a placeholder')
+  if (brief.look) {
+    const setting = /\b\d{2,5} ?[x×] ?\d{2,5}\b|\baspect ratio\b|\bresolution\b|\b\d{3,4}p\b|\b(?:16:9|9:16|1:1|4:5)\b/i.exec(brief.look)?.[0]
+    if (setting) problems.push(`brief.md: the Look paragraph says "${setting}". The tools set size and ratio themselves, so take it out`)
+  }
+  for (const subject of brief.subjects) {
+    if (subject.description.split(',').length < 2) warnings.push(`prompt: Subject ${subject.label} has one feature. Give 2 or 3 fixed ones, such as hair, clothes and one object, so every shot draws the same ${subject.label}`)
+  }
+  const size = brief.output ?? [1920, 1080]
+
+  const boards = readBoards(roundDir)
+  if (!boards.length) problems.push(`no <variant>.board.json in ${round}: write the shots there`)
+  // The cast, and each person's looks made so far: a shot sends the approved look of everyone in it.
+  const cast = readCast(roundDir)
+  problems.push(...cast.problems)
+  const castById = new Map(cast.people.map(person => [person.id, person]))
+  const looks = readLooks(videoDir)
+  for (const board of boards) {
+    for (const line of board.problems) problems.push(`${basename(board.file)}: ${line}`)
+  }
+  problems.push(...checkVoiceName(brief))
+  // The model each step is made with, picked in the studio: the clips are checked against the clip
+  // model's lengths and fields.
+  const picks = readPicks(videoDir)
+  const clipModel = findVideoModel(picks.clip ?? DEFAULT_VIDEO_MODEL)
+  const voiceModel = findVoiceModel(picks.voice ?? VOICE_MODEL.id)
+
+  // The clips made so far, by shot id, and each board's takes of its voice-over with the one it plays.
+  // A line the take says as the voice reads it now gives the shot's VO its measured length, its cut's,
+  // in place of the estimate.
+  const clips = readClips(videoDir)
+  const clipUse = readClipUse(videoDir)
+  // A take cut by hand gets its words from the whole take, heard on this Mac for free when the brief
+  // asks for subtitles, else only if they were heard before. Words heard before they were timed from
+  // the take's sound are timed first, once, and a line of such a take cut through a word is cut again.
+  warnings.push(...refitTakes(videoDir))
+  const hear = brief.subtitles ? hearTake : () => null
+  const takes = readTakes(videoDir).map(take => handCutWords(videoDir, take, hear))
+  const use = readUse(videoDir)
+  // Every try at each shot's picture and clip, and at each board's voice-over, failed ones too.
+  const attempts = attemptsOf(videoDir)
+  const voiceLines = shots => shots.filter(shot => shot.vo).map(shot => ({ id: shot.id, spoken: spokenLine(shot, brief) }))
+  const heard = (shots, take) => Object.fromEntries(shots.map(shot => [shot.id, cutFor(take, shot.id, spokenLine(shot, brief))?.seconds]).filter(([, value]) => Number.isFinite(value)))
+  // The display font, as a data: URL, so the studio draws with it wherever it is opened.
+  const font = brief.displayFont && fontUrl(videoDir, brief.displayFont.src)
+  if (brief.displayFont && !font) warnings.push(`brief: the Display font's file, ${brief.displayFont.src}, is not a font file in the video's folder or the project, so the subtitles and supers use a system font`)
+  if (stage === 'round' && !brief.voice.direction && boards.some(board => board.shots.some(shot => shot.vo))) warnings.push(`voice: brief.md has no Voice paragraph, so the voice-over uses "${DEFAULT_DIRECTION}" Say who speaks, how and at what pace`)
+  const timedBoards = boards.map((board) => {
+    const voice = takesFor(takes, use, board.variant)
+    return { board, voice, timed: timeShots(board.shots, heard(board.shots, voice.chosen)) }
+  })
+
+  // The drawn frames, by label <variant>--<shot id>, as blockout reads them. A 3D frame is drawn for
+  // its shot: from the shot's size and angle, with its real screenshot on the device's screen, and
+  // with its labels kept off the marks and the screen.
+  const byLabel = new Map(timedBoards.flatMap(({ board, timed }) => timed.map((shot, index) => [`${board.variant}--${shot.id}`, { shot, number: index + 1 }])))
+  const prepare = (label, scene) => byLabel.has(label) ? sceneForShot(scene, byLabel.get(label), { size, videoDir }) : {}
+  const frames = new Map((await readRound(roundDir, { prepare })).map(screen => [screen.label, screen]))
+  for (const label of frames.keys()) {
+    if (!byLabel.has(label)) problems.push(`${basename(frames.get(label).source)} belongs to no shot: name a frame <variant>--<shot id>, as a shot in <variant>.board.json`)
+  }
+
+  // Each motion shot's composition, rendered: its still, its first and last frames, and its checks.
+  // A script round has none yet; from the first board round, every motion shot needs one.
+  const compositions = new Map()
+  const folders = motionFolders(videoDir, brief, boards.flatMap(board => board.shots))
+  const compositionFile = shot => compositionOf(shot, videoDir).file
+  if (stage === 'round') {
+    for (const { board, timed } of timedBoards) {
+      for (const shot of timed.filter(hasMotion)) compositions.set(`${board.variant}--${shot.id}`, await renderComposition(browser, { videoDir, shot, size, folders }))
+    }
+  }
+  for (const board of stage === 'round' ? boards.filter(item => !item.music) : []) warnings.push(`music: ${board.variant} has no music line, so the Make step has nothing to make its music from. Write "music": { "mood", "tempo", "instruments", "lifts", "avoid" } in ${board.variant}.board.json`)
+  if (stage === 'round' && !brief.motionKit && timedBoards.some(({ timed }) => timed.some(hasMotion))) warnings.push('motion: brief.md has no "Motion kit:" line, so motion shots have no kit to follow. Name the folder of the repo\'s motion kit, such as .claude/skills/app-demo-3d')
+  const hasFrame = (variant, shot) => shot.kind === 'motion' ? Boolean(compositions.get(`${variant}--${shot.id}`)?.found) : frames.has(`${variant}--${shot.id}`)
+  const backdropOf = (variant, shot) => shot?.kind === 'motion' ? compositions.get(`${variant}--${shot.id}`)?.composition?.backdrop ?? null : null
+  // The colour a dip or a zoom shows under two shots unless it names one: the backdrop of the motion
+  // shot it goes into, else of the one it leaves, else black.
+  const joinColour = (variant, before, shot) => backdropOf(variant, shot) ?? backdropOf(variant, before) ?? '#000000'
+
+  // The joins of a board: a transition fits in the shot it leads into, and a match joins footage and
+  // motion graphics on the same picture, so the video models must take the frame it ends on.
+  function checkJoins(variant, timed, { say, warn }) {
+    for (const [index, shot] of timed.entries()) {
+      const before = timed[index - 1]
+      const into = shot.transitionIn
+      if (!before || into.type === 'cut') continue
+      const label = `${variant}--${shot.id}`
+      if (into.seconds > shot.duration) say(`${label}: the ${transitionName(into)} into it runs longer than the shot's ${seconds(shot.duration)}`)
+      if (into.type !== 'match') continue
+      if (before.kind === 'motion' && shot.kind === 'motion') warn(`layout: the match into ${label} joins two motion shots, so it is a cut: draw ${compositionFile(shot)}'s first frame as ${compositionFile(before)}'s last  (${label})`)
+      else if (hasFootage(before) && shot.kind === 'motion') {
+        // The filmed clip before ends on this shot's first frame: the clip model takes an end image.
+        if (!clipModel.end) say(`${variant}--${before.id}: its clip must end on shot ${index + 1}'s first frame for the match, but ${clipModel.name} takes no end image. Pick a clip model that does, such as Kling 3.0 or Seedance 2.0`)
+        if (before.end) say(`${variant}--${before.id}: has an end prompt, but the match into shot ${index + 1} ends its clip on that shot's first frame. Take out end`)
+      }
+      else if (before.kind === 'motion') {
+        if (shot.continues) warn(`prompt: ${label} continues the shot before and matches into it: the match already starts it from ${compositionFile(before)}'s last frame. Take out continues  (${label})`)
+        if (shot.start) warn(`prompt: ${label} matches out of shot ${index}'s motion graphics, so its clip starts from ${compositionFile(before)}'s last frame and its start prompt is not used. Take out start  (${label})`)
+      }
+    }
+  }
+
+  const previous = previousRound(roundDir)
+  const before = previous ? readBoards(previous) : []
+  const builtBefore = previous ? builtCompositions(`${previous}.html`) : null
+  const shotsOut = {}
+  const screens = []
+  const boardsOut = []
+  const pictures = {}
+  for (const { board, voice, timed } of timedBoards) {
+    const lines = voiceLines(board.shots)
+    const stale = voice.chosen ? takeStale(voice.chosen, lines) : false
+    const drawnCount = timed.filter(shot => hasFrame(board.variant, shot)).length
+    if (stage === 'round' && drawnCount && drawnCount < timed.length) {
+      for (const shot of timed.filter(shot => !hasFrame(board.variant, shot))) problems.push(`${board.variant}: shot ${shot.id} has no ${shot.kind === 'motion' ? 'composition' : 'frame'}, while other shots have one. ${shot.kind === 'motion' ? `Write ${compositionFile(shot)} with the motion kit` : `Draw ${board.variant}--${shot.id}.svg`}`)
+    }
+    for (const shot of timed.filter(shot => shot.kind === 'footage+motion' && frames.has(`${board.variant}--${shot.id}`) && !compositions.get(`${board.variant}--${shot.id}`)?.found)) problems.push(`${board.variant}--${shot.id}: is filmed with graphics on top, but ${compositionFile(shot)} is not there. Write its motion layer with the motion kit`)
+    if (stage === 'round') checkJoins(board.variant, timed, { say: line => problems.push(line), warn: line => warnings.push(line) })
+    const old = before.find(item => item.variant === board.variant) ?? (before.length === 1 ? before[0] : null)
+    const oldTimed = old ? new Map(timeShots(old.shots).map(shot => [shot.id, shot])) : null
+    const total = timed.reduce((sum, shot) => sum + shot.duration, 0)
+    if (stage === 'round' && brief.length && Math.abs(total - brief.length) > 0.5) warnings.push(`timing: ${board.variant} runs ${seconds(total)} against a target of ${seconds(brief.length)}`)
+    for (const [index, shot] of timed.entries()) {
+      const label = `${board.variant}--${shot.id}`
+      const say = line => problems.push(`${label}: ${line}`)
+      const motion = compositions.get(label)
+      for (const line of motion?.problems ?? []) say(line)
+      for (const line of motion?.warnings ?? []) warnings.push(`${line}  (${label})`)
+      // A motion shot's frame is its composition's still; a sketch file beside it is not used.
+      if (shot.kind === 'motion' && frames.has(label)) warnings.push(`layout: ${basename(frames.get(label).source)} is not used: a motion shot's frame is its composition, ${compositionFile(shot)}  (${label})`)
+      const frame = shot.kind === 'motion' ? null : frames.get(label)
+      const drawn = shot.kind === 'motion' ? Boolean(motion?.found) : Boolean(frame)
+      const model = clipModel
+      let svg = shot.kind === 'motion' && motion?.still ? stillSvg(motion.still, size) : cardSvg(shot, size)
+      let regions = []
+      let band = null
+      if (frame) {
+        for (const line of frame.problems) say(line)
+        for (const line of frame.warnings) warnings.push(`scene: ${line}  (${label})`)
+        if (frame.size && sizeText(frame.size) !== sizeText(size)) say(`the frame is ${sizeText(frame.size)}, but brief.md states Output ${sizeText(size)}. Every frame of a video has its size`)
+        if (frame.file && frame.size) {
+          const found = await renderSvg(browser, frame)
+          for (const line of found.problems) say(line)
+          for (const line of found.warnings) warnings.push(`${line}  (${label})`)
+          for (const request of found.requests) say(`network: ${request}`)
+          regions = found.regions
+          svg = frame.svg
+          const superRegion = regions.find(region => region.id === 'super')
+          if (superRegion) band = bandWords(superRegion.box, frame.size)
+        }
+      }
+      const scene = frame?.kind === 'scene' && frame.file ? frame.scene : null
+      if (shot.realUI) {
+        const url = screenshotUrl(videoDir, shot.realUI)
+        if (!url) say(`realUI names ${shot.realUI}, which is not a PNG, JPEG or WebP file in the video folder`)
+        else if (scene) pictures[shot.realUI] = url
+        else if (frame?.file && regions.some(region => region.id === 'screen')) svg = await withScreenshot(browser, svg, size, url) ?? svg
+      }
+      // A filmed shot that matches out of motion graphics starts from their last frame: it needs no start prompt.
+      const startsOnGraphics = timed[index - 1]?.kind === 'motion' && shot.kind !== 'motion' && shot.transitionIn.type === 'match'
+      const checked = checkShot(shot, { stage, drawn, regions, brief, model, startsOnGraphics })
+      for (const line of checked.problems) say(line)
+      for (const line of checked.warnings) warnings.push(`${line}  (${label})`)
+      const oldShot = oldTimed?.get(shot.id)
+      // A motion shot's frame is its composition: it changed when the round before was built with other HTML.
+      const compositionChanged = Boolean(oldShot && hasMotion(shot) && builtBefore && label in builtBefore && (builtBefore[label] ?? null) !== (motion?.composition?.html ?? null))
+      const frameChanged = oldShot ? (shot.kind !== 'motion' && frameText(previous, label) !== frameText(roundDir, label)) || compositionChanged : false
+      if (shot.approved && oldShot && (lockedFields(oldShot) !== lockedFields(shot) || frameChanged)) {
+        say(`is approved and locked, but changed since ${basename(previous)}: ${shotChanges(oldShot, shot, frameChanged).join(', ')}. Copy it from ${basename(previous)} as it was`)
+      }
+      const move = shot.move ? parseMove(shot.move) : { kind: null, speed: null }
+      // Who is in the shot, and the shot it continues from: their pictures go with its sketch.
+      for (const id of shot.cast.filter(id => !castById.has(id))) say(`cast names "${id}", who is not in ${round}/cast.json`)
+      const people = shot.cast.map(id => castById.get(id)).filter(Boolean).map(person => ({ ...person, lookFile: approvedFile(looks, person.id) }))
+      const followedAt = shot.follows ? timed.findIndex(item => item.id === shot.follows) : -1
+      if (shot.follows && !(followedAt >= 0 && followedAt < index)) say(`follows "${shot.follows}", which is not a shot before it in ${board.variant}`)
+      const followed = followedAt >= 0 && followedAt < index ? { label: `${board.variant}--${timed[followedAt].id}`, n: followedAt + 1 } : null
+      for (const person of cast.people.filter(person => !shot.cast.includes(person.id) && new RegExp(`\\b${person.name}\\b`, 'i').test(`${shot.action} ${pictureText(shot.start)}`))) {
+        warnings.push(`prompt: the shot names ${person.name}, but its cast does not list "${person.id}", so ${person.name}'s look is not sent with it  (${label})`)
+      }
+      const hook = isHook(shot)
+      const drawPicture = stage !== 'concepts' && shot.still === 'generate' && !shot.realUI
+      const partsOf = text => (text ? pictureParts(shot, text, { brief, people, followed, band, hook }) : null)
+      const startParts = drawPicture ? partsOf(shot.start) : null
+      const endParts = stage !== 'concepts' && hasFootage(shot) && model?.end ? partsOf(shot.end) : null
+      const promptCheck = startParts && drawn ? checkPrompt(startParts, { angle: shot.angle }) : []
+      for (const line of promptCheck) warnings.push(`prompt: the picture prompt: ${line.text}  (${label})`)
+      for (const line of endParts && drawn ? checkPrompt(endParts, { angle: shot.angle }) : []) warnings.push(`prompt: the end picture prompt: ${line.text}  (${label})`)
+      const references = shotReferences(people, followed, shot.referenceImages)
+      const prompts = stage === 'concepts'
+        ? {}
+        : {
+            start: startParts ? joinParts(startParts) : null,
+            end: endParts ? joinParts(endParts) : null,
+            motion: motionPrompt(shot),
+            negative: model?.negative ? shot.negative || null : null,
+          }
+      const changes = oldTimed ? shotChanges(oldShot, shot, frameChanged) : []
+      // Each take with the key of the picture it started from, as build.mjs keys the round's pictures.
+      const shotClips = stage === 'concepts' ? [] : clipsFor(shot.id, prompts.motion, clips).map(clip => (clip.still ? { ...clip, stillKey: pictureKey(videoDir, clip.still) } : clip))
+      const avoid = scene ? [] : regions.flatMap(region => region.texts ?? []).map(box => [box.x, box.y, box.x + box.w, box.y + box.h])
+      const lens = frame?.camera?.lens ?? lensOf(frame?.camera, size)
+      const marks = shotMarks(shot.kind === 'motion' ? { ...shot, move: '' } : shot, index + 1, size, { lens, avoid })
+      // A label is for people, who need a name; the start prompt carries the description.
+      for (const region of regions.filter(item => (item.label.match(/[\p{L}\p{N}']+/gu) ?? []).length > 3 || item.label.length > 24)) {
+        warnings.push(`layout: the label of #${region.id}, "${region.label}", is long. Name it in one to three words, such as "Glass door" or "Phone · real screen"  (${label})`)
+      }
+      // The super sits still on the video while the camera moves under it, so it keeps off the real
+      // screen all through the move. A screen that fills the frame leaves no clear part, so the super
+      // goes over it.
+      const superRegion = regions.find(region => region.id === 'super')
+      const screenRegion = regions.find(region => region.id === 'screen')
+      const fills = screenRegion && screenRegion.box.w * screenRegion.box.h >= 0.9 * size[0] * size[1]
+      if (superRegion && screenRegion && !fills && overlap(superRegion.box, overMove(screenRegion.box, move, lens, size))) {
+        say(`#super covers the real screen${move.kind && move.kind !== 'static' ? ' at some point in the camera move' : ''}. Move the band to a clear part of the frame${move.kind && move.kind !== 'static' ? ', away from where the screen is by the end of the move' : ''}`)
+      }
+      shotsOut[label] = {
+        ...shot,
+        // The headline and caption as drawn, for the checks: [{ id, box }] in pixels.
+        texts: regions.filter(region => region.id === 'super' || region.id === 'caption').map(region => ({ id: region.id, box: region.box })),
+        label,
+        variant: board.variant,
+        n: index + 1,
+        drawn,
+        meter: voMeter(shot),
+        moveKind: move.kind,
+        moveSpeed: move.speed,
+        plain: plainShot({ ...shot, moveKind: move.kind, moveSpeed: move.speed, changes }, index < timed.length - 1 ? index + 2 : null, timed[index + 1]?.transitionIn),
+        transitionIn: { ...shot.transitionIn, name: transitionName(shot.transitionIn), color: shot.transitionIn.color ?? (TRANSITIONS[shot.transitionIn.type].colour ? joinColour(board.variant, timed[index - 1], shot) : null) },
+        joinColour: index ? joinColour(board.variant, timed[index - 1], shot) : null,
+        composition: motion?.composition ?? null,
+        overlayStill: shot.kind === 'footage+motion' ? motion?.still ?? null : null,
+        hook,
+        // The clip's length on each model, by id, the shortest it takes that covers the shot, or null
+        // when its clips are too short: what a Make on the model picked asks for and costs.
+        clipSeconds: Object.fromEntries(VIDEO_MODELS.map(each => [each.id, clipSeconds(each, shot.duration, { hook })])),
+        prompts,
+        parts: startParts,
+        promptCheck,
+        cast: people.map(person => person.id),
+        follows: followed?.label ?? null,
+        references,
+        realScreen: Boolean(shot.realUI),
+        band,
+        spoken: spokenLine(shot, brief),
+        // The shot's line in the take the board plays, while it says the words; and whether the words
+        // changed since that take.
+        voice: cutFor(voice.chosen, shot.id, spokenLine(shot, brief)),
+        voiceStale: Boolean(shot.vo) && stale,
+        clips: shotClips,
+        // The file of the take the shot plays, in the studio, the film and the export.
+        clipChosen: stage === 'concepts' ? null : chosenClip(shot.id, prompts.motion, clips, clipUse),
+        attempts: stage === 'concepts' ? null : { picture: attempts.pictures.get(shot.id) ?? [], clip: attempts.clips.get(shot.id) ?? [] },
+        oldPicture: oldPicture(shotClips, label, roundDir, videoDir),
+        changes,
+        regions,
+        superBox: percentBox(regions.find(region => region.id === 'super')?.box, size),
+        thumb: await thumbnail(browser, shot.kind === 'footage+motion' && motion?.still ? onSketch(svg, motion.still, size) : svg, size, { labels: !drawn }),
+        // A filmed shot with graphics on top, as Blockout's strip shows it: the sketch alone.
+        sketchThumb: shot.kind === 'footage+motion' && motion?.still ? await thumbnail(browser, svg, size, { labels: !drawn }) : null,
+        overlay: overlaySvg(marks, size, shot.realUI ? regions.find(region => region.id === 'screen')?.box : null),
+        // The set a 3D frame was drawn from, for the studio to play the camera move live.
+        set: scene ? { scene, regions: regionsOf(scene), screens: shot.realUI && pictures[shot.realUI] ? { screen: shot.realUI } : {} } : null,
+      }
+      screens.push({ label, svg })
+    }
+    const removed = oldTimed ? [...oldTimed.keys()].filter(id => !timed.some(shot => shot.id === id)) : []
+    // Whether each shot shows subtitles; the logo beat and the end card say their words themselves. And
+    // its line in phrases, as the subtitles split it, for the words under the voice track.
+    const cards = cardsOf(timed)
+    for (const shot of timed) {
+      const shown = shotsOut[`${board.variant}--${shot.id}`]
+      shown.subtitleState = subtitleState(shown, { card: cards.has(shot) })
+      shown.phrases = linePhrases(shown).map(words => ({ text: words.map(word => word.text).join(' '), start: words[0].start, end: words[words.length - 1].end }))
+    }
+    const checks = stage === 'concepts' ? [] : await boardChecks(timed.map(shot => shotsOut[`${board.variant}--${shot.id}`]), { brief, size, total, browser, videoDir, problems, warnings })
+    // The subtitle track, in the shape export burns in: { on, chunks }.
+    const subtitles = stage === 'concepts' ? { on: false, chunks: [] } : subtitleTrack(timed.map(shot => shotsOut[`${board.variant}--${shot.id}`]), { on: brief.subtitles, total })
+    boardsOut.push({ variant: board.variant, total, labels: timed.map(shot => `${board.variant}--${shot.id}`), removed, takes: voice.takes.map(take => takeShown(take, lines)), take: voice.chosen?.src ?? null, attempts: attempts.takes.get(board.variant) ?? [], checks, subtitles, music: board.music })
+  }
+  const drawnAny = Object.values(shotsOut).some(shot => shot.drawn)
+  // The Export step's film of each board: its renders, and what it would show in place of what is
+  // missing, with the start picture each shot has now; the studio adds the shots with no clip, which
+  // it counts live. A render is stale when the board now plans a film with another stamp, with the
+  // start pictures it was rendered with; one from before stamps, when it is from another round.
+  const films = readFilms(videoDir)
+  const music = readMusic(videoDir)
+  const briefBed = musicBed({ takes: [], use: null }, brief, videoDir)
+  for (const out of stage === 'concepts' ? [] : boardsOut) {
+    const planned = { board: { boards: boardsOut, music }, shots: shotsOut, brief, size }
+    const plan = planFilm(planned, out.variant, { videoDir, round })
+    const renders = films[out.variant] ?? {}
+    for (const render of Object.values(renders)) {
+      const now = Object.keys(render.pictures ?? {}).length ? planFilm(planned, out.variant, { videoDir, round, pictures: render.pictures }) : plan
+      render.stale = render.stamp ? filmStamp(now, videoDir) !== render.stamp : render.round !== round
+    }
+    out.film = { renders, missing: plan.missing, music: plan.music.line }
+  }
+  return {
+    brief,
+    stage,
+    size,
+    folders,
+    problems,
+    warnings,
+    screens,
+    shots: shotsOut,
+    board: {
+      stage: stage === 'concepts' ? 'concepts' : drawnAny ? 'board' : 'script',
+      target: brief.length,
+      pace: PACE,
+      look: Boolean(brief.look),
+      size: shape(size),
+      // The frame in pixels, [width, height], for the words drawn on it at its own size.
+      frame: size,
+      // The model each step makes with: the one picked in the studio, else its default. build.mjs sets
+      // the picture's, as Make the picture's models are blockout's.
+      picks: { voice: voiceModel.id, picture: picks.picture ?? null, clip: clipModel.id, music: picks.music ?? videoMusicModel(music) },
+      models: videoModelChoices(),
+      transitions: TRANSITIONS,
+      ease: TRANSITION_EASE,
+      motionKit: brief.motionKit,
+      hyperframes: brief.hyperframes,
+      clipMargin: CLIP_MARGIN,
+      hookClip: HOOK_CLIP,
+      cast: castShown(cast.people, looks, id => Object.values(shotsOut).filter(shot => shot.cast.includes(id)).map(shot => shot.label), videoDir),
+      // The film's music bed: its takes, the one that plays, how loud and from where, the brief's Music:
+      // file that plays while no take is chosen and the gain that evens it, every try made, how the
+      // animatic plays a bed, and what the Make view's music card offers, each model priced for each
+      // board's length.
+      music: { ...music, brief: briefBed.file, briefGain: briefBed.gain ?? 0, attempts: attempts.music.get('film') ?? [], levels: MUSIC_LEVELS, ramp: MUSIC_RAMP, release: MUSIC_RELEASE, hold: MUSIC_HOLD, fade: MUSIC_FADE, parts: MUSIC_PARTS, model: picks.music ?? videoMusicModel(music), models: musicModelChoices(Object.fromEntries(boardsOut.map(item => [item.variant, item.total]))) },
+      voice: { speech: localSpeech() ? null : { model: SPEECH_MODEL.id, perMinute: SPEECH_MODEL.perMinute }, model: voiceModel.id, models: VOICE_MODELS.map(({ id, name, pricePerThousand, typical }) => ({ id, name, pricePerThousand, typical })), name: brief.voice.name ?? DEFAULT_VOICE, direction: brief.voice.direction ?? DEFAULT_DIRECTION, pricePerThousand: voiceModel.pricePerThousand, typical: voiceModel.typical, lead: takeText(brief.voice.direction, []).length },
+      from: previous ? basename(previous) : null,
+      spent: spentOn(videoDir),
+      boards: boardsOut,
+      pictures,
+      // Where the apps' buttons and text cover the frame, in percent, for the studio's overlay; and the
+      // brand colours, the first of which marks a headline's accent words.
+      safe: safeZonesShown(size),
+      // Where subtitles sit, in percent of the frame.
+      subtitleBox: subtitleBoxShown(size),
+      brand: brief.brand,
+      // The brief's display font for the subtitles and supers, { family, src }, src a data: URL.
+      displayFont: font ? { family: brief.displayFont.family, src: font } : null,
+      shots: Object.fromEntries(Object.entries(shotsOut).map(([label, { regions: _regions, texts: _texts, ...shot }]) => [label, shot])),
+    },
+  }
+}
+
+// A board's checks, with the share of each brand colour in its hook's newest picture, else its frame.
+// Each open check is a "check:" warning too, so verify.mjs prints it; an allow that names no check is
+// a problem.
+async function boardChecks(shots, { brief, size, total, browser, videoDir, problems, warnings }) {
+  const hooks = new Set((shots.some(shot => shot.part) ? shots.filter(shot => shot.part === 'hook') : shots.slice(0, 1)).map(shot => shot.label))
+  const looked = []
+  for (const shot of shots) {
+    looked.push({ ...shot, colours: hooks.has(shot.label) && brief.brand.length ? await colourShares(browser, newestPicture(videoDir, shot.label) ?? shot.thumb, brief.brand) : null })
+  }
+  const { checks, problems: wrong } = checkBoard({ shots: looked, brief, size, total })
+  problems.push(...wrong)
+  for (const check of checks.filter(item => !item.kept)) warnings.push(`check: shot ${check.n}: ${check.text}  (${check.label})`)
+  return checks
+}
+
+// The newest picture made for a shot, in any round, as a data: URL; null with none.
+function newestPicture(videoDir, label) {
+  const dir = join(videoDir, GENERATED_DIR)
+  if (!existsSync(dir)) return null
+  let newest = null
+  for (const file of readdirSync(dir).filter(name => name.endsWith('.json'))) {
+    let record
+    try { record = JSON.parse(readFileSync(join(dir, file), 'utf8')) }
+    catch { continue }
+    if (record?.label !== label || !record.file?.endsWith('.png') || !existsSync(join(dir, record.file))) continue
+    if (!newest || String(record.created).localeCompare(String(newest.created)) > 0) newest = record
+  }
+  return newest ? `data:image/png;base64,${readFileSync(join(dir, newest.file)).toString('base64')}` : null
+}
+
+// How a 3D frame is drawn for its shot. A camera that frames an object takes the shot's size and
+// angle; one placed by hand keeps its place, with a warning. A real UI shot needs #screen to be a
+// phone or laptop, and its screenshot goes on that screen. The labels keep off the marks over the
+// frame and off the screen.
+function sceneForShot(scene, { shot, number }, { size, videoDir }) {
+  const problems = []
+  const warnings = []
+  let camera = scene.camera
+  if (camera.frame !== undefined) {
+    camera = { ...camera, ...(shot.size && { size: shot.size }), ...(shot.angle && { angle: shot.angle }) }
+    if (shot.size && !shotSize(shot.size)) warnings.push(`the shot size "${shot.size}" is not one the camera knows (${Object.keys(SHOT_SIZES).join(', ')}), so it frames a medium shot`)
+  }
+  else warnings.push('the camera is placed by hand, so the shot\'s size and angle do not move it. Frame the subject with "camera": { "frame": "<id>" }')
+  const screens = {}
+  if (shot.realUI) {
+    const device = scene.objects.find(object => object.id === 'screen')
+    const url = screenshotUrl(videoDir, shot.realUI)
+    if (!['phone', 'laptop'].includes(device?.shape)) problems.push('a real UI shot needs a phone or laptop with the id "screen", so the screenshot goes on its screen')
+    else if (url) screens.screen = url
+  }
+  const { clear } = shotMarks(shot, number, size, { lens: lensOf(camera, size) })
+  // A storyboard frame has the plain look unless it says otherwise: grey surfaces apart, a faint floor.
+  return { scene: { ...scene, camera, checker: scene.checker ?? 'floor' }, screens, clear, keepOff: ['screen'], problems, warnings }
+}
+
+// The still the shot's newest clip started from, when an earlier round made it: { src, round,
+// sameSketch }, sameSketch when the frame has not changed since. The Picture step shows it, so it
+// never says a picture is used without showing it.
+function oldPicture(shotClips, label, roundDir, videoDir) {
+  const clip = shotClips.find(item => item.still && item.round && item.round !== basename(roundDir) && existsSync(join(videoDir, GENERATED_DIR, item.still)))
+  if (!clip) return null
+  return { src: `${GENERATED_DIR}/${clip.still}`, round: clip.round, sameSketch: frameText(join(videoDir, clip.round), label) === frameText(roundDir, label) }
+}
+
+// Where a box on the start frame goes over a shot's move, as one box round where it starts, where it
+// ends and every place between: a move scales or shifts the image evenly, so each corner moves in a
+// straight line. { x, y, w, h } in pixels.
+function overMove({ x, y, w, h }, { kind, speed }, lens, [width, height]) {
+  const end = kind ? moveEnd(kind, speed, lens, width / height) : null
+  if (!end) return { x, y, w, h }
+  const [left, top, right, bottom] = end
+  const [x1, y1] = [(x / width - left) / (right - left) * width, (y / height - top) / (bottom - top) * height]
+  const [x2, y2] = [((x + w) / width - left) / (right - left) * width, ((y + h) / height - top) / (bottom - top) * height]
+  const box = [Math.min(x, x1), Math.min(y, y1), Math.max(x + w, x2), Math.max(y + h, y2)]
+  return { x: box[0], y: box[1], w: box[2] - box[0], h: box[3] - box[1] }
+}
+
+const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+
+// A camera's lens in mm: its own, its shot size's, or from its field of view.
+function lensOf(camera, [width, height]) {
+  if (!camera) return 35
+  if (camera.lens) return camera.lens
+  if (camera.frame !== undefined) return SHOT_SIZES[shotSize(camera.size) ?? 'MS'].lens
+  if (camera.fov) return reach(1, width / height)[1] / Math.tan(camera.fov * Math.PI / 360)
+  return 35
+}
+
+// The round this one was copied from: round-<n-1>, when it holds boards. Concepts come before round-1
+// but are not its source: a round's shots come from the script, not from 4 beats.
+function previousRound(roundDir) {
+  const from = parentRound(roundDir)
+  const before = from ? join(dirname(roundDir), from) : null
+  return before && existsSync(before) ? before : null
+}
+
+// Where the caption band sits, in words for a prompt: "top centre", or "band across the top".
+function bandWords(box, size) {
+  const where = place(box, size)
+  if (!where.startsWith('full width')) return where
+  return `band across the ${/middle/.test(where) ? 'middle' : /top/.test(where) ? 'top' : 'bottom'}`
+}
+
+// A box in pixels as percent of the frame, as the studio places the super during the animatic.
+function percentBox(box, [width, height]) {
+  if (!box) return null
+  const percent = (value, whole) => Math.round(value / whole * 1000) / 10
+  return { x: percent(box.x, width), y: percent(box.y, height), w: percent(box.w, width), h: percent(box.h, height) }
+}
+
+function frameText(roundDir, label) {
+  for (const ending of ['.svg', '.scene.json']) {
+    const file = join(roundDir, `${label}${ending}`)
+    if (existsSync(file)) return readFileSync(file, 'utf8')
+  }
+  return null
+}

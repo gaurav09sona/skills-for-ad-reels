@@ -1,0 +1,278 @@
+{
+  "component_name": "3DStyleRefFolder",
+  "description": "A 3D folder component that spring-fans its internal contents (images) upward and outward upon hover.",
+  "container": {
+    "width": "260px",
+    "height": "200px",
+    "border_radius": "20px",
+    "background": "transparent",
+    "box_shadow": "none",
+    "padding": "0",
+    "display": "block",
+    "position": "relative",
+    "perspective": "1000px"
+  },
+  "elements": [
+    {
+      "name": "folder_back",
+      "type": "container",
+      "styles": {
+        "position": "absolute",
+        "bottom": "0",
+        "left": "0",
+        "width": "100%",
+        "height": "160px",
+        "background": "#A7B0E6",
+        "border_radius": "20px 20px 0 0",
+        "z_index": "1"
+      },
+      "states": {
+        "default": {
+          "transform": "scale(0.95) translateY(10px)"
+        },
+        "hover": {
+          "transform": "scale(1.0) translateY(0px)"
+        }
+      }
+    },
+    {
+      "name": "card_group",
+      "type": "container",
+      "styles": {
+        "position": "absolute",
+        "bottom": "20px",
+        "left": "30px",
+        "width": "200px",
+        "height": "140px",
+        "z_index": "2",
+        "pointer_events": "none"
+      }
+    },
+    {
+      "name": "card_1_left",
+      "type": "image_card",
+      "styles": {
+        "position": "absolute",
+        "width": "80px",
+        "height": "100px",
+        "background": "#FFFFFF",
+        "padding": "4px",
+        "border_radius": "6px",
+        "box_shadow": "0 4px 6px rgba(0,0,0,0.1)",
+        "transform_origin": "bottom center",
+        "left": "0",
+        "bottom": "0"
+      },
+      "states": {
+        "default": {
+          "transform": "translate(60px, 10px) rotate(0deg) scale(0.9)",
+          "opacity": "0"
+        },
+        "hover": {
+          "transform": "translate(0px, -60px) rotate(-15deg) scale(1)",
+          "opacity": "1"
+        }
+      }
+    },
+    {
+      "name": "card_2_center",
+      "type": "image_card",
+      "styles": {
+        "position": "absolute",
+        "width": "80px",
+        "height": "100px",
+        "background": "#FFFFFF",
+        "padding": "4px",
+        "border_radius": "6px",
+        "box_shadow": "0 4px 6px rgba(0,0,0,0.1)",
+        "transform_origin": "bottom center",
+        "left": "60px",
+        "bottom": "0"
+      },
+      "states": {
+        "default": {
+          "transform": "translate(0px, 10px) scale(0.9)",
+          "opacity": "0"
+        },
+        "hover": {
+          "transform": "translate(0px, -80px) scale(1.1)",
+          "opacity": "1"
+        }
+      }
+    },
+    {
+      "name": "card_3_right",
+      "type": "image_card",
+      "styles": {
+        "position": "absolute",
+        "width": "80px",
+        "height": "100px",
+        "background": "#FFFFFF",
+        "padding": "4px",
+        "border_radius": "6px",
+        "box_shadow": "0 4px 6px rgba(0,0,0,0.1)",
+        "transform_origin": "bottom center",
+        "left": "120px",
+        "bottom": "0"
+      },
+      "states": {
+        "default": {
+          "transform": "translate(-60px, 10px) rotate(0deg) scale(0.9)",
+          "opacity": "0"
+        },
+        "hover": {
+          "transform": "translate(0px, -60px) rotate(15deg) scale(1)",
+          "opacity": "1"
+        }
+      }
+    },
+    {
+      "name": "folder_front",
+      "type": "container",
+      "styles": {
+        "position": "absolute",
+        "bottom": "0",
+        "left": "0",
+        "width": "100%",
+        "height": "140px",
+        "background": "linear-gradient(180deg, #BCC5F5 0%, #Aeb7eb 100%)",
+        "border_radius": "0 0 20px 20px",
+        "box_shadow": "0 20px 40px -12px rgba(99, 102, 241, 0.4)",
+        "z_index": "10",
+        "padding": "24px",
+        "display": "flex",
+        "flex_direction": "column",
+        "justify_content": "center",
+        "clip_path": "path('M0 20 C0 9 9 0 20 0 L100 0 C105 0 110 5 112 8 L120 16 C122 19 126 20 130 20 L240 20 C251 20 260 29 260 40 L260 120 C260 131 251 140 240 140 L20 140 C9 140 0 131 0 120 Z')"
+      }
+    },
+    {
+      "name": "text_primary",
+      "type": "text",
+      "styles": {
+        "font_family": "'Inter', -apple-system, sans-serif",
+        "font_size": "18px",
+        "font_weight": "700",
+        "color": "#1F2937",
+        "letter_spacing": "-0.02em",
+        "margin_bottom": "4px"
+      }
+    },
+    {
+      "name": "text_secondary",
+      "type": "text",
+      "styles": {
+        "font_family": "'Inter', -apple-system, sans-serif",
+        "font_size": "13px",
+        "font_weight": "500",
+        "color": "#585F75"
+      }
+    },
+    {
+      "name": "floating_sticker",
+      "type": "image_container",
+      "styles": {
+        "position": "absolute",
+        "right": "-10px",
+        "top": "30px",
+        "width": "60px",
+        "height": "60px",
+        "background": "#FFFFFF",
+        "border_radius": "8px",
+        "padding": "4px",
+        "transform": "rotate(6deg)",
+        "box_shadow": "0 8px 16px rgba(0,0,0,0.15)",
+        "z_index": "11"
+      },
+      "states": {
+        "default": {
+          "transform": "rotate(6deg) translateY(0px)"
+        },
+        "hover": {
+          "transform": "rotate(12deg) translateY(-5px) scale(1.05)"
+        }
+      }
+    }
+  ],
+  "animations": [
+    {
+      "name": "card_fan_out",
+      "trigger": "hover",
+      "sequence": [
+        {
+          "target": "card_1_left",
+          "property": "transform",
+          "from": "translate(60px, 10px) rotate(0deg) scale(0.9)",
+          "to": "translate(0px, -60px) rotate(-15deg) scale(1)",
+          "duration_ms": 400,
+          "delay_ms": 0,
+          "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+        },
+        {
+          "target": "card_2_center",
+          "property": "transform",
+          "from": "translate(0px, 10px) scale(0.9)",
+          "to": "translate(0px, -80px) scale(1.1)",
+          "duration_ms": 400,
+          "delay_ms": 50,
+          "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+        },
+        {
+          "target": "card_3_right",
+          "property": "transform",
+          "from": "translate(-60px, 10px) rotate(0deg) scale(0.9)",
+          "to": "translate(0px, -60px) rotate(15deg) scale(1)",
+          "duration_ms": 400,
+          "delay_ms": 20,
+          "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+        }
+      ]
+    },
+    {
+      "name": "sticker_bobble",
+      "trigger": "hover",
+      "sequence": [
+        {
+          "target": "floating_sticker",
+          "property": "transform",
+          "from": "rotate(6deg)",
+          "to": "rotate(12deg) scale(1.05)",
+          "duration_ms": 300,
+          "easing": "ease-out"
+        }
+      ]
+    }
+  ],
+  "interaction_flow": [
+    {
+      "step": 1,
+      "trigger": "mouseenter",
+      "animations_triggered": [
+        "card_fan_out",
+        "sticker_bobble"
+      ],
+      "state_changes": [
+        "card_1_left:default->hover",
+        "card_2_center:default->hover",
+        "card_3_right:default->hover",
+        "floating_sticker:default->hover"
+      ]
+    },
+    {
+      "step": 2,
+      "trigger": "mouseleave",
+      "animations_triggered": [
+        "card_fan_in_reverse"
+      ],
+      "state_changes": [
+        "all_elements:hover->default"
+      ]
+    }
+  ],
+  "implementation_notes": [
+    "The key to the premium feel is the cubic-bezier(0.34, 1.56, 0.64, 1) easing. This creates a significant 'overshoot' where the cards fly up past their final position and settle back down.",
+    "The 'Folder Front' shape is complex. It looks like a standard rectangle with a tab, but for CSS implementation, use an SVG clip-path or a pseudo-element for the folder tab to get the rounded corners correct.",
+    "The cards inside must have z-index lower than the front folder but higher than the back folder.",
+    "Add a slight blur filter (blur(0.5px)) to the cards in the 'default' state to simulate depth of field when they are tucked away, removing it on hover."
+  ]
+}

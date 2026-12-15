@@ -1,0 +1,110 @@
+{
+  "id": "logo-reveal",
+  "family": "ui-type-abstract",
+  "title": "Logo reveal",
+  "tagline": "Mark and wordmark come out of darkness with a light sweep, ring burst and hairline underline.",
+  "best": "A logo opener, an end card, chapter marks of one series.",
+  "avoid": "Anything over 3 seconds.",
+  "stack": [
+    "Canvas 2D (kit/story-kit.js)",
+    "FFmpeg"
+  ],
+  "alternatives": [
+    "HyperFrames"
+  ],
+  "cost": "free, local",
+  "motion": "Rings expand, the mark scales in, a sweep passes over it, the wordmark tracks in.",
+  "rules": [
+    "Mark on a gradient rounded square, white and readable at 40 px.",
+    "Wide letter-spaced wordmark.",
+    "Radial glow behind.",
+    "For a set: the same grid, the same five moves and the same timing for every mark; only pictogram and colour change.",
+    "Do not imitate an existing brand."
+  ],
+  "pitfalls": [
+    "Use your own logo. Do not recreate brands you do not own."
+  ],
+  "sources": [
+    "Finn notes G06"
+  ],
+  "authorTested": false,
+  "inferred": false,
+  "direction": {
+    "concept": "An identity for a launch. If the six marks stand side by side, they tell the story without words.",
+    "palette": [
+      {
+        "hex": "#06060d",
+        "use": "darkness"
+      },
+      {
+        "hex": "#5b6bff",
+        "use": "to #9b4dff question"
+      },
+      {
+        "hex": "#2fb4ff",
+        "use": "to #3a5bff tanks"
+      },
+      {
+        "hex": "#ff9a3c",
+        "use": "to #ff3d6e lift-off"
+      },
+      {
+        "hex": "#ff5fa2",
+        "use": "to #8a4dff turn"
+      },
+      {
+        "hex": "#22d3b6",
+        "use": "to #2f7dff staging"
+      },
+      {
+        "hex": "#ffc24a",
+        "use": "to #ff4d7d orbit"
+      }
+    ],
+    "type": "Segoe UI Light, capitals with 0.2 em tracking, 78 px; one small line below a hairline.",
+    "light": "A radial glow in the colour of the mark, then one sweep of light across it.",
+    "material": "Rounded square with a diagonal gradient, white mark, thin inner highlight.",
+    "camera": "Locked, the mark eases in by 6%.",
+    "transition": "Dip to black, 0.4 s.",
+    "sound": "Epic bed at 84 bpm, one stinger per mark, chime with the sweep.",
+    "hero": 22.9,
+    "scenes": [
+      {
+        "beat": "pad",
+        "shot": "Darkness",
+        "action": "Ring expands, violet square lands, white rocket inside, sweep, ORBIT? tracks in",
+        "camera": "Locked"
+      },
+      {
+        "beat": "tanks",
+        "shot": "Darkness",
+        "action": "Blue square, two tank shapes fill to nine tenths, 90%",
+        "camera": "Locked"
+      },
+      {
+        "beat": "liftoff",
+        "shot": "Darkness",
+        "action": "Orange square, rocket rises with two small arcs of smoke, LIFTOFF",
+        "camera": "Locked"
+      },
+      {
+        "beat": "turn",
+        "shot": "Darkness",
+        "action": "Pink square, the path bends and ends in the rocket, SIDEWAYS",
+        "camera": "Locked"
+      },
+      {
+        "beat": "staging",
+        "shot": "Darkness",
+        "action": "Green square, the lower half fades and drops, DROP IT",
+        "camera": "Locked"
+      },
+      {
+        "beat": "orbit",
+        "shot": "Darkness",
+        "action": "Gold square, Earth with a ring and the capsule, ORBIT, 7.8 km/s",
+        "camera": "Locked, longest hold"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "engine": "auto",
+  "voice": "hi-IN-MadhurNeural",
+  "rate": {
+    "hook": "+2%",
+    "beat": "+8%",
+    "conclusion": "+4%",
+    "cta": "+2%"
+  },
+  "pitch": "-4Hz",
+  "volume": "+0%",
+  "emotive": true,
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.35,
+  "style": 0.55
+}

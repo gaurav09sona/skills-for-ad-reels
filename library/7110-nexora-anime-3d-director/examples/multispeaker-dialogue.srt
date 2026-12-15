@@ -1,0 +1,11 @@
+1
+00:00:00,350 --> 00:00:01,550
+Raka: Siapa kamu?
+
+2
+00:00:01,800 --> 00:00:03,600
+Penjaga: Aku penjaga gerbang ini.
+
+3
+00:00:04,000 --> 00:00:05,200
+Raka: Mengapa memanggilku?

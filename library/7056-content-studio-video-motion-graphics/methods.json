@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "methods": [
+    {
+      "id": "presets",
+      "script": "scripts/presets.py",
+      "status": "supported",
+      "review": "Inspect the exact output and compare it with the approved plan"
+    },
+    {
+      "id": "text-behind-subject",
+      "script": "scripts/behind_subject.py",
+      "status": "supported",
+      "review": "Review locally generated moving matte, rising title composite, and exact SDR timeline export"
+    },
+    {
+      "id": "subject-matte",
+      "script": "scripts/subject_matte.py",
+      "status": "supported",
+      "review": "Review person/terrain mask through motion; thin limbs and complex edges can fail"
+    },
+    {
+      "id": "overlay",
+      "script": "scripts/overlay.py",
+      "status": "supported",
+      "review": "Inspect the exact output and compare it with the approved plan"
+    },
+    {
+      "id": "cta-stock",
+      "script": "scripts/cta_stock.py",
+      "status": "supported",
+      "review": "Compatibility entrypoint; select variants in stock-library and review alpha, motion states, and placement at UHD"
+    },
+    {
+      "id": "hdr-compose",
+      "script": "scripts/hdr_compose.py",
+      "status": "supported",
+      "review": "Review bounded previews, exact manifest approval, and the HLG-base master"
+    }
+  ]
+}

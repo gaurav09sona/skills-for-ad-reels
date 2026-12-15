@@ -1,0 +1,21 @@
+happywan-pe-en
+
+SKILL.md is Alibaba's official HappyWan prompt-engineering skill (English
+edition). It is not original work of this repository.
+
+  Publisher: Alibaba (HappyWan)
+  Source:    https://www.happywan.cn/.well-known/agent-skills/happywan-pe-en/SKILL.md
+  Install:   npx skills add https://www.happywan.cn/
+
+SKILL.md is included unmodified so that it can be compared with, or replaced
+by, the official release. A Chinese edition (happywan-pe) is published at the
+same location.
+
+License: SKILL.md is NOT covered by this repository's Apache License 2.0. All
+rights in it remain with Alibaba, and its use is subject to HappyWan's terms.
+Only agents/openai.yaml (Codex UI metadata) and this NOTICE were added by this
+repository and are provided under Apache-2.0.
+
+Repository rule: in this library, the final copyable prompt is written in
+English (see AGENTS.md). Spoken dialogue, lyrics and on-screen text stay in the
+language in which they must be heard or seen.

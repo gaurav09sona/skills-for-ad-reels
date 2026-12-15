@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Desain</title>
+<!--
+  MOTION DESAIN — video motion design dari satu file mandiri: mesin + huruf tertanam + pemutar + cek kualitas + ekspor MP4
+  (tanpa server, tanpa unduhan). Buka di Chrome/Edge → ▶ untuk pratinjau → "Ekspor MP4" untuk menyimpan video
+  ("Ekspor hijau" = latar hijau untuk ditumpuk di CapCut).
+  Yang disunting per video HANYA blok skrip "konfig" (KONFIG). Blok "data-*" diisi skrip rakit; blok "mesin" adalah
+  mesin skill motion-ui-produk (jangan disunting per video).
+  URL: ?t=12 mulai dari detik 12 · ?render sembunyikan kontrol · ?cek jalankan cek saat dibuka · ?draf stempel DRAF.
+  Huruf Inter, Instrument Serif, Geist Mono, Big Shoulders Display, Bricolage Grotesque: SIL Open Font License 1.1.
+-->
+<style id="huruf">/*HURUF*/</style>
+<style>
+  :root { --bg:#0b0b0d; --ui:#15161a; --ui2:#23252b; --tx:#ececec; --mut:#8b8f98; --ak:#ff5a1f; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--tx); font:14px/1.4 "Segoe UI", Roboto, Arial, sans-serif; overflow:hidden; }
+  #panggung { position:absolute; inset:0 0 64px 0; display:flex; align-items:center; justify-content:center; }
+  #kanvas { display:block; box-shadow:0 10px 60px rgba(0,0,0,.6); background:#000; }
+  #kendali { position:absolute; left:0; right:0; bottom:0; height:64px; display:flex; align-items:center; gap:8px; padding:0 12px; background:var(--ui); border-top:1px solid #26282e; box-sizing:border-box; }
+  #kendali button, #kendali label { background:var(--ui2); color:var(--tx); border:0; border-radius:8px; padding:8px 11px; font:600 13px inherit; cursor:pointer; white-space:nowrap; }
+  #kendali button:hover { filter:brightness(1.25); }
+  #kendali button.utama { background:var(--ak); color:#fff; }
+  #main { width:46px; font-size:16px; }
+  #geser { flex:1; min-width:80px; accent-color:var(--ak); }
+  #waktu { font:600 13px ui-monospace, Consolas, monospace; color:var(--mut); min-width:118px; text-align:center; }
+  #tanda { position:absolute; left:0; right:0; top:-6px; height:6px; pointer-events:none; }
+  #panel { position:absolute; right:12px; bottom:76px; width:min(480px, calc(100vw - 24px)); max-height:60vh; overflow:auto; background:rgba(21,22,26,.97); border:1px solid #2c2f37; border-radius:12px; padding:14px 16px; white-space:pre-wrap; display:none; font-size:13px; }
+  #panel b { color:#ffb08a; }
+  #panel .tutup { float:right; cursor:pointer; color:var(--mut); }
+  body.render #kendali, body.render #panel { display:none; }
+  body.render #panggung { inset:0; }
+  @media (max-width:700px) { #kendali { flex-wrap:wrap; height:auto; padding:6px; } #panggung { bottom:110px; } #waktu { min-width:auto; } }
+</style>
+</head>
+<body>
+<div id="panggung"><canvas id="kanvas"></canvas></div>
+<div id="kendali">
+  <button id="main" title="Putar/jeda (spasi)">▶</button>
+  <div style="position:relative; flex:1; display:flex"><input id="geser" type="range" min="0" max="1" step="0.001" value="0"><div id="tanda"></div></div>
+  <span id="waktu">0.00 / 0.00</span>
+  <button id="hd" title="Kualitas pratinjau">HD</button>
+  <button id="bisu" title="Suara pratinjau">🔊</button>
+  <button id="cek">Cek</button>
+  <button id="kontak">Kontak</button>
+  <button id="thumb">Thumbnail</button>
+  <label title="Muat file suara (narasi/musik) atau video klip">Muat<input id="muat" type="file" accept="audio/*,video/*" multiple hidden></label>
+  <button id="hijau" title="Ekspor dengan latar hijau untuk ditumpuk di atas video lain (chroma key)">Ekspor hijau</button>
+  <button id="ekspor" class="utama">Ekspor MP4</button>
+</div>
+<div id="panel"></div>
+
+<!-- Suara (opsional): {"baris":[{"id":"L01","teks":"..."}], "narasi":{"src":"data:audio/mpeg;base64,...","mulai":0.05}, "kata":[[mulai,akhir,"kata"],...], "potong":[detik,...]} -->
+<script id="data-suara" type="application/json">null</script>
+<script id="data-klip" type="application/json">null</script>
+<script id="data-gambar" type="application/json">null</script>
+
+<script id="konfig">
+/* KONFIG — satu-satunya bagian yang ditulis per video (lihat references/mesin.md). */
+const KONFIG = {
+  judul: 'Contoh motion desain', rasio: '16:9', fps: 30, gaya: 'terang', bpm: 120,
+  adegan: [
+    { id: 'A1', lama: 2.5, lapis: [ { jenis: 'teks', teks: 'Satu ide per _layar_', ukuran: 110 } ] }
+  ],
+  musik: { sintesis: 'denyut', bpm: 120, vol: .45 }
+};
+</script>
+
+<script id="mesin">/*MESIN*/</script>
+</body>
+</html>

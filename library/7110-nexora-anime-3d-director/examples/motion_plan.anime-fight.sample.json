@@ -1,0 +1,310 @@
+{
+  "schemaVersion": "1.6.0",
+  "source": "NEXORA anime combat example",
+  "fps": 30,
+  "timeBase": "absolute video seconds",
+  "characters": [
+    {
+      "characterId": "char-hero",
+      "name": "Arven",
+      "rigProfile": "vrm-humanoid",
+      "continuity": "dark navy coat with cyan trim"
+    },
+    {
+      "characterId": "char-rival",
+      "name": "Kaito",
+      "rigProfile": "vrm-humanoid",
+      "continuity": "white silver combat jacket with red sash"
+    }
+  ],
+  "scenes": [
+    {
+      "sceneId": "fight-01",
+      "title": "Forest Duel",
+      "shots": [
+        {
+          "shotId": "fight-shot-01",
+          "startSeconds": 0,
+          "durationSeconds": 8,
+          "camera": {
+            "framing": "wide-to-medium fight coverage",
+            "movement": "smooth lateral orbit with impact push-in",
+            "lens": "35mm",
+            "keyframes": [
+              {
+                "time": 0,
+                "position": [
+                  4,
+                  2.2,
+                  9
+                ],
+                "target": [
+                  0,
+                  1.1,
+                  0
+                ],
+                "fov": 40
+              },
+              {
+                "time": 3.5,
+                "position": [
+                  2.5,
+                  1.9,
+                  7
+                ],
+                "target": [
+                  0,
+                  1.15,
+                  0
+                ],
+                "fov": 38
+              },
+              {
+                "time": 8,
+                "position": [
+                  -3,
+                  2.1,
+                  8
+                ],
+                "target": [
+                  0,
+                  1.2,
+                  0
+                ],
+                "fov": 42
+              }
+            ]
+          },
+          "actors": [
+            {
+              "characterId": "char-hero",
+              "action": "idle",
+              "blocking": "Starts frame left, faces rival at frame right; feet shoulder width apart.",
+              "gaze": "locks onto rival's shoulder then eyes",
+              "actionPhases": [
+                {
+                  "phase": "anticipation",
+                  "start": 0,
+                  "end": 0.5
+                },
+                {
+                  "phase": "action",
+                  "start": 0.5,
+                  "end": 7.6
+                },
+                {
+                  "phase": "settle",
+                  "start": 7.6,
+                  "end": 8
+                }
+              ],
+              "combatBeats": [
+                {
+                  "move": "guard",
+                  "startSeconds": 0.5,
+                  "durationSeconds": 0.7,
+                  "impactSeconds": 1.05,
+                  "direction": "forward"
+                },
+                {
+                  "move": "dodge",
+                  "startSeconds": 1.4,
+                  "durationSeconds": 0.65,
+                  "impactSeconds": 1.75,
+                  "direction": "left",
+                  "dodgeDistance": 0.45
+                },
+                {
+                  "move": "cross",
+                  "startSeconds": 2.25,
+                  "durationSeconds": 0.75,
+                  "impactSeconds": 2.72,
+                  "hand": "right",
+                  "direction": "right",
+                  "target": "char-rival",
+                  "lunge": 0.22,
+                  "cameraKick": 0.28,
+                  "vfx": "impact-sparks",
+                  "audioCue": "punch-whoosh-impact"
+                },
+                {
+                  "move": "hook",
+                  "startSeconds": 4.0,
+                  "durationSeconds": 0.8,
+                  "impactSeconds": 4.48,
+                  "hand": "left",
+                  "direction": "right",
+                  "target": "char-rival",
+                  "lunge": 0.18,
+                  "cameraKick": 0.32,
+                  "vfx": "impact-sparks"
+                },
+                {
+                  "move": "guard",
+                  "startSeconds": 5.0,
+                  "durationSeconds": 0.7,
+                  "direction": "back"
+                },
+                {
+                  "move": "sword_slash",
+                  "startSeconds": 6.1,
+                  "durationSeconds": 1.1,
+                  "impactSeconds": 6.82,
+                  "hand": "right",
+                  "direction": "right",
+                  "target": "char-rival",
+                  "cameraKick": 0.35,
+                  "vfx": "blue-energy-arc",
+                  "audioCue": "blade-slash"
+                }
+              ],
+              "facialPerformance": [
+                {
+                  "time": 0,
+                  "expression": "focused",
+                  "intensity": 0.6
+                },
+                {
+                  "time": 2.2,
+                  "expression": "angry determination",
+                  "intensity": 0.85
+                },
+                {
+                  "time": 6.1,
+                  "expression": "intense",
+                  "intensity": 0.95
+                }
+              ]
+            },
+            {
+              "characterId": "char-rival",
+              "action": "idle",
+              "blocking": "Starts frame right, guards left side, reacts to attacks and counters; keep screen direction opposing hero.",
+              "gaze": "track hero's chest then the incoming fist",
+              "actionPhases": [
+                {
+                  "phase": "anticipation",
+                  "start": 0,
+                  "end": 0.4
+                },
+                {
+                  "phase": "action",
+                  "start": 0.4,
+                  "end": 7.5
+                },
+                {
+                  "phase": "settle",
+                  "start": 7.5,
+                  "end": 8
+                }
+              ],
+              "combatBeats": [
+                {
+                  "move": "guard",
+                  "startSeconds": 0.4,
+                  "durationSeconds": 1.0,
+                  "impactSeconds": 0.85,
+                  "direction": "left"
+                },
+                {
+                  "move": "parry",
+                  "startSeconds": 2.1,
+                  "durationSeconds": 0.55,
+                  "impactSeconds": 2.42,
+                  "hand": "left",
+                  "direction": "left",
+                  "target": "char-hero",
+                  "cameraKick": 0.12
+                },
+                {
+                  "move": "hit_react",
+                  "startSeconds": 2.65,
+                  "durationSeconds": 0.55,
+                  "impactSeconds": 2.9,
+                  "direction": "right",
+                  "recoilDistance": 0.32,
+                  "cameraKick": 0.24
+                },
+                {
+                  "move": "dodge",
+                  "startSeconds": 3.65,
+                  "durationSeconds": 0.55,
+                  "impactSeconds": 3.9,
+                  "direction": "right",
+                  "dodgeDistance": 0.4
+                },
+                {
+                  "move": "hit_react",
+                  "startSeconds": 4.35,
+                  "durationSeconds": 0.6,
+                  "impactSeconds": 4.55,
+                  "direction": "right",
+                  "recoilDistance": 0.42,
+                  "cameraKick": 0.28
+                },
+                {
+                  "move": "knockback",
+                  "startSeconds": 6.7,
+                  "durationSeconds": 1.0,
+                  "impactSeconds": 6.86,
+                  "direction": "right",
+                  "recoilDistance": 0.72,
+                  "cameraKick": 0.45
+                }
+              ],
+              "facialPerformance": [
+                {
+                  "time": 0,
+                  "expression": "guarded",
+                  "intensity": 0.45
+                },
+                {
+                  "time": 2.7,
+                  "expression": "pain",
+                  "intensity": 0.85
+                },
+                {
+                  "time": 6.8,
+                  "expression": "shock",
+                  "intensity": 0.9
+                }
+              ]
+            }
+          ],
+          "vfxEvents": [
+            {
+              "time": 2.72,
+              "effect": "impact-sparks",
+              "intensity": 0.8
+            },
+            {
+              "time": 4.48,
+              "effect": "impact-flash",
+              "intensity": 0.9
+            },
+            {
+              "time": 6.82,
+              "effect": "blue-energy-arc",
+              "intensity": 1
+            }
+          ],
+          "audioCues": [
+            {
+              "time": 2.72,
+              "cue": "punch impact"
+            },
+            {
+              "time": 4.48,
+              "cue": "body hit impact"
+            },
+            {
+              "time": 6.82,
+              "cue": "blade slash impact"
+            }
+          ],
+          "continuityNotes": "Hero stays left and rival stays right until the orbiting camera crosses only at the final beat; every impact has a visible reaction and recovery."
+        }
+      ]
+    }
+  ]
+}

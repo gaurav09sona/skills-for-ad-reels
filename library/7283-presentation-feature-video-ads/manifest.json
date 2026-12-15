@@ -1,0 +1,45 @@
+{
+  "name": "presentation-feature-video-ads",
+  "version": "1.11.0",
+  "distribution": "public-markdown",
+  "package_type": "skill-pack",
+  "primary_install_unit": "skills",
+  "entrypoint": "SKILL.md",
+  "reference_root": "reference/",
+  "example_root": "examples/",
+  "template_root": "templates/",
+  "install_modes": [
+    "markdown-skill",
+    "repo-copy"
+  ],
+  "install_command": "npx skills add Rommadon/presentation-video-ads-skill",
+  "supported_clients": [
+    "codex",
+    "claude-code",
+    "opencode",
+    "cursor",
+    "markdown-skill-runners"
+  ],
+  "authoritative_files": [
+    "SKILL.md",
+    "reference/PRODUCT_PILLARS.md",
+    "reference/STYLE_INDEX.md",
+    "reference/STYLE_GUIDE.md",
+    "reference/RECHECK.md",
+    "reference/scene-grammar.json",
+    "templates/index.json",
+    "docs/OUTPUT-CONTRACT.md",
+    "lib/player.js",
+    "lib/player.css",
+    "lib/editor-model.js",
+    "lib/editor-renderer.js",
+    "lib/editor-export.js",
+    "lib/README.md"
+  ],
+  "capabilities": {
+    "playback": "zero-dependency local HTML",
+    "composition": "versioned portable JSON with validated import and autosave",
+    "video_export": "deterministic browser 4K WebM export directly in player"
+  },
+  "notes": "Progressive-disclosure public skill pack with zero-dependency HTML playback, adaptive input-derived scene planning, contextual product mockups and input-led language, varied scene lifecycles, closed per-scene dual-aspect QA, and direct player-integrated deterministic 4K WebM export."
+}

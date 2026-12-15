@@ -1,0 +1,20 @@
+{
+  "name": "sansheng-image",
+  "description": "Keep a consistent visual style across article and other static images.",
+  "version": "2.10.4",
+  "author": {
+    "name": "叁笙 (sansheng)",
+    "email": "sandypoli@gmail.com"
+  },
+  "homepage": "https://github.com/sanshengai/sansheng-image",
+  "repository": "https://github.com/sanshengai/sansheng-image",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-code-skills",
+    "agent-skills",
+    "image-generation",
+    "illustration",
+    "chinese"
+  ]
+}

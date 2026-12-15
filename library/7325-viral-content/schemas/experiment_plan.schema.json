@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "experiment_plan.schema.json",
+  "title": "Experiment Plan",
+  "type": "object",
+  "required": ["hypothesis", "dominant_variable", "control", "variant", "invariants", "primary_metric", "guardrails", "window", "decision_rule"],
+  "properties": {
+    "hypothesis": {"type": "string", "minLength": 10},
+    "dominant_variable": {"type": "string"},
+    "control": {"type": "string"},
+    "variant": {"type": "string"},
+    "invariants": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+    "primary_metric": {
+      "type": "object",
+      "required": ["name", "definition", "denominator"],
+      "properties": {
+        "name": {"type": "string"},
+        "definition": {"type": "string"},
+        "denominator": {"type": "string"},
+        "definition_date": {"type": ["string", "null"], "format": "date"}
+      }
+    },
+    "guardrails": {"type": "array", "items": {"type": "string"}},
+    "baseline": {"type": ["object", "null"]},
+    "window": {"type": "string"},
+    "audience_segment": {"type": "string"},
+    "decision_rule": {"type": "string"},
+    "confounders": {"type": "array", "items": {"type": "string"}},
+    "actions": {
+      "type": "object",
+      "properties": {
+        "win": {"type": "string"},
+        "neutral": {"type": "string"},
+        "loss": {"type": "string"}
+      }
+    }
+  },
+  "additionalProperties": false
+}

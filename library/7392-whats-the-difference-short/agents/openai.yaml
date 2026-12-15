@@ -1,0 +1,4 @@
+interface:
+  display_name: "What's the Difference Short"
+  short_description: "Create viral stick-figure comparison Shorts"
+  default_prompt: "Use $whats-the-difference-short to create a viral stickman comparison Short about empathy vs. sympathy."

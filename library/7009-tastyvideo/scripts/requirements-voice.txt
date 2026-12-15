@@ -1,0 +1,5 @@
+# Voice tier: tts/tts.py (Kokoro, offline), tts/tts_edge.py (edge-tts, online), tts/asr_check.py (faster-whisper).
+# Install: sh scripts/setup.sh voice   (kokoro-onnx needs Python 3.11-3.13)
+kokoro-onnx
+edge-tts
+faster-whisper

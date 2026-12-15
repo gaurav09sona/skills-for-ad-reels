@@ -1,0 +1,12 @@
+{
+  "title": "Demo · Session one",
+  "theme": "eduba",
+  "modules": ["screens"],
+  "header_left": "THE PROGRAMME",
+  "header_right": "SESSION 1",
+  "pill": "DEMO DECK",
+  "output": "out/Demo.html",
+  "resources": {
+    "interview": "Interview me about one piece of work I do every week. Ask one question at a time and wait for my answer. Cover where the information comes from, what I do with it, what comes out and who receives it, the judgment only I can make, and where it goes wrong. Do not suggest tools or fixes. After eight questions, write my workflow back to me as numbered steps and list every question I could not answer clearly."
+  }
+}

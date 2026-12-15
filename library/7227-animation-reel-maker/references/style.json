@@ -1,0 +1,74 @@
+{
+  "locked": true,
+  "canvas": {
+    "w": 1080,
+    "h": 1920,
+    "fps": 30
+  },
+  "palette": {
+    "bg1": "#0B1020",
+    "bg2": "#1B2A55",
+    "accent": "#FFC93C",
+    "accent2": "#4FD1C5",
+    "text": "#FFFFFF",
+    "caption_hl": "#FFC93C",
+    "caption_bg": "#00000099"
+  },
+  "font": {
+    "bold": "C:/Windows/Fonts/arialbd.ttf",
+    "headline_size": 100,
+    "caption_size": 76,
+    "family": "Nirmala UI, Segoe UI, Arial",
+    "footer_size": 38
+  },
+  "safe_zone": {
+    "top": 150,
+    "bottom": 420,
+    "side": 90
+  },
+  "motion": {
+    "headline": "pop",
+    "transition": "slide",
+    "transition_sec": 0.25,
+    "shapes": "float"
+  },
+  "pacing": {
+    "scene_pad": 0.3,
+    "hook_pad": 0.15
+  },
+  "captions": {
+    "words_per_line": 3,
+    "highlight": true,
+    "position": "lower_third"
+  },
+  "themes": {
+    "warm": {
+      "bg1": "#2A1200",
+      "bg2": "#8A3F08",
+      "accent": "#FFC93C",
+      "accent2": "#FF8A3D",
+      "text": "#FFFFFF"
+    },
+    "cool": {
+      "bg1": "#080D1A",
+      "bg2": "#2A3A58",
+      "accent": "#9DB9E6",
+      "accent2": "#8D99AE",
+      "text": "#FFFFFF"
+    },
+    "dawn": {
+      "bg1": "#3A1500",
+      "bg2": "#C2631A",
+      "accent": "#FFD76A",
+      "accent2": "#FF9A4D",
+      "text": "#FFFFFF"
+    },
+    "night": {
+      "bg1": "#04060E",
+      "bg2": "#1B2346",
+      "accent": "#FFC978",
+      "accent2": "#FF9A4D",
+      "text": "#FFFFFF"
+    }
+  }
+}

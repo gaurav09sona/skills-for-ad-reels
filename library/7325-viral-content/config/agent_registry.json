@@ -1,0 +1,16 @@
+{
+  "router": {"prompt": "prompts/router.md", "always": true},
+  "intake_strategist": {"prompt": "prompts/intake_strategist.md", "always": true},
+  "trend_researcher": {"prompt": "prompts/trend_researcher.md", "conditional": "recency_material"},
+  "audience_strategist": {"prompt": "prompts/audience_strategist.md", "conditional": "brief_not_complete"},
+  "concept_architect": {"prompt": "prompts/concept_architect.md", "always": true},
+  "hook_engineer": {"prompt": "prompts/hook_engineer.md", "always": true},
+  "scriptwriter": {"prompt": "prompts/scriptwriter.md", "always": true},
+  "audio_director": {"prompt": "prompts/audio_director.md", "parallel_group": "direction"},
+  "motion_director": {"prompt": "prompts/motion_director.md", "parallel_group": "direction"},
+  "platform_optimizer": {"prompt": "prompts/platform_optimizer.md", "always": true},
+  "integrity_reviewer": {"prompt": "prompts/integrity_reviewer.md", "always": true, "can_block": true},
+  "adversarial_critic": {"prompt": "prompts/adversarial_critic.md", "always": true},
+  "experiment_designer": {"prompt": "prompts/experiment_designer.md", "conditional": "will_publish"},
+  "performance_analyst": {"prompt": "prompts/performance_analyst.md", "conditional": "post_publish_data_available"}
+}

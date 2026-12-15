@@ -1,0 +1,4 @@
+interface:
+  display_name: "Doc to Manim Video"
+  short_description: "Narrated Manim video from docs"
+  default_prompt: "把这个知识文档做成带配音的 manimlib 动画视频，公式正常渲染，包含标题页和结尾页，语言为中文。"

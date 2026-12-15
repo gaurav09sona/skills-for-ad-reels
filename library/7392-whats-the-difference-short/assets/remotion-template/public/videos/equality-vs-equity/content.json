@@ -1,0 +1,49 @@
+{
+  "topic": "Equality vs. Equity",
+  "format": "YouTube Short",
+  "visualStyle": {
+    "format": "viral stick-figure comparison meme",
+    "canvas": "clean white 9:16 background with bold black uppercase typography",
+    "presenter": "one consistent expressive stickman character with white sneakers; female-presenting for the default female voice",
+    "continuity": "preserve face, proportions, line weight, hands, and footwear in every scene"
+  },
+  "voice": {
+    "engine": "Kokoro",
+    "voice": "af_bella",
+    "language": "American English",
+    "speed": 1.08,
+    "direction": "Alive, clear, energetic, and educational"
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "headline": "EQUALITY",
+      "visual": "Large equality example above a stickman presenter pointing up-left",
+      "narration": "This is equality."
+    },
+    {
+      "number": 2,
+      "headline": "EQUITY",
+      "visual": "Large equity example above the same stickman presenter pointing up-right",
+      "narration": "This is equity."
+    },
+    {
+      "number": 3,
+      "headline": "WHAT'S THE DIFFERENCE?",
+      "visual": "Equality and equity examples side by side above the questioning stickman presenter",
+      "narration": "What's the difference?"
+    },
+    {
+      "number": 4,
+      "headline": "THE SAME SUPPORT",
+      "visual": "Equality example with the stickman presenter in a teaching pose",
+      "narration": "Equality gives everyone the same resources or opportunities."
+    },
+    {
+      "number": 5,
+      "headline": "SUPPORT BASED ON NEED",
+      "visual": "Equity example with the same stickman presenter explaining the direct contrast",
+      "narration": "Equity gives people different support based on what they need for a fair chance."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spine Rigging and Animation"
+  short_description: "Build and validate rigs, meshes, weights, and motion"
+  default_prompt: "Use $spine-rig-animation to create or adjust the character rig, mesh, weights, and animation, then validate deformation and secondary motion."

@@ -1,0 +1,10 @@
+{
+  "name": "rudywizz-motion-engine",
+  "private": true,
+  "version": "2.2.1",
+  "type": "module",
+  "description": "Render engine for the rudywizz-motion skill",
+  "bin": { "rudywizz-motion": "engine/cli.mjs" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "playwright": "^1.48.0" }
+}

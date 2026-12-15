@@ -1,0 +1,97 @@
+{
+  "concept": "Mostrare un messaggio che richiede troppo lavoro mentale e ridurlo a una domanda binaria utile.",
+  "viewer_contract": "In meno di 25 secondi vedrai perché un prospect non risponde e una riscrittura utilizzabile.",
+  "hook": {
+    "spoken": "Questo messaggio sembra educato, ma chiede al prospect di fare quattro lavori.",
+    "on_screen_text": "Perché non rispondono?",
+    "first_frame": "Screenshot anonimizzato con quattro aree evidenziate.",
+    "first_motion": "Le quattro aree si accendono una dopo l'altra mentre una mano indica lo schermo.",
+    "first_audio_event": "Quattro click secchi sincronizzati con le evidenziazioni.",
+    "promised_payoff": "Una riscrittura che riduce la decisione richiesta.",
+    "sound_off_version": "Il testo iniziale e i quattro highlight spiegano il problema senza voce.",
+    "mismatch_risk": "Non presentare il nuovo messaggio come garanzia di risposta."
+  },
+  "payoff": "Confronto prima/dopo con una domanda specifica a basso attrito e spiegazione del perché.",
+  "proof_assets": ["screenshot anonimizzati", "screen recording della riscrittura"],
+  "timeline": [
+    {
+      "start": 0,
+      "end": 2.2,
+      "spoken_line": "Questo messaggio sembra educato, ma chiede al prospect di fare quattro lavori.",
+      "on_screen_text": "4 lavori mentali",
+      "visual_action": "Quattro highlight sul messaggio.",
+      "audio_cue": "Quattro click brevi.",
+      "narrative_function": "selection",
+      "retention_risk": "Gli highlight devono essere leggibili su mobile."
+    },
+    {
+      "start": 2.2,
+      "end": 7.0,
+      "spoken_line": "Deve capire chi sei, valutare la proposta, scegliere un orario e scrivere una risposta.",
+      "on_screen_text": "capire · valutare · scegliere · scrivere",
+      "visual_action": "Le parole sostituiscono gli highlight.",
+      "audio_cue": "Bed discreto, accenti sulle quattro parole.",
+      "narrative_function": "orientation",
+      "retention_risk": "Non superare due righe di testo."
+    },
+    {
+      "start": 7.0,
+      "end": 14.5,
+      "spoken_line": "Riduci la richiesta a una decisione semplice e dimostra che hai già fatto il lavoro.",
+      "on_screen_text": "1 decisione",
+      "visual_action": "Il vecchio messaggio scorre fuori; appare la riscrittura.",
+      "audio_cue": "Whoosh corto sulla transizione.",
+      "narrative_function": "continuation",
+      "retention_risk": "La riscrittura deve apparire abbastanza a lungo."
+    },
+    {
+      "start": 14.5,
+      "end": 20.5,
+      "spoken_line": "Per esempio: ho notato X. Ti mando due righe con l'idea, oppure non è una priorità adesso?",
+      "on_screen_text": "Sì, mandami l'idea / Non ora",
+      "visual_action": "Cursor evidenzia le due opzioni.",
+      "audio_cue": "Musica quasi assente durante la prova.",
+      "narrative_function": "payoff",
+      "retention_risk": "Mantenere la frase naturale, non manipolatoria."
+    },
+    {
+      "start": 20.5,
+      "end": 24.0,
+      "spoken_line": "Salvalo e controlla quante decisioni stai chiedendo nel prossimo messaggio.",
+      "on_screen_text": "Conta le decisioni",
+      "visual_action": "Le quattro parole iniziali collassano in una.",
+      "audio_cue": "Raccordo con il primo click.",
+      "narrative_function": "transmission",
+      "retention_risk": "CTA breve e successiva al payoff."
+    }
+  ],
+  "transmission_trigger": "Checklist semplice da riutilizzare su messaggi reali.",
+  "cta": "Salvalo e conta le decisioni nel prossimo messaggio.",
+  "originality_note": "Il format usa una diagnosi visiva del carico cognitivo, non una lista generica di template.",
+  "platform_versions": [],
+  "risk_review": null,
+  "score_inputs": {
+    "audience_relevance": 0.9,
+    "hook_clarity": 0.88,
+    "promise_payoff_alignment": 0.93,
+    "retention_architecture": 0.83,
+    "audio_motion_congruence": 0.86,
+    "density": 0.8,
+    "social_transmission": 0.86,
+    "originality": 0.78,
+    "platform_fit": 0.82,
+    "accessibility": 0.9,
+    "testability": 0.85
+  },
+  "penalties": {
+    "promise_mismatch": false,
+    "unverified_fact": false,
+    "rights_risk": false,
+    "premature_cta": false,
+    "multi_variable_test": false,
+    "superficial_copy": false,
+    "blocked": false
+  },
+  "assumptions": ["Il messaggio di esempio è stato anonimizzato e autorizzato."],
+  "confidence": "medium"
+}

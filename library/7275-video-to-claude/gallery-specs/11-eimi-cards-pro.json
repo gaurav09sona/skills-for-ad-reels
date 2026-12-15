@@ -1,0 +1,311 @@
+{
+  "component_name": "EimiLaunchSequence",
+  "description": "A seamless transition from a centered typographic slot-machine introduction into a scrolling masonry grid card view with a bottom-anchored CTA.",
+  "container": {
+    "width": "393px",
+    "height": "852px",
+    "border_radius": "40px",
+    "background": "#FFFFFF",
+    "box_shadow": "none",
+    "padding": "0px",
+    "display": "flex",
+    "gap": "0"
+  },
+  "elements": [
+    {
+      "name": "hero_text_container",
+      "type": "container",
+      "styles": {
+        "position": "absolute",
+        "top": "35%",
+        "left": "50%",
+        "transform": "translate(-50%, -50%)",
+        "text_align": "center",
+        "z_index": "10"
+      },
+      "states": {
+        "default": {
+          "opacity": "1",
+          "transform": "translate(-50%, -50%) scale(1)"
+        },
+        "exit": {
+          "opacity": "0",
+          "transform": "translate(-50%, -60%) scale(0.6)"
+        }
+      }
+    },
+    {
+      "name": "prefix_text",
+      "type": "text",
+      "styles": {
+        "font_family": "SF Pro Rounded, Arial Rounded MT Bold, sans-serif",
+        "font_size": "24px",
+        "font_weight": "700",
+        "text_transform": "uppercase",
+        "color": "#4AC3E0",
+        "letter_spacing": "1px",
+        "margin_bottom": "8px"
+      }
+    },
+    {
+      "name": "slot_text_verb",
+      "type": "text",
+      "styles": {
+        "font_family": "Cooper Black, Recoleta, serif",
+        "font_size": "42px",
+        "font_weight": "800",
+        "line_height": "1.1",
+        "color": "#Dynamic"
+      }
+    },
+    {
+      "name": "slot_text_noun",
+      "type": "text",
+      "styles": {
+        "font_family": "SF Pro Rounded, sans-serif",
+        "font_size": "34px",
+        "font_weight": "800",
+        "line_height": "1.2",
+        "color": "#Dynamic"
+      }
+    },
+    {
+      "name": "card_grid_container",
+      "type": "container",
+      "styles": {
+        "position": "absolute",
+        "width": "100%",
+        "height": "100%",
+        "display": "grid",
+        "grid_template_columns": "1fr 1fr",
+        "column_gap": "16px",
+        "padding": "0 16px",
+        "opacity": "0",
+        "transform": "scale(1.5)"
+      },
+      "states": {
+        "active": {
+          "opacity": "1",
+          "transform": "scale(1)"
+        }
+      }
+    },
+    {
+      "name": "grid_card",
+      "type": "container",
+      "styles": {
+        "border_radius": "24px",
+        "padding": "20px",
+        "margin_bottom": "16px",
+        "font_family": "SF Pro Display",
+        "font_size": "15px",
+        "line_height": "1.4",
+        "font_weight": "600",
+        "box_shadow": "0 4px 12px rgba(0,0,0,0.05)"
+      }
+    },
+    {
+      "name": "brand_footer",
+      "type": "container",
+      "styles": {
+        "position": "absolute",
+        "bottom": "120px",
+        "left": "0",
+        "width": "100%",
+        "text_align": "center",
+        "z_index": "20",
+        "background": "linear-gradient(to top, #FFFFFF 20%, rgba(255,255,255,0) 100%)",
+        "padding_bottom": "40px"
+      },
+      "states": {
+        "default": {
+          "transform": "translateY(0px)"
+        },
+        "shifted": {
+          "transform": "translateY(-60px)"
+        }
+      }
+    },
+    {
+      "name": "logo_text",
+      "type": "text",
+      "styles": {
+        "font_family": "Cooper Black, serif",
+        "font_size": "48px",
+        "color": "#222222",
+        "margin_bottom": "8px"
+      }
+    },
+    {
+      "name": "cta_button",
+      "type": "container",
+      "styles": {
+        "position": "absolute",
+        "bottom": "50px",
+        "left": "50%",
+        "transform": "translate(-50%, 100px)",
+        "width": "220px",
+        "height": "56px",
+        "background": "#4FB6F8",
+        "border_radius": "28px",
+        "display": "flex",
+        "align_items": "center",
+        "justify_content": "center",
+        "box_shadow": "0 12px 24px rgba(79, 182, 248, 0.3)",
+        "opacity": "0",
+        "z_index": "30"
+      },
+      "states": {
+        "active": {
+          "transform": "translate(-50%, 0)",
+          "opacity": "1"
+        }
+      }
+    }
+  ],
+  "colors": {
+    "background_white": "#FFFFFF",
+    "text_dark": "#222222",
+    "text_grey": "#8E8E93",
+    "accent_blue": "#4AC3E0",
+    "verb_play_green": "#7ED368",
+    "verb_read_teal": "#4AC3E0",
+    "noun_med_brown": "#8B572A",
+    "noun_ai_orange": "#FF9F47",
+    "card_green": "#75E078",
+    "card_purple": "#C069D4",
+    "card_grey": "#F2F2F7",
+    "card_dark_grey": "#959599",
+    "button_blue": "#4FB6F8"
+  },
+  "animations": [
+    {
+      "name": "slot_machine_cycle",
+      "trigger": "load",
+      "sequence": [
+        {
+          "target": "slot_text_verb",
+          "property": "transform",
+          "from": "translateY(100%)",
+          "to": "translateY(0%)",
+          "duration_ms": 400,
+          "easing": "cubic-bezier(0.17, 0.67, 0.23, 1)"
+        },
+        {
+          "target": "slot_text_verb_prev",
+          "property": "transform",
+          "from": "translateY(0%)",
+          "to": "translateY(-100%)",
+          "duration_ms": 400,
+          "easing": "cubic-bezier(0.17, 0.67, 0.23, 1)"
+        }
+      ]
+    },
+    {
+      "name": "grid_reveal",
+      "trigger": "sequence_complete",
+      "sequence": [
+        {
+          "target": "hero_text_container",
+          "property": "all",
+          "from": "scale(1) opacity(1)",
+          "to": "scale(0.5) opacity(0)",
+          "duration_ms": 600,
+          "delay_ms": 0,
+          "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+        },
+        {
+          "target": "card_grid_container",
+          "property": "all",
+          "from": "scale(1.2) opacity(0)",
+          "to": "scale(1) opacity(1)",
+          "duration_ms": 800,
+          "delay_ms": 100,
+          "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+        }
+      ]
+    },
+    {
+      "name": "infinite_scroll",
+      "trigger": "grid_reveal_complete",
+      "sequence": [
+        {
+          "target": "card_grid_container",
+          "property": "transform",
+          "from": "translateY(0px)",
+          "to": "translateY(-1000px)",
+          "duration_ms": 20000,
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "name": "ui_entrance",
+      "trigger": "grid_reveal_complete",
+      "sequence": [
+        {
+          "target": "brand_footer",
+          "property": "transform",
+          "from": "translateY(0)",
+          "to": "translateY(-70px)",
+          "duration_ms": 600,
+          "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+        },
+        {
+          "target": "cta_button",
+          "property": "all",
+          "from": "translate(-50%, 80px) opacity(0)",
+          "to": "translate(-50%, 0) opacity(1)",
+          "duration_ms": 700,
+          "delay_ms": 100,
+          "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+        }
+      ]
+    }
+  ],
+  "interaction_flow": [
+    {
+      "step": 1,
+      "trigger": "App Load",
+      "animations_triggered": [
+        "slot_machine_cycle"
+      ],
+      "description": "Text cycles twice (Play Medical -> Read AI -> Learn Computer)"
+    },
+    {
+      "step": 2,
+      "trigger": "Timer (2.5s)",
+      "animations_triggered": [
+        "grid_reveal"
+      ],
+      "description": "Hero text shrinks and fades out, Grid zooms in from 1.2x scale to 1.0x"
+    },
+    {
+      "step": 3,
+      "trigger": "Parallel with Step 2",
+      "animations_triggered": [
+        "infinite_scroll"
+      ],
+      "description": "Grid begins slow linear upward scroll immediately upon appearing"
+    },
+    {
+      "step": 4,
+      "trigger": "Timer (3.5s)",
+      "animations_triggered": [
+        "ui_entrance"
+      ],
+      "description": "Logo footer slides up, Button springs up from bottom"
+    }
+  ],
+  "css_keyframes": {
+    "scrollUp": "@keyframes scrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }",
+    "floatDots": "@keyframes floatDots { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }"
+  },
+  "implementation_notes": [
+    "The 'magic' moment is at 00:03. The text 'I WANT TO Learn Computer Key Points' should align perfectly with the position of the Green 'HTTP' card in the grid before the fade happens, creating the illusion that the text *becomes* the card.",
+    "Use a mask-image: linear-gradient(...) on the bottom of the grid container so cards fade out nicely behind the footer.",
+    "The CTA button needs a bouncy spring curve (overshoot) to feel playful like the video.",
+    "The loading dots (blue and grey pills above 'Eimi') should have a staggered bouncing animation that persists throughout.",
+    "The background grid needs to be duplicated vertically to achieve a seamless infinite scroll loop."
+  ]
+}

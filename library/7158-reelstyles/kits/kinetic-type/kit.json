@@ -1,0 +1,30 @@
+{
+  "id": "kinetic-type",
+  "name": "Kinetic type",
+  "version": "1.2.0",
+  "description": "Words as the actors: giant letters slam, stack, flash and swap over a drifting colour stage, with slanted wipes and a bracketed logo reveal.",
+  "family": "typography",
+  "dim": "2d",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "inspired_by": [
+    {
+      "repo": "iart-ai/motion-skills",
+      "licence": "MIT",
+      "what": "kinetic typography look: dark blob stage, giant stacked type, slanted wipes, bracketed logo reveal (ideas only, code written from scratch)"
+    }
+  ],
+  "read_first": [
+    "STYLE.md"
+  ],
+  "entry": "TEMPLATES.md"
+}

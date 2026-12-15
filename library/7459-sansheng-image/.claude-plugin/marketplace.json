@@ -1,0 +1,20 @@
+{
+  "name": "sansheng-image-marketplace",
+  "description": "Style-consistent static image workflows for Claude Code.",
+  "owner": {
+    "name": "叁笙 (sansheng)",
+    "email": "sandypoli@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "sansheng-image",
+      "description": "Keep a consistent visual style across article and other static images.",
+      "version": "2.10.4",
+      "source": "./",
+      "author": {
+        "name": "叁笙 (sansheng)",
+        "email": "sandypoli@gmail.com"
+      }
+    }
+  ]
+}

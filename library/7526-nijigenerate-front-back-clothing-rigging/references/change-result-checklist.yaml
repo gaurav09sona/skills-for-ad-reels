@@ -1,0 +1,9 @@
+schema: nijigenerate-result-audit-v1
+title: "front-back-clothing-rigging change result audit"
+items:
+  - id: front-back-clothing-rigging-change-001
+    target: "surface ownership"
+    expected: "Front/back/side surfaces and waistband contacts have explicit owners; spatial proximity is not treated as inheritance."
+  - id: front-back-clothing-rigging-change-002
+    target: "existing-rig repair"
+    expected: "Source/link repairs preserve accepted meshes/depth and source depth response. Verify the actual Body yaw driver, pelvis translation and rendered garment motion rather than only hierarchy names; no diluted yaw, duplicate inheritance or unwanted upper-chest pitch. Use the skeleton skirt procedure and its conditional checks."

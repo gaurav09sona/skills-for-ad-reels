@@ -1,0 +1,30 @@
+{
+  "id": "cel-anime-80s",
+  "name": "Cel anime 80s",
+  "version": "1.3.0",
+  "description": "Late-80s hand-painted cel animation replayed from videotape: flat two-tone cels over airbrushed backgrounds, backlit neon, rain, bloom, CRT chroma bleed and tape subtitles. A courier on a neon bike, an eyes close-up and a chrome title, plus a story pack: four posable characters with acting and faces, six parallax places in four times of day, camera moves, cuts, word subtitles and a sound track.",
+  "family": "anime",
+  "dim": "2d",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "inspired_by": [
+    {
+      "repo": "github.com/lemomo-ai/lemo-opuscar (styles/cel-anime-80s)",
+      "licence": "MIT",
+      "what": "art-direction grammar: cel layering, painted-plate/emissive contrast, tape pass, light-band sweeps; code written from scratch"
+    }
+  ],
+  "read_first": [
+    "STYLE.md"
+  ],
+  "entry": "TEMPLATES.md"
+}

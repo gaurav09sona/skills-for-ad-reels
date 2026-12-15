@@ -1,0 +1,31 @@
+{
+  "id": "doodle-film",
+  "name": "Doodle film",
+  "version": "1.2.1",
+  "description": "A scored mini story drawn in one pen and a pack of markers: wobbly line-boil strokes, loose marker fills that miss the outline, cream paper grain, a round-headed kid, a cat and a falling spark. Story pack: 5 acting characters (child, woman, man, elder, cat), 7 places, camera sizes, moves and cuts from one shot list, word subtitles and a score with effects.",
+  "family": "hand-drawn",
+  "dim": "2d",
+  "status": "ready",
+  "renderer": "hyperframes@0.8.96",
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "inspired_by": [
+    {
+      "repo": "github.com/alexgreensh/anidoodle",
+      "licence": "Apache-2.0",
+      "what": "genre ideas only (loose marker fills, boiling hand marks, paper grain, one hand per film); engine, cast, sets and score written from scratch in canvas-2D"
+    }
+  ],
+  "read_first": [
+    "STYLE.md",
+    "STORY.md"
+  ],
+  "entry": "TEMPLATES.md"
+}

@@ -1,0 +1,168 @@
+<!-- Batch Transcript Import - Qemoza
+     Imports one <clipname>_transcript.json per clip in the project, so a
+     folder of transcripts lands in one click instead of one clip at a time
+     through Text > Transcript > Import Static Transcript. -->
+<style>
+  body { font: 12px/1.5 -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 12px; }
+  h3 { margin: 0 0 4px; font-size: 13px; }
+  p.hint { margin: 0 0 12px; opacity: .7; }
+  .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  #folder { opacity: .8; word-break: break-all; font-size: 11px; margin-bottom: 10px; }
+  #log { border: 1px solid rgba(128,128,128,.35); border-radius: 4px; padding: 8px;
+         height: 240px; overflow: auto; font: 11px/1.5 ui-monospace, Menlo, monospace;
+         white-space: pre-wrap; }
+  .ok { color: #4caf7d; } .warn { color: #d8a13a; } .err { color: #e2685f; }
+</style>
+
+<h3>Batch Transcript Import</h3>
+<p class="hint">Pick the folder holding your <code>*_transcript.json</code> files.
+Each one is matched to the clip of the same name.</p>
+
+<div class="row">
+  <sp-button id="pick" variant="secondary">Choose folder…</sp-button>
+  <sp-button id="run" variant="cta" disabled>Import all</sp-button>
+</div>
+<div class="row">
+  <!-- on by default: clips normally already carry Premiere's own speech-to-text,
+       so leaving this off silently skips every one of them -->
+  <sp-checkbox id="replace" checked>Replace transcripts that already exist</sp-checkbox>
+</div>
+<div id="folder">No folder chosen.</div>
+<div id="log"></div>
+
+<script>
+const ppro = require("premierepro");
+const lfs = require("uxp").storage.localFileSystem;
+
+const logEl = document.getElementById("log");
+function log(msg, cls) {
+  const line = document.createElement("div");
+  if (cls) line.className = cls;
+  line.textContent = msg;
+  logEl.appendChild(line);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+let folder = null;
+let transcripts = {};      // basename -> uxp file entry
+
+document.getElementById("pick").onclick = async () => {
+  try {
+    const f = await lfs.getFolder();
+    if (!f) return;
+    folder = f;
+    transcripts = {};
+    const entries = await folder.getEntries();
+    for (const e of entries) {
+      if (e.isFile && e.name.endsWith("_transcript.json")) {
+        transcripts[e.name.slice(0, -"_transcript.json".length)] = e;
+      }
+    }
+    const names = Object.keys(transcripts);
+    document.getElementById("folder").textContent =
+      folder.nativePath + "  (" + names.length + " transcripts)";
+    document.getElementById("run").disabled = names.length === 0;
+    logEl.textContent = "";
+    log("Found: " + (names.join(", ") || "nothing matching *_transcript.json"));
+  } catch (err) {
+    log("Could not read that folder: " + err, "err");
+  }
+};
+
+// Clips can sit inside bins, so walk the tree rather than just the root.
+//
+// Identify real media by asking for its FILE ON DISK, not by the project item's
+// display name. A sequence built from IMG_0059.mov is itself called "IMG_0059
+// cut", so name matching hands a clip transcript to a sequence — which silently
+// wipes that sequence's own transcript. isSequence() alone is not enough to
+// stop that: if it throws, a catch that assumes "not a sequence" fails OPEN and
+// does the damage anyway. A missing media path fails CLOSED, which is what we
+// want.
+async function collectClips(item, out) {
+  const folderItem = ppro.FolderItem ? ppro.FolderItem.cast(item) : null;
+  if (folderItem) {
+    const kids = await folderItem.getItems();
+    for (const k of kids) await collectClips(k, out);
+    return out;
+  }
+
+  const clip = ppro.ClipProjectItem.cast(item);
+  if (!clip) return out;
+
+  let isSeq = null;
+  try { isSeq = await clip.isSequence(); } catch (e) { isSeq = null; }
+  if (isSeq === true) return out;
+
+  let mediaPath = "";
+  try { mediaPath = await clip.getMediaFilePath(); } catch (e) { mediaPath = ""; }
+  if (!mediaPath) {
+    log("skip " + clip.name + " (no media file - sequence or bin)", "warn");
+    return out;
+  }
+
+  out.push({ clip: clip, mediaPath: mediaPath });
+  return out;
+}
+
+// match on the media filename, e.g. /.../IMG_0059.mov -> IMG_0059
+function mediaBase(path) {
+  const file = path.split("/").pop();
+  return file.replace(/\.[^.]+$/, "");
+}
+
+document.getElementById("run").onclick = async () => {
+  logEl.textContent = "";
+  const replace = document.getElementById("replace").checked;
+  try {
+    const project = await ppro.Project.getActiveProject();
+    if (!project) { log("No project open.", "err"); return; }
+
+    const root = await project.getRootItem();
+    const items = await root.getItems();
+    const found = [];
+    for (const it of items) await collectClips(it, found);
+    log("Media clips found: " + found.length);
+
+    let done = 0, skipped = 0, missing = 0, failed = 0;
+
+    for (const rec of found) {
+      const clip = rec.clip;
+      const base = mediaBase(rec.mediaPath);
+      const entry = transcripts[base];
+      if (!entry) { log("no transcript for " + base, "warn"); missing++; continue; }
+
+      let already = false;
+      try { already = ppro.Transcript.hasTranscript(clip); } catch (e) { already = false; }
+      if (already && !replace) {
+        log("skip " + clip.name + " (already has one)", "warn");
+        skipped++;
+        continue;
+      }
+
+      try {
+        const content = await entry.read();
+        const segments = ppro.Transcript.importFromJSON(content);
+        project.lockedAccess(() => {
+          project.executeTransaction((compoundAction) => {
+            compoundAction.addAction(
+              ppro.Transcript.createImportTextSegmentsAction(segments, clip)
+            );
+          }, "Import transcript: " + clip.name);
+        });
+        log("imported " + base + "_transcript.json -> " + clip.name, "ok");
+        done++;
+      } catch (err) {
+        log("FAILED " + clip.name + ": " + err, "err");
+        failed++;
+      }
+    }
+
+    log("");
+    log("imported " + done + ", skipped " + skipped +
+        ", no file " + missing + ", failed " + failed,
+        failed ? "err" : "ok");
+  } catch (err) {
+    log("Error: " + err, "err");
+  }
+};
+</script>

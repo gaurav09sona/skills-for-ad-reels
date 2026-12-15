@@ -1,0 +1,247 @@
+{
+  "component_name": "VoiceContextSearchInterface",
+  "description": "A dark-mode voice interface where real-time transcription triggers a bouncy, dynamic injection of a context card above the text flow.",
+  "container": {
+    "width": "393px",
+    "height": "852px",
+    "border_radius": "0px",
+    "background": "#050505",
+    "box_shadow": "none",
+    "padding": "60px 24px 120px 24px",
+    "display": "flex",
+    "gap": "0px"
+  },
+  "elements": [
+    {
+      "name": "transcription_text",
+      "type": "text",
+      "styles": {
+        "font_family": "New York, Times New Roman, serif",
+        "font_size": "28px",
+        "font_weight": "400",
+        "line_height": "1.3",
+        "color": "#9ca3af",
+        "text_align": "left",
+        "margin_top": "16px"
+      },
+      "states": {
+        "default": {
+          "color": "#6b7280"
+        },
+        "active_word": {
+          "color": "#ffffff"
+        }
+      }
+    },
+    {
+      "name": "context_card",
+      "type": "container",
+      "styles": {
+        "width": "100%",
+        "height": "auto",
+        "min_height": "200px",
+        "background": "#FFFFFF",
+        "border_radius": "24px",
+        "padding": "16px",
+        "display": "flex",
+        "flex_direction": "column",
+        "position": "relative",
+        "margin_bottom": "24px",
+        "overflow": "hidden",
+        "transform_origin": "center bottom"
+      },
+      "states": {
+        "hidden": {
+          "opacity": "0",
+          "transform": "scale(0.8) translateY(20px)",
+          "height": "0px"
+        },
+        "visible": {
+          "opacity": "1",
+          "transform": "scale(1) translateY(0px)",
+          "height": "auto"
+        }
+      }
+    },
+    {
+      "name": "card_header_pill",
+      "type": "container",
+      "styles": {
+        "background": "rgba(0,0,0,0.05)",
+        "border_radius": "100px",
+        "padding": "4px 10px",
+        "display": "inline-flex",
+        "align_items": "center",
+        "gap": "6px",
+        "width": "fit-content",
+        "margin_bottom": "12px"
+      }
+    },
+    {
+      "name": "card_image",
+      "type": "image",
+      "styles": {
+        "width": "100%",
+        "height": "160px",
+        "object_fit": "contain",
+        "border_radius": "12px"
+      }
+    },
+    {
+      "name": "audio_waveform",
+      "type": "graphic",
+      "styles": {
+        "width": "100%",
+        "height": "60px",
+        "display": "flex",
+        "align_items": "center",
+        "justify_content": "center",
+        "gap": "4px",
+        "position": "absolute",
+        "bottom": "140px",
+        "left": "0"
+      }
+    },
+    {
+      "name": "waveform_dot",
+      "type": "graphic",
+      "styles": {
+        "width": "4px",
+        "height": "4px",
+        "background": "#FFFFFF",
+        "border_radius": "50%",
+        "opacity": "0.4"
+      }
+    },
+    {
+      "name": "action_pill_button",
+      "type": "container",
+      "styles": {
+        "width": "140px",
+        "height": "64px",
+        "background": "#FF5500",
+        "border_radius": "32px",
+        "display": "flex",
+        "align_items": "center",
+        "justify_content": "center",
+        "position": "absolute",
+        "bottom": "40px",
+        "left": "50%",
+        "transform": "translateX(-50%)",
+        "box_shadow": "0 4px 20px rgba(255, 85, 0, 0.4)"
+      }
+    }
+  ],
+  "animations": [
+    {
+      "name": "card_entry",
+      "trigger": "entity_detection",
+      "sequence": [
+        {
+          "target": "context_card",
+          "property": "height",
+          "from": "0px",
+          "to": "auto",
+          "duration_ms": 400,
+          "easing": "cubic-bezier(0.19, 1, 0.22, 1)"
+        },
+        {
+          "target": "context_card",
+          "property": "transform",
+          "from": "scale(0.9) translateY(40px)",
+          "to": "scale(1) translateY(0px)",
+          "duration_ms": 500,
+          "delay_ms": 50,
+          "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+        },
+        {
+          "target": "context_card",
+          "property": "opacity",
+          "from": "0",
+          "to": "1",
+          "duration_ms": 300,
+          "delay_ms": 50,
+          "easing": "ease-out"
+        }
+      ]
+    },
+    {
+      "name": "text_stream",
+      "trigger": "load",
+      "sequence": [
+        {
+          "target": "transcription_text span",
+          "property": "opacity",
+          "from": "0",
+          "to": "1",
+          "duration_ms": 150,
+          "easing": "ease-out"
+        },
+        {
+          "target": "transcription_text span",
+          "property": "transform",
+          "from": "translateY(5px)",
+          "to": "translateY(0px)",
+          "duration_ms": 150,
+          "easing": "ease-out"
+        }
+      ]
+    },
+    {
+      "name": "waveform_pulse",
+      "trigger": "active_voice",
+      "sequence": [
+        {
+          "target": "waveform_dot",
+          "property": "transform",
+          "from": "scaleY(1)",
+          "to": "scaleY(var(--amplitude))",
+          "duration_ms": 100,
+          "easing": "linear"
+        }
+      ]
+    }
+  ],
+  "interaction_flow": [
+    {
+      "step": 1,
+      "trigger": "User holds button and speaks",
+      "animations_triggered": [
+        "waveform_pulse"
+      ],
+      "state_changes": [
+        "transcription_text:words append sequentially"
+      ]
+    },
+    {
+      "step": 2,
+      "trigger": "System detects '15mm viewfinder' entity",
+      "animations_triggered": [
+        "card_entry"
+      ],
+      "state_changes": [
+        "context_card:hidden->visible"
+      ]
+    },
+    {
+      "step": 3,
+      "trigger": "Card appearance",
+      "animations_triggered": [
+        "layout_shift"
+      ],
+      "state_changes": [
+        "transcription_text:pushed down by card"
+      ]
+    }
+  ],
+  "css_keyframes": {
+    "popIn": "@keyframes popIn { 0% { opacity: 0; transform: scale(0.9) translateY(20px); } 60% { opacity: 1; transform: scale(1.02) translateY(-2px); } 100% { transform: scale(1) translateY(0); } }"
+  },
+  "implementation_notes": [
+    "The 'Context Card' must push the text layout. Using CSS Grid or Flexbox, animate the height of the card container from 0 to auto to create the displacement effect.",
+    "The card animation uses an overshoot/spring curve (cubic-bezier(0.34, 1.56, 0.64, 1)) to feel physical and snappy.",
+    "The typography uses a high-contrast serif font (like New York Large) which is key to the aesthetic. The text color should transition from grey (streaming) to white (confirmed).",
+    "The background is not pure black #000000, but a very deep grey #050505 or #0C0C0C to allow shadows to be visible.",
+    "The waveform is composed of individual divs (dots) that scale on the Y-axis based on audio input, not a canvas drawing, to maintain the sharp pixel-perfect circles."
+  ]
+}

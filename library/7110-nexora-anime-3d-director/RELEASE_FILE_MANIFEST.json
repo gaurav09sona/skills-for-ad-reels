@@ -1,0 +1,475 @@
+{
+  "release": "NEXORA 1.9.0",
+  "edition": "NEXORA-Claude-Skill-v1.9.0",
+  "created": "2026-11-29",
+  "hash_algorithm": "SHA-256",
+  "manifest_excluded_from_own_file_list": true,
+  "file_count_excluding_manifest": 93,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 389,
+      "sha256": "11cece1a0597c4b652b7c171bddca013be2738cb0f3b9128448cfefed838af0c"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1203,
+      "sha256": "9d3da51d0b3afec1ce7b69f53bb6314dbf2fb0cf9a8085f034b211c2fae90ba8"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 747,
+      "sha256": "95728e923a40578cf6b6d3c91df8b89de9041dcd41d985142b7c797627ade365"
+    },
+    {
+      "path": "NEXORA",
+      "bytes": 293,
+      "sha256": "e18eec97160989e6a4388ef922d88c9944b85ef5fc6745271c75c357d3cc5083"
+    },
+    {
+      "path": "PACKAGE_EDITION.txt",
+      "bytes": 265,
+      "sha256": "178148774ea815c37e48a8d1521597742d505d4724789ddcb51c97199b4210d1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6307,
+      "sha256": "73f04306c1e7822ab4100d5e76d64bc27678e43c9bae518721c233742edbd4f5"
+    },
+    {
+      "path": "RUN_NEXORA.bat",
+      "bytes": 292,
+      "sha256": "c725f7a953533624ebe0d188a6275659415f1f8e0db8c7417e447110ec6d4560"
+    },
+    {
+      "path": "RUN_NEXORA.sh",
+      "bytes": 300,
+      "sha256": "f7849e0b63892f1173826bb6a3eb59a177fd6dfec4aa623899d8f3b99dc5b656"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 7777,
+      "sha256": "70c7f700f10a5ce0a9df19c24b7b9c2b81bf89cab823a0d9d425e2b6cb9d21c0"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 996,
+      "sha256": "eac9ba058ca315c890847429a786028aa82872b0ab0b2c2f55d22c0cea75c9ee"
+    },
+    {
+      "path": "archive/legacy-typescript-foundation/README.md",
+      "bytes": 658,
+      "sha256": "2ca90f03cdf73ee8aa881ade8043dcd8abd82ecc3918c22e5e293c7417014581"
+    },
+    {
+      "path": "archive/legacy-typescript-foundation/v1.0/package.json",
+      "bytes": 655,
+      "sha256": "a7db65a7436b79ffd0ad97cb7ed590744c4b57a90a163eb4597b85a4dc7a8769"
+    },
+    {
+      "path": "archive/legacy-typescript-foundation/v1.0/src/cli.ts",
+      "bytes": 2275,
+      "sha256": "fcdfa5bbeab6881b0e0100230a8ac62793ca906b462f52ea03da5952f693bcfc"
+    },
+    {
+      "path": "archive/legacy-typescript-foundation/v1.0/src/core/schema.ts",
+      "bytes": 3580,
+      "sha256": "00b222aff4d1d1b892e4ee082379953f6f89d8cb80953569a4fb609a1e536a18"
+    },
+    {
+      "path": "archive/legacy-typescript-foundation/v1.0/src/core/slug.ts",
+      "bytes": 233,
+      "sha256": "c884a148a4393d2a804cbaf02d2ecee47691cc893d083c4448a88c4856e8a808"
+    },
+    {
+      "path": "archive/legacy-typescript-foundation/v1.0/src/engine/offline-planner.ts",
+      "bytes": 5604,
+      "sha256": "840cb1ae99a601e6f0f518424f7cd1e229ea578f1b2d071444cacc8df0d33821"
+    },
+    {
+      "path": "archive/legacy-typescript-foundation/v1.0/src/engine/project-store.ts",
+      "bytes": 1114,
+      "sha256": "798fede65b273fea22823740b90343f617be300b228dc8f2b994eeaecba746b6"
+    },
+    {
+      "path": "archive/legacy-typescript-foundation/v1.0/tsconfig.json",
+      "bytes": 420,
+      "sha256": "715de7ad4f46d175581a289b6063f4e44baf8495e32fca3ab2523569543e816d"
+    },
+    {
+      "path": "archive/legacy-typescript-foundation/v1.1/scripts/render_animatic.py",
+      "bytes": 7276,
+      "sha256": "0d347d5f290b819c753781b4aa088da86e2383e753c2b7cefaf334316ec1351d"
+    },
+    {
+      "path": "archive/legacy-typescript-foundation/v1.1/src/animation/audio-motion-controller.ts",
+      "bytes": 2463,
+      "sha256": "3fa8e208ca5c9d8bdb85abb91974fafdeef72cea97175a967106d463dfc18bf7"
+    },
+    {
+      "path": "configs/audio-motion-defaults.json",
+      "bytes": 442,
+      "sha256": "82642971ba483784ac784d95b0c6ef6a5898c1040ef7b4e38723bb0386201885"
+    },
+    {
+      "path": "docs/ANIME_3D_PERFORMANCE.md",
+      "bytes": 2454,
+      "sha256": "f02ebec9f38ff811ea97b024bf04cad7dd5e9fd2eca5f990471d9592ce96771f"
+    },
+    {
+      "path": "docs/ANIME_QA_CHECKLIST.md",
+      "bytes": 1693,
+      "sha256": "3910956e5c1818d8446ab1d66a1cfe9328a81547daac8ebd3e834b28c1bdf824"
+    },
+    {
+      "path": "docs/AUDIO_AND_MOTION.md",
+      "bytes": 973,
+      "sha256": "7c39c2d89754d41d7b5a7c62f2d9a51b61343c2ca1985263a8a9c57751480935"
+    },
+    {
+      "path": "docs/BUILD_VALIDATION_V1_8.md",
+      "bytes": 5550,
+      "sha256": "6f94008563efbb706a3fba9c5658e2d2623e203e84587b4c0a4bdc9e3f8c614e"
+    },
+    {
+      "path": "docs/CLAUDE_EXECUTION_CONTRACT.md",
+      "bytes": 972,
+      "sha256": "bf91f69d53ac0a210baa5718ccfd541852b3e49d643fe922da47339da4493460"
+    },
+    {
+      "path": "docs/COMPLETE_CAPABILITY_MATRIX.md",
+      "bytes": 3339,
+      "sha256": "9dbd727fa9733e47468d984424c29589c356c647a17e15f55863243b68681715"
+    },
+    {
+      "path": "docs/DEPENDENCIES_VERIFIED_2026-11-29.md",
+      "bytes": 2337,
+      "sha256": "7a3a7f759226e93a182d081a4da88e4b66a96c1dcd971e8574fb12aa119ba324"
+    },
+    {
+      "path": "docs/FILE_INVENTORY.md",
+      "bytes": 2454,
+      "sha256": "f2d2df8084275d7d59a083da9ca2b183c4a279f0865d3bedbeab59cebcd9ff6c"
+    },
+    {
+      "path": "docs/LIP_SYNC_INPUT_FORMAT.md",
+      "bytes": 1605,
+      "sha256": "7b0504b9181c35fd25339020bc7a6712a8d854acb2d5309353fd109fb284659d"
+    },
+    {
+      "path": "docs/MOTION_PLAN_CONTRACT.md",
+      "bytes": 3600,
+      "sha256": "b9b1717ef4f39bfc9e704c81c1c98e24494b1d891c15166157a8764926ba5ca9"
+    },
+    {
+      "path": "docs/REFERENCE-ADAPTATION.md",
+      "bytes": 4112,
+      "sha256": "e730c76b218c02dd3f34a0f2de47d8c243ede917fd977c46c4cecf6951e41176"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT_v1.9.0.json",
+      "bytes": 1959,
+      "sha256": "4751b175fbf341d428677f2d81e77b074a06d3626b8999c818b95ebe7cea7ce8"
+    },
+    {
+      "path": "docs/RELEASE_AUDIT_v1.9.0.md",
+      "bytes": 4473,
+      "sha256": "b9e9f0db24482d372df86209e66807c67a51cab1d9bd1140c51d19063f20e2d8"
+    },
+    {
+      "path": "docs/RELEASE_PACKAGE_GUIDE.md",
+      "bytes": 1006,
+      "sha256": "aa251b7e3c887aa466067afa3cb2e50aa542aa80d627ec929dcd313f34ed5ddc"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "bytes": 1993,
+      "sha256": "1df4335d0e9c88fa9d9fcb293a2b0a47bf6158f7f2a454c201a58e7523114e99"
+    },
+    {
+      "path": "docs/VOICE_SETUP.md",
+      "bytes": 914,
+      "sha256": "54f11b1d8b97c1488254050bef5266cd3cc0b48c241bdccb82777aa0553cc583"
+    },
+    {
+      "path": "docs/ZERO_ASSET_MODE.md",
+      "bytes": 1276,
+      "sha256": "3b65ff11d9f64a85d3e71bc6d9a663d301abe5811d9454f0391299ec9ee24a9f"
+    },
+    {
+      "path": "docs/archive/BUILD_VALIDATION.md",
+      "bytes": 3430,
+      "sha256": "97a41c55ddbc7388abfcc64b8b9bc0b88f064e19e90d660232ed026020f84de5"
+    },
+    {
+      "path": "docs/archive/BUILD_VALIDATION_REPORT.md",
+      "bytes": 3430,
+      "sha256": "97a41c55ddbc7388abfcc64b8b9bc0b88f064e19e90d660232ed026020f84de5"
+    },
+    {
+      "path": "docs/integrations/AI_MEDIA_PROVIDERS.md",
+      "bytes": 1051,
+      "sha256": "35c774a23c0e367df97f38bcc66f4dedfca4b533ff256065e52c46a008ea076f"
+    },
+    {
+      "path": "docs/integrations/DAVINCI_RESOLVE.md",
+      "bytes": 679,
+      "sha256": "6db954345426253a21a009c7abd26249a46e3fffd47ce8963df30fa6c31b21cc"
+    },
+    {
+      "path": "docs/integrations/OPTIONAL_TOOLS.md",
+      "bytes": 3886,
+      "sha256": "757780766289ccb7a57c037a73cde5351165ef31ed2f7fb1325d5ed4e4b7698e"
+    },
+    {
+      "path": "examples/motion_plan.anime-fight.sample.json",
+      "bytes": 9246,
+      "sha256": "0b01756756c0509e3ab9b657ea7fe89826e5842699e2a5f80de9484e1b1f009a"
+    },
+    {
+      "path": "examples/motion_plan.sample.json",
+      "bytes": 4548,
+      "sha256": "c09f3c302168848822af33933ce0be87a6804964f956e3fc79ca3c6b9dc78738"
+    },
+    {
+      "path": "examples/motion_validation.json",
+      "bytes": 109,
+      "sha256": "b3d021d55ca9d305390962ced5e649d6bf2ca883653315602e05035c97cd80de"
+    },
+    {
+      "path": "examples/multispeaker-dialogue.srt",
+      "bytes": 177,
+      "sha256": "135a67729d20e57c061aad696a92ed8b01c37df0bc34f68d58065e9f1c8779ab"
+    },
+    {
+      "path": "examples/portal-short-prompt.txt",
+      "bytes": 508,
+      "sha256": "f5d9393a184db548c25cd1332e7074e3a7cf25c953774bb56e5fec8dd6d86e49"
+    },
+    {
+      "path": "examples/provider-viseme-map.sample.json",
+      "bytes": 316,
+      "sha256": "610a1f97ee81fcefb94cae317ad519dd69fc242ffecc5e01089eb7b2e5be23a3"
+    },
+    {
+      "path": "models/voices/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2308,
+      "sha256": "ce6afdd07e3f3c53239bedeb3a96838a53a10a6c8534f04ff3db875b1aa4f744"
+    },
+    {
+      "path": "requirements-mocap.txt",
+      "bytes": 48,
+      "sha256": "6a82982c3c549d8c3a5def2d72e2086d2630c784b4695e85b83cf2ab36a510f5"
+    },
+    {
+      "path": "requirements-whisper.txt",
+      "bytes": 25,
+      "sha256": "58c3b27c0c9fab2e54db349386657ecf9b3a409431af956ad97e3ea71a499081"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 25,
+      "sha256": "957e989351a9dc650bd3ff4fcba6369c37326e0bcf558e314d4532d3e6f06111"
+    },
+    {
+      "path": "scripts/analyze_audio_motion.py",
+      "bytes": 5333,
+      "sha256": "c026a361db2eae49406bfde0d7769475c31a5502c434dc7309fc102114778395"
+    },
+    {
+      "path": "scripts/audio_director.py",
+      "bytes": 28770,
+      "sha256": "968240b91bb5188e7ef66ac8e416479d1b9d8ffbfd395c23df81187f4470bbed"
+    },
+    {
+      "path": "scripts/automatic_quality_control.py",
+      "bytes": 5365,
+      "sha256": "dc212f8b335148d27b1de1acdbda799ed8ae8d7140f18f1ba4079d69fdc11829"
+    },
+    {
+      "path": "scripts/contact_sheet.py",
+      "bytes": 1375,
+      "sha256": "29fb41f36a2633c6a4eb0bc4532253f9a2a20f412209eb81bd3dcd74e68bd368"
+    },
+    {
+      "path": "scripts/create_and_produce.py",
+      "bytes": 13291,
+      "sha256": "3dea5b7fc387c8e13d2755be2b85707662a795e6d3f3baee44ffc81cda8b31db"
+    },
+    {
+      "path": "scripts/create_project.py",
+      "bytes": 34927,
+      "sha256": "ca95f16dfa661cf8e88cbd13a509ed55856979958203c5c58a80f5792e89b61f"
+    },
+    {
+      "path": "scripts/davinci_fcpxml.py",
+      "bytes": 4682,
+      "sha256": "c2cd17bcf1282e1eb1893342a537b0a4f55f3dca6dd2a5704149cfe619b28a26"
+    },
+    {
+      "path": "scripts/doctor.py",
+      "bytes": 7785,
+      "sha256": "cde97d377e2c70a2ac1642b2aca86327c4b301093cd0ef037de3e279edc33978"
+    },
+    {
+      "path": "scripts/download_pose_model.py",
+      "bytes": 1232,
+      "sha256": "5867c309078ee2f81db3866fdf2614f1ac8f5fca49049c1715ed76931dfd151a"
+    },
+    {
+      "path": "scripts/download_voice_models.py",
+      "bytes": 3974,
+      "sha256": "cd9a9f1df2473f3e9eb026b3eaeb458625e446a0c9caff04ffc789a1e669f8e7"
+    },
+    {
+      "path": "scripts/emotional_voice_direction.py",
+      "bytes": 4143,
+      "sha256": "918fad353a0fc7755118da1ccb0d01cd908754be842686199d131cfcbb87adfd"
+    },
+    {
+      "path": "scripts/generate_visemes.py",
+      "bytes": 2596,
+      "sha256": "ad5e62314ba22e9040f78dfb5dca87dd130e2489d6d9bdd2e3dd3df375544dc0"
+    },
+    {
+      "path": "scripts/install_optional_tools.sh",
+      "bytes": 947,
+      "sha256": "ea7d9832ecb89a37a104fc055f6f862c14fe637f184c0a723f77c1308f308173"
+    },
+    {
+      "path": "scripts/install_rhubarb.py",
+      "bytes": 2017,
+      "sha256": "97919ade01b3b153e1598d6af84277a2e7d5e287ea25a8d9f911037fca469cad"
+    },
+    {
+      "path": "scripts/lipsync_from_audio.py",
+      "bytes": 7648,
+      "sha256": "3ed787a2bf5ff1b2173ed8b7b048d27e46c9eb1667e2b17adfdc05433386df61"
+    },
+    {
+      "path": "scripts/mix.py",
+      "bytes": 4003,
+      "sha256": "376dbcd534731cc0f79575618497cd86ecadefe702ff7dfcb6a672540e21965f"
+    },
+    {
+      "path": "scripts/mocap_extract.py",
+      "bytes": 3541,
+      "sha256": "fd5add26e3fcf998c61d5246323a2fa5695d8a48deb41c952fd58be32fba4057"
+    },
+    {
+      "path": "scripts/mocap_retarget.py",
+      "bytes": 4682,
+      "sha256": "b2a9fcc69a5a2d6c6a86ea571cf1693a9ad7b855f409395d4cea3d28681075d9"
+    },
+    {
+      "path": "scripts/produce.py",
+      "bytes": 25345,
+      "sha256": "63cdbb5555b4d720f62ae1f1e7fde59ce9128ec9376933f25e205b1627b8162f"
+    },
+    {
+      "path": "scripts/providers/openai_image.py",
+      "bytes": 2665,
+      "sha256": "800b543a1e78c845af186541e0ad69f864a3e2da61e7c0f6f1a2b82fa879c63f"
+    },
+    {
+      "path": "scripts/providers/runway_client.py",
+      "bytes": 5691,
+      "sha256": "1c6a29f718377ffe7036cdfed70da6292e36999ac153931aab4e3efb39fa4b68"
+    },
+    {
+      "path": "scripts/quality_check.py",
+      "bytes": 6196,
+      "sha256": "9e142ee56f03f98e3ee6e1b1da7e772434a1ea27625cf1e6e526de75934890be"
+    },
+    {
+      "path": "scripts/release_audit.py",
+      "bytes": 5767,
+      "sha256": "6f5a14b8ec8d6385cc5c1239feb9b403bbca30de5153d30ca2ea2373ac1f930b"
+    },
+    {
+      "path": "scripts/render_3d.mjs",
+      "bytes": 15657,
+      "sha256": "311f953b4a64794760c5d000d8d8da1b0334ab31bb4b023476a826edc9d7f675"
+    },
+    {
+      "path": "scripts/render_args.mjs",
+      "bytes": 1175,
+      "sha256": "cd20b1fa6ab461aa0c1aa293312af09cbaf6038cdbf1f1d00f7de9f7f0644a53"
+    },
+    {
+      "path": "scripts/self_test.py",
+      "bytes": 4840,
+      "sha256": "eaf7e47155a46c9c0fb71ca322ed0d9ada9de8ef85780843abf30ac1e23cc184"
+    },
+    {
+      "path": "scripts/setup_runtime.bat",
+      "bytes": 1679,
+      "sha256": "135d93caa69e6ea90f4f079c7afb1c8a0d78755936cd86d5468add326d791e9e"
+    },
+    {
+      "path": "scripts/setup_runtime.sh",
+      "bytes": 2818,
+      "sha256": "986d8bb754f0cebafcdda7355720f3bf16087b18430887a873be2317b5943488"
+    },
+    {
+      "path": "scripts/timing.py",
+      "bytes": 3389,
+      "sha256": "093c6eb3eeaa77833029db29f309be6c914f951667d938d01f23c41dd563fe3d"
+    },
+    {
+      "path": "scripts/transcribe_whisper.py",
+      "bytes": 3900,
+      "sha256": "11256c0254b8348efde2c74871d102227853ff4f83abddcf191dac95088f9a29"
+    },
+    {
+      "path": "scripts/validate_motion_plan.py",
+      "bytes": 6524,
+      "sha256": "7d25f6640b38f6f88c50cc9dc31c57b69bb07f1ced71196e3ddf476fc9149fc5"
+    },
+    {
+      "path": "skills/nexora-animation-director/SKILL.md",
+      "bytes": 7777,
+      "sha256": "70c7f700f10a5ce0a9df19c24b7b9c2b81bf89cab823a0d9d425e2b6cb9d21c0"
+    },
+    {
+      "path": "skills/nexora-audio-director/SKILL.md",
+      "bytes": 1494,
+      "sha256": "4e2135faa54291ab71cb54a5a914b8a63d211ea5225289815f90b57db70e69ef"
+    },
+    {
+      "path": "skills/nexora-motion-controller/SKILL.md",
+      "bytes": 1347,
+      "sha256": "1e584978e02d3056dbadbf59b5c740dd621caea9a5923ea1168b00111ddd2f26"
+    },
+    {
+      "path": "web/cinematic-camera.js",
+      "bytes": 2875,
+      "sha256": "ed04f912ad34a0a8bdcc4990fca85af4eba4c907488bd5fe0d5b66983add92dc"
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 777,
+      "sha256": "6281422b64d6b0ed583551328b1768a00de66cca5acceda59ce8c2fd2cdc78df"
+    },
+    {
+      "path": "web/main.js",
+      "bytes": 68630,
+      "sha256": "24c1e16eb5828d7c92b675539c068729186bc2669769b3e0897a469d26823201"
+    },
+    {
+      "path": "web/motion.js",
+      "bytes": 2081,
+      "sha256": "1a5c1ea848beb03c49a1c30d2f099e037dcdb3e2670065fe49beccc620aa5099"
+    },
+    {
+      "path": "web/phoneme-viseme.js",
+      "bytes": 1620,
+      "sha256": "b270ad269aa50006f12fb801370199102ee2f811879bf48da978c7eadab87c9e"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "component_name": "LoFi_CD_Player_Component",
+  "description": "A brutalist/lo-fi style music player featuring a rotating CD-ROM with sticker collage elements and monospace typography.",
+  "container": {
+    "width": "600px",
+    "height": "600px",
+    "border_radius": "0px",
+    "background": "#F3F3F5",
+    "padding": "24px",
+    "display": "grid",
+    "grid_template_areas": "'header header' 'main main' 'footer footer'"
+  },
+  "elements": [
+    {
+      "name": "cd_disk_container",
+      "type": "container",
+      "styles": {
+        "width": "420px",
+        "height": "420px",
+        "border_radius": "50%",
+        "background": "conic-gradient(from 0deg, #e0e0e0, #ffffff, #d4d4d4, #c0c0c0, #e0e0e0, #ffffff)",
+        "box_shadow": "0px 20px 40px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(0,0,0,0.05)",
+        "position": "relative",
+        "margin": "auto",
+        "overflow": "hidden",
+        "z_index": "1"
+      }
+    },
+    {
+      "name": "iridescent_overlay",
+      "type": "overlay",
+      "description": "Simulates the holographic CD surface",
+      "styles": {
+        "position": "absolute",
+        "top": "0",
+        "left": "0",
+        "width": "100%",
+        "height": "100%",
+        "border_radius": "50%",
+        "background": "conic-gradient(from 180deg at 50% 50%, rgba(255,0,0,0) 0deg, rgba(255, 154, 154, 0.2) 60deg, rgba(255, 230, 109, 0.2) 120deg, rgba(100, 255, 218, 0.2) 180deg, rgba(100, 181, 246, 0.2) 240deg, rgba(186, 104, 200, 0.2) 300deg, rgba(255,0,0,0) 360deg)",
+        "mix_blend_mode": "color-burn"
+      }
+    },
+    {
+      "name": "center_hole",
+      "type": "div",
+      "styles": {
+        "width": "64px",
+        "height": "64px",
+        "border_radius": "50%",
+        "background": "#F3F3F5",
+        "position": "absolute",
+        "top": "50%",
+        "left": "50%",
+        "transform": "translate(-50%, -50%)",
+        "border": "1px solid rgba(0,0,0,0.05)",
+        "z_index": "10"
+      }
+    },
+    {
+      "name": "inner_ring",
+      "type": "div",
+      "styles": {
+        "width": "140px",
+        "height": "140px",
+        "border_radius": "50%",
+        "background": "transparent",
+        "border": "1px solid rgba(0,0,0,0.1)",
+        "position": "absolute",
+        "top": "50%",
+        "left": "50%",
+        "transform": "translate(-50%, -50%)",
+        "z_index": "5"
+      }
+    },
+    {
+      "name": "ui_text_primary",
+      "type": "text",
+      "styles": {
+        "font_family": "'Courier New', Courier, monospace",
+        "font_size": "14px",
+        "font_weight": "600",
+        "color": "#111111",
+        "letter_spacing": "-0.02em"
+      }
+    },
+    {
+      "name": "ui_text_secondary",
+      "type": "text",
+      "styles": {
+        "font_family": "'Courier New', Courier, monospace",
+        "font_size": "13px",
+        "font_weight": "400",
+        "color": "#888888"
+      }
+    },
+    {
+      "name": "play_pause_button",
+      "type": "text_button",
+      "styles": {
+        "cursor": "pointer",
+        "user_select": "none",
+        "display": "inline-block"
+      },
+      "states": {
+        "default": {
+          "color": "#111111"
+        },
+        "hover": {
+          "text_decoration": "underline"
+        }
+      }
+    }
+  ],
+  "typography": {
+    "font_family": "Monospace (Courier New fallback)",
+    "base_size": "14px",
+    "line_height": "1.4",
+    "styles": [
+      {
+        "element": "title",
+        "content": "road_trip.mp3",
+        "weight": "600"
+      },
+      {
+        "element": "handwritten_title",
+        "content": "Road Trip",
+        "font_family": "Permanent Marker, cursive",
+        "size": "42px",
+        "color": "#1A1A1A",
+        "transform": "rotate(-8deg)"
+      }
+    ]
+  },
+  "animations": [
+    {
+      "name": "cd_spin",
+      "trigger": "state_change (playing)",
+      "sequence": [
+        {
+          "target": "cd_disk_container",
+          "property": "transform",
+          "from": "rotate(0deg)",
+          "to": "rotate(360deg)",
+          "duration_ms": 6000,
+          "delay_ms": 0,
+          "easing": "linear",
+          "iteration": "infinite"
+        }
+      ]
+    },
+    {
+      "name": "text_toggle",
+      "trigger": "click",
+      "sequence": [
+        {
+          "target": "play_pause_button",
+          "property": "content",
+          "from": "'play'",
+          "to": "'pause'",
+          "duration_ms": 0,
+          "delay_ms": 0,
+          "easing": "step-end"
+        }
+      ]
+    }
+  ],
+  "interaction_flow": [
+    {
+      "step": 1,
+      "trigger": "User clicks 'play' text in bottom right",
+      "state_changes": [
+        "play_pause_button: text changes from 'play' to 'pause'",
+        "cd_disk_container: animation-play-state changes from 'paused' to 'running'"
+      ]
+    },
+    {
+      "step": 2,
+      "trigger": "User clicks 'pause'",
+      "state_changes": [
+        "play_pause_button: text changes from 'pause' to 'play'",
+        "cd_disk_container: animation-play-state changes from 'running' to 'paused'"
+      ]
+    }
+  ],
+  "implementation_notes": [
+    "IMPORTANT: The CD rotation must use 'animation-play-state: paused/running' rather than adding/removing the class. If you remove the class, the rotation resets to 0deg. Using play-state keeps the CD at its current rotation angle when paused.",
+    "The 'Road Trip' text and images (lake, wheel, smiley) must be children of the spinning container so they rotate with it.",
+    "Use a mix-blend-mode (overlay or color-burn) for the iridescent gradient layer on top of the silver CD base to achieve the realistic shifting color effect as it spins.",
+    "The mouse cursor in the video is a standard pointer, but the hover area for the 'play' text should be generous.",
+    "Typography is strictly monospace to maintain the brutalist/OS aesthetic."
+  ]
+}

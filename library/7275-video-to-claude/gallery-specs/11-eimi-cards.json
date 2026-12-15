@@ -1,0 +1,17 @@
+{
+  "component_name": "EimiDailyCardsInteraction",
+  "description": "An interactive mobile app screen featuring animated category selection and a horizontal card carousel with a subtle 3D perspective effect. It transitions from a text-based selection to a grid of cards, allows card expansion, and includes bottom navigation buttons.",
+  "source": "https://x.com/spottedinprod/status/2006801892979126716",
+  "key_animations": [
+    "Text cycling with fade/slide transitions",
+    "Grid entrance with staggered card reveal",
+    "Card expansion with scale + spring bounce",
+    "3D scroll perspective on horizontal carousel"
+  ],
+  "key_colors": {
+    "blue": "#3498DB",
+    "green": "#2ECC71",
+    "brown": "#B76E36"
+  },
+  "key_easing": "cubic-bezier(0.4, 0.2, 0.2, 1.2)"
+}

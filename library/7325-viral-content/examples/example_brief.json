@@ -1,0 +1,28 @@
+{
+  "objective": {
+    "primary": "saves",
+    "secondary": ["shares", "follows"],
+    "conversion_event": null
+  },
+  "audience": {
+    "segment": "consulenti B2B italiani che fanno outreach diretto",
+    "context": "scroll serale, cercano consigli applicabili subito",
+    "problem_or_desire": "i prospect leggono i messaggi ma non rispondono",
+    "awareness_level": "solution_aware",
+    "market": "IT"
+  },
+  "promise": "mostrare una modifica concreta che rende un messaggio commerciale più facile da rispondere",
+  "proof": "confronto prima/dopo di due messaggi e spiegazione del carico cognitivo",
+  "platforms": ["instagram_reels", "youtube_shorts"],
+  "language": "it",
+  "duration_target_seconds": 24,
+  "tone": ["diretto", "credibile", "senza hype"],
+  "brand_constraints": ["nessuna promessa di tassi di risposta garantiti"],
+  "evidence_assets": ["due esempi anonimizzati di messaggi"],
+  "production_assets": ["presenter", "screen recording", "motion text"],
+  "rights_status": "confirmed",
+  "deadline": null,
+  "baseline": null,
+  "assumptions": ["il pubblico conosce il concetto di outreach"],
+  "open_questions": []
+}
