@@ -15,7 +15,7 @@ Editing, sound design, music and animation resources for product reels. Open one
 
 [skills](skills) contains the 228 installed skills from the collection, the video-understanding reference, the Tulsi campaign skill and two new guides for the included audio. Some guides rely on host-specific tools. Use the campaign skill as a portable starting point.
 
-[library](library) preserves all 960 distinct source guides and available text references from 174 GitHub repositories. This overlaps with the installed set. Search [index.csv](index.csv) by skill name or source, then open the matching Library folder under library. The status column describes the original local setup. Nested copies of a guide may appear inside upstream collections. The archive contains documentation and can reference scripts, media or services that must be obtained separately.
+[library](library) preserves all 9,700 distinct source guides and available text references from 5,546 GitHub repositories. Entries from 0961 onward were collected in December 2026 by searching GitHub code and curated skill lists for animation, motion design and video-editing skills; near-duplicate copies were skipped and each folder is capped at about 512 KB of text (SKILL.md is always kept whole). This overlaps with the installed set. Search [index.csv](index.csv) by skill name or source, then open the matching Library folder under library. The status column describes the original local setup. Nested copies of a guide may appear inside upstream collections. The archive contains documentation and can reference scripts, media or services that must be obtained separately.
 
 ## Use and provenance
 
