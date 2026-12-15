@@ -1,0 +1,9 @@
+{
+ "title": "中国·吉林",
+ "title_en": "JILIN · CHINA",
+ "seal": "吉林",
+ "ending": ["冷是底色", "暖是吉林"],
+ "accent_char": "暖",
+ "font": "/System/Library/Fonts/Supplemental/Songti.ttc",
+ "font_index": {"regular": 6, "bold": 1, "latin": 3, "seal": 0}
+}

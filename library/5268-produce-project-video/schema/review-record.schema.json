@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://produce-project-video.invalid/schema/review-record.schema.json",
+  "title": "Review record",
+  "description": "A light log of human decisions at each review surface — deliberately NOT an audit ledger. Each entry binds a decision to the hash of what was actually shown; hashes make stale approvals detectable, and the human preview is what catches wrong-from-the-start content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "records"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "project_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["surface", "shown", "decision", "actor", "timestamp"],
+        "properties": {
+          "surface": {
+            "type": "string",
+            "minLength": 1,
+            "examples": ["preflight", "draft", "refine", "preview", "final"]
+          },
+          "shown": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["artifact_path", "content_md5"],
+            "properties": {
+              "artifact_path": { "type": "string", "minLength": 1 },
+              "content_md5": { "type": "string", "pattern": "^[a-f0-9]{32}$" }
+            },
+            "description": "What the human actually looked at. If this file's hash changes, this approval no longer covers it."
+          },
+          "decision": {
+            "enum": ["approved", "revise", "rejected"],
+            "description": "Skipped surfaces get no record at all — the status model's NOT_APPLICABLE covers them; a record always refers to something actually shown."
+          },
+          "notes": { "type": "string" },
+          "actor": { "type": "string", "minLength": 1 },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

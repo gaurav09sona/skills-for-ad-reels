@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://produce-project-video.invalid/schema/edl.schema.json",
+  "title": "Edit decision list",
+  "description": "The generated edit plan: which moments of which authorised recording appear, in what order, and whether each was verified to show what its label claims. Bound to the source recording's content hash — if the file changes, this EDL and every approval built on it are stale.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "source", "clips"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "project_id": {
+      "$ref": "#/$defs/slug",
+      "description": "Must match project.id in the manifest this EDL was generated for."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recording_id", "content_md5"],
+      "properties": {
+        "recording_id": { "$ref": "#/$defs/slug", "description": "Must match a recording id in the manifest." },
+        "content_md5": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Must equal the manifest recording's content_md5 at generation time."
+        },
+        "duration_seconds": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "order", "start_s", "end_s", "label"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "order": { "type": "integer", "minimum": 1, "description": "Position in the story. Unique per EDL (checked by the validator, not expressible here)." },
+          "start_s": { "type": "number", "minimum": 0, "description": "Seconds into the source. Seconds are the only time unit in this project." },
+          "end_s": { "type": "number", "exclusiveMinimum": 0, "description": "Must be greater than start_s (checked by the validator)." },
+          "label": { "type": "string", "minLength": 1, "description": "What this moment shows. Content verification tests the footage against THIS text." },
+          "caption": {
+            "description": "Draft display text for this clip's caption pill in the silent draft (the label is verification prose, not display copy). A plain string is rendered as written; a map keyed by BCP-47 tag carries per-language alternatives, selected with render-draft's --caption-lang. Which language a given output ships is a per-output manifest decision — never inferred.",
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": { "type": "string", "minLength": 1 }
+              }
+            ]
+          },
+          "rationale": { "type": "string", "description": "Why this moment earns its place." },
+          "verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status"],
+            "description": "Records whether a frame inside the clip was checked against the label. Validation found a shipped video whose hand-coded clips did not show what their labels claimed — mislabeling that hash checks cannot catch. This field exists so that cannot happen silently again.",
+            "properties": {
+              "status": { "enum": ["unverified", "verified", "failed"] },
+              "method": { "type": "string", "examples": ["2fps frame check", "4fps frame check"] },
+              "notes": { "type": "string" }
+            }
+          },
+          "freeze_extension_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "How long the last frame holds beyond end_s in the composition (play-then-freeze)."
+          },
+          "masks": {
+            "type": "array",
+            "description": "Where a manifest privacy mask actually lands in THIS clip's frame. The manifest says what must be covered in words (user intent); the pixel regions are generated per clip once the footage is selected, so they live here.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mask_id", "x", "y", "w", "h"],
+              "properties": {
+                "mask_id": { "$ref": "#/$defs/slug", "description": "Must match a privacy.masks id in the manifest." },
+                "x": { "$ref": "#/$defs/unit", "description": "Left edge, as a fraction of the footage frame width." },
+                "y": { "$ref": "#/$defs/unit", "description": "Top edge, as a fraction of the footage frame height." },
+                "w": { "$ref": "#/$defs/unit-pos", "description": "Strictly positive: a zero-area region covers nothing and must never count as coverage. x+w <= 1 is checked by the validators and renderers." },
+                "h": { "$ref": "#/$defs/unit-pos", "description": "Strictly positive; y+h <= 1 checked by the validators and renderers." },
+                "style": {
+                  "enum": ["solid", "blur"],
+                  "description": "solid covers with a brand-toned panel (unambiguous, and what the shipped Route promo used); blur keeps context but leaks shape. No default — the renderer treats an omitted style as solid and says so."
+                },
+                "reason": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bookends": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How the FINAL timeline wraps the footage (hybrid grammar): opening/closing card durations, and the closing card's optional sub line. Part of the edit plan — reviewed with the rest of the EDL — so a standard configuration renders with no extra flags; render-final's --open-card-s/--close-card-s/--close-sub only OVERRIDE these. render-draft deliberately ignores this field: draft cards stay at draft geometry.",
+      "properties": {
+        "open_s": { "type": "number", "minimum": 0, "description": "Opening card duration in seconds." },
+        "close_s": { "type": "number", "minimum": 0, "description": "Closing card duration in seconds." },
+        "closing_line": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Copy for the closing card's sub line, subject to the claims rule like all display copy. Absent = the closing card carries only the product name and value proposition (neutral manifest facts) — the renderer never selects a claim on its own."
+        }
+      }
+    },
+    "total_footage_seconds": { "type": "number", "exclusiveMinimum": 0 },
+    "story_notes": { "type": "string" },
+    "method_notes": { "type": "string", "description": "How the selection was actually made — passes run, frames inspected, remaining uncertainty." }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Normalised coordinate in [0,1], so a region survives any output geometry."
+    },
+    "unit-pos": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "description": "Normalised extent in (0,1] — zero is not a size."
+    }
+  }
+}

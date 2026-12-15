@@ -1,0 +1,82 @@
+# 80 FLASHCARD (C001–C080)
+
+- C001 (S01) · Hỏi: H.265 so với H.264 lợi gì chính? → Đáp: Nén tốt hơn ~50% cùng chất lượng
+- C002 (S01) · Hỏi: Container khác codec chỗ nào? → Đáp: Container đóng gói nhiều stream, codec nén từng stream
+- C003 (S02) · Hỏi: CRF 23 trong H.264 nghĩa là gì? → Đáp: Chất lượng mặc định cân bằng kích thước
+- C004 (S02) · Hỏi: Khi nào dùng CBR thay VBR? → Đáp: Khi cần bitrate cố định cho streaming băng thông giới hạn
+- C005 (S03) · Hỏi: PTS khác DTS chỗ nào? → Đáp: PTS là thời điểm hiển thị, DTS là thời điểm giải mã
+- C006 (S03) · Hỏi: Đổi 24fps sang 60fps bằng -r 60 có mượt thật không? → Đáp: Không — chỉ nhân bản frame, không tạo frame mới
+- C007 (S04) · Hỏi: YUV420p khác YUV444p chỗ nào? → Đáp: 420 lấy mẫu chroma 2×2, 444 giữ nguyên — 420 nhỏ hơn 2 lần
+- C008 (S04) · Hỏi: Vì sao phải thêm -pix_fmt yuv420p khi encode H.264? → Đáp: Đảm bảo tương thích với mọi player, đặc biệt QuickTime/iOS
+- C009 (S05) · Hỏi: Opus khác AAC chỗ nào? → Đáp: Opus mở nguồn, chất lượng cao ở bitrate thấp; AAC có license, tương thích rộng hơn
+- C010 (S05) · Hỏi: Video và audio lệch 200ms, sửa bằng filter nào? → Đáp: adelay hoặc asetpts để trễ audio, hoặc -itsoffset khi input
+- C011 (S06) · Hỏi: -c copy nghĩa là gì? → Đáp: Copy stream không re-encode — nhanh, không mất chất lượng
+- C012 (S06) · Hỏi: -preset slow khác -preset fast thế nào? → Đáp: slow nén tốt hơn cùng CRF nhưng encode lâu hơn
+- C013 (S07) · Hỏi: -ss trước -i khác -ss sau -i thế nào? → Đáp: Trước -i: seek nhanh nhưng có thể không chính xác frame; sau -i: chính xác nhưng chậm
+- C014 (S07) · Hỏi: concat demuxer yêu cầu gì? → Đáp: Cùng codec, resolution, fps, pixel format
+- C015 (S08) · Hỏi: -vn và -an khác nhau thế nào? → Đáp: -vn bỏ video, -an bỏ audio
+- C016 (S08) · Hỏi: Trích frame nhanh nhất bằng cách nào? → Đáp: -ss trước -i -frames:v 1 — seek nhanh, chỉ decode 1 frame
+- C017 (S09) · Hỏi: ffprobe khác ffmpeg -i thế nào? → Đáp: ffprobe chỉ đọc metadata, không xử lý; ffmpeg -i in cũng in info nhưng có thể encode
+- C018 (S09) · Hỏi: -show_format và -show_streams khác nhau thế nào? → Đáp: format: thông tin container; streams: thông tin từng stream
+- C019 (S10) · Hỏi: scale=-2:720 nghĩa là gì? → Đáp: Chiều rộng tự tính để chia hết cho 2, chiều cao 720
+- C020 (S10) · Hỏi: setpts=2*PTS làm gì? → Đáp: Nhân đôi thời gian từng frame → slow-mo 2x
+- C021 (S11) · Hỏi: -filter_complex khác -vf thế nào? → Đáp: -filter_complex xử lý nhiều stream, nhiều input/output; -vf chỉ 1 input 1 output
+- C022 (S11) · Hỏi: [0:v][1:v]overlay nghĩa là gì? → Đáp: Overlay video stream 1 lên video stream 0
+- C023 (S12) · Hỏi: W-w-10:H-h-10 trong overlay nghĩa là gì? → Đáp: Góc phải dưới, cách biên 10 pixel
+- C024 (S12) · Hỏi: eof_action=pass làm gì? → Đáp: Khi video chồng hết, giữ video nền chạy tiếp
+- C025 (S13) · Hỏi: %{pts\:hms} hiển thị gì? → Đáp: Timecode dạng giờ:phút:giây
+- C026 (S13) · Hỏi: drawtext và subtitles khác nhau thế nào? → Đáp: drawtext vẽ text cố định hoặc biến; subtitles burn-in file subtitle có thời gian
+- C027 (S14) · Hỏi: chromakey similarity=0.3 nghĩa là gì? → Đáp: Khoảng màu chấp nhận để xoá — 0.3 = 30% dung sai màu
+- C028 (S14) · Hỏi: alphaextract và alphamerge dùng để làm gì? → Đáp: alphaextract tách kênh alpha thành video grayscale; alphamerge ghép alpha từ video này vào video khác
+- C029 (S15) · Hỏi: atempo=0.5 khác setpts=2*PTS thế nào? → Đáp: atempo chậm audio 2x, setpts chậm video 2x — dùng cả hai để slow-mo có tiếng
+- C030 (S15) · Hỏi: atempo chỉ chấp nhận khoảng nào? → Đáp: 0.5 đến 2.0 — ngoài khoảng này phải chain nhiều atempo
+- C031 (S16) · Hỏi: MoviePy khác FFmpeg CLI thế nào? → Đáp: MoviePy là Python API, dễ tích hợp vào script; FFmpeg CLI là command-line
+- C032 (S16) · Hỏi: Vì sao phải close() clip? → Đáp: Giải phóng tài nguyên (file handle, RAM); không close → rò rỉ bộ nhớ khi xử lý nhiều video
+- C033 (S17) · Hỏi: CompositeVideoClip khác concatenate_videoclips thế nào? → Đáp: CompositeVideoClip chồng video (overlay); concatenate nối video theo thời gian (sequence)
+- C034 (S17) · Hỏi: set_position(('right', 'bottom')) đặt video ở đâu? → Đáp: Góc phải dưới của composite
+- C035 (S18) · Hỏi: TextClip cần phần mềm gì? → Đáp: ImageMagick — để render text thành ảnh
+- C036 (S18) · Hỏi: fadein và crossfadein khác nhau thế nào? → Đáp: fadein: từ đen/transparent; crossfadein: từ clip bên dưới trong composite
+- C037 (S19) · Hỏi: set_audio khác CompositeAudioClip thế nào? → Đáp: set_audio gắn audio vào video; CompositeAudioClip trộn nhiều audio thành 1 audio track
+- C038 (S19) · Hỏi: audio.set_start(5) làm gì? → Đáp: Audio bắt đầu phát ở giây thứ 5 của video
+- C039 (S20) · Hỏi: fl_image nhận và trả gì? → Đáp: Numpy array shape (H, W, 3) dtype uint8 — RGB frame
+- C040 (S20) · Hỏi: Vì sao dùng numpy thay vòng lặp Python? → Đáp: Numpy vectorize, chạy C bên dưới, nhanh hơn 100x; vòng lặp Python chậm
+- C041 (S21) · Hỏi: Composition trong Remotion là gì? → Đáp: Định nghĩa video: id, component, duration, fps, resolution
+- C042 (S21) · Hỏi: useCurrentFrame() trả về gì? → Đáp: Số frame hiện tại (0, 1, 2, ...)
+- C043 (S22) · Hỏi: interpolate extrapolateRight: 'clamp' nghĩa là gì? → Đáp: Giữ giá trị cuối khi frame vượt inputRange
+- C044 (S22) · Hỏi: spring khác interpolate thế nào? → Đáp: spring: animation vật lý (bounce, damping); interpolate: nội suy tuyến tính hoặc easing
+- C045 (S23) · Hỏi: staticFile khác import thông thường thế nào? → Đáp: staticFile: file trong public/, không bundle, truy cập bằng URL; import: bundle vào JS
+- C046 (S23) · Hỏi: <Video startFrom={30} endAt={120} cắt video thế nào? → Đáp: Hiển thị video từ frame 30 đến frame 120 của video nguồn (90 frames = 3s @ 30fps)
+- C047 (S24) · Hỏi: --codec h265 khác h264 thế nào? → Đáp: h265 nén tốt hơn ~50%, file nhỏ hơn cùng chất lượng; nhưng tương thích kém hơn h264
+- C048 (S24) · Hỏi: --concurrency=4 làm gì? → Đáp: Render 4 frame song song, tăng tốc render trên máy nhiều core
+- C049 (S25) · Hỏi: inputProps dùng để làm gì? → Đáp: Truyền dữ liệu vào composition, tạo video từ JSON/DB
+- C050 (S25) · Hỏi: renderStill khác renderMedia thế nào? → Đáp: renderStill: render 1 frame (thumbnail); renderMedia: render toàn bộ video
+- C051 (S26) · Hỏi: FFmpeg.wasm chạy ở đâu? → Đáp: Trong trình duyệt, client-side, không cần server
+- C052 (S26) · Hỏi: writeFile và exec khác nhau thế nào? → Đáp: writeFile: ghi file vào virtual filesystem của WASM; exec: chạy lệnh FFmpeg trên file đó
+- C053 (S27) · Hỏi: ffmpeg.on('progress') trả về gì? → Đáp: progress (0–1) và time (thời gian đã xử lý)
+- C054 (S27) · Hỏi: -c copy trong browser-side cut có nhanh hơn re-encode? → Đáp: Có — chỉ copy stream, không decode/encode; nhưng phải cắt đúng keyframe, có thể không chính xác
+- C055 (S28) · Hỏi: VideoEncoder khác FFmpeg.wasm thế nào? → Đáp: VideoEncoder: API trình duyệt, encode trực tiếp, nhanh cho real-time; FFmpeg.wasm: full FFmpeg, linh hoạt hơn
+- C056 (S28) · Hỏi: VideoFrame tạo từ đâu? → Đáp: Canvas, <video>, MediaStreamTrack, hoặc ImageBitmap
+- C057 (S29) · Hỏi: canvas.captureStream(30) làm gì? → Đáp: Tạo MediaStream từ canvas, 30 fps — dùng để ghi hoặc stream
+- C058 (S29) · Hỏi: MediaRecorder.start(1000) nghĩa là gì? → Đáp: Ghi mỗi 1000ms (1s) gọi ondataavailable 1 lần, tạo blob
+- C059 (S30) · Hỏi: HLS khác progressive download thế nào? → Đáp: HLS: adaptive bitrate, chia nhỏ segments; progressive: tải toàn bộ file, không đổi chất lượng
+- C060 (S30) · Hỏi: hls.js dùng để làm gì? → Đáp: Phát HLS trên browser không hỗ trợ native (Chrome, Firefox); Safari hỗ trợ native
+- C061 (S31) · Hỏi: GNU parallel khác shell loop thế nào? → Đáp: parallel chạy nhiều jobs song song; shell loop tuần tự
+- C062 (S31) · Hỏi: tqdm trong Python làm gì? → Đáp: Hiển thị thanh tiến trình cho vòng lặp
+- C063 (S32) · Hỏi: subprocess.run capture_output=True làm gì? → Đáp: Bắt stdout và stderr vào result.stdout, result.stderr; không in ra console
+- C064 (S32) · Hỏi: Path.with_suffix('.mp4') làm gì? → Đáp: Đổi đuôi file thành .mp4; video.avi -> video.mp4
+- C065 (S33) · Hỏi: BackgroundTasks trong FastAPI làm gì? → Đáp: Chạy tác vụ nền sau khi trả response; không chặn request
+- C066 (S33) · Hỏi: Job queue (Celery/RQ) khác BackgroundTasks thế nào? → Đáp: Job queue: tác vụ chạy trên worker riêng, scale ngang, retry, monitoring; BackgroundTasks: chạy trong process FastAPI
+- C067 (S34) · Hỏi: Lambda phù hợp với tác vụ nào? → Đáp: Tác vụ ngắn (<15 phút), scale tự động, trả tiền theo thời gian chạy; không phù hợp render dài
+- C068 (S34) · Hỏi: Presigned URL khác public URL thế nào? → Đáp: Presigned URL: có thời hạn, bảo mật, chỉ người có URL mới tải được; public URL: ai cũng tải được
+- C069 (S35) · Hỏi: Exponential backoff là gì? → Đáp: Thời gian chờ tăng theo cấp số nhân sau mỗi lần retry: 1s, 2s, 4s, 8s... — tránh overload server
+- C070 (S35) · Hỏi: Idempotent nghĩa là gì? → Đáp: Job chạy lại nhiều lần cho cùng kết quả; không tạo duplicate; an toàn khi retry
+- C071 (S36) · Hỏi: Template khác video thông thường thế nào? → Đáp: Template có placeholders, nhận dữ liệu từ JSON; video thông thường cố định
+- C072 (S36) · Hỏi: Parameterized nghĩa là gì? → Đáp: Template nhận tham số (text, image, color) → render nhiều biến thể từ cùng template
+- C073 (S37) · Hỏi: Thumbnail tốt nhất cho YouTube thường có đặc điểm gì? → Đáp: Khuôn mặt biểu cảm + chữ to tương phản cao + màu sắc nổi bật
+- C074 (S37) · Hỏi: CTR là gì? → Đáp: Click-Through Rate: % người click khi thấy thumbnail/link; CTR cao = hấp dẫn
+- C075 (S38) · Hỏi: Per-video khác subscription thế nào? → Đáp: Per-video: trả tiền theo video, linh hoạt; subscription: trả tháng, dự đoán doanh thu
+- C076 (S38) · Hỏi: Value-based pricing là gì? → Đáp: Định giá theo giá trị khách hàng nhận được, không theo chi phí sản xuất; ví dụ: video tăng doanh thu $10k, giá $1k
+- C077 (S39) · Hỏi: Signed URL khác public URL thế nào? → Đáp: Signed URL: có chữ ký, thời hạn, bảo mật; public URL: ai cũng tải được, không bảo mật
+- C078 (S39) · Hỏi: Expiry dùng để làm gì? → Đáp: Giới hạn thời gian URL hợp lệ; sau expiry, URL không tải được; bảo mật, tránh chia sẻ trái phép
+- C079 (S40) · Hỏi: Showreel nên dài bao nhiêu? → Đáp: 1–2 phút; đủ ngắn để giữ chú ý, đủ dài để trưng bày đa dạng
+- C080 (S40) · Hỏi: Case study khác portfolio thế nào? → Đáp: Case study: mô tả chi tiết dự án (vấn đề, giải pháp, kết quả); portfolio: chỉ trưng bày tác phẩm

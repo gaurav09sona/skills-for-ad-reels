@@ -1,0 +1,4674 @@
+{
+  "palettes": [
+    {
+      "id": "fintech-corporate",
+      "name": "Fintech Corporate",
+      "colors": [
+        "#1A2332",
+        "#D4AF37",
+        "#FFFFFF",
+        "#F5F5F5",
+        "#0F172A"
+      ],
+      "moods": [
+        "corporate",
+        "professional",
+        "trustworthy"
+      ],
+      "industry": [
+        "finance",
+        "fintech",
+        "banking"
+      ],
+      "style": [
+        "dark",
+        "premium"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "fintech-modern",
+      "name": "Fintech Modern",
+      "colors": [
+        "#0D9488",
+        "#14B8A6",
+        "#F0FDFA",
+        "#FFFFFF",
+        "#134E4A"
+      ],
+      "moods": [
+        "modern",
+        "clean",
+        "trustworthy"
+      ],
+      "industry": [
+        "finance",
+        "fintech",
+        "banking"
+      ],
+      "style": [
+        "light",
+        "minimal"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "fintech-trust",
+      "name": "Fintech Trust",
+      "colors": [
+        "#1E3A5F",
+        "#3B82F6",
+        "#EFF6FF",
+        "#FFFFFF",
+        "#1E3A5F"
+      ],
+      "moods": [
+        "corporate",
+        "stable",
+        "professional"
+      ],
+      "industry": [
+        "finance",
+        "fintech",
+        "banking"
+      ],
+      "style": [
+        "light",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "fintech-gold",
+      "name": "Fintech Gold",
+      "colors": [
+        "#0F172A",
+        "#C5A059",
+        "#1E293B",
+        "#F8FAFC",
+        "#0F172A"
+      ],
+      "moods": [
+        "luxury",
+        "premium",
+        "sophisticated"
+      ],
+      "industry": [
+        "finance",
+        "fintech",
+        "wealth"
+      ],
+      "style": [
+        "dark",
+        "elegant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "fintech-green",
+      "name": "Fintech Green",
+      "colors": [
+        "#047857",
+        "#10B981",
+        "#ECFDF5",
+        "#FFFFFF",
+        "#064E3B"
+      ],
+      "moods": [
+        "growth",
+        "trustworthy",
+        "balanced"
+      ],
+      "industry": [
+        "finance",
+        "fintech",
+        "investment"
+      ],
+      "style": [
+        "light",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "healthcare-calming",
+      "name": "Healthcare Calming",
+      "colors": [
+        "#0369A1",
+        "#7DD3FC",
+        "#F0F9FF",
+        "#FFFFFF",
+        "#0C4A6E"
+      ],
+      "moods": [
+        "calm",
+        "trustworthy",
+        "professional"
+      ],
+      "industry": [
+        "healthcare",
+        "medical",
+        "wellness"
+      ],
+      "style": [
+        "light",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "healthcare-healing",
+      "name": "Healthcare Healing",
+      "colors": [
+        "#059669",
+        "#34D399",
+        "#F0FDF4",
+        "#FFFFFF",
+        "#064E3B"
+      ],
+      "moods": [
+        "healing",
+        "natural",
+        "calm"
+      ],
+      "industry": [
+        "healthcare",
+        "wellness",
+        "therapy"
+      ],
+      "style": [
+        "light",
+        "natural"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "healthcare-warm",
+      "name": "Healthcare Warm",
+      "colors": [
+        "#DC2626",
+        "#FCA5A5",
+        "#FEF2F2",
+        "#FFFFFF",
+        "#7F1D1D"
+      ],
+      "moods": [
+        "warm",
+        "caring",
+        "approachable"
+      ],
+      "industry": [
+        "healthcare",
+        "medical",
+        "emergency"
+      ],
+      "style": [
+        "light",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "healthcare-modern",
+      "name": "Healthcare Modern",
+      "colors": [
+        "#0891B2",
+        "#22D3EE",
+        "#ECFEFF",
+        "#FFFFFF",
+        "#155E75"
+      ],
+      "moods": [
+        "modern",
+        "clean",
+        "professional"
+      ],
+      "industry": [
+        "healthcare",
+        "medical",
+        "telemedicine"
+      ],
+      "style": [
+        "light",
+        "minimal"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "healthcare-serene",
+      "name": "Healthcare Serene",
+      "colors": [
+        "#7C3AED",
+        "#C4B5FD",
+        "#F5F3FF",
+        "#FFFFFF",
+        "#3B0764"
+      ],
+      "moods": [
+        "serene",
+        "calm",
+        "holistic"
+      ],
+      "industry": [
+        "healthcare",
+        "wellness",
+        "mental-health"
+      ],
+      "style": [
+        "light",
+        "soft"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "neutral"
+    },
+    {
+      "id": "education-engaging",
+      "name": "Education Engaging",
+      "colors": [
+        "#4F46E5",
+        "#818CF8",
+        "#EEF2FF",
+        "#FFFFFF",
+        "#1E1B4B"
+      ],
+      "moods": [
+        "engaging",
+        "trustworthy",
+        "inspiring"
+      ],
+      "industry": [
+        "education",
+        "e-learning",
+        "schools"
+      ],
+      "style": [
+        "light",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "education-creative",
+      "name": "Education Creative",
+      "colors": [
+        "#F59E0B",
+        "#FCD34D",
+        "#FFFBEB",
+        "#FFFFFF",
+        "#78350F"
+      ],
+      "moods": [
+        "creative",
+        "playful",
+        "warm"
+      ],
+      "industry": [
+        "education",
+        "creative",
+        "art-school"
+      ],
+      "style": [
+        "light",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "education-trust",
+      "name": "Education Trust",
+      "colors": [
+        "#1D4ED8",
+        "#60A5FA",
+        "#EFF6FF",
+        "#FFFFFF",
+        "#1E3A8A"
+      ],
+      "moods": [
+        "trustworthy",
+        "professional",
+        "stable"
+      ],
+      "industry": [
+        "education",
+        "university",
+        "academic"
+      ],
+      "style": [
+        "light",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "education-vibrant",
+      "name": "Education Vibrant",
+      "colors": [
+        "#DC2626",
+        "#F87171",
+        "#FEF2F2",
+        "#FFFFFF",
+        "#7F1D1D"
+      ],
+      "moods": [
+        "vibrant",
+        "energetic",
+        "engaging"
+      ],
+      "industry": [
+        "education",
+        "kids",
+        "creative"
+      ],
+      "style": [
+        "light",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "education-modern",
+      "name": "Education Modern",
+      "colors": [
+        "#7C3AED",
+        "#A78BFA",
+        "#F5F3FF",
+        "#FFFFFF",
+        "#3B0764"
+      ],
+      "moods": [
+        "modern",
+        "innovative",
+        "creative"
+      ],
+      "industry": [
+        "education",
+        "e-learning",
+        "tech"
+      ],
+      "style": [
+        "light",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "neutral"
+    },
+    {
+      "id": "ecommerce-conversion",
+      "name": "E-commerce Conversion",
+      "colors": [
+        "#EA580C",
+        "#FB923C",
+        "#FFF7ED",
+        "#FFFFFF",
+        "#7C2D12"
+      ],
+      "moods": [
+        "energetic",
+        "urgent",
+        "converting"
+      ],
+      "industry": [
+        "e-commerce",
+        "retail",
+        "shopping"
+      ],
+      "style": [
+        "light",
+        "bold"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "ecommerce-trust",
+      "name": "E-commerce Trust",
+      "colors": [
+        "#0F766E",
+        "#5EEAD4",
+        "#F0FDFA",
+        "#FFFFFF",
+        "#134E4A"
+      ],
+      "moods": [
+        "trustworthy",
+        "clean",
+        "professional"
+      ],
+      "industry": [
+        "e-commerce",
+        "retail",
+        "fashion"
+      ],
+      "style": [
+        "light",
+        "minimal"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "ecommerce-luxury",
+      "name": "E-commerce Luxury",
+      "colors": [
+        "#18181B",
+        "#71717A",
+        "#FAFAFA",
+        "#FFFFFF",
+        "#09090B"
+      ],
+      "moods": [
+        "luxury",
+        "sophisticated",
+        "premium"
+      ],
+      "industry": [
+        "e-commerce",
+        "luxury",
+        "fashion"
+      ],
+      "style": [
+        "minimal",
+        "elegant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "triadic",
+      "temperature": "cool"
+    },
+    {
+      "id": "ecommerce-bold",
+      "name": "E-commerce Bold",
+      "colors": [
+        "#E11D48",
+        "#FB7185",
+        "#FFF1F2",
+        "#FFFFFF",
+        "#881337"
+      ],
+      "moods": [
+        "bold",
+        "energetic",
+        "youthful"
+      ],
+      "industry": [
+        "e-commerce",
+        "fashion",
+        "beauty"
+      ],
+      "style": [
+        "vibrant",
+        "bold"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "ecommerce-organic",
+      "name": "E-commerce Organic",
+      "colors": [
+        "#65A30D",
+        "#BEF264",
+        "#F7FEE7",
+        "#FFFFFF",
+        "#365314"
+      ],
+      "moods": [
+        "natural",
+        "fresh",
+        "eco"
+      ],
+      "industry": [
+        "e-commerce",
+        "organic",
+        "sustainability"
+      ],
+      "style": [
+        "natural",
+        "earthy"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "neutral"
+    },
+    {
+      "id": "gaming-neon",
+      "name": "Gaming Neon",
+      "colors": [
+        "#7C3AED",
+        "#F43F5E",
+        "#10B981",
+        "#0F0F23",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "vibrant",
+        "energetic",
+        "exciting"
+      ],
+      "industry": [
+        "gaming",
+        "entertainment",
+        "esports"
+      ],
+      "style": [
+        "dark",
+        "neon",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "neutral"
+    },
+    {
+      "id": "gaming-retro",
+      "name": "Gaming Retro",
+      "colors": [
+        "#F59E0B",
+        "#EF4444",
+        "#10B981",
+        "#1A1A2E",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "nostalgic",
+        "fun",
+        "playful"
+      ],
+      "industry": [
+        "gaming",
+        "retro",
+        "arcade"
+      ],
+      "style": [
+        "dark",
+        "retro"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "gaming-premium",
+      "name": "Gaming Premium",
+      "colors": [
+        "#DC2626",
+        "#F59E0B",
+        "#1E293B",
+        "#0F172A",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "premium",
+        "intense",
+        "powerful"
+      ],
+      "industry": [
+        "gaming",
+        "esports",
+        "competitive"
+      ],
+      "style": [
+        "dark",
+        "bold"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "gaming-future",
+      "name": "Gaming Future",
+      "colors": [
+        "#06B6D4",
+        "#8B5CF6",
+        "#0F172A",
+        "#020617",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "futuristic",
+        "tech",
+        "immersive"
+      ],
+      "industry": [
+        "gaming",
+        "vr",
+        "tech"
+      ],
+      "style": [
+        "dark",
+        "cyberpunk"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "gaming-casual",
+      "name": "Gaming Casual",
+      "colors": [
+        "#8B5CF6",
+        "#EC4899",
+        "#FDE68A",
+        "#FDF2F8",
+        "#1F2937"
+      ],
+      "moods": [
+        "playful",
+        "fun",
+        "friendly"
+      ],
+      "industry": [
+        "gaming",
+        "casual",
+        "mobile"
+      ],
+      "style": [
+        "light",
+        "pastel",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "food-appetizing",
+      "name": "Food Appetizing",
+      "colors": [
+        "#DC2626",
+        "#F97316",
+        "#FEF2F2",
+        "#FFFFFF",
+        "#7F1D1D"
+      ],
+      "moods": [
+        "appetizing",
+        "warm",
+        "inviting"
+      ],
+      "industry": [
+        "food",
+        "restaurant",
+        "delivery"
+      ],
+      "style": [
+        "warm",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "food-fresh",
+      "name": "Food Fresh",
+      "colors": [
+        "#16A34A",
+        "#4ADE80",
+        "#F0FDF4",
+        "#FFFFFF",
+        "#14532D"
+      ],
+      "moods": [
+        "fresh",
+        "healthy",
+        "natural"
+      ],
+      "industry": [
+        "food",
+        "organic",
+        "health"
+      ],
+      "style": [
+        "natural",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "food-organic",
+      "name": "Food Organic",
+      "colors": [
+        "#92400E",
+        "#D97706",
+        "#FFFBEB",
+        "#FFFFFF",
+        "#78350F"
+      ],
+      "moods": [
+        "rustic",
+        "warm",
+        "natural"
+      ],
+      "industry": [
+        "food",
+        "organic",
+        "farm-to-table"
+      ],
+      "style": [
+        "warm",
+        "earthy"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "food-gourmet",
+      "name": "Food Gourmet",
+      "colors": [
+        "#1F2937",
+        "#B45309",
+        "#F9FAFB",
+        "#FFFFFF",
+        "#030712"
+      ],
+      "moods": [
+        "sophisticated",
+        "premium",
+        "elegant"
+      ],
+      "industry": [
+        "food",
+        "fine-dining",
+        "gourmet"
+      ],
+      "style": [
+        "dark",
+        "elegant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "food-cozy",
+      "name": "Food Cozy",
+      "colors": [
+        "#B45309",
+        "#F59E0B",
+        "#FEF3C7",
+        "#FFFBEB",
+        "#78350F"
+      ],
+      "moods": [
+        "cozy",
+        "warm",
+        "comforting"
+      ],
+      "industry": [
+        "food",
+        "cafe",
+        "bakery"
+      ],
+      "style": [
+        "warm",
+        "soft"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "realestate-premium",
+      "name": "Real Estate Premium",
+      "colors": [
+        "#1E293B",
+        "#C5A059",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#0F172A"
+      ],
+      "moods": [
+        "premium",
+        "trustworthy",
+        "luxurious"
+      ],
+      "industry": [
+        "real-estate",
+        "property",
+        "luxury-homes"
+      ],
+      "style": [
+        "dark",
+        "elegant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "realestate-modern",
+      "name": "Real Estate Modern",
+      "colors": [
+        "#0F766E",
+        "#14B8A6",
+        "#F0FDFA",
+        "#FFFFFF",
+        "#134E4A"
+      ],
+      "moods": [
+        "modern",
+        "clean",
+        "trustworthy"
+      ],
+      "industry": [
+        "real-estate",
+        "property",
+        "commercial"
+      ],
+      "style": [
+        "light",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "realestate-luxury",
+      "name": "Real Estate Luxury",
+      "colors": [
+        "#0F172A",
+        "#D4AF37",
+        "#F1F5F9",
+        "#FFFFFF",
+        "#020617"
+      ],
+      "moods": [
+        "luxury",
+        "exclusive",
+        "sophisticated"
+      ],
+      "industry": [
+        "real-estate",
+        "luxury",
+        "premium"
+      ],
+      "style": [
+        "dark",
+        "luxury"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "travel-adventure",
+      "name": "Travel Adventure",
+      "colors": [
+        "#0369A1",
+        "#38BDF8",
+        "#E0F2FE",
+        "#FFFFFF",
+        "#0C4A6E"
+      ],
+      "moods": [
+        "adventurous",
+        "inspiring",
+        "free"
+      ],
+      "industry": [
+        "travel",
+        "adventure",
+        "outdoor"
+      ],
+      "style": [
+        "light",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "travel-tropical",
+      "name": "Travel Tropical",
+      "colors": [
+        "#EA580C",
+        "#FBBF24",
+        "#FFF7ED",
+        "#FFFFFF",
+        "#7C2D12"
+      ],
+      "moods": [
+        "tropical",
+        "warm",
+        "exciting"
+      ],
+      "industry": [
+        "travel",
+        "vacation",
+        "resort"
+      ],
+      "style": [
+        "warm",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "travel-luxury",
+      "name": "Travel Luxury",
+      "colors": [
+        "#1E293B",
+        "#D4AF37",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#0F172A"
+      ],
+      "moods": [
+        "luxury",
+        "exclusive",
+        "premium"
+      ],
+      "industry": [
+        "travel",
+        "luxury",
+        "business"
+      ],
+      "style": [
+        "dark",
+        "premium"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "minimal-essential",
+      "name": "Minimal Essential",
+      "colors": [
+        "#111111",
+        "#666666",
+        "#FFFFFF",
+        "#F0F0F0",
+        "#222222"
+      ],
+      "moods": [
+        "minimal",
+        "clean",
+        "essential"
+      ],
+      "industry": [],
+      "style": [
+        "minimal",
+        "monochrome"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "minimal-stark",
+      "name": "Minimal Stark",
+      "colors": [
+        "#000000",
+        "#9CA3AF",
+        "#FFFFFF",
+        "#F9FAFB",
+        "#111827"
+      ],
+      "moods": [
+        "stark",
+        "modern",
+        "refined"
+      ],
+      "industry": [],
+      "style": [
+        "minimal",
+        "monochrome"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "split-complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "minimal-soft",
+      "name": "Minimal Soft",
+      "colors": [
+        "#1F2937",
+        "#9CA3AF",
+        "#FFFFFF",
+        "#F3F4F6",
+        "#374151"
+      ],
+      "moods": [
+        "soft",
+        "approachable",
+        "clean"
+      ],
+      "industry": [],
+      "style": [
+        "minimal",
+        "light"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "split-complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "minimal-pure",
+      "name": "Minimal Pure",
+      "colors": [
+        "#18181B",
+        "#71717A",
+        "#FFFFFF",
+        "#FAFAFA",
+        "#09090B"
+      ],
+      "moods": [
+        "pure",
+        "sophisticated",
+        "timeless"
+      ],
+      "industry": [],
+      "style": [
+        "minimal",
+        "monochrome"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "triadic",
+      "temperature": "cool"
+    },
+    {
+      "id": "minimal-crisp",
+      "name": "Minimal Crisp",
+      "colors": [
+        "#0F172A",
+        "#64748B",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#020617"
+      ],
+      "moods": [
+        "crisp",
+        "clear",
+        "professional"
+      ],
+      "industry": [],
+      "style": [
+        "minimal",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "modern-sleek",
+      "name": "Modern Sleek",
+      "colors": [
+        "#0F172A",
+        "#38BDF8",
+        "#1E293B",
+        "#F8FAFC",
+        "#0F172A"
+      ],
+      "moods": [
+        "sleek",
+        "modern",
+        "tech"
+      ],
+      "industry": [],
+      "style": [
+        "modern",
+        "dark"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "modern-dynamic",
+      "name": "Modern Dynamic",
+      "colors": [
+        "#4F46E5",
+        "#818CF8",
+        "#EEF2FF",
+        "#FFFFFF",
+        "#1E1B4B"
+      ],
+      "moods": [
+        "dynamic",
+        "innovative",
+        "forward-thinking"
+      ],
+      "industry": [],
+      "style": [
+        "modern",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "modern-refined",
+      "name": "Modern Refined",
+      "colors": [
+        "#111827",
+        "#9CA3AF",
+        "#F9FAFB",
+        "#FFFFFF",
+        "#030712"
+      ],
+      "moods": [
+        "refined",
+        "sophisticated",
+        "mature"
+      ],
+      "industry": [],
+      "style": [
+        "modern",
+        "minimal"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "modern-bold",
+      "name": "Modern Bold",
+      "colors": [
+        "#E11D48",
+        "#FB7185",
+        "#FFF1F2",
+        "#FFFFFF",
+        "#881337"
+      ],
+      "moods": [
+        "bold",
+        "confident",
+        "striking"
+      ],
+      "industry": [],
+      "style": [
+        "modern",
+        "bold"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "modern-fluid",
+      "name": "Modern Fluid",
+      "colors": [
+        "#7C3AED",
+        "#A78BFA",
+        "#F5F3FF",
+        "#FFFFFF",
+        "#3B0764"
+      ],
+      "moods": [
+        "fluid",
+        "graceful",
+        "elegant"
+      ],
+      "industry": [],
+      "style": [
+        "modern",
+        "soft"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "neutral"
+    },
+    {
+      "id": "elegant-luxury",
+      "name": "Elegant Luxury",
+      "colors": [
+        "#1A1A1A",
+        "#C5A059",
+        "#FFFFFF",
+        "#F9F9F9",
+        "#000000"
+      ],
+      "moods": [
+        "luxury",
+        "sophisticated",
+        "exclusive"
+      ],
+      "industry": [],
+      "style": [
+        "elegant",
+        "premium"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "elegant-classic",
+      "name": "Elegant Classic",
+      "colors": [
+        "#1E293B",
+        "#D4AF37",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#0F172A"
+      ],
+      "moods": [
+        "classic",
+        "timeless",
+        "refined"
+      ],
+      "industry": [],
+      "style": [
+        "elegant",
+        "premium"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "elegant-royal",
+      "name": "Elegant Royal",
+      "colors": [
+        "#581C87",
+        "#D4AF37",
+        "#FAF5FF",
+        "#FFFFFF",
+        "#3B0764"
+      ],
+      "moods": [
+        "royal",
+        "majestic",
+        "luxurious"
+      ],
+      "industry": [],
+      "style": [
+        "elegant",
+        "dark"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "split-complementary",
+      "temperature": "neutral"
+    },
+    {
+      "id": "elegant-silk",
+      "name": "Elegant Silk",
+      "colors": [
+        "#1F2937",
+        "#B45309",
+        "#F9FAFB",
+        "#FFFFFF",
+        "#030712"
+      ],
+      "moods": [
+        "silk",
+        "smooth",
+        "refined"
+      ],
+      "industry": [],
+      "style": [
+        "elegant",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "elegant-diamond",
+      "name": "Elegant Diamond",
+      "colors": [
+        "#0F172A",
+        "#E5E7EB",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#020617"
+      ],
+      "moods": [
+        "crisp",
+        "precious",
+        "timeless"
+      ],
+      "industry": [],
+      "style": [
+        "elegant",
+        "minimal"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "playful-fun",
+      "name": "Playful Fun",
+      "colors": [
+        "#FF6B6B",
+        "#4ECDC4",
+        "#FFE66D",
+        "#F7FFF7",
+        "#2F2F2F"
+      ],
+      "moods": [
+        "fun",
+        "playful",
+        "energetic"
+      ],
+      "industry": [],
+      "style": [
+        "playful",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "playful-candy",
+      "name": "Playful Candy",
+      "colors": [
+        "#EC4899",
+        "#8B5CF6",
+        "#FDE68A",
+        "#FFF1F2",
+        "#831843"
+      ],
+      "moods": [
+        "sweet",
+        "joyful",
+        "carefree"
+      ],
+      "industry": [],
+      "style": [
+        "playful",
+        "pastel",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "playful-pop",
+      "name": "Playful Pop",
+      "colors": [
+        "#F43F5E",
+        "#06B6D4",
+        "#FDE68A",
+        "#FFF1F2",
+        "#881337"
+      ],
+      "moods": [
+        "pop",
+        "vibrant",
+        "youthful"
+      ],
+      "industry": [],
+      "style": [
+        "playful",
+        "bold"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "playful-tropical",
+      "name": "Playful Tropical",
+      "colors": [
+        "#10B981",
+        "#F59E0B",
+        "#F43F5E",
+        "#ECFDF5",
+        "#064E3B"
+      ],
+      "moods": [
+        "tropical",
+        "vibrant",
+        "exciting"
+      ],
+      "industry": [],
+      "style": [
+        "playful",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "playful-bubblegum",
+      "name": "Playful Bubblegum",
+      "colors": [
+        "#EC4899",
+        "#F9A8D4",
+        "#FDF2F8",
+        "#FFFFFF",
+        "#9D174D"
+      ],
+      "moods": [
+        "sweet",
+        "fun",
+        "lighthearted"
+      ],
+      "industry": [],
+      "style": [
+        "playful",
+        "pastel"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "dark-moody",
+      "name": "Dark Moody",
+      "colors": [
+        "#0F172A",
+        "#38BDF8",
+        "#1E293B",
+        "#0F172A",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "moody",
+        "dramatic",
+        "immersive"
+      ],
+      "industry": [],
+      "style": [
+        "dark",
+        "atmospheric"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "dark-deep",
+      "name": "Dark Deep",
+      "colors": [
+        "#020617",
+        "#818CF8",
+        "#0F172A",
+        "#020617",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "deep",
+        "mysterious",
+        "intense"
+      ],
+      "industry": [],
+      "style": [
+        "dark",
+        "moody"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "dark-slate",
+      "name": "Dark Slate",
+      "colors": [
+        "#1E293B",
+        "#64748B",
+        "#334155",
+        "#0F172A",
+        "#F1F5F9"
+      ],
+      "moods": [
+        "grounded",
+        "stable",
+        "serious"
+      ],
+      "industry": [],
+      "style": [
+        "dark",
+        "muted"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "dark-midnight",
+      "name": "Dark Midnight",
+      "colors": [
+        "#0F0F23",
+        "#7C3AED",
+        "#1A1A2E",
+        "#0F0F23",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "midnight",
+        "mystical",
+        "enchanting"
+      ],
+      "industry": [],
+      "style": [
+        "dark",
+        "neon"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "dark-charcoal",
+      "name": "Dark Charcoal",
+      "colors": [
+        "#18181B",
+        "#A1A1AA",
+        "#27272A",
+        "#09090B",
+        "#FAFAFA"
+      ],
+      "moods": [
+        "industrial",
+        "raw",
+        "powerful"
+      ],
+      "industry": [],
+      "style": [
+        "dark",
+        "monochrome"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "warm-cozy",
+      "name": "Warm Cozy",
+      "colors": [
+        "#B45309",
+        "#F59E0B",
+        "#FEF3C7",
+        "#FFFBEB",
+        "#78350F"
+      ],
+      "moods": [
+        "cozy",
+        "warm",
+        "comforting"
+      ],
+      "industry": [],
+      "style": [
+        "warm",
+        "soft"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "warm-autumn",
+      "name": "Warm Autumn",
+      "colors": [
+        "#C2410C",
+        "#FB923C",
+        "#FFF7ED",
+        "#FFFFFF",
+        "#7C2D12"
+      ],
+      "moods": [
+        "autumn",
+        "harvest",
+        "inviting"
+      ],
+      "industry": [],
+      "style": [
+        "warm",
+        "natural"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "warm-terracotta",
+      "name": "Warm Terracotta",
+      "colors": [
+        "#9A3412",
+        "#EA580C",
+        "#FFF7ED",
+        "#FFFFFF",
+        "#7C2D12"
+      ],
+      "moods": [
+        "earthy",
+        "grounded",
+        "natural"
+      ],
+      "industry": [],
+      "style": [
+        "warm",
+        "earthy"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "warm-amber",
+      "name": "Warm Amber",
+      "colors": [
+        "#92400E",
+        "#F59E0B",
+        "#FEF3C7",
+        "#FFFFFF",
+        "#78350F"
+      ],
+      "moods": [
+        "amber",
+        "golden",
+        "rich"
+      ],
+      "industry": [],
+      "style": [
+        "warm",
+        "rich"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "warm-honey",
+      "name": "Warm Honey",
+      "colors": [
+        "#B45309",
+        "#D97706",
+        "#FEF3C7",
+        "#FFFBEB",
+        "#78350F"
+      ],
+      "moods": [
+        "sweet",
+        "rich",
+        "comforting"
+      ],
+      "industry": [],
+      "style": [
+        "warm",
+        "soft"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "cool-icy",
+      "name": "Cool Icy",
+      "colors": [
+        "#0369A1",
+        "#7DD3FC",
+        "#E0F2FE",
+        "#FFFFFF",
+        "#0C4A6E"
+      ],
+      "moods": [
+        "icy",
+        "crisp",
+        "refreshing"
+      ],
+      "industry": [],
+      "style": [
+        "cool",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "cool-frost",
+      "name": "Cool Frost",
+      "colors": [
+        "#1D4ED8",
+        "#93C5FD",
+        "#EFF6FF",
+        "#FFFFFF",
+        "#1E3A8A"
+      ],
+      "moods": [
+        "frost",
+        "clean",
+        "pure"
+      ],
+      "industry": [],
+      "style": [
+        "cool",
+        "minimal"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "cool-arctic",
+      "name": "Cool Arctic",
+      "colors": [
+        "#0E7490",
+        "#22D3EE",
+        "#ECFEFF",
+        "#FFFFFF",
+        "#155E75"
+      ],
+      "moods": [
+        "arctic",
+        "fresh",
+        "invigorating"
+      ],
+      "industry": [],
+      "style": [
+        "cool",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "cool-glacier",
+      "name": "Cool Glacier",
+      "colors": [
+        "#0F766E",
+        "#5EEAD4",
+        "#F0FDFA",
+        "#FFFFFF",
+        "#134E4A"
+      ],
+      "moods": [
+        "glacier",
+        "serene",
+        "majestic"
+      ],
+      "industry": [],
+      "style": [
+        "cool",
+        "natural"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "cool-storm",
+      "name": "Cool Storm",
+      "colors": [
+        "#374151",
+        "#9CA3AF",
+        "#F3F4F6",
+        "#FFFFFF",
+        "#111827"
+      ],
+      "moods": [
+        "stormy",
+        "dramatic",
+        "powerful"
+      ],
+      "industry": [],
+      "style": [
+        "cool",
+        "muted"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "bold-striking",
+      "name": "Bold Striking",
+      "colors": [
+        "#E11D48",
+        "#FB7185",
+        "#FFF1F2",
+        "#FFFFFF",
+        "#881337"
+      ],
+      "moods": [
+        "striking",
+        "bold",
+        "confident"
+      ],
+      "industry": [],
+      "style": [
+        "bold",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "bold-fire",
+      "name": "Bold Fire",
+      "colors": [
+        "#DC2626",
+        "#F87171",
+        "#FEF2F2",
+        "#FFFFFF",
+        "#7F1D1D"
+      ],
+      "moods": [
+        "fiery",
+        "passionate",
+        "intense"
+      ],
+      "industry": [],
+      "style": [
+        "bold",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "bold-sunrise",
+      "name": "Bold Sunrise",
+      "colors": [
+        "#EA580C",
+        "#FBBF24",
+        "#FFF7ED",
+        "#FFFFFF",
+        "#7C2D12"
+      ],
+      "moods": [
+        "optimistic",
+        "energetic",
+        "vibrant"
+      ],
+      "industry": [],
+      "style": [
+        "bold",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "bold-electric",
+      "name": "Bold Electric",
+      "colors": [
+        "#4F46E5",
+        "#818CF8",
+        "#EEF2FF",
+        "#FFFFFF",
+        "#1E1B4B"
+      ],
+      "moods": [
+        "electric",
+        "dynamic",
+        "powerful"
+      ],
+      "industry": [],
+      "style": [
+        "bold",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "bold-crimson",
+      "name": "Bold Crimson",
+      "colors": [
+        "#9F1239",
+        "#FB7185",
+        "#FFF1F2",
+        "#FFFFFF",
+        "#881337"
+      ],
+      "moods": [
+        "crimson",
+        "bold",
+        "dramatic"
+      ],
+      "industry": [],
+      "style": [
+        "bold",
+        "dark"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "calm-serene",
+      "name": "Calm Serene",
+      "colors": [
+        "#0369A1",
+        "#7DD3FC",
+        "#F0F9FF",
+        "#FFFFFF",
+        "#0C4A6E"
+      ],
+      "moods": [
+        "serene",
+        "peaceful",
+        "calm"
+      ],
+      "industry": [],
+      "style": [
+        "calm",
+        "light"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "calm-meadow",
+      "name": "Calm Meadow",
+      "colors": [
+        "#059669",
+        "#34D399",
+        "#F0FDF4",
+        "#FFFFFF",
+        "#064E3B"
+      ],
+      "moods": [
+        "meadow",
+        "natural",
+        "tranquil"
+      ],
+      "industry": [],
+      "style": [
+        "calm",
+        "natural"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "calm-ocean",
+      "name": "Calm Ocean",
+      "colors": [
+        "#0E7490",
+        "#67E8F9",
+        "#ECFEFF",
+        "#FFFFFF",
+        "#155E75"
+      ],
+      "moods": [
+        "oceanic",
+        "deep",
+        "soothing"
+      ],
+      "industry": [],
+      "style": [
+        "calm",
+        "cool"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "calm-sky",
+      "name": "Calm Sky",
+      "colors": [
+        "#0284C7",
+        "#7DD3FC",
+        "#E0F2FE",
+        "#FFFFFF",
+        "#075985"
+      ],
+      "moods": [
+        "airy",
+        "open",
+        "peaceful"
+      ],
+      "industry": [],
+      "style": [
+        "calm",
+        "light"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "calm-garden",
+      "name": "Calm Garden",
+      "colors": [
+        "#15803D",
+        "#86EFAC",
+        "#F0FDF4",
+        "#FFFFFF",
+        "#14532D"
+      ],
+      "moods": [
+        "garden",
+        "lush",
+        "nurturing"
+      ],
+      "industry": [],
+      "style": [
+        "calm",
+        "natural"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "creative-artistic",
+      "name": "Creative Artistic",
+      "colors": [
+        "#FF0055",
+        "#00FFCC",
+        "#333333",
+        "#FAFAFA",
+        "#111111"
+      ],
+      "moods": [
+        "artistic",
+        "bold",
+        "expressive"
+      ],
+      "industry": [],
+      "style": [
+        "creative",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "creative-palette",
+      "name": "Creative Palette",
+      "colors": [
+        "#7C3AED",
+        "#F43F5E",
+        "#F59E0B",
+        "#F5F3FF",
+        "#3B0764"
+      ],
+      "moods": [
+        "inspired",
+        "imaginative",
+        "free"
+      ],
+      "industry": [],
+      "style": [
+        "creative",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "triadic",
+      "temperature": "warm"
+    },
+    {
+      "id": "creative-ink",
+      "name": "Creative Ink",
+      "colors": [
+        "#1E293B",
+        "#8B5CF6",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#0F172A"
+      ],
+      "moods": [
+        "inky",
+        "artistic",
+        "bold"
+      ],
+      "industry": [],
+      "style": [
+        "creative",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "creative-canvas",
+      "name": "Creative Canvas",
+      "colors": [
+        "#F97316",
+        "#8B5CF6",
+        "#EC4899",
+        "#FFF7ED",
+        "#7C2D12"
+      ],
+      "moods": [
+        "canvas",
+        "expressive",
+        "vibrant"
+      ],
+      "industry": [],
+      "style": [
+        "creative",
+        "bold"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "triadic",
+      "temperature": "warm"
+    },
+    {
+      "id": "creative-neon",
+      "name": "Creative Neon",
+      "colors": [
+        "#06B6D4",
+        "#8B5CF6",
+        "#F43F5E",
+        "#0F172A",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "neon",
+        "electric",
+        "futuristic"
+      ],
+      "industry": [],
+      "style": [
+        "creative",
+        "cyberpunk"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "neutral"
+    },
+    {
+      "id": "brutalist-raw",
+      "name": "Brutalist Raw",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#FF0000",
+        "#F5F5F5",
+        "#111111"
+      ],
+      "moods": [
+        "raw",
+        "unpolished",
+        "rebellious"
+      ],
+      "industry": [],
+      "style": [
+        "brutalist",
+        "monochrome"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "brutalist-concrete",
+      "name": "Brutalist Concrete",
+      "colors": [
+        "#374151",
+        "#E5E7EB",
+        "#111827",
+        "#F3F4F6",
+        "#030712"
+      ],
+      "moods": [
+        "concrete",
+        "industrial",
+        "stark"
+      ],
+      "industry": [],
+      "style": [
+        "brutalist",
+        "muted"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "brutalist-maximal",
+      "name": "Brutalist Maximal",
+      "colors": [
+        "#000000",
+        "#FFFF00",
+        "#FF0000",
+        "#FFFFFF",
+        "#111111"
+      ],
+      "moods": [
+        "maximal",
+        "chaotic",
+        "bold"
+      ],
+      "industry": [],
+      "style": [
+        "brutalist",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "glassmorphism-ocean",
+      "name": "Glassmorphism Ocean",
+      "colors": [
+        "#0EA5E9",
+        "#38BDF8",
+        "#F0F9FF",
+        "#FFFFFF",
+        "#0C4A6E"
+      ],
+      "moods": [
+        "transparent",
+        "airy",
+        "modern"
+      ],
+      "industry": [],
+      "style": [
+        "glassmorphism",
+        "light"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "glassmorphism-sunset",
+      "name": "Glassmorphism Sunset",
+      "colors": [
+        "#F97316",
+        "#FB923C",
+        "#FFF7ED",
+        "#FFFFFF",
+        "#7C2D12"
+      ],
+      "moods": [
+        "warm",
+        "glowing",
+        "soft"
+      ],
+      "industry": [],
+      "style": [
+        "glassmorphism",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "glassmorphism-aurora",
+      "name": "Glassmorphism Aurora",
+      "colors": [
+        "#7C3AED",
+        "#06B6D4",
+        "#10B981",
+        "#0F172A",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "aurora",
+        "magical",
+        "ethereal"
+      ],
+      "industry": [],
+      "style": [
+        "glassmorphism",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "neumorphism-light",
+      "name": "Neumorphism Light",
+      "colors": [
+        "#E2E8F0",
+        "#CBD5E1",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#334155"
+      ],
+      "moods": [
+        "soft",
+        "subtle",
+        "elegant"
+      ],
+      "industry": [],
+      "style": [
+        "neumorphism",
+        "light"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "neumorphism-dark",
+      "name": "Neumorphism Dark",
+      "colors": [
+        "#1E293B",
+        "#334155",
+        "#0F172A",
+        "#1E293B",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "soft",
+        "muted",
+        "sophisticated"
+      ],
+      "industry": [],
+      "style": [
+        "neumorphism",
+        "dark"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "neumorphism-pastel",
+      "name": "Neumorphism Pastel",
+      "colors": [
+        "#E0E7FF",
+        "#C7D2FE",
+        "#F5F3FF",
+        "#FFFFFF",
+        "#3730A3"
+      ],
+      "moods": [
+        "soft",
+        "delicate",
+        "gentle"
+      ],
+      "industry": [],
+      "style": [
+        "neumorphism",
+        "pastel"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "retro-seventies",
+      "name": "Retro Seventies",
+      "colors": [
+        "#C2410C",
+        "#D97706",
+        "#FDE68A",
+        "#FFFBEB",
+        "#78350F"
+      ],
+      "moods": [
+        "retro",
+        "nostalgic",
+        "warm"
+      ],
+      "industry": [],
+      "style": [
+        "retro",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "retro-eighties",
+      "name": "Retro Eighties",
+      "colors": [
+        "#EC4899",
+        "#8B5CF6",
+        "#06B6D4",
+        "#FDF2F8",
+        "#831843"
+      ],
+      "moods": [
+        "neon",
+        "fun",
+        "energetic"
+      ],
+      "industry": [],
+      "style": [
+        "retro",
+        "neon"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "neutral"
+    },
+    {
+      "id": "retro-nineties",
+      "name": "Retro Nineties",
+      "colors": [
+        "#F43F5E",
+        "#FBBF24",
+        "#10B981",
+        "#FFF1F2",
+        "#881337"
+      ],
+      "moods": [
+        "nostalgic",
+        "bold",
+        "playful"
+      ],
+      "industry": [],
+      "style": [
+        "retro",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "retro-vintage",
+      "name": "Retro Vintage",
+      "colors": [
+        "#92400E",
+        "#D97706",
+        "#FEF3C7",
+        "#FFFBEB",
+        "#78350F"
+      ],
+      "moods": [
+        "vintage",
+        "timeless",
+        "warm"
+      ],
+      "industry": [],
+      "style": [
+        "retro",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "retro-polaroid",
+      "name": "Retro Polaroid",
+      "colors": [
+        "#1F2937",
+        "#D1D5DB",
+        "#F9FAFB",
+        "#FFFFFF",
+        "#111827"
+      ],
+      "moods": [
+        "polaroid",
+        "nostalgic",
+        "simple"
+      ],
+      "industry": [],
+      "style": [
+        "retro",
+        "muted"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "neon-cyberpunk",
+      "name": "Neon Cyberpunk",
+      "colors": [
+        "#06B6D4",
+        "#EC4899",
+        "#10B981",
+        "#0F172A",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "cyberpunk",
+        "futuristic",
+        "edgy"
+      ],
+      "industry": [],
+      "style": [
+        "neon",
+        "cyberpunk"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "neon-synthwave",
+      "name": "Neon Synthwave",
+      "colors": [
+        "#8B5CF6",
+        "#EC4899",
+        "#F59E0B",
+        "#1A1A2E",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "synthwave",
+        "retro-future",
+        "vibrant"
+      ],
+      "industry": [],
+      "style": [
+        "neon",
+        "retro"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "triadic",
+      "temperature": "warm"
+    },
+    {
+      "id": "neon-matrix",
+      "name": "Neon Matrix",
+      "colors": [
+        "#10B981",
+        "#22D3EE",
+        "#059669",
+        "#0F0F23",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "matrix",
+        "digital",
+        "immersive"
+      ],
+      "industry": [],
+      "style": [
+        "neon",
+        "dark"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "pastel-dream",
+      "name": "Pastel Dream",
+      "colors": [
+        "#C4B5FD",
+        "#F9A8D4",
+        "#FDE68A",
+        "#F5F3FF",
+        "#5B21B6"
+      ],
+      "moods": [
+        "dreamy",
+        "soft",
+        "whimsical"
+      ],
+      "industry": [],
+      "style": [
+        "pastel",
+        "soft"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "pastel-cotton",
+      "name": "Pastel Cotton",
+      "colors": [
+        "#93C5FD",
+        "#A5B4FC",
+        "#C7D2FE",
+        "#EFF6FF",
+        "#3730A3"
+      ],
+      "moods": [
+        "cotton",
+        "airy",
+        "gentle"
+      ],
+      "industry": [],
+      "style": [
+        "pastel",
+        "light"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "pastel-icecream",
+      "name": "Pastel Ice Cream",
+      "colors": [
+        "#FDA4AF",
+        "#FDBA74",
+        "#FDE68A",
+        "#FFF1F2",
+        "#9F1239"
+      ],
+      "moods": [
+        "sweet",
+        "playful",
+        "nostalgic"
+      ],
+      "industry": [],
+      "style": [
+        "pastel",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "pastel-garden",
+      "name": "Pastel Garden",
+      "colors": [
+        "#86EFAC",
+        "#A7F3D0",
+        "#D1FAE5",
+        "#F0FDF4",
+        "#166534"
+      ],
+      "moods": [
+        "garden",
+        "fresh",
+        "nurturing"
+      ],
+      "industry": [],
+      "style": [
+        "pastel",
+        "natural"
+      ],
+      "wcagAA": true,
+      "wcagAAA": false,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "pastel-lavender",
+      "name": "Pastel Lavender",
+      "colors": [
+        "#C4B5FD",
+        "#DDD6FE",
+        "#EDE9FE",
+        "#F5F3FF",
+        "#5B21B6"
+      ],
+      "moods": [
+        "lavender",
+        "calm",
+        "serene"
+      ],
+      "industry": [],
+      "style": [
+        "pastel",
+        "cool"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "neutral"
+    },
+    {
+      "id": "earth-clay",
+      "name": "Earth Clay",
+      "colors": [
+        "#9A3412",
+        "#C2410C",
+        "#FFF7ED",
+        "#FFFFFF",
+        "#7C2D12"
+      ],
+      "moods": [
+        "clay",
+        "earthy",
+        "grounded"
+      ],
+      "industry": [],
+      "style": [
+        "earthy",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "earth-moss",
+      "name": "Earth Moss",
+      "colors": [
+        "#365314",
+        "#4D7C0F",
+        "#F7FEE7",
+        "#FFFFFF",
+        "#1A2E05"
+      ],
+      "moods": [
+        "moss",
+        "natural",
+        "serene"
+      ],
+      "industry": [],
+      "style": [
+        "earthy",
+        "natural"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "neutral"
+    },
+    {
+      "id": "earth-stone",
+      "name": "Earth Stone",
+      "colors": [
+        "#44403C",
+        "#78716C",
+        "#FAFAF9",
+        "#FFFFFF",
+        "#1C1917"
+      ],
+      "moods": [
+        "stone",
+        "solid",
+        "timeless"
+      ],
+      "industry": [],
+      "style": [
+        "earthy",
+        "muted"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "mono-light",
+      "name": "Monochrome Light",
+      "colors": [
+        "#111827",
+        "#6B7280",
+        "#F9FAFB",
+        "#FFFFFF",
+        "#030712"
+      ],
+      "moods": [
+        "clean",
+        "neutral",
+        "professional"
+      ],
+      "industry": [],
+      "style": [
+        "monochrome",
+        "minimal"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "mono-dark",
+      "name": "Monochrome Dark",
+      "colors": [
+        "#F9FAFB",
+        "#9CA3AF",
+        "#111827",
+        "#030712",
+        "#F3F4F6"
+      ],
+      "moods": [
+        "sleek",
+        "modern",
+        "dramatic"
+      ],
+      "industry": [],
+      "style": [
+        "monochrome",
+        "dark"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "mono-warm",
+      "name": "Monochrome Warm",
+      "colors": [
+        "#1C1917",
+        "#78716C",
+        "#FAFAF9",
+        "#FFFFFF",
+        "#0C0A09"
+      ],
+      "moods": [
+        "warm",
+        "grounded",
+        "sophisticated"
+      ],
+      "industry": [],
+      "style": [
+        "monochrome",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "gradient-sunset",
+      "name": "Gradient Sunset",
+      "colors": [
+        "#F97316",
+        "#EC4899",
+        "#8B5CF6",
+        "#FFF7ED",
+        "#7C2D12"
+      ],
+      "moods": [
+        "sunset",
+        "warm",
+        "romantic"
+      ],
+      "industry": [],
+      "style": [
+        "gradient",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "triadic",
+      "temperature": "warm"
+    },
+    {
+      "id": "gradient-ocean",
+      "name": "Gradient Ocean",
+      "colors": [
+        "#0EA5E9",
+        "#6366F1",
+        "#8B5CF6",
+        "#F0F9FF",
+        "#0C4A6E"
+      ],
+      "moods": [
+        "oceanic",
+        "deep",
+        "flowing"
+      ],
+      "industry": [],
+      "style": [
+        "gradient",
+        "cool"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "gradient-aurora",
+      "name": "Gradient Aurora",
+      "colors": [
+        "#10B981",
+        "#06B6D4",
+        "#8B5CF6",
+        "#ECFDF5",
+        "#064E3B"
+      ],
+      "moods": [
+        "aurora",
+        "magical",
+        "ethereal"
+      ],
+      "industry": [],
+      "style": [
+        "gradient",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "saas-default",
+      "name": "SaaS Default",
+      "colors": [
+        "#2563EB",
+        "#7C3AED",
+        "#F8FAFC",
+        "#F1F5F9",
+        "#1E293B"
+      ],
+      "moods": [
+        "professional",
+        "clean",
+        "trustworthy"
+      ],
+      "industry": [
+        "saas",
+        "tech",
+        "startup"
+      ],
+      "style": [
+        "modern",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "saas-modern",
+      "name": "SaaS Modern",
+      "colors": [
+        "#4F46E5",
+        "#818CF8",
+        "#EEF2FF",
+        "#FFFFFF",
+        "#1E1B4B"
+      ],
+      "moods": [
+        "innovative",
+        "dynamic",
+        "professional"
+      ],
+      "industry": [
+        "saas",
+        "tech",
+        "b2b"
+      ],
+      "style": [
+        "modern",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "saas-clean",
+      "name": "SaaS Clean",
+      "colors": [
+        "#0F172A",
+        "#38BDF8",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#020617"
+      ],
+      "moods": [
+        "clean",
+        "minimal",
+        "focused"
+      ],
+      "industry": [
+        "saas",
+        "tech",
+        "productivity"
+      ],
+      "style": [
+        "minimal",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "saas-enterprise",
+      "name": "SaaS Enterprise",
+      "colors": [
+        "#1E3A5F",
+        "#3B82F6",
+        "#EFF6FF",
+        "#FFFFFF",
+        "#1E3A5F"
+      ],
+      "moods": [
+        "enterprise",
+        "reliable",
+        "scalable"
+      ],
+      "industry": [
+        "saas",
+        "enterprise",
+        "b2b"
+      ],
+      "style": [
+        "corporate",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "saas-startup",
+      "name": "SaaS Startup",
+      "colors": [
+        "#7C3AED",
+        "#A78BFA",
+        "#F5F3FF",
+        "#FFFFFF",
+        "#3B0764"
+      ],
+      "moods": [
+        "innovative",
+        "disruptive",
+        "fresh"
+      ],
+      "industry": [
+        "saas",
+        "startup",
+        "tech"
+      ],
+      "style": [
+        "modern",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "neutral"
+    },
+    {
+      "id": "ai-startup",
+      "name": "AI Startup",
+      "colors": [
+        "#7C3AED",
+        "#06B6D4",
+        "#0F172A",
+        "#020617",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "futuristic",
+        "intelligent",
+        "cutting-edge"
+      ],
+      "industry": [
+        "ai",
+        "tech",
+        "startup"
+      ],
+      "style": [
+        "dark",
+        "neon",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "ai-neural",
+      "name": "AI Neural",
+      "colors": [
+        "#8B5CF6",
+        "#EC4899",
+        "#10B981",
+        "#1A1A2E",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "neural",
+        "complex",
+        "advanced"
+      ],
+      "industry": [
+        "ai",
+        "tech",
+        "research"
+      ],
+      "style": [
+        "dark",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "neutral"
+    },
+    {
+      "id": "ai-cortex",
+      "name": "AI Cortex",
+      "colors": [
+        "#0EA5E9",
+        "#8B5CF6",
+        "#0F172A",
+        "#020617",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "cortical",
+        "smart",
+        "innovative"
+      ],
+      "industry": [
+        "ai",
+        "machine-learning",
+        "tech"
+      ],
+      "style": [
+        "dark",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "ai-matrix",
+      "name": "AI Matrix",
+      "colors": [
+        "#10B981",
+        "#22D3EE",
+        "#0F0F23",
+        "#0A0A1A",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "matrix",
+        "digital",
+        "futuristic"
+      ],
+      "industry": [
+        "ai",
+        "tech",
+        "data"
+      ],
+      "style": [
+        "dark",
+        "cyberpunk"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "ai-human",
+      "name": "AI Human",
+      "colors": [
+        "#F97316",
+        "#8B5CF6",
+        "#FFFFFF",
+        "#FFF7ED",
+        "#7C2D12"
+      ],
+      "moods": [
+        "approachable",
+        "friendly",
+        "human"
+      ],
+      "industry": [
+        "ai",
+        "consumer",
+        "tech"
+      ],
+      "style": [
+        "light",
+        "warm",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "triadic",
+      "temperature": "warm"
+    },
+    {
+      "id": "creator-economy",
+      "name": "Creator Economy",
+      "colors": [
+        "#EC4899",
+        "#8B5CF6",
+        "#FDE68A",
+        "#FDF2F8",
+        "#831843"
+      ],
+      "moods": [
+        "creative",
+        "inspiring",
+        "vibrant"
+      ],
+      "industry": [
+        "creator",
+        "social",
+        "content"
+      ],
+      "style": [
+        "vibrant",
+        "bold"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "creator-influencer",
+      "name": "Creator Influencer",
+      "colors": [
+        "#F43F5E",
+        "#FBBF24",
+        "#06B6D4",
+        "#FFF1F2",
+        "#881337"
+      ],
+      "moods": [
+        "influential",
+        "trendy",
+        "bold"
+      ],
+      "industry": [
+        "creator",
+        "social",
+        "marketing"
+      ],
+      "style": [
+        "bold",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "creator-streamer",
+      "name": "Creator Streamer",
+      "colors": [
+        "#8B5CF6",
+        "#EC4899",
+        "#10B981",
+        "#1A1A2E",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "energetic",
+        "fun",
+        "engaging"
+      ],
+      "industry": [
+        "creator",
+        "streaming",
+        "gaming"
+      ],
+      "style": [
+        "dark",
+        "neon"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "neutral"
+    },
+    {
+      "id": "creator-podcast",
+      "name": "Creator Podcast",
+      "colors": [
+        "#F97316",
+        "#1E293B",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#0F172A"
+      ],
+      "moods": [
+        "professional",
+        "approachable",
+        "creative"
+      ],
+      "industry": [
+        "creator",
+        "podcast",
+        "audio"
+      ],
+      "style": [
+        "modern",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "creator-newsletter",
+      "name": "Creator Newsletter",
+      "colors": [
+        "#2563EB",
+        "#1E293B",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#0F172A"
+      ],
+      "moods": [
+        "professional",
+        "trustworthy",
+        "engaging"
+      ],
+      "industry": [
+        "creator",
+        "newsletter",
+        "writing"
+      ],
+      "style": [
+        "clean",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "web3-crypto",
+      "name": "Web3 Crypto",
+      "colors": [
+        "#8B5CF6",
+        "#06B6D4",
+        "#10B981",
+        "#0F172A",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "decentralized",
+        "innovative",
+        "future"
+      ],
+      "industry": [
+        "web3",
+        "crypto",
+        "blockchain"
+      ],
+      "style": [
+        "dark",
+        "neon",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "web3-defi",
+      "name": "Web3 DeFi",
+      "colors": [
+        "#06B6D4",
+        "#10B981",
+        "#F59E0B",
+        "#0F172A",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "financial",
+        "trustworthy",
+        "innovative"
+      ],
+      "industry": [
+        "web3",
+        "defi",
+        "finance"
+      ],
+      "style": [
+        "dark",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "split-complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "web3-nft",
+      "name": "Web3 NFT",
+      "colors": [
+        "#8B5CF6",
+        "#EC4899",
+        "#F59E0B",
+        "#1A1A2E",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "creative",
+        "exclusive",
+        "artistic"
+      ],
+      "industry": [
+        "web3",
+        "nft",
+        "art"
+      ],
+      "style": [
+        "dark",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "triadic",
+      "temperature": "warm"
+    },
+    {
+      "id": "web3-metaverse",
+      "name": "Web3 Metaverse",
+      "colors": [
+        "#7C3AED",
+        "#EC4899",
+        "#06B6D4",
+        "#0F0F23",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "immersive",
+        "futuristic",
+        "virtual"
+      ],
+      "industry": [
+        "web3",
+        "metaverse",
+        "gaming"
+      ],
+      "style": [
+        "dark",
+        "neon"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "neutral"
+    },
+    {
+      "id": "web3-dao",
+      "name": "Web3 DAO",
+      "colors": [
+        "#10B981",
+        "#34D399",
+        "#F0FDFA",
+        "#FFFFFF",
+        "#064E3B"
+      ],
+      "moods": [
+        "community",
+        "governance",
+        "transparent"
+      ],
+      "industry": [
+        "web3",
+        "dao",
+        "governance"
+      ],
+      "style": [
+        "light",
+        "natural"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "beauty-glam",
+      "name": "Beauty Glam",
+      "colors": [
+        "#EC4899",
+        "#F9A8D4",
+        "#FDF2F8",
+        "#FFFFFF",
+        "#9D174D"
+      ],
+      "moods": [
+        "glamorous",
+        "feminine",
+        "sophisticated"
+      ],
+      "industry": [
+        "beauty",
+        "cosmetics",
+        "fashion"
+      ],
+      "style": [
+        "elegant",
+        "soft"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "beauty-luxe",
+      "name": "Beauty Luxe",
+      "colors": [
+        "#1F2937",
+        "#D4AF37",
+        "#F9FAFB",
+        "#FFFFFF",
+        "#030712"
+      ],
+      "moods": [
+        "luxury",
+        "premium",
+        "refined"
+      ],
+      "industry": [
+        "beauty",
+        "skincare",
+        "luxury"
+      ],
+      "style": [
+        "elegant",
+        "premium"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "beauty-natural",
+      "name": "Beauty Natural",
+      "colors": [
+        "#92400E",
+        "#D97706",
+        "#FEF3C7",
+        "#FFFBEB",
+        "#78350F"
+      ],
+      "moods": [
+        "natural",
+        "organic",
+        "earthy"
+      ],
+      "industry": [
+        "beauty",
+        "organic",
+        "natural"
+      ],
+      "style": [
+        "warm",
+        "earthy"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "fitness-energy",
+      "name": "Fitness Energy",
+      "colors": [
+        "#DC2626",
+        "#F87171",
+        "#FEF2F2",
+        "#FFFFFF",
+        "#7F1D1D"
+      ],
+      "moods": [
+        "energetic",
+        "powerful",
+        "motivating"
+      ],
+      "industry": [
+        "fitness",
+        "sports",
+        "health"
+      ],
+      "style": [
+        "bold",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "fitness-active",
+      "name": "Fitness Active",
+      "colors": [
+        "#0F172A",
+        "#10B981",
+        "#1E293B",
+        "#F8FAFC",
+        "#0F172A"
+      ],
+      "moods": [
+        "active",
+        "dynamic",
+        "strong"
+      ],
+      "industry": [
+        "fitness",
+        "gym",
+        "wellness"
+      ],
+      "style": [
+        "dark",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "fitness-yoga",
+      "name": "Fitness Yoga",
+      "colors": [
+        "#7C3AED",
+        "#C4B5FD",
+        "#F5F3FF",
+        "#FFFFFF",
+        "#3B0764"
+      ],
+      "moods": [
+        "calm",
+        "centered",
+        "balanced"
+      ],
+      "industry": [
+        "fitness",
+        "yoga",
+        "wellness"
+      ],
+      "style": [
+        "calm",
+        "soft"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "neutral"
+    },
+    {
+      "id": "music-vinyl",
+      "name": "Music Vinyl",
+      "colors": [
+        "#18181B",
+        "#DC2626",
+        "#27272A",
+        "#09090B",
+        "#FAFAFA"
+      ],
+      "moods": [
+        "retro",
+        "bold",
+        "authentic"
+      ],
+      "industry": [
+        "music",
+        "entertainment",
+        "audio"
+      ],
+      "style": [
+        "dark",
+        "retro"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "triadic",
+      "temperature": "cool"
+    },
+    {
+      "id": "music-electronic",
+      "name": "Music Electronic",
+      "colors": [
+        "#8B5CF6",
+        "#EC4899",
+        "#06B6D4",
+        "#1A1A2E",
+        "#E2E8F0"
+      ],
+      "moods": [
+        "electronic",
+        "energetic",
+        "vibrant"
+      ],
+      "industry": [
+        "music",
+        "electronic",
+        "club"
+      ],
+      "style": [
+        "dark",
+        "neon"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "neutral"
+    },
+    {
+      "id": "music-acoustic",
+      "name": "Music Acoustic",
+      "colors": [
+        "#92400E",
+        "#D97706",
+        "#FEF3C7",
+        "#FFFBEB",
+        "#78350F"
+      ],
+      "moods": [
+        "warm",
+        "authentic",
+        "intimate"
+      ],
+      "industry": [
+        "music",
+        "acoustic",
+        "folk"
+      ],
+      "style": [
+        "warm",
+        "earthy"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "fashion-editorial",
+      "name": "Fashion Editorial",
+      "colors": [
+        "#18181B",
+        "#E5E7EB",
+        "#FAFAFA",
+        "#FFFFFF",
+        "#09090B"
+      ],
+      "moods": [
+        "editorial",
+        "sophisticated",
+        "timeless"
+      ],
+      "industry": [
+        "fashion",
+        "editorial",
+        "magazine"
+      ],
+      "style": [
+        "minimal",
+        "monochrome"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "fashion-street",
+      "name": "Fashion Street",
+      "colors": [
+        "#E11D48",
+        "#FBBF24",
+        "#0F172A",
+        "#FFF1F2",
+        "#881337"
+      ],
+      "moods": [
+        "street",
+        "urban",
+        "bold"
+      ],
+      "industry": [
+        "fashion",
+        "streetwear",
+        "urban"
+      ],
+      "style": [
+        "bold",
+        "vibrant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "fashion-minimal",
+      "name": "Fashion Minimal",
+      "colors": [
+        "#1F2937",
+        "#D1D5DB",
+        "#F9FAFB",
+        "#FFFFFF",
+        "#111827"
+      ],
+      "moods": [
+        "minimal",
+        "elegant",
+        "refined"
+      ],
+      "industry": [
+        "fashion",
+        "minimal",
+        "luxury"
+      ],
+      "style": [
+        "minimal",
+        "elegant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "sports-dynamic",
+      "name": "Sports Dynamic",
+      "colors": [
+        "#DC2626",
+        "#FBBF24",
+        "#1E293B",
+        "#0F172A",
+        "#F8FAFC"
+      ],
+      "moods": [
+        "dynamic",
+        "competitive",
+        "powerful"
+      ],
+      "industry": [
+        "sports",
+        "competition",
+        "athletics"
+      ],
+      "style": [
+        "bold",
+        "dark"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "sports-team",
+      "name": "Sports Team",
+      "colors": [
+        "#1D4ED8",
+        "#60A5FA",
+        "#EFF6FF",
+        "#FFFFFF",
+        "#1E3A8A"
+      ],
+      "moods": [
+        "team",
+        "trustworthy",
+        "professional"
+      ],
+      "industry": [
+        "sports",
+        "team",
+        "league"
+      ],
+      "style": [
+        "clean",
+        "professional"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "photography-mono",
+      "name": "Photography Mono",
+      "colors": [
+        "#111827",
+        "#9CA3AF",
+        "#F9FAFB",
+        "#FFFFFF",
+        "#030712"
+      ],
+      "moods": [
+        "timeless",
+        "artistic",
+        "focused"
+      ],
+      "industry": [
+        "photography",
+        "art",
+        "gallery"
+      ],
+      "style": [
+        "monochrome",
+        "minimal"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "photography-vibrant",
+      "name": "Photography Vibrant",
+      "colors": [
+        "#0F172A",
+        "#38BDF8",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#020617"
+      ],
+      "moods": [
+        "vibrant",
+        "creative",
+        "professional"
+      ],
+      "industry": [
+        "photography",
+        "creative",
+        "portfolio"
+      ],
+      "style": [
+        "modern",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "legal-trustworthy",
+      "name": "Legal Trustworthy",
+      "colors": [
+        "#1E3A5F",
+        "#3B82F6",
+        "#EFF6FF",
+        "#FFFFFF",
+        "#1E3A5F"
+      ],
+      "moods": [
+        "trustworthy",
+        "authoritative",
+        "professional"
+      ],
+      "industry": [
+        "legal",
+        "law",
+        "consulting"
+      ],
+      "style": [
+        "corporate",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "legal-authority",
+      "name": "Legal Authority",
+      "colors": [
+        "#0F172A",
+        "#D4AF37",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#020617"
+      ],
+      "moods": [
+        "authoritative",
+        "prestigious",
+        "established"
+      ],
+      "industry": [
+        "legal",
+        "law",
+        "corporate"
+      ],
+      "style": [
+        "dark",
+        "elegant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "nonprofit-compassion",
+      "name": "Nonprofit Compassion",
+      "colors": [
+        "#059669",
+        "#34D399",
+        "#F0FDF4",
+        "#FFFFFF",
+        "#064E3B"
+      ],
+      "moods": [
+        "compassionate",
+        "hopeful",
+        "caring"
+      ],
+      "industry": [
+        "nonprofit",
+        "charity",
+        "social"
+      ],
+      "style": [
+        "natural",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "nonprofit-community",
+      "name": "Nonprofit Community",
+      "colors": [
+        "#4F46E5",
+        "#818CF8",
+        "#EEF2FF",
+        "#FFFFFF",
+        "#1E1B4B"
+      ],
+      "moods": [
+        "community",
+        "inclusive",
+        "empowering"
+      ],
+      "industry": [
+        "nonprofit",
+        "community",
+        "social"
+      ],
+      "style": [
+        "vibrant",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "real-estate-modern",
+      "name": "Real Estate Modern",
+      "colors": [
+        "#1F2937",
+        "#64748B",
+        "#F9FAFB",
+        "#FFFFFF",
+        "#111827"
+      ],
+      "moods": [
+        "modern",
+        "professional",
+        "trustworthy"
+      ],
+      "industry": [
+        "real-estate",
+        "property",
+        "commercial"
+      ],
+      "style": [
+        "modern",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "real-estate-premium",
+      "name": "Real Estate Premium",
+      "colors": [
+        "#1E293B",
+        "#C5A059",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#0F172A"
+      ],
+      "moods": [
+        "premium",
+        "exclusive",
+        "luxurious"
+      ],
+      "industry": [
+        "real-estate",
+        "luxury",
+        "premium"
+      ],
+      "style": [
+        "elegant",
+        "premium"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "automotive-sleek",
+      "name": "Automotive Sleek",
+      "colors": [
+        "#0F172A",
+        "#38BDF8",
+        "#1E293B",
+        "#F8FAFC",
+        "#0F172A"
+      ],
+      "moods": [
+        "sleek",
+        "innovative",
+        "premium"
+      ],
+      "industry": [
+        "automotive",
+        "car",
+        "ev"
+      ],
+      "style": [
+        "dark",
+        "modern"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "cool"
+    },
+    {
+      "id": "automotive-premium",
+      "name": "Automotive Premium",
+      "colors": [
+        "#18181B",
+        "#D4AF37",
+        "#27272A",
+        "#09090B",
+        "#FAFAFA"
+      ],
+      "moods": [
+        "premium",
+        "luxurious",
+        "powerful"
+      ],
+      "industry": [
+        "automotive",
+        "luxury-car",
+        "premium"
+      ],
+      "style": [
+        "dark",
+        "elegant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "sustainability-green",
+      "name": "Sustainability Green",
+      "colors": [
+        "#047857",
+        "#10B981",
+        "#ECFDF5",
+        "#FFFFFF",
+        "#064E3B"
+      ],
+      "moods": [
+        "eco",
+        "sustainable",
+        "natural"
+      ],
+      "industry": [
+        "sustainability",
+        "green",
+        "environment"
+      ],
+      "style": [
+        "natural",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "sustainability-earth",
+      "name": "Sustainability Earth",
+      "colors": [
+        "#92400E",
+        "#D97706",
+        "#FEF3C7",
+        "#FFFFFF",
+        "#78350F"
+      ],
+      "moods": [
+        "earthy",
+        "grounded",
+        "responsible"
+      ],
+      "industry": [
+        "sustainability",
+        "earth",
+        "eco"
+      ],
+      "style": [
+        "warm",
+        "earthy"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "agriculture-fresh",
+      "name": "Agriculture Fresh",
+      "colors": [
+        "#16A34A",
+        "#4ADE80",
+        "#F0FDF4",
+        "#FFFFFF",
+        "#14532D"
+      ],
+      "moods": [
+        "fresh",
+        "natural",
+        "abundant"
+      ],
+      "industry": [
+        "agriculture",
+        "farming",
+        "food"
+      ],
+      "style": [
+        "natural",
+        "light"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "agriculture-organic",
+      "name": "Agriculture Organic",
+      "colors": [
+        "#92400E",
+        "#65A30D",
+        "#FEF3C7",
+        "#FFFBEB",
+        "#78350F"
+      ],
+      "moods": [
+        "organic",
+        "rustic",
+        "authentic"
+      ],
+      "industry": [
+        "agriculture",
+        "organic",
+        "farm"
+      ],
+      "style": [
+        "warm",
+        "earthy"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "warm"
+    },
+    {
+      "id": "technology-forward",
+      "name": "Technology Forward",
+      "colors": [
+        "#0EA5E9",
+        "#38BDF8",
+        "#E0F2FE",
+        "#FFFFFF",
+        "#0C4A6E"
+      ],
+      "moods": [
+        "forward-thinking",
+        "innovative",
+        "clean"
+      ],
+      "industry": [
+        "technology",
+        "saas",
+        "cloud"
+      ],
+      "style": [
+        "modern",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "technology-deep",
+      "name": "Technology Deep",
+      "colors": [
+        "#1E293B",
+        "#64748B",
+        "#F1F5F9",
+        "#FFFFFF",
+        "#0F172A"
+      ],
+      "moods": [
+        "deep",
+        "powerful",
+        "reliable"
+      ],
+      "industry": [
+        "technology",
+        "infrastructure",
+        "enterprise"
+      ],
+      "style": [
+        "modern",
+        "professional"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    },
+    {
+      "id": "hospitality-warm",
+      "name": "Hospitality Warm",
+      "colors": [
+        "#B45309",
+        "#F59E0B",
+        "#FEF3C7",
+        "#FFFBEB",
+        "#78350F"
+      ],
+      "moods": [
+        "welcoming",
+        "warm",
+        "inviting"
+      ],
+      "industry": [
+        "hospitality",
+        "hotel",
+        "travel"
+      ],
+      "style": [
+        "warm",
+        "elegant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "analogous",
+      "temperature": "warm"
+    },
+    {
+      "id": "hospitality-luxury",
+      "name": "Hospitality Luxury",
+      "colors": [
+        "#1E293B",
+        "#C5A059",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#0F172A"
+      ],
+      "moods": [
+        "luxury",
+        "exclusive",
+        "refined"
+      ],
+      "industry": [
+        "hospitality",
+        "luxury-hotel",
+        "resort"
+      ],
+      "style": [
+        "dark",
+        "elegant"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "complementary",
+      "temperature": "cool"
+    },
+    {
+      "id": "parenting-nurturing",
+      "name": "Parenting Nurturing",
+      "colors": [
+        "#EC4899",
+        "#F9A8D4",
+        "#FDF2F8",
+        "#FFFFFF",
+        "#9D174D"
+      ],
+      "moods": [
+        "nurturing",
+        "gentle",
+        "loving"
+      ],
+      "industry": [
+        "parenting",
+        "family",
+        "children"
+      ],
+      "style": [
+        "soft",
+        "warm"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "warm"
+    },
+    {
+      "id": "parenting-playful",
+      "name": "Parenting Playful",
+      "colors": [
+        "#F59E0B",
+        "#EC4899",
+        "#8B5CF6",
+        "#FFFBEB",
+        "#78350F"
+      ],
+      "moods": [
+        "playful",
+        "fun",
+        "colorful"
+      ],
+      "industry": [
+        "parenting",
+        "kids",
+        "family"
+      ],
+      "style": [
+        "vibrant",
+        "playful"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "triadic",
+      "temperature": "warm"
+    },
+    {
+      "id": "legal-corporate",
+      "name": "Legal Corporate",
+      "colors": [
+        "#0F172A",
+        "#64748B",
+        "#F8FAFC",
+        "#FFFFFF",
+        "#020617"
+      ],
+      "moods": [
+        "corporate",
+        "authoritative",
+        "professional"
+      ],
+      "industry": [
+        "legal",
+        "consulting",
+        "corporate"
+      ],
+      "style": [
+        "professional",
+        "clean"
+      ],
+      "wcagAA": true,
+      "wcagAAA": true,
+      "harmony": "monochromatic",
+      "temperature": "cool"
+    }
+  ]
+}

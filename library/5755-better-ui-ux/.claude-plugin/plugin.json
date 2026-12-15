@@ -1,0 +1,26 @@
+{
+  "name": "better-ui-ux",
+  "version": "1.0.0",
+  "description": "Open-source MCP skill for AI coding agents. Real BM25 palette search (172 palettes), 114 parametric SVG icons from shape primitives, GSAP + ScrollTrigger animations.",
+  "author": "Mert-byt",
+  "license": "MIT",
+  "repository": "https://github.com/Mert-byt/Better-UI-UX",
+  "keywords": [
+    "ui", "ux", "design", "mcp", "animation", "gsap", "palette", "icons", "search"
+  ],
+  "mcp": {
+    "server": {
+      "command": "node",
+      "args": ["build/index.js"],
+      "env": {}
+    }
+  },
+  "skill": {
+    "file": ".claude/skills/better-ui-ux/SKILL.md",
+    "triggers": [
+      "design system", "ui design", "color palette", "palette search",
+      "animation", "scroll reveal", "component style", "icon", "logo",
+      "make it beautiful", "better ui"
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+# Route — worked example manifest (M0-thin).
+# All facts are real: sourced from the shipped Route promo and its
+# archived selection evidence. Nothing here is invented.
+
+schema_version: "0.1"
+
+project:
+  id: route-promo
+  product_name: Route
+  value_proposition: Turn a broad career goal into an evidence-backed route.
+  # Only what the shipped Route video actually asserts:
+  approved_claims:
+    - A human-confirmed career targeting prototype for Auckland Data & Analytics.
+    - AI proposes. You review, correct and decide.
+    - Readiness is evidence coverage, not a verdict.
+    - Every recommendation can be audited step-by-step back to evidence and source.
+    - The result stays bound to its frozen inputs and versioned rules.
+    - Route supports the decision. It does not make the decision for you.
+  # From the shipped video's own disclaimers:
+  prohibited_claims:
+    - Any promise or implication of interviews, jobs, or hiring outcomes.
+    - Describing the market sample as live or complete (it is a bounded provisional extract).
+    - Presenting readiness as career fit, potential, or hiring probability.
+
+sources:
+  recordings:
+    - id: primary
+      # Sanitized placeholder path — the real file lives in the private
+      # Route project. The content_md5 below is the real, binding fact.
+      path: /absolute/path/to/route/route-long-source.mp4
+      rights: user-authorised
+      content_md5: 68a2e126bdc973fbf90cad61117d3294
+      duration_seconds: 777.4
+
+brand:
+  # Tokens read from the shipped composition (RouteLinkedIn.tsx).
+  colors:
+    ink: "#17232f"
+    paper: "#f4f1e8"
+    # accent is declared explicitly: the renderer reads ONLY the accent role
+    # (neutral grey otherwise) — it no longer guesses via a cyan/blue chain.
+    accent: "#40a2d5"
+    blue: "#3267b2"
+    cyan: "#40a2d5"
+    lime: "#8cc83f"
+  typography:
+    # Pinned per Revision 10. The parity build measured ~8% width drift
+    # between CoreText's "New York" and the same family rendered as a webfont;
+    # setting the optical size to each element's own px size and tracking to
+    # about -0.06 em closed it to the pixel on 3 of 4 measured lines.
+    display:
+      family: New York
+      file: /System/Library/Fonts/NewYork.ttf
+      opsz: size
+      letter_spacing_em: -0.06
+    sans:
+      family: Avenir Next
+      letter_spacing_em: 0
+    mono:
+      family: Menlo
+      letter_spacing_em: 0
+  radii:
+    footage_card: 28
+    panel: 18
+  logos:
+    - id: wordmark
+      path: /absolute/path/to/route/route-wordmark.png # sanitized
+
+story:
+  kind: promo
+  style: hybrid # narration owns the timebase; designed bookends wrap footage
+  target_duration_seconds: 70
+  audience: LinkedIn project viewers
+
+narration:
+  # The shipped narration used Kokoro's British English pipeline (lang_code
+  # "b", voice bm_george); en-NZ was the target-locale intent, unavailable
+  # in Kokoro, so the manifest records what actually shipped.
+  language: en-GB
+  provider: kokoro-local
+  # Recorded at the voice-audition surface: the shipped project's A/B/C
+  # audition selected bm_george. null would mean the VOICE_APPROVED gate has
+  # not been passed, and the renderer refuses narration while it is null.
+  voice: bm_george
+
+music:
+  source:
+    type: free-library
+    # "Piano - Piano Music" by PaulYudin, downloaded from Pixabay Music.
+    # The path is sanitized; the hash binds the rights record to the bytes.
+    path: /absolute/path/to/route/paulyudin-piano-508963.mp3
+    url: https://pixabay.com/music/solo-piano-piano-piano-music-508963/
+    content_md5: 4f500556353ba59f32ee75a83c44fdda
+  rights_record:
+    kind: platform-licence
+    evidence: >-
+      "Piano - Piano Music" by PaulYudin, downloaded from
+      https://pixabay.com/music/solo-piano-piano-piano-music-508963/ under
+      the Pixabay Content License (https://pixabay.com/service/license-summary/);
+      selected and approved by Ethan on 2026-08-18.
+
+privacy:
+  forbidden_content:
+    - Real personal names from public profiles
+    - Live profile URLs or links identifying individuals
+  masks:
+    - id: pathways-mask
+      applies_to: primary
+      description: Cover the career-pathways panel regions that show public-profile names and links.
+      reason: Public-profile names and links must not appear in a social cut.
+
+outputs:
+  - id: linkedin
+    kind: social-promo
+    type: video
+    platform: linkedin
+    format: h264-mp4
+    width: 1080
+    height: 1350
+    fps: 30
+    duration_seconds: 70
+    audio: narration-and-music
+    subtitles: none # Ethan's actual Route choice — asked per output, never defaulted
+    # The per-output language decision (Revision 7/8), recorded where it
+    # belongs. The renderers still consume caption language via
+    # --caption-lang; per-output auto-selection is not implemented yet.
+    language: en-GB
+
+render:
+  backend: hyperframes

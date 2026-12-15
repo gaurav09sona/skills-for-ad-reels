@@ -1,0 +1,94 @@
+# Route — worked example audio plan for the narrated final.
+#
+# Every number is real: the eight narration onsets and durations are the
+# shipped promo's own narration table. The approved Pixabay music bed keeps
+# the shipped duck ratio (0.7x, -3.10 dB) at its re-derived mix level.
+#
+# Paths are relative and resolve against THIS file's directory. Point it at a
+# directory holding paulyudin-piano-508963.mp3 and narration/*.wav, or use
+# absolute paths.
+
+schema_version: "0.1"
+project_id: route-promo
+
+narration:
+  # The plan carries timing only. WHO speaks (bm_george, selected at the
+  # shipped project's A/B/C voice audition) is recorded in the manifest's
+  # narration.voice — the VOICE_APPROVED gate's home.
+  language: en-GB # Kokoro's British pipeline; en-NZ was the intent, unavailable
+  segments:
+    - id: hook
+      path: narration/01-hook.wav
+      start_s: 0.6
+      duration_s: 4.05
+      text: A career direction should come from evidence, not guesswork.
+    - id: interpret
+      path: narration/02-interpret.wav
+      start_s: 5.15
+      duration_s: 4.78
+      text: Route interprets a broad goal. You review, correct, and confirm it.
+    - id: rounds
+      path: narration/03-rounds.wav
+      start_s: 11.35
+      duration_s: 6.15
+      text: Three independent rounds reveal the work, tools, impact and progression you prefer.
+    - id: snapshots
+      path: narration/04-snapshots.wav
+      start_s: 20.15
+      duration_s: 7.3
+      text: >-
+        Next, Route freezes the target, a bounded market sample, and your
+        reviewed evidence as separate snapshots.
+    - id: analysis
+      path: narration/05-analysis.wav
+      start_s: 28.15
+      duration_s: 15.63
+      text: >-
+        A deterministic join maps coverage, unknowns and priority gaps. Route
+        then sequences practical actions for thirty, ninety and one hundred and
+        eighty days. Readiness means evidence coverage, not hiring probability.
+    - id: audit
+      path: narration/06-audit.wav
+      start_s: 44.25
+      duration_s: 10.62
+      text: >-
+        Each recommendation opens a six-step audit, linking the action and rule
+        to candidate evidence, market observations, excerpts and source records.
+    - id: provenance
+      path: narration/07-provenance.wav
+      start_s: 55.3
+      duration_s: 5.58
+      text: Frozen inputs, rule versions and source records keep results inspectable.
+    - id: closing
+      path: narration/08-closing.wav
+      start_s: 62.45
+      duration_s: 4.82
+      text: Route supports your next decision with clear, auditable evidence.
+
+music:
+  # "Piano - Piano Music" by PaulYudin, selected from Pixabay Music.
+  path: paulyudin-piano-508963.mp3
+  start_s: 0
+  gain: 0.28 # linear gain outside narration
+  duck_gain: 0.196 # linear gain underneath it (0.28 * 0.7)
+  duck:
+    lead_in_s: 0.5
+    attack_s: 0.2
+    release_lead_s: 0.1
+    release_s: 0.6
+  edge_fade:
+    in_s: 0.8
+    out_s: 2.0
+
+master:
+  target_lufs: -16
+  max_true_peak_dbtp: -1.5
+  loudness_range_lu: 7
+
+method_notes: >-
+  Onsets, durations and gains transcribed from the shipped Remotion
+  composition (narration table and Soundtrack) so the rebuild is comparable
+  to the shipped master. The duck shape here is expressed in seconds; the
+  original expressed the same shape in frames, so breakpoints can differ by
+  up to one frame (33 ms). Music gain was re-derived for the accepted
+  Pixabay bed while preserving the shipped 0.7 duck ratio.

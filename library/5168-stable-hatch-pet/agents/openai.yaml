@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stable Hatch Pet"
+  short_description: "Create polished, stable animated Codex pets"
+  default_prompt: "Use $stable-hatch-pet to create a smooth, high-quality animated Codex pet."

@@ -1,0 +1,68 @@
+# Örnek plan şablonu, otomatik üretim komutu değildir.
+project_id: ""
+genre: ""
+audience: ""
+purpose: ""
+visual_direction: ""
+output:
+  aspect_ratio: "16:9"
+  resolution: [1920, 1080]
+  fps: 24
+  target_seconds: null
+  color_space: "NOT_VERIFIED"
+  platform: ""
+assumptions: []
+sources: [] # url, access_date, evidence, rights
+shots:
+  - id: S01
+    scene_id: SC01
+    narrative_purpose: ""
+    duration_seconds: null
+    timeline_start_seconds: null
+    route: "REUSE | DIRECT | PREVIS | TRADITIONAL | HYBRID"
+    route_reason: ""
+    style_frame: ""
+    storyboard_panels: []
+    camera:
+      shot_size: ""
+      angle: ""
+      movement: ""
+      lens_mm_equivalent: null
+      start_framing: ""
+      end_framing: ""
+      focus: ""
+      screen_direction: ""
+    color_lighting:
+      palette_id: ""
+      key_direction: ""
+      contrast: ""
+      time_of_day: ""
+    references: [] # asset_id, version, role
+    initial_state: ""
+    beats: [] # start_seconds, end_seconds, observable_action
+    performance:
+      objective: ""
+      subtext: ""
+      gaze: ""
+      reaction_hold: ""
+    end_state: ""
+    continuity:
+      previous_shot: ""
+      next_shot: ""
+      prop_states: []
+    preserve: []
+    change: []
+    animation_principles: []
+    audio:
+      dialogue: ""
+      ambience: ""
+      sfx: ""
+      music_policy: ""
+    risk_ids: []
+    acceptance: []
+    model_and_version: "NOT_VERIFIED"
+    model_prompt: ""
+    budget_approved: null
+    media_upload_approved: false
+    status: "NOT_VERIFIED"
+    preview_evidence: ""

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Seedance Prompt Writer"
+  short_description: "Write and optimize Seedance 2.0 video prompts"
+  default_prompt: "Use $seedance-prompt-writer to turn a rough video idea into a ready-to-paste Chinese Seedance 2.0 prompt."
+
+policy:
+  allow_implicit_invocation: true

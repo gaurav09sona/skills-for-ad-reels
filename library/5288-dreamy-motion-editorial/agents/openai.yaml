@@ -1,0 +1,4 @@
+interface:
+  display_name: "梦境动态电影感"
+  short_description: "保留清晰主体，以多层慢门拖影、光色流动和胶片柔焦营造高级梦幻氛围"
+  default_prompt: "Use $dreamy-motion-editorial to keep the hero sharp and transform surrounding people, objects, and light into layered cinematic motion blur."

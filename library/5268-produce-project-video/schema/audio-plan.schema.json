@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://produce-project-video.invalid/schema/audio-plan.schema.json",
+  "title": "Audio plan",
+  "description": "The generated audio edit: which narration segment starts when in composition time, how the music bed is gained and ducked around it, and the loudness target the master must hit. Thin on purpose — this file carries timing, levels, and provenance metadata (the narration's language, the approved text each segment speaks), and never WHO speaks: voice selection is a manifest gate. At least one stem (narration or music) is required: a plan holding only a master target describes no audio and would be meaningless for any non-silent output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "master"],
+  "anyOf": [
+    { "required": ["narration"] },
+    { "required": ["music"] }
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "description": "Audio-plan contract version. Bump only as a deliberate, recorded contract change."
+    },
+    "project_id": {
+      "$ref": "#/$defs/slug",
+      "description": "Must match project.id in the manifest this plan was generated for."
+    },
+    "narration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["segments"],
+      "description": "Omit for music-only or silent outputs. WHO speaks is not this file's concern: the voice selection lives in manifest narration.voice, recorded at the voice-audition gate, and the renderer refuses narration while it is null. Segment ids must be unique (checked by the validator and renderer; not expressible here).",
+      "properties": {
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "description": "BCP-47 tag of the rendered narration. Must equal manifest narration.language when both are present (checked by the renderer, not here)."
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "path", "start_s"],
+            "properties": {
+              "id": { "$ref": "#/$defs/slug" },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Audio file. Relative paths resolve against this plan's own directory, so a plan can travel with its assets."
+              },
+              "start_s": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Onset in COMPOSITION time, not source time. Seconds only."
+              },
+              "duration_s": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Optional. Measured from the file when absent; when present the renderer checks it against the file and refuses a plan that disagrees."
+              },
+              "text": {
+                "type": "string",
+                "description": "The approved script line this file speaks. Carried so QC can compare a transcript against what was approved."
+              }
+            }
+          }
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "gain", "duck_gain"],
+      "description": "Omit for narration-only or silent outputs. Rights live in the manifest (music.rights_record) — a bed with no rights record never reaches this file.",
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "Relative paths resolve against this plan's directory." },
+        "start_s": { "type": "number", "minimum": 0, "default": 0 },
+        "gain": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Linear gain outside narration. May exceed 1: the renderer pre-amplifies the asset with ffmpeg because the engine clamps element volume to [0,1] (measured engine behaviour)."
+        },
+        "duck_gain": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Linear gain while narration plays. Must be <= gain (checked by the renderer)."
+        },
+        "duck": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Shape of the duck around each narration segment, in seconds. Defaults reproduce the Route mix's envelope.",
+          "properties": {
+            "lead_in_s": { "type": "number", "minimum": 0, "default": 0.5, "description": "Start ducking this long before a segment." },
+            "attack_s": { "type": "number", "minimum": 0, "default": 0.2, "description": "Fully ducked this long after the segment starts." },
+            "release_lead_s": { "type": "number", "minimum": 0, "default": 0.1, "description": "Start recovering this long before the segment ends." },
+            "release_s": { "type": "number", "minimum": 0, "default": 0.6, "description": "Fully recovered this long after the segment ends." }
+          }
+        },
+        "edge_fade": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Fade in from silence at the head and out to silence at the tail.",
+          "properties": {
+            "in_s": { "type": "number", "minimum": 0, "default": 0.8 },
+            "out_s": { "type": "number", "minimum": 0, "default": 2.0 }
+          }
+        }
+      }
+    },
+    "master": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_lufs", "max_true_peak_dbtp"],
+      "description": "The declared loudness target. Required whenever there is audio at all: QC judges loudness only against a declared target, never a default.",
+      "properties": {
+        "target_lufs": { "type": "number", "description": "Integrated loudness target, e.g. -16 (what the Route master used)." },
+        "max_true_peak_dbtp": { "type": "number", "description": "True-peak ceiling in dBTP, e.g. -1.5." },
+        "loudness_range_lu": { "type": "number", "exclusiveMinimum": 0, "default": 7, "description": "loudnorm LRA parameter." }
+      }
+    },
+    "method_notes": { "type": "string", "description": "How these timings were arrived at, and what remains uncertain." }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    }
+  }
+}

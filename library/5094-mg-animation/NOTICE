@@ -1,0 +1,147 @@
+# Notice — third-party source in this repository
+
+## Derived code
+
+### `assets/kit/pointcut.js`
+- Origin: `src/engine/pointcut.js` from **world-execute-web**,
+  https://github.com/FrostNovaOrg/world-execute-web
+- Pinned revision: `29aefca50e40c14498420e1c6e1f3a1037727e17` (2026-10-06)
+- Copyright: (C) 2026 FrostNova
+- Licence: GNU Affero General Public License v3.0 or later
+- Changes: three.js dependency removed (raw WebGL2 `drawArrays(GL_POINTS)` driven by `gl_VertexID`,
+  this kit's `Prog`/`FsQuad`/render targets); a local `hash31f()` replaces the upstream prelude's
+  `hash31`; the ball colour moved from a hard-coded theme constant to a per-call option; the two
+  passes are driven by this kit's join machinery. The motion math and the join's design are the
+  upstream work, unmodified in intent.
+- This file is licensed under AGPL-3.0-or-later and its source must stay available under the same
+  licence, including when the program is run for users over a network.
+
+### `assets/kit/clock.js`
+- Origin: `src/player/clock.js` from **world-execute-web**,
+  https://github.com/FrostNovaOrg/world-execute-web
+- Pinned revision: `29aefca50e40c14498420e1c6e1f3a1037727e17` (2026-10-06)
+- Copyright: (C) 2026 FrostNova
+- Licence: GNU Affero General Public License v3.0 or later
+- Changes: none. The file is reproduced as published, with the SPDX header added.
+- This file is licensed under AGPL-3.0-or-later and its source must stay available under the same
+  licence, including when the program is run for users over a network.
+
+### `assets/kit/pace.js`
+- Origin: `src/player/pace.js` from **world-execute-web** (same revision, copyright and licence as above)
+- Changes: none. The file is reproduced as published, with the SPDX header added.
+
+### `assets/kit/gputimer.js`
+- Origin: `src/player/gputimer.js` from **world-execute-web** (same revision, copyright and licence as above)
+- Changes: none. The file is reproduced as published, with the SPDX header added.
+
+### `assets/kit/quality.js`
+- Origin: `src/player/quality.js` from **world-execute-web** (same revision, copyright and licence as above)
+- Changes:
+  1. the cost table became optional — with no table every guard and the learning loop still run, so a
+     film that was never calibrated still adapts (upstream required the table its own film ships);
+  2. `sizeFor`/`megapixels` take the film's design aspect instead of a hard-coded 16:9;
+  3. the reference player's motion-blur and `mbCap` coupling is not carried into this file;
+  4. names, argument order, the ladder, the budgets and every threshold are kept as published;
+  5. `calibrate()` rejects a two-factor fit the samples cannot support (it tested only for an exactly
+     singular system, which mis-fits films whose frames cost a couple of milliseconds);
+  6. the file also carries `midTime`, `shotMs` and `pickCalibration`, derived from upstream
+     `src/player/pick.js` at the same revision, reading this kit's `shot.join` and an optional design
+     aspect instead of upstream's `shot.transitionIn` and fixed 16:9.
+- The resolution ladder, the up/down rules and the weighted least-squares fit are the upstream work.
+
+### `assets/kit/transport.js`
+- Origin: `src/player/player.js` from **world-execute-web** (same revision, copyright and licence as above)
+- Changes:
+  1. drives this kit's engine (a flat shot list, `engine.draw(t)`) instead of the reference engine's
+     chapters, motion blur and output-frame-rate coupling;
+  2. the song is fetched and decoded from a file the project already holds — the reference player's
+     remote key service is not part of this kit and nothing here talks to it;
+  3. added `setRate`: any rate other than 1 plays silently off a virtual clock;
+  4. calibration runs only when the film ships a measured cost table (`scripts/calibrate.mjs`), and
+     samples the chosen shots at two heights rather than one;
+  5. the storage prefix is per-film, and `startOptions` gained `?rate=`.
+- The audio-led clock, the vsync pacing, the context-loss recovery and the frame-time feedback loop
+  are the upstream design.
+
+### `assets/kit/ui.js`
+- Origin: `src/player/ui.js` from **world-execute-web** (same revision, copyright and licence as above)
+- Changes:
+  1. built for the author rather than the viewer — the bar carries shot ticks, join marks, a
+     one-frame step, a speed row, the shot/join/progress readout, the measured frame rate, the height
+     the controller picked and a badge over the engine's frame errors;
+  2. the reference player's boot screen, warning modal, chapter colour bands, subtitle menu, cover
+     art, volume slider and `subsChoices` are not reproduced;
+  3. styles are injected by the kit, so a film's `index.html` needs no markup for the bar;
+  4. the menu drives this kit's quality presets, frame-rate setting and post-chain override, and
+     persists under the film's own storage prefix.
+- The bar's structure, the pointer-captured scrubber with its scrub-holds-size rule, the idle fade
+  woken by input, the `data-q`/`data-f` menu and the click-stage-to-toggle behaviour are upstream's.
+
+### `assets/kit/i18n.js`
+- Origin: the `makeText` half of `src/player/config.js` from **world-execute-web** (same revision,
+  copyright and licence as above)
+- Changes: reads a film's `preview.text` block instead of the reference project's whole
+  `web.config.json`; ships a default zh/en wording so an unlabelled film still gets a labelled
+  interface; drops the paragraph forms (`t.paras`, `t.list`) the preview has no body text for; adds
+  `t.has(key)`, which the notice toast uses to tell a key from an already-rendered message.
+
+### `assets/kit/subs.js`
+- Origin: `src/player/subs.js`, `src/subs/schedule.js` and `src/subs/style.js` from
+  **world-execute-web** (same revision, copyright and licence as above)
+- Changes:
+  1. the three are one module, without the bundler's `__exportAll` runtime;
+  2. `src/subs/rules.js` is a film's own code upstream (an accent-per-section function, rows that
+     something else occupies). Nothing here can ship that, so the accent map, the skipped sections,
+     the silent lines and the busy rows come from the translation file as data, and a row range is a
+     `[from, to]` pair rather than a function of the Timing;
+  3. no font is fetched — the reference player loads the one its project ships; this kit names the
+     faces the page already has and takes a `font` block from the film's config;
+  4. drawing goes through this kit's `TextCanvas` and `drawSubtitle` takes a `clear` flag, so a
+     subtitle can be painted beside a shot's own text without wiping it;
+  5. `designWidth` is the film's own design size.
+- The schedule (hold, skip, silent, dropped rows, fade ramps, the draw key) and the subtitle style —
+  its position, shadow passes and the `//` mark — are the upstream work.
+
+## Deliberately not taken
+- `src/player/vault.js` — the client half of the upstream project's encrypted-audio service (ECDH to
+  their key server, AES-GCM parts of their song). It cannot run without their server, and using it
+  against them would be circumventing their access control, which the AGPL does not grant. This kit
+  plays a local audio file instead.
+- The numbers in `src/player/cost.json.js` — a per-shot frame-cost table measured on the upstream
+  author's own machine (`Apple M5 · Chrome/154.0.8037.95`) for their own film. Only the *mechanism*
+  is reproduced here, fed by `scripts/calibrate.mjs` measuring each project on its own.
+
+## Reference only (no code taken)
+
+### `mexicat/pdoom-video` — https://github.com/mexicat/pdoom-video
+
+A second film engine, and a closer sibling than the first: a generative, code-rendered music video
+where every frame is a deterministic function of song time, previewed live in a browser and exported
+frame-for-frame through ffmpeg. Copyright (c) 2026 Giacomo Magnanini, MIT licence.
+
+Nothing from it is copied into this repository. What was taken is method, and it is credited where it
+is used: `references/treatment.md` follows the shape of its `docs/TREATMENT.md` (idea, tone, palette
+per act, the voice each face speaks, and a plate table of `id | window | what it says`), and the six
+type rules in `references/craft.md` — measured word gaps, no haloed type, typographic punctuation
+except in the instrument voice, no kerning across runs, frame-index-seeded noise, one headline at a
+time — are its written rules, restated with the failures we measured ourselves. Its motion-blur
+sampler (`--samples auto`, per-tile convergence) and its word-level lyric alignment (Demucs, CTC
+forced alignment, Whisper) are documented here as the techniques a future revision should reach for;
+neither is implemented in this kit.
+
+
+Everything not listed above is original work. The engine's architecture — shots as data, absolute
+song time, joins declared on the incoming shot, text layers composited before and after grading,
+analysis-driven key functions — was studied in the same upstream project without copying its code.
+Every file of upstream `src/player/` is now accounted for above: ported, ported-and-changed, or
+deliberately not taken. `src/engine/` and `src/ch/` remain reference only — studied, not copied — and
+where anything further is ported it gets an entry here first.
+A read-only checkout for reference may be placed at `third_party/world-execute-web/`; it is not
+committed and is not part of this work's source.
+
+## Not covered by any licence here
+
+The upstream project's music, song lyrics (including the official Chinese translation), cover art
+and the Claude logo are **not** AGPL-licensed and are not included in this repository. This kit
+renders lyric captions only from a file supplied by the user at run time; no lyric text is stored
+in or distributed with this source.

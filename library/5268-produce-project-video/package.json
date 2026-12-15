@@ -1,0 +1,22 @@
+{
+  "name": "produce-project-video",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Agent Skill: authorized product screen recordings + a structured brief -> publishable promo video delivery packages. Probe, selection tools, draft and narrated-final renderers, QC.",
+  "scripts": {
+    "validate": "node scripts/validate-schemas.mjs",
+    "probe": "node scripts/probe-media.mjs",
+    "edl": "node scripts/edl-tools.mjs",
+    "draft": "node scripts/render-draft.mjs",
+    "final": "node scripts/render-final.mjs",
+    "qc": "node scripts/qc-video.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "gsap": "^3.14.2",
+    "yaml": "^2.5.0"
+  }
+}

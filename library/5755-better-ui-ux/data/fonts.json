@@ -1,0 +1,247 @@
+[
+  {
+    "heading": "Clash Display",
+    "body": "Satoshi",
+    "moods": ["modern", "saas", "tech"],
+    "headingUrl": "https://fonts.cdnfonts.com/css/clash-display",
+    "bodyUrl": "https://fonts.cdnfonts.com/css/satoshi"
+  },
+  {
+    "heading": "Playfair Display",
+    "body": "Lato",
+    "moods": ["elegant", "editorial", "luxury"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Lato&display=swap"
+  },
+  {
+    "heading": "Plus Jakarta Sans",
+    "body": "Inter",
+    "moods": ["corporate", "clean", "minimal"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Inter&display=swap"
+  },
+  {
+    "heading": "Space Grotesk",
+    "body": "Space Mono",
+    "moods": ["brutalist", "tech", "experimental"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Space+Mono&display=swap"
+  },
+  {
+    "heading": "Bungee",
+    "body": "VT323",
+    "moods": ["playful", "game", "retro"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Bungee&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=VT323&display=swap"
+  },
+  {
+    "heading": "Outfit",
+    "body": "Outfit",
+    "moods": ["minimal", "saas", "modern"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Outfit:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&display=swap"
+  },
+  {
+    "heading": "Syne",
+    "body": "Work Sans",
+    "moods": ["creative", "bold", "modern"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Work+Sans&display=swap"
+  },
+  {
+    "heading": "Cabinet Grotesk",
+    "body": "General Sans",
+    "moods": ["design", "minimal", "sophisticated"],
+    "headingUrl": "https://fonts.cdnfonts.com/css/cabinet-grotesk",
+    "bodyUrl": "https://fonts.cdnfonts.com/css/general-sans"
+  },
+  {
+    "heading": "Unbounded",
+    "body": "Montserrat",
+    "moods": ["bold", "tech", "web3"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Montserrat&display=swap"
+  },
+  {
+    "heading": "Fraunces",
+    "body": "Commissioner",
+    "moods": ["warm", "organic", "lifestyle"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Commissioner&display=swap"
+  },
+  {
+    "heading": "DM Sans",
+    "body": "Source Sans 3",
+    "moods": ["health", "clean", "medical"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Source+Sans+3&display=swap"
+  },
+  {
+    "heading": "Plus Jakarta Sans",
+    "body": "Nunito",
+    "moods": ["health", "friendly", "wellness"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Nunito&display=swap"
+  },
+  {
+    "heading": "Manrope",
+    "body": "Inter",
+    "moods": ["health", "modern", "healthcare"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Inter&display=swap"
+  },
+  {
+    "heading": "Nunito",
+    "body": "Open Sans",
+    "moods": ["education", "friendly", "readable"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Nunito:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Open+Sans&display=swap"
+  },
+  {
+    "heading": "Lexend",
+    "body": "Atkinson Hyperlegible",
+    "moods": ["education", "accessibility", "readable"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Lexend:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&display=swap"
+  },
+  {
+    "heading": "Poppins",
+    "body": "Lato",
+    "moods": ["education", "clean", "academic"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Lato&display=swap"
+  },
+  {
+    "heading": "Rajdhani",
+    "body": "Exo 2",
+    "moods": ["gaming", "futuristic", "sci-fi"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Exo+2&display=swap"
+  },
+  {
+    "heading": "Orbitron",
+    "body": "Share Tech Mono",
+    "moods": ["gaming", "sci-fi", "futuristic"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap"
+  },
+  {
+    "heading": "Press Start 2P",
+    "body": "Silkscreen",
+    "moods": ["gaming", "pixel", "retro"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Silkscreen&display=swap"
+  },
+  {
+    "heading": "Cormorant Garamond",
+    "body": "EB Garamond",
+    "moods": ["editorial", "luxury", "classic"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap"
+  },
+  {
+    "heading": "Bodoni Moda",
+    "body": "Libre Baskerville",
+    "moods": ["editorial", "luxury", "fashion"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap"
+  },
+  {
+    "heading": "Abril Fatface",
+    "body": "Raleway",
+    "moods": ["editorial", "dramatic", "bold"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Raleway&display=swap"
+  },
+  {
+    "heading": "Cabinet Grotesk",
+    "body": "Inter",
+    "moods": ["startup", "tech", "saas"],
+    "headingUrl": "https://fonts.cdnfonts.com/css/cabinet-grotesk",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Inter&display=swap"
+  },
+  {
+    "heading": "General Sans",
+    "body": "DM Sans",
+    "moods": ["startup", "tech", "saas"],
+    "headingUrl": "https://fonts.cdnfonts.com/css/general-sans",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=DM+Sans&display=swap"
+  },
+  {
+    "heading": "Sora",
+    "body": "Outfit",
+    "moods": ["startup", "ai", "tech"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Sora:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Outfit&display=swap"
+  },
+  {
+    "heading": "Lora",
+    "body": "Merriweather",
+    "moods": ["warm", "editorial", "organic"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Lora:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Merriweather&display=swap"
+  },
+  {
+    "heading": "Bitter",
+    "body": "Source Sans 3",
+    "moods": ["warm", "comfortable", "readable"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Bitter:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Source+Sans+3&display=swap"
+  },
+  {
+    "heading": "Crimson Pro",
+    "body": "Nunito",
+    "moods": ["warm", "refined", "organic"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Nunito&display=swap"
+  },
+  {
+    "heading": "Bebas Neue",
+    "body": "Barlow",
+    "moods": ["bold", "agency", "impactful"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Barlow&display=swap"
+  },
+  {
+    "heading": "Archivo Black",
+    "body": "Poppins",
+    "moods": ["bold", "agency", "strong"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+  },
+  {
+    "heading": "Oswald",
+    "body": "Roboto",
+    "moods": ["bold", "professional", "strong"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Roboto&display=swap"
+  },
+  {
+    "heading": "IBM Plex Mono",
+    "body": "IBM Plex Mono",
+    "moods": ["brutalist", "mono", "technical"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap"
+  },
+  {
+    "heading": "JetBrains Mono",
+    "body": "Fira Code",
+    "moods": ["developer", "mono", "technical"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Fira+Code&display=swap"
+  },
+  {
+    "heading": "Work Sans",
+    "body": "Work Sans",
+    "moods": ["minimal", "clean", "modern"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Work+Sans:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400&display=swap"
+  },
+  {
+    "heading": "Figtree",
+    "body": "DM Sans",
+    "moods": ["minimal", "clean", "modern"],
+    "headingUrl": "https://fonts.googleapis.com/css2?family=Figtree:wght@700&display=swap",
+    "bodyUrl": "https://fonts.googleapis.com/css2?family=DM+Sans&display=swap"
+  }
+]

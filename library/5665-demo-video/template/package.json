@@ -1,0 +1,13 @@
+{
+  "name": "video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "sync": "tsx scripts/sync.ts",
+    "finish-audio": "bash scripts/finish-audio.sh",
+    "render": "remotion render src/index.ts Demo out/video.mp4",
+    "check": "bash scripts/check-video.sh out/video.mp4",
+    "typecheck": "tsc --noEmit"
+  }
+}

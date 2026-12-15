@@ -1,0 +1,68 @@
+{
+  "name": "better-ui-ux",
+  "version": "1.0.0",
+  "description": "Open-source MCP skill for AI coding agents that replaces dull rectangles with beautiful, animated UIs. Real BM25 search (172 palettes), 114 parametric SVG icons, GSAP animations.",
+  "main": "build/index.js",
+  "type": "module",
+  "bin": {
+    "better-ui-ux": "./build/index.js",
+    "better-ui-ux-search": "./build/search/cli.js"
+  },
+  "scripts": {
+    "build": "tsc && mkdir -p build/data && cp data/*.json build/data/",
+    "start": "node build/index.js",
+    "dev": "ts-node-esm src/index.ts",
+    "watch": "tsc -w",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "search": "tsx src/search/cli.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.6.0",
+    "cheerio": "^1.0.0-rc.12"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@vitest/coverage-v8": "^1.6.1",
+    "ts-node": "^10.9.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.2",
+    "vitest": "^1.2.0"
+  },
+  "files": [
+    "build/",
+    "data/",
+    "SKILL.md",
+    ".claude/",
+    "skill.json",
+    ".claude-plugin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mert-byt/Better-UI-UX"
+  },
+  "keywords": [
+    "mcp",
+    "ui",
+    "ux",
+    "design-system",
+    "animation",
+    "gsap",
+    "scrolltrigger",
+    "palette",
+    "icons",
+    "lucide",
+    "phosphor",
+    "glassmorphism",
+    "neumorphism"
+  ]
+}

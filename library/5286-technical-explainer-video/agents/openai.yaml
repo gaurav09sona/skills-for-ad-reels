@@ -1,0 +1,4 @@
+interface:
+  display_name: "技术文章讲解视频"
+  short_description: "制作技术动画讲解视频，并可选用本地神经语音"
+  default_prompt: "请使用 $technical-explainer-video，把我提供的技术材料制作成清晰、准确、具有连续视觉推演的中文讲解视频，并选择合适的旁白方案。"

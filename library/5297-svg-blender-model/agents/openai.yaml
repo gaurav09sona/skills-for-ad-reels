@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG to Blender and GLB"
+  short_description: "Editable SVG models, GLB exports and verified previews"
+  default_prompt: "Use $svg-blender-model to turn this SVG into an editable Blender model and a validated GLB export with front and angled previews."

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cut review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#eee;font:14px/1.45 system-ui,sans-serif}
+header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:12px 18px;border-bottom:1px solid #333}
+strong{font-weight:600}header strong{margin-right:auto}button,select,textarea{font:inherit;border-radius:6px;color:inherit;background:#242424;border:1px solid #444;padding:7px 10px}
+button,select{cursor:pointer}button:hover{background:#383838}:focus-visible{outline:2px solid white;outline-offset:2px}
+#download{background:#f97316;color:#151515;font-weight:600;border:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,30%);min-height:65vh}
+section{display:flex;align-items:center;background:#080808;gap:4px;min-width:0}video{width:100%;min-width:0;height:67vh;object-fit:contain}
+aside{border-left:1px solid #333;padding:16px;max-height:70vh;overflow:auto}
+h2{font:600 17px system-ui;margin:0}p,small,label{color:#bbb}label{display:block;margin-top:10px;font-size:12px}
+textarea,aside select{display:block;width:100%;resize:vertical;color:#eee;margin-top:4px}
+nav{overflow:auto;flex-wrap:nowrap;padding:12px 16px;border-top:1px solid #333}
+nav button{padding:5px;min-width:88px;font-size:12px;font-variant-numeric:tabular-nums}
+nav img{display:block;width:100%;height:76px;object-fit:contain;margin-bottom:4px;background:#080808}
+nav [aria-current=true]{border-color:#ff924a;box-shadow:inset 0 0 0 1px #ff924a}
+footer{padding:0 16px 16px;color:#bbb;font-size:12px}
+#time{font-variant-numeric:tabular-nums;color:#bbb}select{max-width:100%}
+@media(max-width:760px){main{display:flex;flex-direction:column}video{height:40vh}aside{max-height:none;border:none}nav{position:sticky;top:0;background:#101010;z-index:1}nav img{height:46px}nav button{min-width:64px}header{padding:8px}header strong{display:none}}
+</style>
+<header><strong>Cut review</strong><select id="film" aria-label="Version"></select><select id="compare" aria-label="Compare"></select><button id="download">Save review</button></header>
+<main><section><video id="movie" playsinline controls preload="metadata"></video><video id="other" muted playsinline hidden></video></section>
+<aside><div class="row"><h2 id="beat"></h2><span id="time"></span></div><p id="info"></p>
+<div class="row"><button id="play">Play passage</button><button id="sample">Show frame</button></div>
+<label>Review method<select id="method"><option value="unverified">Audio unverified</option><option value="speech_only">Speech recognition only</option><option value="listened">Listened to mix</option><option value="silent">Silent film</option></select></label>
+<label>Decision<select id="choice"><option value="unverified">Unverified</option><option value="revise">Revise</option><option value="keep">Keep</option><option value="intentional_match">Intentional match</option></select></label>
+<div id="notes"></div><label>Requested change<select id="change"></select></label>
+<label><input type="checkbox" id="all"> Apply request to related versions</label>
+<details><summary>Project decisions</summary><p id="rules"></p></details></aside></main>
+<nav aria-label="Review ranges"></nav><footer id="status"></footer>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), v=$('movie'), o=$('other'), nav=document.querySelector('nav');
+const films=data.films, reports=films.map(f=>({target:f.target,listening:'unverified',findings:[],requests:[]}));
+const fields={seen:'What is visible?',heard:'What is audible?',relationship:'How do they land together?',interpretation:'What changes for the viewer?',repair:'Repair and preserve'};
+let current,index,report,range,stop=Infinity;
+const label=f=>f.target.cut+' · '+f.target.variant+' · r'+f.target.revision;
+for(const [i,f] of films.entries())$('film').add(new Option(label(f),i));
+for(const [key,text] of Object.entries(fields)){
+ const l=document.createElement('label'),t=document.createElement('textarea');l.textContent=text;t.id=key;t.rows=2;t.maxLength=800;l.append(t);$('notes').append(l);
+}
+for(const action of ['None','Performance','Alternate staging','Transition','Character','Contact','Simplify','Replace passage','Music','Captions','Graphics'])$('change').add(new Option(action));
+function save(){
+ if(!range)return;
+ const r={id:range.id,frame:range.start,decision:$('choice').value};
+ for(const key of Object.keys(fields))if($(key).value.trim())r[key]=$(key).value.trim();
+ report.findings=report.findings.filter(x=>x.id!==r.id);
+ if(r.seen||r.heard||r.interpretation||r.relationship||r.repair||r.decision!=='unverified')report.findings.push(r);
+ report.listening=$('method').value;
+ report.requests=report.requests.filter(x=>x.id!==r.id);
+ if($('change').value!=='None')report.requests.push({id:r.id,start:range.start,end:range.end,action:$('change').value,scope:$('all').checked?'related':'current',direction:r.repair});
+ $('status').textContent=report.findings.length+' / '+current.beats.length+' ranges annotated · '+current.boundarySource+' boundaries · Save review downloads this version’s notes and requests. No timeline edits are applied.';
+}
+function seek(t){v.currentTime=t;if(!o.hidden&&Number.isFinite(o.duration))o.currentTime=Math.min(t,o.duration)}
+function pick(i){
+ save();v.pause();stop=Infinity;index=i;range=current.beats[i];seek(range.start/current.fps);
+ const r=report.findings.find(x=>x.id===range.id)||{},req=report.requests.find(x=>x.id===range.id);
+ $('beat').textContent='Range '+(i+1);$('time').textContent=[range.start,range.end].map(t=>(t/current.fps).toFixed(2)).join(' – ')+' s';
+ $('info').textContent=range.flags.length?'Inspect · '+range.flags.join(', '):'Check the action, sound and handoff.';
+ $('choice').value=r.decision||'unverified';$('change').value=req?.action||'None';$('all').checked=req?.scope==='related';
+ for(const key of Object.keys(fields))$(key).value=r[key]||'';
+ Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));save();
+}
+function load(){
+ save();range=null;current=films[+$('film').value];report=reports[+$('film').value];
+ v.src=current.movie;o.pause();o.hidden=true;$('method').value=report.listening;
+ $('compare').replaceChildren(new Option('Compare…',''));
+ films.forEach((f,i)=>{if(f!==current)$('compare').add(new Option(label(f),i))});
+ $('rules').textContent=Array.from(new Map(data.ledger.map(d=>[d.id,d])).values()).filter(d=>d.status==='approved'&&d.variants.some(x=>x==='*'||x===current.target.variant)).map(d=>d.rule+' ('+d.source+')').join(' · ')||'No approved rules for this version.';
+ nav.replaceChildren();current.beats.forEach((r,i)=>{const b=document.createElement('button'),img=new Image();img.src=current.base+'f'+Math.floor((r.start+r.end)/2)+'.jpg';img.alt='';b.append(img,(r.start/current.fps).toFixed(2)+' s');b.onclick=()=>pick(i);nav.append(b)});pick(0);
+}
+$('film').onchange=load;$('compare').onchange=e=>{o.pause();o.hidden=!e.target.value;if(!o.hidden){o.onloadedmetadata=()=>{seek(v.currentTime);if(!v.paused)o.play()};o.src=films[+e.target.value].movie}};
+v.onplay=()=>{if(!o.hidden)o.play()};v.onpause=()=>o.pause();
+v.ontimeupdate=()=>{if(v.currentTime>=stop){stop=Infinity;v.pause()}if(!o.hidden&&Math.abs(o.currentTime-v.currentTime)>.09&&v.currentTime<o.duration)o.currentTime=v.currentTime};
+$('play').onclick=()=>{seek(Math.max(0,range.start/current.fps-.6));stop=range.end/current.fps+.6;v.play()};
+$('sample').onclick=()=>{v.pause();seek((range.start+.2)/current.fps)};
+document.querySelector('aside').oninput=save;
+$('download').onclick=()=>{save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='review-'+current.target.sha256.slice(0,12)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+load();
+</script></html>

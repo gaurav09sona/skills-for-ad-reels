@@ -1,0 +1,227 @@
+# Route — worked example EDL.
+# Derived from a real human-guided selection pass over the recording. Two
+# out-points extended +1.0 s per the blind judge's frame spot-checks (clips
+# run-analysis and gap-filter); both changes are noted on the clips.
+# Everything else is verbatim selection data.
+
+schema_version: "0.1"
+project_id: route-promo
+
+source:
+  recording_id: primary
+  content_md5: 68a2e126bdc973fbf90cad61117d3294
+  duration_seconds: 777.4
+
+clips:
+  - id: hook
+    order: 1
+    start_s: 20.5
+    end_s: 24.5
+    label: "Hook: broad goal sent, AI interpretation card 'HOW I READ THAT — CHECK ME' renders with role-family chips"
+    rationale: >-
+      Opens on the core promise in one motion: user states a vague goal
+      (~21s), typing dots, then the AI's checkable interpretation snaps in at
+      23.0s. Card render is instant (no scroll) so the cut is clean; a 4s
+      held moment works as the first beat after the designed opening bookend.
+    verification:
+      status: verified
+      method: 2fps frame check
+
+  - id: correction
+    order: 2
+    start_s: 60.5
+    end_s: 64
+    label: "Human corrects the AI: typed correction 'Focus on business analysis and data analytics, not data science.' sent; Round 1 job-ad cards render"
+    rationale: >-
+      The differentiator — the human reviews and overrules the AI in plain
+      words. Send happens ~62.0s and the Auckland job-ad/career-path cards
+      render by 62.5-63s, giving a natural transition into the calibration
+      montage.
+    verification:
+      status: verified
+      method: 2fps frame check
+
+  - id: round-1
+    order: 3
+    start_s: 83
+    end_s: 86
+    label: "Calibration Round 1: job-ad card selected, evidence-quote popup 'Proficient in Excel with a solid foundation in SQL.'"
+    rationale: >-
+      First beat of a rule-of-three montage. Selection + quote popup lands at
+      83.0s (popup stable through ~93s). Shows choices are grounded in real
+      ad text, not vibes.
+    verification:
+      status: verified
+      method: 2fps frame check
+      notes: 2fps pass overruled the 1fps estimate of ~79-80s.
+
+  - id: round-2
+    order: 4
+    start_s: 162
+    end_s: 165
+    label: "Calibration Round 2: Reporting Analyst selected, quote 'Experience using SQL Server Reporting Services.'"
+    rationale: >-
+      Second montage beat, visually rhyming with Round 1 (same select+quote
+      gesture, new cards). Two-column view with popup is stable 162-169s.
+    verification:
+      status: unverified
+      notes: 1fps evidence only (±1s); cut sits inside a multi-second still hold.
+
+  - id: round-3
+    order: 5
+    start_s: 243
+    end_s: 246
+    label: "Calibration Round 3: 'Data Analyst – Guidance' selected, quote 'Comfortable operating in ambiguity; bias for action...'"
+    rationale: >-
+      Completes the three independent rounds as three separate short moments.
+      Popup stable ~240-247s; window centred to absorb ±1s mapping error.
+      Montage totals 9s across three matching gestures.
+    verification:
+      status: unverified
+      notes: 1fps evidence only (±1s); cut sits inside a multi-second still hold.
+
+  - id: targetspec-freeze
+    order: 6
+    start_s: 336.5
+    end_s: 341
+    label: "TargetSpec frozen: role-direction form with constraints, 'Confirm & freeze this TargetSpec' clicked, computation reply begins"
+    rationale: >-
+      First money-adjacent beat: inputs become a frozen, reviewable snapshot.
+      Form is static 336-340s, click at ~340.1s, reply starts rendering at
+      341.0s; cut ends right as the response lands, before auto-scroll starts.
+    verification:
+      status: verified
+      method: 4fps frame check
+
+  - id: market-snapshot
+    order: 7
+    start_s: 356
+    end_s: 360
+    label: "MarketSnapshot: 'TargetSpec T5 frozen', eligible sample 2 of 28 frozen JDs, reproducibility hashes, demand bars"
+    rationale: >-
+      The evidence-backed market side: bounded sample, where/when, corpus and
+      snapshot IDs, and 'what the eligible ads actually ask for' bars. Scroll
+      settles at ~355.5s and the view is stable to ~374s, so 356-360 is a
+      clean hold.
+    verification:
+      status: verified
+      method: 2fps frame check
+
+  - id: candidate-evidence
+    order: 8
+    start_s: 444
+    end_s: 448
+    label: "CandidateSnapshot: CV evidence rows confirmed item by item with honest Evidenced / Partial / Unknown statuses"
+    rationale: >-
+      Your side of the join: rule-based extraction that the human must
+      confirm, with 'Unknown, not evidence of absence' honesty on screen.
+      Follows the just-edited SQL evidence line being confirmed (~442s) as
+      checkboxes tick on.
+    verification:
+      status: unverified
+      notes: Checkbox-tick timings inferred from 1fps frames; no scroll observed 444-447.
+
+  - id: run-analysis
+    order: 9
+    start_s: 488
+    end_s: 494
+    label: "'Candidate Snapshot C4 frozen — a deterministic computation, not a vibe' → 'Run the analysis' → results dashboard opens"
+    rationale: >-
+      The pivot of the film: both sides locked, the tagline-grade line
+      visible, then click and the results dashboard lands — cause-and-effect
+      in one shot.
+    verification:
+      status: verified
+      method: judge frame spot-check
+      notes: >-
+        Original selector claim (verified at 4fps: click ~491.3s, reveal
+        ~491.5s) was wrong; the judge's spot-check measured click ~492.7s,
+        dashboard landing ~493.3s. Out-point extended 493.0 → 494.0 so the
+        reveal lands inside the clip.
+
+  - id: direction-money-shot
+    order: 10
+    start_s: 514
+    end_s: 519
+    label: "Money shot: 'Your confirmed direction' + readiness panel 'COVERAGE, NOT A VERDICT' bound to T5→M5→C4"
+    rationale: >-
+      The headline result — direction plus readiness computed against the
+      three frozen snapshots, with the honest 1 evidenced / 6 partial /
+      7 unknown chips. Page fully stable 514-536s, ideal 5s held money shot.
+    verification:
+      status: verified
+      method: judge frame spot-check
+
+  - id: gap-filter
+    order: 11
+    start_s: 572.5
+    end_s: 577.5
+    label: "Gap analysis: 14 requirements with honest Unknown tiles, click filters to the 3 high-priority gaps"
+    rationale: >-
+      Prioritized gaps with Unknowns counted, not hidden (tiles: 3 high /
+      6 evidence gaps / 7 unknown). The High-priority tile click at ~574.4s
+      adds motion and lands on the focused top-3 view.
+    verification:
+      status: verified
+      method: judge frame spot-check
+      notes: >-
+        Selector verified the tile click at ~574.4s at 4fps. Out-point
+        extended 576.5 → 577.5 per the judge's spot-check: the filtered view
+        lands ~575.5-576.0, leaving only ~0.4s inside the original cut.
+
+  - id: route-plan
+    order: 12
+    start_s: 598
+    end_s: 601.5
+    label: "Route: 30/90/180-day action plan, every card tied to a gap with 'Why this action? Trace the evidence'"
+    rationale: >-
+      The deliverable — a sequenced learning→practice→portfolio plan that
+      explicitly disclaims being a job promise. Route page is freshly
+      rendered and stable 598-609s; the trace links set up the next shot.
+    verification:
+      status: unverified
+      notes: 1fps hold evidence only.
+
+  - id: audit-modal
+    order: 13
+    start_s: 620.5
+    end_s: 626.5
+    label: "Money shot: Evidence trail modal — six-step audit from route action to gap rule, your evidence, market numbers, quoted excerpt, source of record"
+    rationale: >-
+      The proof beat the whole product stands on: a recommendation stepped
+      back to its source URL and content hash. Modal opens at ~622.2s and
+      holds for 4+s of readable six-step trail — the longest hold in the cut,
+      earned.
+    verification:
+      status: verified
+      method: 4fps frame check
+
+  - id: provenance-close
+    order: 14
+    start_s: 741.5
+    end_s: 745.5
+    label: "Provenance close: 'What this was computed from' — frozen T5/M5/C4 snapshot hashes plus versioned rules and source corpus"
+    rationale: >-
+      Closing statement before the end bookend: the result stays bound to its
+      frozen inputs — snapshot IDs, rule versions, corpus ID on one card.
+      Page stable ~741-760s; a calm 4s outro shot.
+    verification:
+      status: unverified
+      notes: 1fps hold evidence only.
+
+total_footage_seconds: 58.5
+
+story_notes: >-
+  Hook → human correction → rule-of-three calibration montage → freeze /
+  market / evidence snapshots → run-analysis pivot → direction money shot →
+  gaps → route plan → audit modal (longest hold, earned) → provenance close.
+  Designed opening/closing bookends sit outside this EDL: in the hybrid
+  grammar the narration owns the timebase, so these in/out points will
+  re-time once narration exists.
+
+method_notes: >-
+  Human-guided selection: three-pass contact-sheet survey (1 frame/4s →
+  1fps → 2-4fps, ~750 frames inspected) over the 777.4s recording, guided
+  by nine coarse human region marks. The selection's full provenance,
+  including the selector's uncertainty statement, is preserved in the
+  project's records.

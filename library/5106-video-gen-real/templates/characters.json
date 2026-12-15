@@ -1,0 +1,26 @@
+{
+  "wuzetian": {
+    "name": "武则天",
+    "ref": "wuzetian_ref.png",
+    "fixed_prompt": "Young Empress Wu, Tang dynasty ornate red and gold silk robes, intricate phoenix hairpin, dignified and powerful expression, elegant posture",
+    "description": "武则天，唐朝女帝，年轻时期，凤冠霞帔，红金色系，威严端庄"
+  },
+  "tangtaizong": {
+    "name": "唐太宗",
+    "ref": "tangtaizong_ref.png",
+    "fixed_prompt": "Emperor Tang Taizong, Tang dynasty dragon robe, golden crown, wise and commanding presence",
+    "description": "唐太宗李世民，龙袍金冠，威严睿智"
+  },
+  "maid": {
+    "name": "侍女",
+    "ref": "maid_ref.png",
+    "fixed_prompt": "Young palace maid, Tang dynasty simple hanfu, gentle expression, respectful posture",
+    "description": "宫中侍女，素色汉服，温婉恭敬"
+  },
+  "minister": {
+    "name": "大臣",
+    "ref": "minister_ref.png",
+    "fixed_prompt": "Tang dynasty minister, official robes with jade belt, scholarly appearance",
+    "description": "朝廷大臣，官服玉带，文人气质"
+  }
+}

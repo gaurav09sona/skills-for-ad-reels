@@ -1,0 +1,68 @@
+{
+  "author": {
+    "name": "lxgic studios",
+    "email": "contact@lxgic.com",
+    "url": "https://lxgic.com"
+  },
+  "bin": {
+    "ai-animation": "dist/cli.js"
+  },
+  "bugs": {
+    "url": "https://github.com/LXGIC-Studios/ai-animation/issues"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "openai": "^4.73.0",
+    "ora": "^5.4.1"
+  },
+  "description": "AI-powered CSS animation generator - create keyframes and Framer Motion configs with GPT",
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/LXGIC-Studios"
+  },
+  "homepage": "https://github.com/LXGIC-Studios/ai-animation",
+  "keywords": [
+    "ai",
+    "anthropic",
+    "automation",
+    "claude",
+    "clawdbot",
+    "cli",
+    "copilot",
+    "css-animation",
+    "cursor",
+    "developer-tools",
+    "devtools",
+    "gpt",
+    "keyframes",
+    "mobile-first",
+    "motion-design"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "@lxgicstudios/ai-animation",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LXGIC-Studios/ai-animation.git"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "types": "./dist/index.d.ts",
+  "version": "1.0.0"
+}

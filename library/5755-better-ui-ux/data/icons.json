@@ -1,0 +1,76 @@
+{
+  "iconSets": {
+    "lucide": {
+      "name": "Lucide",
+      "cdn": "https://unpkg.com/lucide@latest",
+      "npm": "lucide",
+      "style": "thin strokes, geometric, consistent",
+      "bestFor": ["minimal", "clean", "modern", "saas", "corporate"],
+      "variants": ["outline"],
+      "animatedSupport": "CSS transitions on stroke-dasharray"
+    },
+    "phosphor": {
+      "name": "Phosphor",
+      "cdn": "https://unpkg.com/@phosphor-icons/web@2.0.3",
+      "npm": "@phosphor-icons/react",
+      "style": "expressive, multiple weights, friendly",
+      "bestFor": ["playful", "creative", "gaming", "consumer"],
+      "variants": ["thin", "light", "bold", "fill", "duotone"],
+      "animatedSupport": "Weight transitions, CSS morphing"
+    },
+    "tabler": {
+      "name": "Tabler Icons",
+      "cdn": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest",
+      "npm": "@tabler/icons",
+      "style": "extensive variety, consistent stroke, professional",
+      "bestFor": ["dashboard", "data-heavy", "enterprise", "creative"],
+      "variants": ["outline", "filled"],
+      "animatedSupport": "SVG stroke animations"
+    }
+  },
+  "mappings": {
+    "fintech": { "set": "phosphor", "reason": "Phosphor offers a clean, technical look ideal for financial data and interfaces." },
+    "saas": { "set": "lucide", "reason": "Lucide is the industry standard for modern SaaS, offering high legibility and consistency." },
+    "creative": { "set": "tabler", "reason": "Tabler provides a vast variety of icons suitable for creative and diverse tools." },
+    "minimal": { "set": "lucide", "reason": "Lucide's thin strokes and geometric shapes fit perfectly with minimal design." },
+    "game": { "set": "phosphor", "reason": "Phosphor's 'duotone' and 'fill' variants work great for immersive gaming UIs." },
+    "corporate": { "set": "lucide", "reason": "Lucide's professional and neutral style suits corporate environments." },
+    "luxury": { "set": "lucide", "reason": "Lucide's refined strokes complement luxury aesthetics." },
+    "elegant": { "set": "lucide", "reason": "Clean lines pair well with elegant typography." },
+    "tech": { "set": "tabler", "reason": "Tabler's technical precision suits developer tools." },
+    "health": { "set": "phosphor", "reason": "Phosphor's friendly weight options feel approachable." },
+    "education": { "set": "lucide", "reason": "Lucide's clarity works well for learning platforms." }
+  },
+  "animatedIcons": [
+    {
+      "name": "loading-spinner",
+      "description": "Animated spinning loader using CSS rotation",
+      "css": "@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } } .icon-spin { animation: spin 1s linear infinite; }",
+      "usage": "Add class 'icon-spin' to any Lucide/Phosphor icon element"
+    },
+    {
+      "name": "hover-bounce",
+      "description": "Subtle bounce on hover using CSS transform",
+      "css": "@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } } .icon-bounce:hover { animation: bounce 0.4s ease; }",
+      "usage": "Add class 'icon-bounce' to interactive icon elements"
+    },
+    {
+      "name": "draw-in",
+      "description": "SVG stroke draw-in animation using stroke-dasharray",
+      "css": ".icon-draw { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 0.6s ease; } .icon-draw.visible { stroke-dashoffset: 0; }",
+      "usage": "Add class 'icon-draw' to SVG icons, trigger with IntersectionObserver"
+    },
+    {
+      "name": "pulse",
+      "description": "Gentle pulse animation for attention",
+      "css": "@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } } .icon-pulse { animation: pulse 2s ease-in-out infinite; }",
+      "usage": "Add class 'icon-pulse' for notification or status icons"
+    },
+    {
+      "name": "morph-circle",
+      "description": "Circle morph effect for state changes",
+      "css": ".icon-morph { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); } .icon-morph:hover { transform: scale(1.1) rotate(5deg); }",
+      "usage": "Add class 'icon-morph' for interactive icon transitions"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Video to Lottie"
+  short_description: "将动作 MP4 转成内嵌 Lottie JSON"
+  default_prompt: "Use $video-to-lottie to convert action MP4 files into embedded Lottie JSON files with matting, previews, and reports."
+policy:
+  allow_implicit_invocation: true

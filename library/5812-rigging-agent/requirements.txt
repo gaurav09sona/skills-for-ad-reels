@@ -1,0 +1,2 @@
+# rigging-agent has no third-party dependencies
+# (stdlib only — json, argparse, pathlib, datetime, re)

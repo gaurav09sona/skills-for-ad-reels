@@ -1,0 +1,4 @@
+interface:
+  display_name: "纸雕故事动画制作包"
+  short_description: "把观点、主题或动画描述转为完整纸雕故事动画制作方案。"
+  default_prompt: "Use $paper-video to turn this idea into a complete paper-sculpture story video production package."

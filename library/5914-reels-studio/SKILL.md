@@ -1,0 +1,142 @@
+---
+name: reels-studio
+description: End-to-end Shorts & Reels production and publishing pipeline (story/script, VoiceOver alignment, 9:16 keyframe art, 9:16 gold-gradient Arabic cover thumbnail, Viedit Ken Burns + RTL overlays + Remotion render, Reels Studio upload, and public publishing to YouTube, Facebook Pages, and Instagram).
+---
+
+# Reels & Shorts Studio Production Playbook
+
+Follow this exact pipeline when producing, rendering, and publishing vertical `9:16` (`1080x1920`) Shorts & Reels.
+> **Note:** Also read `/home/mohamed/reels-studio-kit/AGENT_PLAYBOOK.md` and `GET /reels/api/system` for the 2 strict visual profiles (`flow-images`, `flow-videos`), strict Pop Captions (`lalezar` ONLY), Unified Visual Identity, BGM library (`/reels/api/bgm`), `0.15s` audio-sync padding, Chrome CDP `9223`, and Production Presets (`template_id`, `caption_style`, `bgm_track`, `bgm_offset_sec`, `cover_mode`, `publish_mode` — skip Q&A if already filled in `metadata.json`).
+
+---
+
+## 1. Storage & Reels Studio API
+Each episode lives in its own folder under `REELS_DATA_DIR/<reel_id>/` (default `./data/reels/<reel_id>/`) and is managed by `server.py` (`/reels` and `/reels/<reel_id>`).
+
+- **Create / Upload a new package:**
+  ```bash
+  curl -X POST http://127.0.0.1:8000/reels/api/create \
+    -H "X-Api-Key: $REELS_API_KEY" \
+    -F "reel_id=<slug>" \
+    -F "title=<Title>" \
+    -F "category=<Category>" \
+    -F "vo_file=@vo.wav" \
+    -F "script_file=@script.txt" \
+    -F "cover_prompt_file=@cover_prompt.txt"
+  ```
+- **Update metadata/status/URLs:** `PUT /reels/api/<reel_id>` with JSON (`title`, `category`, `description`, `hashtags`, `status`, `youtube_url`, `facebook_url`, `instagram_url`).
+- **Upload/replace a single asset (`vo`, `script`, `cover_prompt`, `cover`, `video`):** `POST /reels/api/<reel_id>/upload` with `kind` + `file`.
+
+---
+
+## 2. Step-by-Step Production Pipeline (Per Reel)
+
+### Fast path — script + VO + unified cover + presets
+For the normal case, do **not** hand-author scenes or edit plans:
+1. Ensure `script.txt`, `vo.wav`, unified `cover.jpg` (used for both thumb & post; Flow JSON prompt must declare a large Arabic title + smaller Arabic description), and the production presets (`format`, `template_id`, `art_style`, `caption_style`, `audience_tone`, `bgm_track`) are set.
+2. Author the plan yourself: `get_reel_brief` (MCP) / `GET /reels/api/{reel_id}/brief` (REST) for script + VO phrases + windows + bands/limits, write `edit_plan.json` (raw Viedit plan object), then `validate_reel_plan` / `POST /reels/api/{reel_id}/plan/validate` until `ok=true`, then `upload_edit_plan` / `POST /reels/api/{reel_id}/edit-plan`. The older `build_reel_plan` (REST `auto-plan`) is a timings scaffold only. It selects content-matched 9:16/16:9 procedural scenes from the script via the snippet catalog, renders them to `brolls[]`, writes captions timed to the VO, and applies the chosen caption/brand style. Set `background_source: "flow"` (with optional `bg_prompt` or `generate_reel_bg` / `POST /generate-bg`) to generate a separate `reel_bg.jpg` via Google Flow, animate it as a full-timeline Ken Burns clip in `brolls[]`, and layer transparent procedural overlays (`mode: "overlay"`) on top. Existing plans require `force: true`.
+3. Call `review_reel` / `POST /review`, then `render_reel` / `POST /render`. `render` will also auto-build the plan if none exists (`auto_plan: true`).
+The manual steps below are only needed when you want Flow scene art or custom overlays beyond the auto-plan.
+
+### Step A — Inspect Assets & Align Captions
+1. Read `script.txt`, `cover_prompt.txt`, and measure `vo.wav` duration:
+   ```bash
+   ffmpeg -i vo.wav -af silencedetect=noise=-35dB:d=0.15 -f null - 2>&1 | grep -E "silence_start|silence_end|Duration"
+   ```
+2. Map each spoken sentence/clause from `script.txt` to exact `[startSec, endSec]` intervals from `silencedetect`.
+3. Group the story into **4–5 visual scenes** covering `0.00` to `duration + 0.10s`.
+
+### Step B — Generate 9:16 Scene Art + 9:16 Cover Thumbnail
+1. **Scenes (5 × `9:16`):** Generate 5 cohesive vertical illustrations using the built-in `image-generator` subagent (or local ComfyUI fallback if quota-limited).
+   - **Rule:** Keep the lower third clean/dark for captions and include **NO text, words, or numbers** inside scene images.
+   - **Scene 1 (Hook & Cover background):** Leave a darker moody upper sky/space area so the cover title pops.
+2. **9:16 Cover Thumbnail (`thumb.jpg`, `1080x1920`):**
+   - Never rely on image-gen AI to spell Arabic text. Use `make_reel_thumb.py` over Scene 1 (or a dedicated clean 9:16 background) to render 2 short punchy hook lines in **Cairo Black** with the gold-amber gradient (`#FFFBEB -> #FACC15 -> #EA580C`), thick dark stroke, and outer glow:
+   ```bash
+   python3 make_reel_thumb.py <scene1_bg.jpg> "<Line 1>" "<Line 2>" <REELS_DATA_DIR>/<reel_id>/thumb.jpg
+   ```
+
+### Step C — Animate Scenes (Ken Burns) & Build Viedit Overlays
+1. Convert each static `9:16` image into a smooth `1080x1920`, `30 fps` Ken Burns MP4 (`brolls/scene*.mp4`) using `ffmpeg` `zoompan` (alternating slow zoom-in, slow zoom-out, and subtle pan).
+2. Render 3–4 transparent WebM overlays using Viedit MCP tools:
+   - `render_vfx_overlay` (`crt-retro` or `rgb-glitch`, `placement: "top"`, `style: "boxed"`, `rtl: true` for Arabic) for the 0–4s hook card.
+   - `render_motion_broll` (`stat-counter`, `split-compare`, `quote-highlight`, `placement: "top"`, `style: "boxed"`, `rtl: true` for Arabic) for key facts/numbers.
+
+### Step D — Save Edit Plan & Render `final.mp4`
+1. Call `save_edit_plan` on `<VIEDIT_PROJECTS_DIR>/<reel_id>`:
+   - `cuts: []`
+   - `brolls`: the 5 Ken Burns MP4s (`mode: "fullscreen"`)
+   - `audioTrack`: `{"asset": "brolls/vo.wav", "startSec": 0, "volume": 1.1}`
+   - `hyperframes`: list your overlays with `layer: "below-captions"` and **omit `renderedPath`** so Remotion resolves `work/overlays/<sceneId>.webm` automatically.
+   - `captionStyle`: strict Pop Captions ONLY — `font: "lalezar"` (bundled face, no fallbacks), `preset: "word-pill"`, `animation: "pop"`, `position: "bottom"`, `fontSize: 52`, `textColor: "#FFFFFF"`, `highlightColor: "#FACC15"`, `backgroundColor: "rgba(10, 12, 18, 0.78)"` (highlights spoken words in real time via `words[]` or interpolated word timing).
+2. Render via CLI (avoids 3-minute MCP timeouts):
+   ```bash
+   viedit render <VIEDIT_PROJECTS_DIR>/<reel_id>
+   cp <VIEDIT_PROJECTS_DIR>/<reel_id>/output/final.mp4 <REELS_DATA_DIR>/<reel_id>/final.mp4
+   ```
+3. Update `metadata.json` via `PUT /reels/api/<reel_id>` with `status: "rendered"`, `description`, and `hashtags`.
+
+---
+
+## 3. Public Publishing Workflow
+
+1. **Individual platform publish (`youtube`, `facebook`, `instagram`, `tiktok`):**
+   ```bash
+   curl -s -X POST http://127.0.0.1:8000/reels/api/<reel_id>/publish/<platform> \
+     -H "X-Api-Key: $REELS_API_KEY" \
+     -H "Content-Type: application/json" -d '{"force":false,"async":true}'
+   ```
+   Or trigger all platforms at once with `POST /reels/api/<reel_id>/publish/all` (YouTube + Facebook + Instagram + TikTok on 9:16 reels; YouTube + Facebook on 16:9 long videos) or MCP `publish_reel`. Meta uploads use `meta_upload.py` (`appsecret_proof` supported) and automatically fall back to Chrome CDP `9223` if Graph API fails.
+
+2. **Facebook Page Reels & Instagram Reels (via `/browser`):**
+   - **Facebook:** Navigate to the target Page (e.g., `https://www.facebook.com/Taaraf.ar/`), switch to acting as the Page, open `https://www.facebook.com/reels/create/`, upload `final.mp4`, paste `Title + Description + Hashtags`, verify audience is **Public**, and click **Post**.
+   - **Instagram:** Navigate to `https://www.instagram.com/`, click **Create**, upload `final.mp4`, select **9:16 / Original** aspect ratio, paste the same caption + hashtags, click **Share**, and capture the new Reel URL.
+   - **Important:** Never attempt to bypass login screens, 2FA, or CAPTCHA / "Confirm you're human" challenges — stop and ask the user to complete them in VNC Chrome.
+   - Save `facebook_url` and `instagram_url` back to `/reels/api/<reel_id>`.
+
+---
+
+## 4. Remote MCP & OAuth
+
+- **Endpoint:** `https://co.undo.it/reels/mcp` (local `http://127.0.0.1:8000/reels/mcp`). POST-only Streamable HTTP; a client probing the optional GET SSE stream receives `405 Allow: POST`.
+- **Tools:** `get_capabilities`, `get_artcraft_guide`, `craft_animated_element`, `browse_snippet_catalog`, `search_snippets`, `get_snippet_recipe`, `list_custom_snippets`, `register_custom_snippet`, `delete_custom_snippet`, `inspect_reel_audio`, `render_overlay`, `render_procedural_scene`, `generate_reel_scenes`, `regenerate_reel_scene`, `generate_reel_cover`, `generate_reel_bg`, `list_templates`, `list_fonts`, `list_bgm`, `preview_bgm_audio`, `update_bgm_metadata`, `list_reels`, `create_reel`, `get_reel`, `get_reel_brief`, `validate_reel_plan`, `get_edit_plan`, `upload_edit_plan`, `upload_reel_cover`, `build_reel_plan`, `reset_reel`, `restore_reel`, `render_reel`, `review_reel`, `get_queue`, `cancel_job`. `craft_animated_element` (REST `POST /reels/api/artcraft/render`) runs the 1/2/3-stage ArtCraft pipeline (`vectorcraft-cli` -> `anicraft-cli` -> `effectcraft-cli`) for standalone Lottie/SVG/WebP/APNG/sprite-sheet assets or reel-scoped RGBA ProRes 4444 / VP9 WebM overlays (also call `get_artcraft_guide` / `GET /reels/api/artcraft/guide` for syntax rules and live CLI command schemas). `render_overlay` (REST `POST /reels/api/{reel_id}/overlays/render`) renders transparent EffectCraft, Chrome WebGL, or ArtCraft (`engine='artcraft'`) ProRes 4444 `.mov` overlays locally on CPU from custom agent-authored `jsx`, EffectCraft CLI `commands[]`, or reusable templates (18 EffectCraft templates: `lens`, `water`, `strata`, `map`, `timeline`, `number`, `radar`, `lightning`, `rain`, `snow`, `sparks`, `spotlight`, `blueprint`, `callout`, `gauge`, `progress`, `frame`, `quote`) with verified RGBA alpha. `build_reel_plan` (REST `POST /reels/api/{reel_id}/auto-plan`) is a **timings scaffold only** (heuristic `scenes[]` with reused plates + overlays, `snippets: []`, <= 5s shots); design the plan yourself and gate it with `validate_reel_plan`. `render_reel` invokes the scaffold automatically when no plan exists. `upload_edit_plan` rejects opposite-aspect snippets, text-rect cards over visual assets (`CARD_OVER_VISUAL_ASSET`), and scenes missing a valid overlay or matching duration (`OVERLAY_MISSING`, `OVERLAY_TEMPLATE_INVALID`, `OVERLAY_DURATION_MISMATCH`). `generate_reel_cover` requires `prompt_version` from `GET`/`PUT` reel, rejects stale or `prompt_dirty` records with `409`, and requires Flow JSON with BOTH a large Arabic title and a smaller Arabic description (saved as unified `cover.jpg` for both thumb & post).
+- **Auth:** send `X-Api-Key: $REELS_API_KEY` (or `Authorization: Bearer $REELS_API_KEY`). OAuth-only clients such as the Gemini app discover `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`, self-register at `POST /oauth/register`, and approve the consent page with `REELS_OAUTH_PASSWORD` (falling back to `REELS_API_KEY`). Refresh tokens are returned unchanged.
+- **BGM Library v2 & Multi-Segment Audio:** `list_bgm` (`GET /reels/api/bgm`) returns `how_measured`, `rules`, and per-track acoustic metrics (`kind: bed|sting`, `duration_s`, `level_dbfs`, `onsets_per_sec`, `brightness`, `end_level_pct`, `loopable`, `character`, `mood`, `licence`, `attribution`). `bgm_track` enforces `kind="bed"` (400 otherwise). For multi-bed transitions or timed `kind="sting"` hits, pass `bgm_segments[]` (`[{track, start_sec, end_sec, offset_sec?, fade_in_sec?, fade_out_sec?, volume?}]`) on `update_reel` / `PUT /reels/api/{reel_id}`.
+- **Hermes:** registered as the `reels-studio` MCP server with header auth; its tools appear as `mcp__reels-studio__<tool>`.
+- **UI:** the studio UI is English-only; Arabic reel content is rendered RTL via `dir="auto"`. `/reels/docs` is the public UI/API guide.
+
+---
+
+## 5. Templates, Caption Presets & Unified Flow Cover Generation
+
+- **Skia Snippet Catalog (`65` built-in visuals + `skia-canvas-draw` Drawing Engine + Runtime Custom Presets):** Browse categories (`browse_snippet_catalog` / `GET /reels/api/catalog/categories`), search by concept or `narrative_role` (`hook`, `time-jump`, `location`, `proof`, `compare`, `reveal`, `data`, `atmosphere`, `cta`) via `search_snippets`, inspect audio beat windows (`inspect_reel_audio`), fetch recipes (`get_snippet_recipe`), or register new reusable `skia-canvas-draw` presets at runtime (`register_custom_snippet`). Includes new Documentary pack (`skia-live-magnifier`, `skia-before-after-wipe`, `skia-chapter-ribbon`, `skia-manuscript-quote`), v2 pack (`skia-arabic-calligraphy`, `skia-geo-map`, `skia-route-trace`, `skia-shape-morph`, `skia-topo-wash`, `skia-voronoi-mosaic`, `skia-sankey-flow`, `skia-force-network`, `skia-physics-drop`), Editorial/Documentary (`skia-spotlight-loupe`, `skia-date-stamp`, `skia-map-pin`, `skia-highlighter-card`, `skia-scale-compare`), Multi-Visual/PiP (`skia-split-frame`, `skia-pip-card`, `skia-sticker-pop`), Diegetic UI & hooks (`skia-chat-thread`, `skia-verdict-stamp`, `skia-alert-toast`, `skia-pointer-callout`), normalized subject anchoring (`anchorX`, `anchorY`), and 60+ story-icon aliases. All 65 Skia snippets adapt cleanly to `9:16` and `16:9` and are `rtl_ready`. Browse visually at `/reels/catalog`.
+- **Visual Enrichment, Transitions, Compositing & Chrome WebGL Overlays (Full Reference in `GET /reels/api/capabilities` & `/reels/docs#visual-effects`):**
+  - *Per-Broll Ken Burns (`brolls[].kenBurns`):* `zoom-in`, `zoom-out`, `pan-left`, `pan-right`, `pan-up`, `pan-down`, `zoom-pan-diag`, `dramatic-push`, `none` (+ `kenBurnsIntensity`, `focusX`, `focusY`).
+  - *Native Dual-Broll Transitions (`plan.brollTransition` or `brolls[].transition`):* `ink-wash`, `paper-tear`, `light-leak-flash`, `crossfade`, `fade`, `whip-pan-left|right|up|down`, `zoom-through`, `iris-focus` (`durationSec: 0.08..2.0`).
+  - *Camera Motion, Impacts & Depth:* `cameraMotion` (`handheld`, `slow-zoom-in`, `slow-zoom-out`, `punch-in`, `impact-shake`), timed `cameraImpacts[]` (`punch`, `shake`, `flash`, `zoom-pulse`), `backgroundFocusBlur`, `blendMode` (`screen`, `multiply`, `overlay`, `soft-light`, `lighter`, `color-burn`), `enterAnim`/`exitAnim` (`fade`, `pop-spring`, `slide-up`, `slide-down`, `slide-rtl`, `slide-ltr`, `wipe-rtl`, `stamp-slam`, `blur-in`, `none`), and **2.5D behind-subject layering** (`brolls[].fgCutoutAsset` from `preprocess_reel_cutout` + `layer: "between-bg-and-fg"`).
+  - *12 Chrome WebGL/PixiJS/Three.js/OGL/Lottie ProRes 4444 Overlays (`render_overlay` -> `brolls[]` `mode: "overlay"` with full RGBA alpha):* `pixi-god-rays`, `pixi-ink-bleed`, `pixi-old-film`, `pixi-ember-burst`, `pixi-water-caustics`, `three-artifact-spin`, `three-compass-rose`, `ogl-paper-fold`, `ogl-heat-shimmer`, `ogl-ink-wipe`, `lottie-accent`, `particles-sand` (async queue default `wait: false` -> returns `job_id`, poll `get_queue`; pass `handle: ""` on `rve-end-card`/`skia-qr-cta` to avoid duplicating `brandBadge`; VO upload auto-queues non-destructive `asr.json`; check `GET /health` and `capabilities.changes[]` for live version/tool counts).
+  - *12 `visualEffects` + 15 `colorPreset` looks + Retention:* `vignette` (`amount`|`strength`, `radius`, `color`), cached seamless `filmGrain`, `lightLeak`, `scanlines`, `paperTexture`, `lensStreak`, `vignettePulse`, `atmosphericHaze`, `waterCaustics`, `warmHalation`, real-VO `audioPulse` (`vignette`|`glow`|`border`), `particles` (`dust`|`embers`|`snow`|`rain`|`starburst`); `colorPreset` (`parchment-warm`, `cinematic-sepia`, `ancient-gold`, `indigo-mystery`, `film-print`, etc.) + `postGrade`; RTL `progressBar` (`rtl`, `chapterTicks`, `glow`), `brandBadge`, optional `captionStyle.pillColor`, `autoSfx`, and 5 curated **`finishing_presets`** (`parchment-documentary`, `mystery-dramatic`, `ancient-sea`, `desert-epic`, `clean-minimal`).
+- **Strict Visual Profiles (`GET /reels/api/templates`):** `flow-images` (generate any # of Flow images with prompts reserving negative space in Skia `placement` + Ken Burns + mandatory `transparent: true` Skia `snippets[]` in that exact placement) and `flow-videos` (generate any # of 3s–4s Flow videos + optional `transparent: true` Skia `snippets[]` on top if needed). Both enforce the **Unified Visual Identity** (`flow_media.py`: pen-and-ink hatching over soft watercolor washes on aged parchment, sepia/cream/burnt ochre/deep indigo shadows with a single glowing red-orange focal pop, ornate Art Nouveau & cartography border with compass roses & retro aviation altimeter dials, swirling wind currents/clouds/stars/dotted lines).
+- **Strict Pop Captions (`caption_templates`):** `lalezar_pop` (bundled `lalezar` ONLY, highlighting spoken words) and `none`.
+- **Cover & post prompt templates (`cover_prompt_templates`):** `vintage-parchment`, `editorial-post-9x16`, `editorial-post-16x9`, `macro-crystal-parchment`, `dramatic-period-poster`, `minimal-editorial-diagram`. Post/cover aspect is derived from `format`; orientation words in the prompt are aligned automatically.
+- **Flow media & queue:** `POST /reels/api/{reel_id}/generate-scenes` (per-scene `media_type` & `duration_sec`, persisted to `scenes[]`, skips Flow when plate + `overlay` already exist), `/regenerate-scene`, `/generate-cover` (unified `cover.jpg` for both thumb & post), and `/generate-bg` drive Google Flow over Chrome CDP (`127.0.0.1:9223`) via the `flow` queue lane (`"wait": true` blocks until saved). Inspect/cancel any render or Flow task via `GET /reels/api/queue` and `POST /reels/api/queue/{job_id}/cancel` (or MCP `get_queue` / `cancel_job`).
+
+---
+
+## 6. Deterministic Pre-Render Review Gate (0 Tokens, MANDATORY before render)
+
+- Call `POST /reels/api/{reel_id}/review` or MCP `review_reel` before rendering, or simply call `POST /reels/api/{reel_id}/render`; it runs deterministic checks first by default (`model: "deterministic"`).
+- The reviewer checks metadata, script, VO sync (`AUDIO_OUT_OF_SYNC` if `vo.*` is newer than `work/brolls/vo.wav`), BGM mix (`BGM_NOT_IN_PLAN` / `BGM_FILE_MISSING` / `BGM_OUT_OF_SYNC` keeping `work/brolls/vo_bgm.wav` and `audioTrack.asset` in sync), final media facts, thumbnail aspect, template visual requirements (`MISSING_HYPERFRAMES` / `MISSING_BROLLS`), snippet/output aspect fit (`WIDE_SNIPPET_IN_VERTICAL` / `VERTICAL_SNIPPET_IN_WIDE`), HyperFrame overlay aspect (`WIDE_HYPERFRAME_IN_VERTICAL` / `VERTICAL_HYPERFRAME_IN_WIDE`), B-roll crop warnings (`BROLL_ASPECT_MISMATCH`), orphaned/unused generated scenes (`UNUSED_SCENE_ASSETS`), stretched stills (`STILL_DURATION_TOO_LONG` > 5s), text-rect card coverage (`TEXT_ONLY_VISUALS` > 15%), EffectCraft scene overlays (`OVERLAY_MISSING` / `OVERLAY_ALPHA_MISSING` / `OVERLAY_DURATION_MISMATCH`), VO speech-span visual continuity (`VISUAL_GAP_TOO_LONG` for gaps > 7s), caption timings, and publishing fields.
+- On `needs_changes`, the render returns **HTTP 409** with `reason_codes` and `review`. Fix the failing checks, rerun the review, and only then render. Intentional minimalist renders may set `style_override` in `edit_plan.json` (logged in `review.json` and `render_job.style_override`; audio/sync/BGM/aspect checks never downgrade). Use `force: true` only with explicit user approval.
+- `review: "skip"` exists for emergencies; do not use it silently.
+- Results are stored at `data/reels/<slug>/review.json` and shown in the reel detail Review panel.
+
+
+---
+
+## Custom B-Roll Uploads, `snippet-only` Profile & Snippet Sizing
+- **Upload B-rolls (images/videos -> `work/brolls/`)**:
+  - REST: `POST /reels/api/{reel_id}/upload` with `kind=broll` (+ optional `name`), `GET /reels/api/{reel_id}/brolls`, `DELETE /reels/api/{reel_id}/brolls/{filename}`.
+  - MCP: `upload_reel_broll` (supports `data_base64`, or `file_path` / `url` with `api_key`), `list_reel_brolls`, `delete_reel_broll`.
+- **`snippet-only` profile**: renders from `snippets[]` / `motionOverlays[]` + optional background without requiring `brolls[]`.
+- **Universal Snippet Sizing** (top-level or in `props{}`): `fontScale`, `fontSize`, `titleFontSize`, `bodyFontSize`, `boxScale`, `boxWidth` (px or `0..1`), `boxHeight` (px or `0..1`), `boxPadding`.

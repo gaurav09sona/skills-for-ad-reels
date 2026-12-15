@@ -1,0 +1,23 @@
+# Örnek manifest; özel dosya/yol/kişisel veri public repoya eklenmez.
+project_id: ""
+style_version: ""
+palette: [] # role, hex
+assets:
+  - id: CHAR01
+    type: "character | prop | environment | fx | style | motion | layout | audio"
+    version: v01
+    status: DRAFT # DRAFT, APPROVED, RETIRED
+    local_file: ""
+    sha256: ""
+    reference_role: ""
+    source_url: ""
+    rights_and_consent: "NOT_VERIFIED"
+    approved_by: ""
+    visual_locks: []
+    allowed_shots: []
+    state_variants: []
+    views: []
+    conflicting_references: []
+    movement_test:
+      status: NOT_VERIFIED
+      evidence: ""
