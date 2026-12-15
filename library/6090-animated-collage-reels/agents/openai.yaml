@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animated Collage Reels"
+  short_description: "Turn a topic into a fully animated paper-collage reel"
+  default_prompt: "Use $animated-collage-reels to make a fully animated reel about why a long to-do list feels exhausting."

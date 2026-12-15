@@ -1,0 +1,177 @@
+{
+  "palettes": {
+    "midnight-amber": {
+      "bgDark": "#0b1020",
+      "bgLight": "#f7f2e7",
+      "ink": "#1a1625",
+      "accent1": "#fbbf24",
+      "accent2": "#38bdf8",
+      "danger": "#fb7185",
+      "mint": "#34d399"
+    },
+    "forest-coral": {
+      "bgDark": "#0d1b18",
+      "bgLight": "#f4f1ea",
+      "ink": "#14211d",
+      "accent1": "#fb7185",
+      "accent2": "#34d399",
+      "danger": "#ef4444",
+      "mint": "#6ee7b7"
+    },
+    "cobalt-tangerine": {
+      "bgDark": "#0f172a",
+      "bgLight": "#faf5ef",
+      "ink": "#1e1b2e",
+      "accent1": "#fb923c",
+      "accent2": "#60a5fa",
+      "danger": "#f43f5e",
+      "mint": "#2dd4bf"
+    },
+    "obsidian-violet": {
+      "bgDark": "#110e1c",
+      "bgLight": "#f5f3ff",
+      "ink": "#1e1633",
+      "accent1": "#a78bfa",
+      "accent2": "#f472b6",
+      "danger": "#fb7185",
+      "mint": "#34d399"
+    },
+    "daylight-emerald": {
+      "bgDark": "#064e3b",
+      "bgLight": "#f4efe6",
+      "ink": "#18181b",
+      "accent1": "#f97316",
+      "accent2": "#10b981",
+      "danger": "#e11d48",
+      "mint": "#34d399"
+    },
+    "meadow-terracotta": {
+      "bgDark": "#1b3a2b",
+      "bgLight": "#fbf6eb",
+      "ink": "#261a14",
+      "accent1": "#ea580c",
+      "accent2": "#16a34a",
+      "danger": "#e11d48",
+      "mint": "#34d399"
+    },
+    "paradox-crimson": {
+      "bgDark": "#0f0a19",
+      "bgLight": "#fbf5eb",
+      "ink": "#1a1426",
+      "accent1": "#f43f5e",
+      "accent2": "#06b6d4",
+      "danger": "#e11d48",
+      "mint": "#34d399"
+    },
+    "cinema-archive": {
+      "bgDark": "#0c0e12",
+      "bgLight": "#f3ead8",
+      "ink": "#171614",
+      "accent1": "#e2a84b",
+      "accent2": "#5ba4cf",
+      "danger": "#e11d48",
+      "mint": "#34d399"
+    }
+  },
+  "templates": {
+    "character-story": {
+      "name": "Character Story & Callback",
+      "best_for": "Personal hooks, psychology, habits, relatable comedy, storytelling Shorts",
+      "opener_style": "character-acting",
+      "stage_world": "dusk-room",
+      "character_look": "leo",
+      "default_palette": "midnight-amber",
+      "style_arc": ["character-acting", "collage-25d", "sketch-notebook", "editorial-motion", "spatial-3d", "character-acting"],
+      "transition_signature": ["paper_tear", "flash_cut", "shutter_split", "zoom_through", "iris_wipe"],
+      "camera_signature": ["push_in", "pan_right", "pull_out", "pan_left"]
+    },
+    "stick-figure-acting": {
+      "name": "Expressive Non-Robotic Stick Figure",
+      "best_for": "Bright daylight physical comedy, What-If premises, habit/productivity explainers with charcoal-ink stick-figure acting",
+      "opener_style": "character-acting",
+      "stage_world": "studio-clean",
+      "character_look": "pip",
+      "default_palette": "daylight-emerald",
+      "style_arc": ["character-acting", "sketch-notebook", "editorial-motion", "collage-25d", "spatial-3d", "character-acting"],
+      "transition_signature": ["whip_pan", "shutter_split", "paper_tear", "zoom_through", "iris_wipe"],
+      "camera_signature": ["push_in", "pan_left", "pull_out", "pan_right"]
+    },
+    "editorial-explainer": {
+      "name": "Editorial Vox & Proof",
+      "best_for": "History, business breakdowns, viral essays, surprising comparisons",
+      "opener_style": "collage-25d",
+      "character_look": "aria",
+      "default_palette": "cobalt-tangerine",
+      "style_arc": ["collage-25d", "editorial-motion", "sketch-notebook", "character-acting", "spatial-3d"],
+      "transition_signature": ["paper_tear", "shutter_split", "whip_pan", "zoom_through"],
+      "camera_signature": ["pan_right", "push_in", "pan_left", "pull_out"]
+    },
+    "blueprint-breakdown": {
+      "name": "Blueprint Mechanism Breakdown",
+      "best_for": "How things work, science, engineering, AI/code explainers",
+      "opener_style": "sketch-notebook",
+      "character_look": "sketch",
+      "default_palette": "forest-coral",
+      "style_arc": ["sketch-notebook", "spatial-3d", "editorial-motion", "character-acting", "collage-25d"],
+      "transition_signature": ["whip_pan", "zoom_through", "shutter_split", "paper_tear"],
+      "camera_signature": ["pan_left", "push_in", "pull_out", "pan_right"]
+    },
+    "kinetic-3d-hook": {
+      "name": "Spatial 3D Shock & Impact",
+      "best_for": "High-retention curiosity hooks, architecture, mind-blowing scale reveals",
+      "opener_style": "spatial-3d",
+      "character_look": "aria",
+      "default_palette": "obsidian-violet",
+      "style_arc": ["spatial-3d", "character-acting", "editorial-motion", "collage-25d", "sketch-notebook"],
+      "transition_signature": ["flash_cut", "zoom_through", "iris_wipe", "paper_tear"],
+      "camera_signature": ["pull_out", "push_in", "pan_right", "pan_left"]
+    },
+    "animal-story": {
+      "name": "Animal Fable & Nature",
+      "best_for": "Nature & wildlife stories, habit fables, playful fox/cat mascot explainers",
+      "opener_style": "character-acting",
+      "stage_world": "outdoor-city",
+      "character_look": "fox",
+      "default_palette": "meadow-terracotta",
+      "style_arc": ["character-acting", "collage-25d", "editorial-motion", "sketch-notebook", "spatial-3d", "character-acting"],
+      "transition_signature": ["iris_wipe", "paper_tear", "whip_pan", "zoom_through", "shutter_split"],
+      "camera_signature": ["pan_right", "push_in", "pull_out", "pan_left"]
+    },
+    "what-if-scenario": {
+      "name": "What-If Hypothetical & Split Reality",
+      "best_for": "What-If thought experiments, counterfactual science, timeline escalation, split-screen A-vs-B scenarios",
+      "opener_style": "editorial-motion",
+      "stage_world": "studio-clean",
+      "character_look": "pip",
+      "default_palette": "paradox-crimson",
+      "style_arc": ["editorial-motion", "sketch-notebook", "character-acting", "spatial-3d", "collage-25d", "editorial-motion"],
+      "transition_signature": ["shutter_split", "whip_pan", "zoom_through", "paper_tear", "flash_cut"],
+      "camera_signature": ["push_in", "pan_right", "pull_out", "pan_left"],
+      "story_beats": [
+        "1. Bold 'WHAT IF...?' premise hook + split Reality vs Hypothesis comparison",
+        "2. Immediate chain-reaction diagram (sketch-notebook) showing the first domino",
+        "3. Acted human/character reaction or physical consequence (character-acting)",
+        "4. Macro/3D planetary or systemic scale escalation (spatial-3d)",
+        "5. Surprising twist, aftermath collage & final takeaway"
+      ]
+    },
+    "documentary-film": {
+      "name": "Documentary Film & Archive",
+      "best_for": "Mini-documentaries, historical mysteries, investigative essays, true stories, archival timelines & Ken Burns explainers",
+      "opener_style": "collage-25d",
+      "stage_world": "cinema-archive",
+      "character_look": "aria",
+      "default_palette": "cinema-archive",
+      "style_arc": ["collage-25d", "editorial-motion", "character-acting", "sketch-notebook", "spatial-3d", "editorial-motion"],
+      "transition_signature": ["paper_tear", "shutter_split", "iris_wipe", "zoom_through", "flash_cut"],
+      "camera_signature": ["push_in", "pan_right", "pull_out", "pan_left"],
+      "story_beats": [
+        "1. Cold-open archival hook (collage-25d): date/place stamp, primary artifact or mystery photo under slow Ken Burns push-in",
+        "2. Timeline & verified context (editorial-motion): establish era, key numbers, and documentary lower-third proof",
+        "3. Human perspective (character-acting): ground stakes via witness or researcher silhouette in cinema-archive projector light",
+        "4. Investigative mechanism (sketch-notebook): trace clues, motives, or cause-and-effect on an archival notebook diagram",
+        "5. Scale reconstruction & aftermath (spatial-3d -> editorial-motion): reveal 3D structure/system, then close with a lingering epilogue"
+      ]
+    }
+  }
+}

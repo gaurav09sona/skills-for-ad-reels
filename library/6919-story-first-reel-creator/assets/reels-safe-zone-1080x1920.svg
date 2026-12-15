@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="none"/>
+  <path fill="#ff335522" fill-rule="evenodd" d="M0 0h1080v1920H0zM90 250h770v1250H90z"/>
+  <rect x="90" y="250" width="770" height="1250" fill="none" stroke="#52e36f" stroke-width="6" stroke-dasharray="20 14"/>
+  <g fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="700">
+    <text x="110" y="300">ESSENTIAL CONTENT SAFE AREA</text>
+    <text x="110" y="1550">Remove this overlay before export</text>
+  </g>
+</svg>
+

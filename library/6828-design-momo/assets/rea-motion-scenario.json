@@ -1,0 +1,75 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "/absolute/path/to/your/chrome",
+    "headless": true
+  },
+  "start_url": {
+    "url": "https://www.momo.vn/tro-thu-tai-chinh"
+  },
+  "environment": {
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "device_scale_factor": 1
+    },
+    "locale": "vi-VN",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "color_scheme": "light",
+    "reduced_motion": "no-preference",
+    "service_workers": "block"
+  },
+  "command_timeout_ms": 45000,
+  "actions": [
+    {
+      "step_id": "hero-settle",
+      "action": "wait_for_timeout",
+      "duration_ms": 1200
+    },
+    {
+      "step_id": "scroll-one",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 10000
+    },
+    {
+      "step_id": "scene-one-settle",
+      "action": "wait_for_timeout",
+      "duration_ms": 1800
+    },
+    {
+      "step_id": "scroll-two",
+      "action": "press",
+      "locator": {
+        "kind": "css",
+        "selector": "body"
+      },
+      "key": "PageDown",
+      "timeout_ms": 10000
+    },
+    {
+      "step_id": "scene-two-settle",
+      "action": "wait_for_timeout",
+      "duration_ms": 1800
+    }
+  ],
+  "capture": {
+    "after_each_step": [
+      "screenshot",
+      "url"
+    ],
+    "at_end": [
+      "dom",
+      "accessibility",
+      "screenshot",
+      "url"
+    ],
+    "events": [
+      "page-errors"
+    ]
+  }
+}

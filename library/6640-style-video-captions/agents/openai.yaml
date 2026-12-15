@@ -1,0 +1,4 @@
+interface:
+  display_name: "Style Video Captions"
+  short_description: "Design and burn polished video captions."
+  default_prompt: "Create polished styled captions for this video using its transcript or Whisper tiny."

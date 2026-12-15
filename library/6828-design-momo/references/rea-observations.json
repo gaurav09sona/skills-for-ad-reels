@@ -1,0 +1,123 @@
+{
+  "captured_at": "2026-12-04",
+  "rea_version": "7.0.0",
+  "capture_evidence_id": "ev_3451cf3618ca3473a54fac582c8801d31dad689358ed578e39baba53b6a0e201",
+  "browser": {
+    "cleanup": "terminated-owned-process",
+    "mode": "launch",
+    "process_ownership": "provider-owned",
+    "product": "Chromium",
+    "version": "158.0.8127.107"
+  },
+  "completeness": {
+    "equality_eligible": true,
+    "missing_sections": [],
+    "status": "complete",
+    "truncated_sections": []
+  },
+  "steps": [
+    {
+      "step_index": 0,
+      "step_id": "scenario_start",
+      "action": "goto_start",
+      "status": "completed",
+      "error": null,
+      "elapsed_ms": 6226,
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "screenshot": "assets/reference-motion/00-scenario_start.png"
+    },
+    {
+      "step_index": 1,
+      "step_id": "hero-settle",
+      "action": "wait_for_timeout",
+      "status": "completed",
+      "error": null,
+      "elapsed_ms": 1336,
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "screenshot": "assets/reference-motion/01-hero-settle.png"
+    },
+    {
+      "step_index": 2,
+      "step_id": "scroll-one",
+      "action": "press",
+      "status": "completed",
+      "error": null,
+      "elapsed_ms": 238,
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "screenshot": "assets/reference-motion/02-scroll-one.png"
+    },
+    {
+      "step_index": 3,
+      "step_id": "scene-one-settle",
+      "action": "wait_for_timeout",
+      "status": "completed",
+      "error": null,
+      "elapsed_ms": 1887,
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "screenshot": "assets/reference-motion/03-scene-one-settle.png"
+    },
+    {
+      "step_index": 4,
+      "step_id": "scroll-two",
+      "action": "press",
+      "status": "completed",
+      "error": null,
+      "elapsed_ms": 85,
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "screenshot": "assets/reference-motion/04-scroll-two.png"
+    },
+    {
+      "step_index": 5,
+      "step_id": "scene-two-settle",
+      "action": "wait_for_timeout",
+      "status": "completed",
+      "error": null,
+      "elapsed_ms": 1965,
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "screenshot": "assets/reference-motion/05-scene-two-settle.png"
+    }
+  ],
+  "limitations": [
+    "Event sequence records provider receipt order; simultaneous browser causality is not inferred.",
+    "Network content is retained only when selected; Playwright response-body bytes are API results and are not guaranteed to match wire bytes.",
+    "Request bytes are limited to what Playwright exposes; not_exposed does not establish body absence or multipart file coverage.",
+    "Network content reads settle within 5 seconds each and the observer does not request bodies from unfinished responses.",
+    "Playwright scenario events do not expose request initiator stacks; receipt order does not prove causality.",
+    "Storage values are hashed only after declared-secret redaction.",
+    "Browser host platform and architecture were not observed."
+  ],
+  "unknowns": [
+    "A short desktop replay does not cover all routes, interactions, mobile behavior or every motion timeline."
+  ],
+  "static_summary": "rea-static-summary.json"
+}

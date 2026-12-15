@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>{slug}</title>
+<style>
+  /* Fonts: only from brands/{klien}/fonts/, always font-display: block. */
+  /* @font-face { font-family: "Display"; src: url("../../../brands/{klien}/fonts/Display.ttf"); font-display: block; } */
+  :root { --canvas: #F4F1EA; --ink: #141414; --accent: #FF5A1F; } /* replace with brand-spec.md hex */
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: var(--canvas); }
+  #stage { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script type="module">
+import { track, spring, presets, ease, range, lerp, clamp, mulberry32 } from '../../../scripts/motion.js';
+
+const FPS = 60, DURATION = 15;
+window.FPS = FPS;
+window.DURATION = DURATION;
+window.READY = document.fonts.ready; // Promise.all([...]) if you also wait for images
+
+// Build the DOM once here. seek(t) only sets styles from t: no timers, no transitions, no Math.random.
+const stage = document.getElementById('stage');
+
+window.seek = (t) => {
+  // Example: const x = track(t, 0, [{ t: 0.5, to: 300 }, { t: 2.0, to: 0 }], 'default');
+};
+
+// ?t=2.5 freezes that frame for preview in a normal browser.
+const q = new URLSearchParams(location.search).get('t');
+window.READY.then(() => window.seek(q === null ? 0 : Number(q)));
+</script>
+</body>
+</html>

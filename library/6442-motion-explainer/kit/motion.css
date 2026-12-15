@@ -1,0 +1,234 @@
+/* Motion kit: style tokens, stage, scrubber. */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=block");
+
+:root {
+  /* palette */
+  --paper: #f3efe6;
+  --paper-2: #e9e3d6;
+  --ink: #17171c;
+  --ink-2: #55534d;
+  --muted: #9a958a;
+  --hot: #e2552b;
+  --hot-soft: #f6c9b6;
+  --hot-ink: #a8361a;
+  --cold: #2d5be3;
+  --cold-soft: #c3d1f6;
+  --cold-ink: #1d3c9c;
+  --accent: #f2b632;
+
+  /* type */
+  --font: "Inter Tight", system-ui, sans-serif;
+  --t-hero: 136px;
+  --t-h1: 84px;
+  --t-h2: 56px;
+  --t-body: 40px;
+  --t-small: 28px;
+  --t-label: 22px;
+
+  /* layout */
+  --pad: 120px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0e0e10; }
+
+.stage {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-feature-settings: "tnum" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+}
+.is-render body, .is-render { background: var(--paper); }
+
+/* scenes stack on top of each other; the kit hides all but the first */
+.scene { position: absolute; inset: 0; }
+.scene > svg.full { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* type helpers */
+.hero  { font-size: var(--t-hero); font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; margin: 0; }
+.h1    { font-size: var(--t-h1); font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 0; }
+.h2    { font-size: var(--t-h2); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; margin: 0; }
+.body  { font-size: var(--t-body); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; margin: 0; }
+.small { font-size: var(--t-small); font-weight: 500; color: var(--ink-2); margin: 0; }
+.label { font-size: var(--t-label); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.dim   { color: var(--ink-2); }
+.hot   { color: var(--hot); }
+.cold  { color: var(--cold); }
+.abs   { position: absolute; }
+
+/* svg defaults */
+svg text { font-family: var(--font); fill: currentColor; }
+svg .label { font-size: var(--t-label); }
+
+/* ---------- timeline ---------- */
+.mo-bar {
+  --lane: #1d1d21; --line: #2c2c31; --fg: #e8e6e1; --fg-2: #8f8b83; --head: #ff4d3d;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: #141416; color: var(--fg); border-top: 1px solid var(--line);
+  font: 500 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  user-select: none; -webkit-user-select: none;
+}
+.mo-head { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 12px; }
+.mo-head button {
+  all: unset; cursor: pointer; width: 34px; height: 26px; border-radius: 6px; text-align: center;
+  background: #26262b; color: inherit; font-size: 12px; line-height: 26px;
+}
+.mo-head button:hover { background: #313137; }
+.mo-time { font-size: 13px; min-width: 130px; }
+.mo-where { color: var(--head); }
+.mo-keys { margin-left: auto; color: #5d5a54; }
+
+.mo-tl { display: grid; grid-template-columns: 56px 1fr; padding: 0 12px 10px 0; }
+.mo-names { display: grid; grid-template-rows: 22px; grid-auto-rows: 28px; row-gap: 4px;
+  color: var(--fg-2); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+.mo-names > div { display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; }
+.mo-lanes { position: relative; display: grid; grid-template-rows: 22px; grid-auto-rows: 28px; row-gap: 4px; cursor: ew-resize; }
+.mo-lane { position: relative; background: var(--lane); border-radius: 4px; overflow: hidden; }
+
+.mo-ruler { position: relative; border-bottom: 1px solid var(--line); }
+.mo-ruler i { position: absolute; bottom: 0; height: 5px; border-left: 1px solid #3b3b41; }
+.mo-ruler i.is-major { height: 9px; border-color: #67645d; }
+.mo-ruler u { position: absolute; top: 3px; padding-left: 4px; text-decoration: none; color: var(--fg-2); font-size: 10px; white-space: nowrap; }
+
+.mo-block {
+  position: absolute; top: 0; bottom: 0; padding: 0 8px; display: flex; align-items: center;
+  background: #2c3240; border-right: 1px solid #141416; overflow: hidden; white-space: nowrap;
+}
+.mo-block.is-alt { background: #303746; }
+.mo-block.is-on { background: #3c4a6b; }
+.mo-block b { font-weight: 600; font-size: 12px; }
+
+
+.mo-clip { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: #2f2a24; border: 1px solid #5a4a36; overflow: hidden; }
+.mo-clip.is-est { background: transparent; border-style: dashed; border-color: #4a4640; }
+.mo-clip.is-est b { color: #8a857c; }
+.mo-clip b { display: block; padding: 0 8px; line-height: 22px; font-weight: 500; color: #e9d9c2; white-space: nowrap; }
+.mo-head button.mo-ccbtn { width: auto; padding: 0 8px; font-weight: 700; letter-spacing: 0.04em; }
+.mo-head button.mo-ccbtn.is-on { background: #e8e6e1; color: #141416; }
+.mo-head button.mo-mutebtn { display: inline-flex; align-items: center; justify-content: center; }
+.mo-head button.mo-mutebtn.is-on { background: #5a2a24; color: #ffb4a8; }
+
+/* subtitles, inside the stage so they scale with it */
+.mo-subs { position: absolute; left: 0; right: 0; bottom: 64px; z-index: 50; text-align: center; pointer-events: none; }
+.mo-subs span {
+  display: inline-block; max-width: 70%; padding: 10px 22px; border-radius: 8px;
+  background: rgba(12, 12, 14, 0.62); color: #fff;
+  font: 600 36px/1.25 var(--font); letter-spacing: -0.005em;
+}
+.stage[data-format="vertical"] .mo-subs { bottom: 22%; }
+/* karaoke: the line reads normally; only the word being spoken is tinted (no box, so nothing shifts) */
+.mo-subs em { font-style: normal; color: #fff; }
+.mo-subs em.is-now { color: #ffd166; }
+
+.mo-playhead { position: absolute; top: 0; bottom: -4px; width: 0; pointer-events: none; }
+.mo-playhead::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--head); }
+.mo-playhead i { position: absolute; top: 0; left: -6px; width: 12px; height: 12px; background: var(--head); clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); }
+
+.is-clean .mo-bar { display: none; }
+
+/* ---------- tabs: Story · Storyboard · Motion (kit/board.js) ---------- */
+.mo-tabs {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 11; height: 40px;
+  display: flex; align-items: stretch; gap: 2px; padding: 0 12px;
+  background: #141416; border-bottom: 1px solid #2c2c31; color: #8f8b83;
+  font: 500 12px/1 ui-monospace, "SF Mono", Menlo, monospace; user-select: none; -webkit-user-select: none;
+}
+.mo-tabs-title { display: flex; align-items: center; margin-right: 18px; color: #e8e6e1; font-weight: 600; }
+.mo-tabs button {
+  all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 0 14px;
+  border-bottom: 2px solid transparent; letter-spacing: 0.02em;
+}
+.mo-tabs button:hover { color: #e8e6e1; }
+.mo-tabs button.is-on { color: #e8e6e1; border-bottom-color: #ff4d3d; }
+.mo-tabs kbd { font: inherit; font-size: 10px; color: #5d5a54; border: 1px solid #34343a; border-radius: 3px; padding: 2px 4px; }
+.is-clean .mo-tabs, .is-clean .mo-panel { display: none; }
+
+.mo-panel {
+  position: fixed; left: 0; right: 0; top: 41px; bottom: 172px; z-index: 9; overflow-y: auto; display: none;
+  background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased;
+}
+[data-tab="story"] .mo-story, [data-tab="storyboard"] .mo-board { display: block; }
+.mo-panel code { font: 0.9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper-2); padding: 1px 5px; border-radius: 4px; }
+
+/* story */
+.sb-doc { max-width: 720px; margin: 0 auto; padding: 56px 16px 80px; font-size: 18px; line-height: 1.6; }
+.sb-doc h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 28px; }
+.sb-doc h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hot); margin: 40px 0 10px; }
+.sb-doc h3 { font-size: 20px; margin: 28px 0 8px; }
+.sb-doc p { margin: 0 0 14px; }
+.sb-doc strong { font-weight: 700; }
+.sb-doc ul, .sb-doc ol { margin: 0 0 14px; padding-left: 22px; }
+.sb-doc li { margin: 4px 0; }
+.sb-doc li::marker { color: var(--muted); }
+.sb-empty { color: var(--muted); }
+
+/* storyboard */
+.sb-wrap { max-width: 1280px; margin: 0 auto; padding: 40px 16px 80px; }
+.sb-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 8px; }
+.sb-top h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+.sb-meta { display: flex; gap: 16px; color: var(--ink-2); font: 500 13px ui-monospace, "SF Mono", Menlo, monospace; }
+.sb-dim { color: var(--muted); font: 500 12px ui-monospace, "SF Mono", Menlo, monospace; }
+
+.sb-scene { margin-top: 44px; }
+.sb-scene-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.sb-scene-head h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.sb-num { font: 700 13px ui-monospace, "SF Mono", Menlo, monospace; color: var(--hot); }
+.sb-chip { font: 500 11px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper-2); padding: 3px 7px; border-radius: 4px; color: var(--ink-2); }
+.sb-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; padding-top: 20px; }
+.sb-vo { font-size: 21px; font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; margin: 0 0 22px; text-wrap: pretty; }
+.sb-line { border-radius: 3px; transition: background 0.2s, color 0.2s; }
+.sb-line.is-on { background: var(--hot-soft); color: var(--hot-ink); }
+.sb-silent { color: var(--muted); font-style: italic; }
+.sb-notes { display: grid; gap: 12px; color: var(--ink-2); font-size: 15px; line-height: 1.5; border-top: 1px solid var(--paper-2); padding-top: 16px; }
+.sb-note p { margin: 0 0 8px; }
+.sb-note ul { margin: 0 0 8px; padding-left: 20px; }
+.sb-note li { margin: 3px 0; }
+.sb-k { display: block; font: 700 10.5px/2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.08em; color: var(--muted); }
+.sb-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; position: sticky; top: 16px; }
+.sb-thumb {
+  all: unset; position: relative; display: block; width: 100%; overflow: hidden; cursor: pointer; border-radius: 6px;
+  background: var(--paper-2); box-shadow: 0 0 0 1px rgba(23, 23, 28, 0.12), 0 6px 18px -10px rgba(23, 23, 28, 0.35);
+}
+.sb-thumb:hover, .sb-thumb.is-on { box-shadow: 0 0 0 2px var(--hot), 0 6px 18px -10px rgba(23, 23, 28, 0.35); }
+.sb-thumb:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.sb-thumb .stage { pointer-events: none; }
+.sb-time {
+  position: absolute; left: 8px; bottom: 8px; z-index: 2; padding: 3px 6px; border-radius: 4px;
+  background: rgba(20, 20, 22, 0.8); color: #fff; font: 600 11px ui-monospace, "SF Mono", Menlo, monospace;
+}
+.sb-foot { margin-top: 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .sb-cols { grid-template-columns: minmax(0, 1fr); }
+  .sb-shots { position: static; }
+  .sb-vo { font-size: 19px; }
+}
+}
+@media (max-width: 760px) {
+  .mo-keys, .mo-tabs-title, .mo-tabs kbd { display: none; }
+  .mo-tabs button { padding: 0 10px; }
+}
+
+/* music + sound-effect lanes */
+.mo-clip-music { background: #23302c; border-color: #3f5a50; }
+.mo-clip-music b { color: #bfe0d2; }
+.mo-clip-sfx { background: #2c2636; border-color: #5b4a78; min-width: 3px; }
+.mo-clip-sfx b { color: #d9c9f2; font-size: 10px; padding: 0 4px; }
+.mo-mkey { position: absolute; top: 2px; bottom: 2px; width: 2px; margin-left: -1px; background: #8fd1b5; border-radius: 1px; }
+
+/* torn-paper card: a white sheet with a thin grey torn edge (filter #mo-torn is added by motion.js) */
+.mo-defs { position: absolute; }
+.paper { position: relative; isolation: isolate; }
+.paper::before, .paper::after { content: ""; position: absolute; z-index: -1; filter: url(#mo-torn); }
+.paper::before { inset: 0; background: #fff; }
+.paper::after { inset: -2px; z-index: -2; background: #9b9891; }
+
+/* series badge, top right on every non-card scene (Motion.film(..., { badge })) */
+.mo-badge { position: absolute; right: 44px; top: 36px; z-index: 40; display: flex; align-items: center; gap: 12px;
+  font: 700 19px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #14110f; }
+.mo-badge b { background: #14110f; color: #f3eee4; padding: 7px 10px; }
+.mo-badge i { font-style: normal; background: #ff4d1a; color: #14110f; padding: 7px 10px; }

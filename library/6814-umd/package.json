@@ -1,0 +1,40 @@
+{
+  "name": "unparalleled-motion",
+  "version": "0.2.0",
+  "description": "A skill that makes coding agents direct motion-graphics video, not slideshows.",
+  "type": "module",
+  "bin": {
+    "unparalleled-motion": "scripts/install.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "commands",
+    "references",
+    "routes",
+    "tools",
+    "library",
+    "scripts/install.mjs",
+    "!**/__pycache__"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-skill.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Phantom-Con-Artist/unparalleled-motion-design.git"
+  },
+  "homepage": "https://github.com/Phantom-Con-Artist/unparalleled-motion-design#readme",
+  "keywords": [
+    "motion-design",
+    "video",
+    "remotion",
+    "claude-code",
+    "agent-skills",
+    "kinetic-typography",
+    "showreel"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "captured_at": "2026-12-04",
+  "method": "Read-only browser DOM/computed-style inspection plus REA desktop/mobile captures.",
+  "observed": [
+    {
+      "url": "https://www.momo.vn/ho-ca-bac-ty",
+      "facts": {
+        "hero_fish": {
+          "animation": "snakeItemFish",
+          "duration_s": 2,
+          "delay_s": 2,
+          "timing": "linear",
+          "iterations": "infinite"
+        },
+        "far_fish_left": {
+          "duration_s": 20
+        },
+        "far_fish_right": {
+          "duration_s": 36,
+          "delay_s": 10
+        },
+        "bubble_composition": "bubble + sideWays; per-node single randomized inline duration repeats across both CSS animation names",
+        "loader_overlay_opacity_when_ready": 0
+      }
+    },
+    {
+      "url": "https://www.momo.vn/dau-truong-momo",
+      "facts": {
+        "mascot": {
+          "animation": "snakeItem",
+          "duration_s": 4,
+          "delay_s": 2
+        },
+        "bag": {
+          "animation": "fadeInUp",
+          "duration_s": 0.5,
+          "delay_s": 1.2
+        },
+        "lead": {
+          "duration_s": 0.6,
+          "delay_s": 0.8
+        },
+        "reward": {
+          "animation": "zoomIn",
+          "duration_s": 0.8,
+          "delay_s": 1.2
+        },
+        "cta": {
+          "animations": [
+            "bounceIn",
+            "playnow"
+          ],
+          "durations_s": [
+            0.8,
+            2.5
+          ],
+          "delays_s": [
+            1.8,
+            4
+          ],
+          "iterations": [
+            "1",
+            "infinite"
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://www.momo.vn/bao-ve-dao",
+      "facts": {
+        "intro_reveals": [
+          "fadeInLeft",
+          "fadeInRight",
+          "fadeInUp"
+        ],
+        "computed_duration_s": 1,
+        "desktop_heading_size_px": 36,
+        "hero": "baked JPG artwork with separate mobile variant"
+      }
+    },
+    {
+      "url": "https://www.momo.vn/cung-hoc-an-toan-bao-mat",
+      "facts": {
+        "art_family": "black outlines on white, magenta accents",
+        "heading_font": "Momo Trust Display",
+        "heading_size_px": 30
+      }
+    },
+    {
+      "url": "https://www.momo.vn/an-toan-bao-mat",
+      "facts": {
+        "hero_h1_size_px": 60,
+        "heading_size_px": 36,
+        "text_shine_duration_s": 2.5,
+        "hero_media": "MP4, poster, autoplay, muted, loop, playsinline",
+        "content_video": "Separate non-autoplay/non-loop video exists",
+        "tab_interaction": "Selecting Tình huống Cảnh giác changed aria-selected and visible panel"
+      }
+    },
+    {
+      "url": "https://www.momo.vn/10-tu-duy-tai-chinh",
+      "facts": {
+        "dialog_width_desktop_px": 420,
+        "max_height": "viewport minus 64px",
+        "open_animation": "enter 0.3s cubic-bezier(0.4,0,0.2,1)",
+        "scroll_region": "snap-y snap-mandatory overflow-y-auto scroll-smooth",
+        "first_chapter_frames": 9,
+        "Escape": "Closed after exit animation; verified again after transition and in two REA captures"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+name: Bug report
+description: A command crashed, refused wrongly, or produced a broken file.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: command
+    attributes:
+      label: Which command
+      options: ["motion arch", "motion spot", "motion canvas", "motion video", "motion serve", "install.sh", "the skill (SKILL.md)"]
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: >
+        The exact command, and the input files if you can attach them. `spot` needs the SVG
+        **and** the `.excalidraw` it came from — the join is geometric, so one without the
+        other is not reproducible.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Full output, including any error.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: "OS, `go version`, `motion` commit. For `video`: the browser it found and `ffmpeg -version`."
+      render: text
+    validations:
+      required: true

@@ -1,0 +1,450 @@
+{
+  "url": "https://www.momo.vn/10-tu-duy-tai-chinh",
+  "source_sha256": "5e909b79b4b6db04ffe15b45204992d24738a122ffb7a31278a571a25b058da6",
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Tư duy 1",
+      "subtitle": "Kiếm tiền nhiều hơn",
+      "image": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161809-638842186899137807.jpg",
+      "refId": "momo://app?action=marketing&refId=stock_center&featureCode=stock_center",
+      "universal": "https://page.momoapp.vn/lZBa3xuvo1o",
+      "imageBody": [
+        {
+          "id": 1,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250529143357-638841260375837189.jpg"
+        },
+        {
+          "id": 2,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250526150937-638838689772414902.png"
+        },
+        {
+          "id": 3,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250526150946-638838689866841358.png"
+        },
+        {
+          "id": 4,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250526150956-638838689967115704.png"
+        },
+        {
+          "id": 5,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250612103828-638853215082177833.jpg"
+        },
+        {
+          "id": 6,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250526151012-638838690123656917.png"
+        },
+        {
+          "id": 7,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250529144236-638841265567891768.jpg"
+        },
+        {
+          "id": 8,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250529144401-638841266411864583.jpg"
+        },
+        {
+          "id": 9,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250529144426-638841266669668657.jpg"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Tư duy 2",
+      "subtitle": "Tiêu tiền khôn ngoan",
+      "image": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161824-638842187044733443.jpg",
+      "refId": "momo://app?action=marketing&refId=expense&featureCode=expense",
+      "universal": "https://page.momoapp.vn/wvmWZDMmFKb",
+      "imageBody": [
+        {
+          "id": 1,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530101812-638841970920845812.jpg"
+        },
+        {
+          "id": 2,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530101926-638841971660047584.jpg"
+        },
+        {
+          "id": 3,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530101935-638841971758703655.jpg"
+        },
+        {
+          "id": 4,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250606170041-638848260418811456.jpg"
+        },
+        {
+          "id": 5,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134914-638842097547616229.jpg"
+        },
+        {
+          "id": 6,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530102012-638841972120607616.jpg"
+        },
+        {
+          "id": 7,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530102027-638841972273959385.jpg"
+        },
+        {
+          "id": 8,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530102039-638841972390110772.jpg"
+        },
+        {
+          "id": 9,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530102055-638841972556413696.jpg"
+        },
+        {
+          "id": 10,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530102106-638841972668735613.jpg"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Tư duy 3",
+      "subtitle": "Kế hoạch chi tiêu",
+      "image": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161834-638842187149122434.jpg",
+      "refId": "momo://app?action=marketing&refId=expense&featureCode=expense",
+      "universal": "https://page.momoapp.vn/wvmWZDMmFKb",
+      "imageBody": [
+        {
+          "id": 1,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530103526-638841981267727563.png"
+        },
+        {
+          "id": 2,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530103554-638841981549880268.png"
+        },
+        {
+          "id": 3,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530103609-638841981691232953.png"
+        },
+        {
+          "id": 4,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530103620-638841981803529760.png"
+        },
+        {
+          "id": 5,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530135109-638842098698681753.png"
+        },
+        {
+          "id": 6,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530103839-638841983192131762.png"
+        },
+        {
+          "id": 7,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530103849-638841983296451510.png"
+        },
+        {
+          "id": 8,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530103919-638841983597516328.jpg"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Tư duy 4",
+      "subtitle": "Mục tiêu tiết kiệm",
+      "image": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161844-638842187245919021.jpg",
+      "refId": "momo://app?action=marketing&refId=investment_goldenpocket&featureCode=investment_goldenpocket",
+      "universal": "https://page.momoapp.vn/WNvikZsPEKe",
+      "imageBody": [
+        {
+          "id": 1,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104024-638841984248847646.png"
+        },
+        {
+          "id": 2,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250612104058-638853216581664745.jpg"
+        },
+        {
+          "id": 3,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104044-638841984446665142.png"
+        },
+        {
+          "id": 4,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104052-638841984525950445.png"
+        },
+        {
+          "id": 5,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104101-638841984613519286.png"
+        },
+        {
+          "id": 6,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104112-638841984728267387.png"
+        },
+        {
+          "id": 7,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104202-638841985226558452.png"
+        },
+        {
+          "id": 8,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104122-638841984824061575.png "
+        },
+        {
+          "id": 9,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104131-638841984916448080.jpg"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Tư duy 5",
+      "subtitle": "Tiết kiệm không khổ",
+      "image": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161854-638842187349659353.jpg",
+      "refId": "momo://app?action=marketing&refId=investment_goldenpocket&featureCode=investment_goldenpocket",
+      "universal": "https://page.momoapp.vn/WNvikZsPEKe",
+      "imageBody": [
+        {
+          "id": 1,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104409-638841986491529875.png"
+        },
+        {
+          "id": 2,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104519-638841987198755593.png"
+        },
+        {
+          "id": 3,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104538-638841987381275574.png"
+        },
+        {
+          "id": 4,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530104916-638841989560934145.png"
+        },
+        {
+          "id": 5,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530105425-638841992658437528.png"
+        },
+        {
+          "id": 6,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530105701-638841994210951532.png"
+        },
+        {
+          "id": 7,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530135429-638842100690367397.jpg"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Tư duy 6",
+      "subtitle": "Bảo vệ tiền",
+      "image": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161906-638842187464477812.jpg",
+      "refId": "",
+      "universal": "",
+      "imageBody": [
+        {
+          "id": 1,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530111632-638842005926237883.jpg"
+        },
+        {
+          "id": 2,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530111647-638842006076631036.jpg"
+        },
+        {
+          "id": 3,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530111657-638842006176020097.jpg"
+        },
+        {
+          "id": 4,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530111718-638842006383812026.jpg"
+        },
+        {
+          "id": 5,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530111730-638842006503053108.jpg"
+        },
+        {
+          "id": 6,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530111744-638842006646126638.jpg"
+        },
+        {
+          "id": 7,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530111948-638842007883947350.jpg"
+        },
+        {
+          "id": 8,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530112102-638842008624679127.jpg"
+        },
+        {
+          "id": 9,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530112137-638842008970834797.jpg"
+        },
+        {
+          "id": 10,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530112210-638842009307034095.jpg"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Tư duy 7",
+      "subtitle": "Hiểu về bảo hiểm",
+      "image": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161916-638842187566882813.jpg",
+      "refId": "momo://app?action=marketing&refId=ins_marketplace&featureCode=ins_marketplace",
+      "universal": "https://page.momoapp.vn/3k95zwoaVEj",
+      "imageBody": [
+        {
+          "id": 1,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530113356-638842016368278207.jpg"
+        },
+        {
+          "id": 2,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530113432-638842016727102245.jpg"
+        },
+        {
+          "id": 3,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530113444-638842016846530749.jpg"
+        },
+        {
+          "id": 4,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530113500-638842017008875650.jpg"
+        },
+        {
+          "id": 5,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530135725-638842102453510174.jpg"
+        },
+        {
+          "id": 6,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530135751-638842102714746415.jpg"
+        },
+        {
+          "id": 7,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530135804-638842102845134267.jpg"
+        },
+        {
+          "id": 8,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250606174219-638848285397869485.jpg"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Tư duy 8",
+      "subtitle": "Hiểu về vay nợ",
+      "image": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161930-638842187701687686.jpg",
+      "refId": "momo://app?action=marketing&refId=finance_lending_amber&featureCode=finance_lending_amber",
+      "universal": "https://page.momoapp.vn/aH2Rb1wPz8j",
+      "imageBody": [
+        {
+          "id": 1,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134234-638842093542774048.jpg"
+        },
+        {
+          "id": 2,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134252-638842093725326868.jpg"
+        },
+        {
+          "id": 3,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134300-638842093807993123.jpg"
+        },
+        {
+          "id": 4,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134310-638842093901533516.jpg"
+        },
+        {
+          "id": 5,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530141808-638842114885265889.jpg"
+        },
+        {
+          "id": 6,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530141820-638842115003580698.jpg"
+        },
+        {
+          "id": 7,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134321-638842094019084646.jpg"
+        },
+        {
+          "id": 8,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134332-638842094123524793.jpg"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Tư duy 9",
+      "subtitle": "Đầu tư an toàn",
+      "image": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161941-638842187816017939.jpg",
+      "refId": "momo://app?action=marketing&refId=stock_center&featureCode=stock_center",
+      "universal": "https://page.momoapp.vn/lZBa3xuvo1o",
+      "imageBody": [
+        {
+          "id": 1,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134425-638842094656430034.jpg"
+        },
+        {
+          "id": 2,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134435-638842094752008469.jpg"
+        },
+        {
+          "id": 3,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134454-638842094947653454.jpg"
+        },
+        {
+          "id": 4,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250610101410-638851472501954514.jpg"
+        },
+        {
+          "id": 5,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250612104210-638853217306395777.jpg"
+        },
+        {
+          "id": 6,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134520-638842095203402841.jpg"
+        },
+        {
+          "id": 7,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134536-638842095367507915.jpg"
+        },
+        {
+          "id": 8,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134544-638842095445474683.jpg"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Tư duy 10",
+      "subtitle": "Hiểu mình hiểu tiền",
+      "image": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161952-638842187927352706.jpg",
+      "refId": "momo://app?action=marketing&refId=bot_momo_qlct&featureCode=bot_momo_qlct",
+      "universal": "https://page.momoapp.vn/5ltGr9tH1ic",
+      "imageBody": [
+        {
+          "id": 1,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134617-638842095778582506.png"
+        },
+        {
+          "id": 2,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134629-638842095893780287.png"
+        },
+        {
+          "id": 3,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134637-638842095971656941.png"
+        },
+        {
+          "id": 4,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134645-638842096056117056.png"
+        },
+        {
+          "id": 5,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134657-638842096176412910.png"
+        },
+        {
+          "id": 6,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134706-638842096264808508.png"
+        },
+        {
+          "id": 7,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134714-638842096349918879.png"
+        },
+        {
+          "id": 8,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134725-638842096450271528.png"
+        },
+        {
+          "id": 9,
+          "src": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530134738-638842096584511340.jpg"
+        }
+      ]
+    }
+  ]
+}

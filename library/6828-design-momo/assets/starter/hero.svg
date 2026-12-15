@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 650" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Chiếc hũ tiết kiệm cho chuyến đi</title><desc id="desc">Minh họa SVG mới, mực hồng và nét hatch, không phải tài sản gốc của MoMo.</desc>
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V8" stroke="#A70D5B" stroke-width="1.1" opacity=".46"/></pattern><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#A70D5B" opacity=".3"/></pattern></defs>
+<path d="M80 524 334 448 652 530 382 613Z" fill="#BCE1FF"/>
+<path d="m482 102 116 40 34 148-117-38Z" fill="#C0F2CC" stroke="#258743" stroke-width="3" stroke-linejoin="round"/>
+<path d="m482 102 51 53 35-26 30 13-20 86-35-10-28 34" stroke="#258743" stroke-width="2.5"/>
+<path d="m531 174 23 9 10 24-13 16-8-26Z" fill="#34C759"/>
+<g stroke="#A70D5B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M246 256C209 290 179 343 175 397l4 90c2 73 258 105 300 22l23-95c18-77-24-140-71-163Z" fill="#FECCED"/>
+<path d="M246 256C209 290 179 343 175 397l4 90c2 73 258 105 300 22l23-95c18-77-24-140-71-163Z" fill="url(#dots)"/>
+<path d="M179 447c62 55 247 77 321 7l-21 55c-42 83-298 51-300-22Z" fill="#FE68C6"/>
+<path d="M179 447c62 55 247 77 321 7l-21 55c-42 83-298 51-300-22Z" fill="url(#hatch)"/>
+<ellipse cx="341" cy="250" rx="96" ry="32" fill="#EB2F96"/>
+<path d="M246 227v27c8 37 184 42 190 0v-27Z" fill="#FE68C6"/>
+<ellipse cx="341" cy="226" rx="96" ry="30" fill="#FEE5F6"/>
+<path d="m301 223 69 8" stroke-width="9"/>
+<path d="m270 333 103 18 12 98-104-21Z" fill="#FEF1F9"/>
+<path d="m285 398 30-28 18 18 23-9 16 49" stroke-width="3"/>
+<path d="m402 361 39 7-7 61-38-9Z" fill="#EB2F96"/>
+<path d="m402 361 39 7-7 61-38-9Z" fill="url(#hatch)"/>
+<path d="M335 152c-37-21-38-70-7-73 34-3 46 47 7 73Z" fill="#FFCC00"/>
+<path d="m329 95 11 39m-16-28 15 4m-11 9 15 4" stroke-width="2"/>
+<path d="M178 181c43-41 80-33 105-6" stroke-dasharray="5 9" stroke-width="3"/>
+<path d="m271 158 16 19-24 3" stroke-width="3"/>
+<path d="m111 323 16-6 7-16 6 17 17 7-18 6-7 17-6-18Z" fill="#EB2F96" stroke-width="2"/>
+<path d="m558 387 17-2 10-14 2 18 14 10-18 2-10 14-2-18Z" fill="#FE68C6" stroke-width="2"/>
+<path d="m513 491 20 14m-24-2 17 15m-18-3 15 14" stroke-width="2"/>
+</g></svg>

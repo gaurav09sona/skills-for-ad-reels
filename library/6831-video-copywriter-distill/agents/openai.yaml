@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Copywriter Distill"
+  short_description: "Extract full audio transcripts, analyze, and imitate short-video scripts."
+  default_prompt: "Use $video-copywriter-distill to extract full spoken audio transcripts from these video links, distill their style, and draft a new similar spoken script."

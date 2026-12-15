@@ -1,0 +1,1 @@
+Source: https://github.com/smixs/visual-skills (video/), CC-BY-4.0, by Serge Shima. Installed 2026-10-02 as video-prompting. Local edits: renamed; removed watermark-removal mention; added owned-footage/consent + ask-before-paid-generation guards.

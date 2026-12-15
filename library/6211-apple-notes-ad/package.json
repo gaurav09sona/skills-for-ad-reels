@@ -1,0 +1,14 @@
+{
+  "name": "apple-notes-ad-skill",
+  "version": "1.0.0",
+  "description": "Claude skill that generates phone-UI typing-animation video ads styled as an Apple Notes note, plus a Playwright-based recorder to export them as MP4.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "record": "node scripts/record.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.47.0"
+  }
+}

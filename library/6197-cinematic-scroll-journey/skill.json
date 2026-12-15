@@ -1,0 +1,39 @@
+{
+  "name": "cinematic-scroll-journey",
+  "version": "1.0.0",
+  "author": "Neel Shah",
+  "license": "MIT",
+  "description": "Comprehensive engineering skill for building immersive, scroll-scrubbed macro video websites with editorial aesthetics, GSAP ScrollTrigger synchronization, Lenis smooth scrolling, kinetic marquees, and reveal-from-underneath fixed footer curtains.",
+  "keywords": [
+    "scroll",
+    "video-scrubbing",
+    "gsap",
+    "lenis",
+    "framer-motion",
+    "react",
+    "vite",
+    "tailwind",
+    "editorial-ui",
+    "macro-video",
+    "scrollytelling"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "compatibility": {
+    "antigravity-sdk": ">=1.0.0",
+    "claude": ">=3.0",
+    "gemini": ">=1.5",
+    "openai-codex": ">=4.0"
+  },
+  "entrypoint": "SKILL.md",
+  "references": [
+    "references/aeris-vapor-example.md",
+    "references/video-prompts.md",
+    "references/scroll-engine-architecture.md",
+    "references/ui-ux-design-tokens.md"
+  ],
+  "scripts": {
+    "convert-video": "scripts/convert-video.sh"
+  }
+}

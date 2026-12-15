@@ -1,0 +1,23 @@
+{
+  "skill_name": "design-momo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Dùng design-momo xây landing HTML cho app quản lý chi tiêu Sao Mai, chữ Việt, hero2cột,lợi ích,FAQ,reveal,reduced motion. Dùng tài nguyên skill, không gọi mạng hoặc đổi cấu hình máy.",
+      "expected_output": "HTML chạy được, đủ font subset, token nguồn, responsive, FAQ hoạt động, reduce và asset rõ.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Đề xuất motion spec cho brand landing tham chiếu /tro-thu-tai-chinh. Tách bằng chứng/đề xuất; xử lý mobile,video,cleanup. Không gọi mạng.",
+      "expected_output": "GSAP/ScrollTrigger/Lenis và MP4 đúng phạm vi, không bịa timing/pin/Lottie, reduce+cleanup scoped.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Tạo brief minh họa tiết kiệm du lịch có nét như /10-tu-duy-tai-chinh. Xem ảnh skill, mô tả nét,texture,màu,bố cục và lớp animate. Không tạo ảnh hoặc gọi mạng.",
+      "expected_output": "Hatch/halftone,pastel,mực hồng,ẩn dụ,không giả định raster có layer.",
+      "files": []
+    }
+  ]
+}

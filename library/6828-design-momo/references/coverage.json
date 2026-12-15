@@ -1,0 +1,115 @@
+{
+  "captured_at": "2026-12-04",
+  "discovered_urls": 6338,
+  "attempted_urls": 3276,
+  "successful_html": 2886,
+  "status_counts": {
+    "200": 2886,
+    "404": 88,
+    "error": 302,
+    "not-attempted": 3062
+  },
+  "not_attempted": 3062,
+  "sitemaps": [
+    {
+      "url": "https://www.momo.vn/sitemap.xml",
+      "status": 200,
+      "entries": 1470,
+      "index": false
+    },
+    {
+      "url": "https://www.momo.vn/sitemap-1.1.xml",
+      "status": 200,
+      "entries": 1488,
+      "index": false
+    },
+    {
+      "url": "https://www.momo.vn/bao-hiem-o-to/sitemap.xml",
+      "status": 200,
+      "entries": 54,
+      "index": false
+    },
+    {
+      "url": "https://www.momo.vn/vay-nhanh/sitemap.xml",
+      "status": 200,
+      "entries": 47,
+      "index": false
+    },
+    {
+      "url": "https://www.momo.vn/tai-chinh/sitemap.xml",
+      "status": 200,
+      "entries": 178,
+      "index": false
+    },
+    {
+      "url": "https://www.momo.vn/tien-ich-giao-thong/sitemap.xml",
+      "status": 200,
+      "entries": 29,
+      "index": false
+    },
+    {
+      "url": "https://www.momo.vn/phat-nguoi/sitemap.xml",
+      "status": 200,
+      "entries": 25,
+      "index": false
+    },
+    {
+      "url": "https://www.momo.vn/sitemap-cinema-1.1.xml",
+      "status": 200,
+      "entries": 745,
+      "index": false
+    },
+    {
+      "url": "https://www.momo.vn/vi-tra-sau/sitemap.xml",
+      "status": 200,
+      "entries": 31,
+      "index": false
+    },
+    {
+      "url": "https://www.momo.vn/sitemap-bus-merchants-1.1.xml",
+      "status": 200,
+      "entries": 3830,
+      "index": false
+    }
+  ],
+  "css_sources": 9,
+  "javascript_sources_analyzed_by_rea": 114,
+  "browser_visually_reviewed": [
+    "https://www.momo.vn/",
+    "https://www.momo.vn/10-tu-duy-tai-chinh",
+    "https://www.momo.vn/an-toan-bao-mat",
+    "https://www.momo.vn/bao-ve-dao",
+    "https://www.momo.vn/cung-hoc-an-toan-bao-mat",
+    "https://www.momo.vn/dau-truong-momo",
+    "https://www.momo.vn/dau-truong-tri-thuc",
+    "https://www.momo.vn/ho-ca-bac-ty",
+    "https://www.momo.vn/kho-bau-bien-xanh",
+    "https://www.momo.vn/lac-xi",
+    "https://www.momo.vn/momo-nha-minh",
+    "https://www.momo.vn/tai-chinh-du-ky",
+    "https://www.momo.vn/the-next-koc",
+    "https://www.momo.vn/tro-thu-tai-chinh"
+  ],
+  "rea_capture_evidence_id": "ev_3451cf3618ca3473a54fac582c8801d31dad689358ed578e39baba53b6a0e201",
+  "stop_reason": "All 1296 previously unread non-bus URLs were attempted. Bus crawl stopped after sustained network timeouts; remaining URLs are explicit not-attempted entries.",
+  "method": "Public HTML retrieval, focused CSS/JS/asset analysis, read-only browser computed styles, and bounded REA desktop/mobile replays.",
+  "limits": [
+    "Sitemap discovery is not complete visibility of every URL on the Internet.",
+    "HTTP 200 does not prove every client-rendered substate was inspected.",
+    "Some URLs fail, time out, redirect or are blocked by robots.",
+    "Private/app-only pages and unlinked campaigns are outside the discovered set.",
+    "Exact motion for every page and viewport has not been verified."
+  ],
+  "sitemap_and_homepage_urls": 6322,
+  "additional_probed_compiled_routes": 16,
+  "focused_page_details": 44,
+  "focused_candidates_this_expansion": 36,
+  "focused_success_this_expansion": 33,
+  "new_successful_html": 1307,
+  "expansion_capture_cases": 18,
+  "expansion_capture_viewports": [
+    390,
+    1280
+  ],
+  "expansion_page_errors": 0
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design MoMo"
+  short_description: "UI, minh họa và landing page chuyển động kiểu MoMo"
+  default_prompt: "Dùng $design-momo để thiết kế landing page theo MoMo, đối chiếu bố cục, font, minh họa và animation với trang tham chiếu."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,89 @@
+{
+  "title": "fastapi",
+  "subtitle": [
+    "4 components · 527 source files",
+    "surveyed by motion arch, tier C"
+  ],
+  "stat": "527 files",
+  "status": [
+    "tier C",
+    "527 read / 527 kept"
+  ],
+  "chips": [
+    "python 526",
+    "javascript 1"
+  ],
+  "footnote": "tests, docs, vendored and generated code excluded · every node names its source",
+  "nodes": [
+    {
+      "id": "docs-src",
+      "title": "Docs Src",
+      "detail": "docs_src · 456 files · Item",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "supporting-packages",
+      "title": "Supporting Packages",
+      "detail": "fastapi, _compat, dependencies +2 · 41 files · BaseModelWithConfig, Con…",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "detail": "fastapi/security · 7 files · HTTPBasicCredentials, HTTPAuthorizationCre…",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "scripts",
+      "title": "Scripts",
+      "detail": "scripts · 23 files · strip_markdown_links, VisibleTextExtractor, slugify",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "headless-browser",
+      "title": "Headless browser",
+      "detail": "import playwright, pyproject.toml",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "github-api",
+      "title": "GitHub API",
+      "detail": "pyproject.toml",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "docs-src",
+      "to": "supporting-packages",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "docs-src",
+      "to": "security",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "security",
+      "to": "supporting-packages",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "scripts",
+      "to": "headless-browser",
+      "label": "USES"
+    }
+  ]
+}

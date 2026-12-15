@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Example Explainer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Layout: a video-learning player page. One line of title; the player (stage, caption, transport)
+   with the transcript docked to its right, both sized to the window's height; then a wide reading
+   column (68rem) below, its left edge on the player's, holding what the piece is and how to use it.
+   No web fonts: the page must work offline and on a network that blocks font hosts, so every face is a system stack. */
+:root {
+  /* Type. UI and headings in the platform's own sans (Segoe UI Variable on Windows); timecodes in
+     its monospace, for figures that line up. The stage's drawing uses --sans too. */
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --serif: Georgia, "Times New Roman", serif;
+
+  /* Stage tokens: the drawing reads these, and the video file and stills were rendered to match
+     them (SKILL.md, "Drawing"). Change them only with the video. --bg also paints the drawn
+     window's title bar. */
+  --bg: #EEEDE8;
+  --paper: #FBFAF7;
+  --ink: #14171C;
+  --muted: #5F646B;
+  --line: #CBCED2;
+  --accent: #1F6F78;
+  --accent-soft: #DCEDEE;
+  --caution: #8A5F08;
+  --caution-ui: #C8900F;
+  --good: #2E7D55;
+  --bad: #B33A2E;
+
+  /* Page chrome. */
+  --surface: #FBFAF7;
+  --hover: #E4E5E0;
+  --line-soft: #DEDFDB;
+  --shadow: 0 1px 2px rgb(20 23 28 / .06), 0 8px 28px -12px rgb(20 23 28 / .22);
+
+  /* The player's console is dark in both themes, as video players are. */
+  --console-bg: #1B1E23;
+  --console-fg: #F2F1ED;
+  --console-dim: #A3A9B0;
+  --console-line: #33383F;
+  --console-hover: #2A2F36;
+  --track-rest: #666C75;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1014;
+    --paper: #1B1F25;
+    --ink: #ECEEF1;
+    --muted: #99A0A8;
+    --line: #353B43;
+    --accent: #6FC3CB;
+    --accent-soft: #1D3436;
+    --caution: #DFA62E;
+    --caution-ui: #DFA62E;
+    --good: #5FBF8C;
+    --bad: #E0847A;
+    --surface: #161A1F;
+    --hover: #20252C;
+    --line-soft: #262B32;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 10px 30px -14px rgb(0 0 0 / .7);
+    --console-bg: #111418;
+    --console-fg: #ECEEF1;
+    --console-dim: #9AA1A9;
+    --console-line: #2B3037;
+    --console-hover: #222830;
+    --track-rest: #5E646C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1014;
+  --paper: #1B1F25;
+  --ink: #ECEEF1;
+  --muted: #99A0A8;
+  --line: #353B43;
+  --accent: #6FC3CB;
+  --accent-soft: #1D3436;
+  --caution: #DFA62E;
+  --caution-ui: #DFA62E;
+  --good: #5FBF8C;
+  --bad: #E0847A;
+  --surface: #161A1F;
+  --hover: #20252C;
+  --line-soft: #262B32;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 10px 30px -14px rgb(0 0 0 / .7);
+  --console-bg: #111418;
+  --console-fg: #ECEEF1;
+  --console-dim: #9AA1A9;
+  --console-line: #2B3037;
+  --console-hover: #222830;
+  --track-rest: #5E646C;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px 64px;
+  -webkit-font-smoothing: antialiased;
+}
+/* The page is as wide as the player and its transcript (--tw, set by the script), so the reading
+   column below starts on the player's left edge, as a video page's description does. */
+.wrap { max-width: var(--tw, 1480px); margin: 0 auto; }
+
+/* --- the theater: title line, player, transcript --------------------------------------------- */
+/* The script sets --pw (player width) and --sw (transcript width) from the measured window. */
+.theater {
+  display: grid; justify-content: center; gap: 12px 20px;
+  grid-template-columns: var(--pw, minmax(0, 1fr));
+}
+@media (min-width: 960px) {
+  .theater { grid-template-columns: var(--pw, minmax(0, 1fr)) var(--sw, 360px); }
+}
+.head {
+  grid-column: 1 / -1; min-width: 0;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px;
+}
+h1 {
+  font-family: var(--display); font-weight: 650; font-size: 22px; line-height: 1.2;
+  letter-spacing: -.012em; margin: 0; text-wrap: balance;
+}
+.meta {
+  display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0;
+  font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.meta span + span::before {
+  content: ""; display: inline-block; width: 3px; height: 3px; border-radius: 50%;
+  background: currentColor; vertical-align: middle; margin: 0 14px 0 0; opacity: .7;
+  position: relative; top: -1px;
+}
+
+/* The player is the one object on the page that gets a card's weight. */
+.player {
+  min-width: 0; border-radius: 12px; overflow: hidden;
+  background: var(--console-bg); box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--paper); }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage svg text { font-family: var(--sans); }
+.stage svg text.mono { font-family: var(--mono); }
+.stage svg text.serif { font-family: var(--serif); }
+
+.poster { position: absolute; inset: 0; display: block; border: 0; background: transparent; cursor: pointer; padding: 0; }
+/* `display` on the class outranks the UA rule for [hidden], so the poster never leaves and its
+   full-bleed button swallows every click on the stage. */
+.poster[hidden] { display: none; }
+/* The stage rule positions every svg inside .stage absolutely; the pill's icon is not the stage. */
+.poster span svg { position: static; inset: auto; width: 14px; height: 14px; }
+.poster span {
+  position: absolute; left: 50%; top: 79%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  background: var(--ink); color: var(--paper);
+  font-size: 15px; font-weight: 600; padding: 12px 22px 12px 18px;
+  border-radius: 999px; box-shadow: 0 4px 18px rgb(0 0 0 / .28);
+  transition: transform .15s ease;
+}
+.poster:hover span { transform: translate(-50%, -50%) scale(1.04); }
+
+.console { background: var(--console-bg); color: var(--console-fg); }
+/* The caption is the narration for anyone with the sound off: reading text, set large, with the
+   amber "now" mark the transcript's current line also carries. */
+.caption {
+  display: flex; gap: 14px; padding: 14px 20px 12px; min-height: 104px;
+  align-items: flex-start; overflow-y: auto;
+}
+.caption .rule { flex: 0 0 3px; align-self: stretch; background: var(--caution-ui); border-radius: 2px; }
+.caption p {
+  font-size: clamp(16px, 1.6vw, 19px); font-weight: 450;
+  line-height: 1.5; margin: 0; min-width: 0; max-width: 62ch; text-wrap: pretty;
+}
+.caption[hidden] { display: none !important; }
+
+/* One row: step controls, the scene bar, the clock, then the settings. */
+.transport {
+  display: flex; align-items: center; gap: 4px;
+  padding: 8px 10px 10px; border-top: 1px solid var(--console-line); flex-wrap: wrap;
+}
+.transport .grp { display: flex; align-items: center; gap: 2px; flex: none; }
+.transport button {
+  background: transparent; border: 0; color: var(--console-fg);
+  border-radius: 8px; cursor: pointer; display: grid; place-items: center;
+  width: 34px; height: 34px; padding: 0; flex: none;
+}
+.transport button:hover { background: var(--console-hover); }
+.transport button:focus-visible, .poster:focus-visible span,
+.jump:focus-visible { outline: 2px solid var(--caution-ui); outline-offset: 2px; }
+.transport button[aria-pressed="false"] { color: var(--console-dim); }
+.transport button.play {
+  background: var(--console-fg); color: var(--console-bg);
+  width: 38px; height: 38px; border-radius: 50%; margin-right: 4px;
+}
+.transport button.play:hover { background: var(--console-fg); opacity: .88; }
+.transport button.wide {
+  width: auto; min-width: 36px; padding: 0 8px;
+  font-size: 12px; font-weight: 700; font-family: var(--sans); letter-spacing: .02em;
+}
+.transport svg { width: 16px; height: 16px; fill: currentColor; }
+
+.track { position: relative; flex: 1 1 140px; min-width: 90px; height: 34px; display: flex; align-items: center; margin: 0 8px; }
+.track input { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; margin: 0; height: 34px; position: relative; z-index: 2; cursor: pointer; }
+/* The track fills up to the thumb, so progress is the bar and not just the dot's position.
+   The fill steps with the thumb rather than running continuously, so the filled bar always ends
+   on a scene boundary. */
+.track input {
+  --fill: 0%;
+  --played: linear-gradient(to right, var(--console-fg) var(--fill), var(--track-rest) var(--fill));
+}
+.track input::-webkit-slider-runnable-track { height: 5px; background: var(--played); border-radius: 3px; }
+.track input::-moz-range-track { height: 5px; background: var(--played); border-radius: 3px; }
+.track input::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--console-fg); border: 0; margin-top: -4px; box-shadow: 0 0 0 3px var(--console-bg); }
+.track input::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--console-fg); border: 0; box-shadow: 0 0 0 3px var(--console-bg); }
+.track input:focus-visible { outline: 2px solid var(--caution-ui); outline-offset: 1px; border-radius: 4px; }
+/* Scene boundaries cut the groove, so the bar reads as a sequence of scenes. */
+.ticks { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.ticks i { position: absolute; top: 50%; width: 2px; height: 5px; margin: -2.5px 0 0 -1px; background: var(--console-bg); }
+.readout { font-size: 12.5px; color: var(--console-dim); white-space: nowrap; font-variant-numeric: tabular-nums; flex: none; margin-right: 6px; }
+
+/* --- the transcript ----------------------------------------------------------------------------
+   On a wide window its contents are taken out of flow, so the grid row is exactly as tall as the
+   player and the list scrolls inside that height. */
+.side {
+  position: relative; min-width: 0; min-height: 0;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.side-in { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; }
+@media (max-width: 959.98px) {
+  .side-in { position: static; }
+  .tpanel { max-height: 22rem; }
+}
+.panelhead {
+  display: flex; align-items: baseline; gap: 10px; flex: none;
+  padding: 13px 16px 11px; border-bottom: 1px solid var(--line-soft);
+}
+.panelhead h2 { font-family: var(--display); font-size: 15px; font-weight: 650; margin: 0; }
+.panelhead .how { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+.tpanel {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 8px 12px; scrollbar-width: thin;
+}
+.tpanel:focus-visible { outline: 2px solid var(--caution-ui); outline-offset: -2px; }
+
+ol.transcript, ol.lines { list-style: none; margin: 0; padding: 0; }
+ol.lines { display: grid; gap: 2px; }
+.scn + .scn { border-top: 1px solid var(--line-soft); margin-top: 6px; }
+.scn-h {
+  position: sticky; top: 0; z-index: 1; background: var(--surface);
+  margin: 0; padding: 12px 10px 6px;
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 12.5px; font-weight: 650; color: var(--ink);
+}
+.scn-h span { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.jump {
+  display: grid; grid-template-columns: 38px 1fr; gap: 10px; width: 100%;
+  text-align: left; border: 0; background: transparent; font: inherit;
+  cursor: pointer; padding: 7px 10px; border-radius: 8px; color: var(--ink);
+}
+.jump:hover { background: var(--hover); }
+.jump:focus-visible { outline-offset: -2px; }
+.jump[data-on="true"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--caution-ui); }
+.jump .tc { font-size: 12px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.jump:hover .tc { color: var(--accent); }
+.jump[data-on="true"] .tc { color: var(--ink); font-weight: 600; }
+.jump .line { font-size: 14.5px; line-height: 1.55; min-width: 0; }
+
+/* --- below the player: the reading column ------------------------------------------------------ */
+.about {
+  max-width: 68rem; margin: 36px 0 0;
+  display: grid; gap: 14px;
+}
+.about h2 { font-family: var(--display); font-size: 23px; font-weight: 650; margin: 0; letter-spacing: -.005em; }
+.standfirst { font-size: 18px; line-height: 1.5; margin: 0; color: var(--ink); }
+.summary { font-size: 16px; line-height: 1.7; margin: 0; color: var(--ink); }
+.summary b, .parts b { font-weight: 650; }
+.parts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.parts li { font-size: 16px; line-height: 1.6; padding-left: 18px; position: relative; }
+.parts li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+.using {
+  margin: 14px 0 0; padding: 18px 20px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--line-soft);
+  display: grid; gap: 12px;
+}
+.using h3 { font-size: 14px; font-weight: 650; margin: 0; }
+.keys { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 10px 24px; }
+.keys div { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.keys dt { flex: none; }
+.keys dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); min-width: 0; }
+kbd {
+  display: inline-block; min-width: 26px; padding: 2px 7px; text-align: center;
+  font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px;
+}
+kbd.arrow { font-size: 15px; line-height: 17px; padding: 1px 6px; }
+.note { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.note code { font-family: var(--mono); font-size: .92em; color: var(--ink); }
+.note b { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 700px) { .caption { min-height: 132px; } .meta { font-size: 12.5px; } }
+@media (max-width: 460px) {
+  .caption { min-height: 160px; padding: 12px 14px 10px; }
+  .readout { font-size: 11.5px; }
+  h1 { font-size: 19px; }
+  .standfirst { font-size: 17px; }
+}
+@media (hover: none) and (pointer: coarse) { .keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { .poster span { transition: none; } }
+</style>
+
+<div class="wrap">
+ <div class="theater">
+  <div class="head">
+    <h1>Your subject</h1>
+    <p class="meta"><span>Explainer</span><span id="meta-scenes"></span><span id="meta-len"></span></p>
+  </div>
+
+  <div class="player">
+    <div class="stage">
+      <svg id="stage" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated explainer of your subject. The narration is written out in the transcript."></svg>
+      <button class="poster" id="poster" type="button" aria-label="Play the explainer">
+        <span><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Play explainer</span>
+      </button>
+    </div>
+
+    <div class="console">
+      <div class="caption" id="caption">
+        <div class="rule"></div>
+        <p id="captiontext"></p>
+      </div>
+      <div class="transport">
+        <div class="grp">
+          <button class="play" id="playbtn" type="button" aria-label="Play">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>
+          </button>
+          <button id="prev" type="button" aria-label="Previous scene">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h2v11h-2zM13.5 2.5v11L5.5 8z"/></svg>
+          </button>
+          <button id="next" type="button" aria-label="Next scene">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 2.5h2v11h-2zM2.5 2.5v11L10.5 8z"/></svg>
+          </button>
+        </div>
+        <div class="track">
+          <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Scene">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <span class="readout" id="readout"></span>
+        <div class="grp">
+          <button id="sound" type="button" aria-label="Narration sound, on"></button>
+          <button class="wide" id="cc" type="button" aria-label="Captions, on" aria-pressed="true">CC</button>
+          <button class="wide" id="speed" type="button" aria-label="Playback speed, 1x">1x</button>
+          <button id="replay" type="button" aria-label="Replay from the start">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.6V0L4.4 3 8 6V3.6a4.4 4.4 0 1 1-4.4 4.4h-1A5.4 5.4 0 1 0 8 2.6z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="side" aria-labelledby="transcript-h">
+   <div class="side-in">
+    <div class="panelhead">
+      <h2 id="transcript-h">Transcript</h2>
+      <span class="how">Click a line to play from it</span>
+    </div>
+    <div class="tpanel" id="p-transcript" tabindex="0" aria-label="Transcript lines">
+      <ol class="transcript" id="transcript"></ol>
+    </div>
+   </div>
+  </aside>
+ </div>
+
+ <section class="about" aria-labelledby="about-h">
+  <h2 id="about-h">About this explainer</h2>
+  <p class="standfirst">An example of the explainer page: replace this line with what the piece is and who it is for.</p>
+  <p class="summary">This example has three scenes: an opening that names the subject and what the viewer will be able to do, a before and after shown in one frame, and a close on the first thing to do. A real piece puts its own summary here, or the job aid's text when there is one.</p>
+
+  <div class="using">
+   <h3>Using the player</h3>
+   <dl class="keys">
+    <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
+    <div><dt><kbd class="arrow">&larr;</kbd> <kbd class="arrow">&rarr;</kbd></dt><dd>Previous or next scene, shown finished</dd></div>
+    <div><dt><kbd>C</kbd></dt><dd>Captions on or off</dd></div>
+   </dl>
+   <p class="note">The progress bar reports the <b>scene</b>: it holds while a scene plays and steps at the boundary. <b>Sound is optional</b>: turned off, the captions carry the narration, and the piece stops when each scene has finished drawing until you press play.</p>
+  </div>
+ </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var INK = "var(--ink)", MUTED = "var(--muted)", ACCENT = "var(--accent)",
+      CAUTION = "var(--caution)", GOOD = "var(--good)", BAD = "var(--bad)",
+      LINE = "var(--line)", PAPER = "var(--paper)";
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Shorter than the pause it runs inside, so the picture settles before the voice resumes. */
+  var RAMP = reduce ? 0.12 : 0.25;
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function attrs(o) {
+    var out = "";
+    for (var k in o) if (o[k] !== undefined && o[k] !== null) out += " " + k + '="' + o[k] + '"';
+    return out;
+  }
+  function txt(x, y, s, o) {
+    o = o || {};
+    return "<text" + attrs({ x: x, y: y, fill: o.fill || INK, "font-size": o.size || 24,
+      "font-weight": o.weight || 400, "text-anchor": o.anchor || "start",
+      "letter-spacing": o.ls, "class": o.cls }) + ">" + (o.raw ? s : esc(s)) + "</text>";
+  }
+  function tspan(s, fill, weight) {
+    return "<tspan" + attrs({ fill: fill, "font-weight": weight }) + ">" + esc(s) + "</tspan>";
+  }
+  function box(x, y, w, h, o) {
+    o = o || {};
+    return "<rect" + attrs({ x: x, y: y, width: w, height: h, rx: o.r === undefined ? 8 : o.r,
+      fill: o.fill || "none", stroke: o.stroke || LINE, "stroke-width": o.sw || 1.6 }) + "/>";
+  }
+  function line(x1, y1, x2, y2, o) {
+    o = o || {};
+    return "<line" + attrs({ x1: x1, y1: y1, x2: x2, y2: y2, stroke: o.stroke || LINE,
+      "stroke-width": o.sw || 2, "stroke-linecap": "round" }) + "/>";
+  }
+  function circle(cx, cy, r, o) {
+    o = o || {};
+    return "<circle" + attrs({ cx: cx, cy: cy, r: r, fill: o.fill || "none",
+      stroke: o.stroke, "stroke-width": o.sw || 1.6 }) + "/>";
+  }
+  function path(d, o) {
+    o = o || {};
+    return "<path" + attrs({ d: d, fill: o.fill || "none", stroke: o.stroke,
+      "stroke-width": o.sw || 2, "stroke-linejoin": "round", "stroke-linecap": "round" }) + "/>";
+  }
+  /* Right and wrong are drawn, never typed: no font on any machine has to carry them. */
+  function tick(x, y, color) {
+    return path("M" + x + "," + (y - 5) + " L" + (x + 7) + "," + (y + 2) + " L" + (x + 19) + "," + (y - 14),
+      { stroke: color, sw: 3.4 });
+  }
+  function cross(x, y, color) {
+    return path("M" + x + "," + (y - 13) + " L" + (x + 14) + "," + (y + 1) +
+      " M" + (x + 14) + "," + (y - 13) + " L" + x + "," + (y + 1), { stroke: color, sw: 3.4 });
+  }
+  function person(cx, cy, fill) {
+    return circle(cx, cy - 14, 9, { fill: fill }) +
+      path("M" + (cx - 13) + "," + (cy + 8) + " a13,13 0 0 1 26,0 z", { fill: fill });
+  }
+
+  /* Measured from the clips by build_audio.py (timing.json): each scene's length, where every
+     spoken line's speech begins, and how much silence sits in front of it. Two tiers: 0.4s
+     between sentences that share a picture, 2.4s where the picture turns. A beat reaches back
+     into its own line's silence, by as much as that silence allows, so the picture is complete
+     before the voice arrives. */
+  var MAX_LEAD = 1.2;
+  var TIMING = {  /* written by build_audio.py from narration.json; do not hand-edit */
+    "open": { dur: 9.0, starts: [1.3], pre: [1.3] },
+    "compare": { dur: 12.0, starts: [1.3, 6.0], pre: [1.3, 2.4] },
+    "start": { dur: 6.5, starts: [1.3], pre: [1.3] }
+  };
+
+  var ANIM = reduce
+    ? { fade: [0, 0], up: [0, 0], right: [0, 0], left: [0, 0] }
+    : { fade: [0, 0], up: [0, 16], right: [-16, 0], left: [16, 0] };
+
+  var S = [];
+  var AMBER = "var(--caution)", SOFT = "var(--accent-soft)";
+
+  function chip(x, y, w, label, o) {
+    o = o || {};
+    var color = o.color || ACCENT;
+    return box(x, y, w, o.h || 46, { fill: o.outline ? PAPER : SOFT, stroke: color, sw: 2.2, r: 8 }) +
+      txt(x + 18, y + (o.h || 46) / 2 + 7, label, { size: o.size || 19, fill: color, weight: 700 });
+  }
+  function arrowHead(x, y, dir, color) {
+    var d = dir === "left" ? "M" + x + "," + y + " l14,-8 l0,16 z" : "M" + x + "," + y + " l-14,-8 l0,16 z";
+    return path(d, { fill: color, stroke: color, sw: 1 });
+  }
+
+  /* One S.push per scene, each with its id, its lines (say and caption exactly as in
+     narration.json, which build_audio.py checks) and its beats. A beat's fields:
+       line      the line it lands before, in that line's silence (write it as a literal number)
+       plus      optional: seconds into that line instead, for a picture of one phrase
+       outLine   optional: the line before which it fades out; outPlus as plus
+       anim      fade, up, right or left
+       held      what the previous scene left on screen, shown at once without a fade
+       linear    a crossfading pair ramps linearly, so the two opacities sum to one
+       svg       the markup it draws, on a 960 by 540 stage
+     check_timing.py reads the literal line and plus values out of this file. */
+
+  /* 1. open --------------------------------------------------------- */
+  S.push({
+    id: "open",
+    lines: [
+      { say: "This opening line names the subject, and says what the viewer will be able to do in their own work after watching.", caption: "This opening line names the subject, and says what the viewer will be able to do in their own work after watching." }
+    ],
+    beats: [
+      { line: 0, anim: "up", svg:
+          txt(480, 250, "Your subject", { size: 44, weight: 700, anchor: "middle" }) +
+          line(330, 286, 630, 286, { stroke: ACCENT, sw: 3 }) +
+          txt(480, 330, "An overview", { size: 26, fill: ACCENT, anchor: "middle" }) }
+    ]
+  });
+
+  /* 2. compare: one frame, the before fading out as the after fades in -- */
+  var FRAME = box(260, 110, 440, 320, { fill: PAPER, stroke: LINE, sw: 1.6, r: 10 });
+  function bars(color) {
+    return '<rect x="300" y="250" width="300" height="10" fill="' + color + '"/>' +
+      '<rect x="300" y="280" width="250" height="10" fill="' + color + '"/>' +
+      '<rect x="300" y="310" width="330" height="10" fill="' + color + '"/>' +
+      '<rect x="300" y="340" width="200" height="10" fill="' + color + '"/>';
+  }
+
+  S.push({
+    id: "compare",
+    lines: [
+      { say: "Show the problem first, in the frame the fix will use.", caption: "Show the problem first, in the frame the fix will use.", pause: 2.4 },
+      { say: "Then show the fix in that same frame, so the eye compares in place instead of from memory.", caption: "Then show the fix in that same frame, so the eye compares in place instead of from memory." }
+    ],
+    beats: [
+      { line: 0, anim: "fade", svg: FRAME },
+      { line: 0, outLine: 1, linear: true, anim: "fade", svg:
+          txt(300, 190, "Before", { size: 30, weight: 700, fill: BAD }) + cross(640, 186, BAD) + bars(LINE) },
+      { line: 1, linear: true, anim: "fade", svg:
+          txt(300, 190, "After", { size: 30, weight: 700, fill: GOOD }) + tick(636, 186, GOOD) + bars(SOFT) },
+      { line: 1, plus: 1.5, anim: "fade", svg: box(622, 158, 48, 44, { stroke: ACCENT, sw: 2.4, r: 6 }) }
+    ]
+  });
+
+  /* 3. start -------------------------------------------------------- */
+  S.push({
+    id: "start",
+    lines: [
+      { say: "End on the first thing the viewer does next, by its real name.", caption: "End on the first thing the viewer does next, by its real name." }
+    ],
+    beats: [
+      { line: 0, anim: "right", svg:
+          txt(325, 234, "Start here", { size: 19, fill: AMBER, weight: 700 }) +
+          chip(325, 250, 310, "The first step", { h: 58, size: 24 }) }
+    ]
+  });
+
+  /* --- timeline --------------------------------------------------- */
+  /* Reach back into the silence in front of a line, stopping 0.05s short of its start so the
+     beat never fires on the previous line's last syllable. A short gap gives a short lead;
+     what makes the picture settled before the voice is RAMP being shorter than the silence. */
+  function lead(tm, n) {
+    return Math.max(0, tm.starts[n] - Math.min(MAX_LEAD, Math.max(0, tm.pre[n] - 0.05)));
+  }
+
+  var sound = true, audioOK = true;
+
+  /* The silence before each line exists so a picture can land and be still BEFORE the voice
+     explains it. With the sound off there is no voice, so that silence is blank screen waiting
+     for a recording nobody is playing. So muted is a different timeline: the gaps cap at
+     SILENT_CAP, which keeps a beat between pictures without pretending to be speech. The lines
+     keep their measured length, because reading and speaking a sentence take about the same
+     time and a reading model would be a guess. */
+  var SILENT_CAP = 0.8;
+
+  function silentTiming(tm) {
+    var pre = tm.pre.map(function (x) { return Math.min(x, SILENT_CAP); });
+    var st = [pre[0]];
+    for (var i = 1; i < tm.starts.length; i++) {
+      var spoken = tm.starts[i] - tm.starts[i - 1] - tm.pre[i];
+      st.push(st[i - 1] + spoken + pre[i]);
+    }
+    var last = tm.starts.length - 1;
+    return { dur: st[last] + (tm.dur - tm.starts[last]), starts: st, pre: pre };
+  }
+
+  var starts = [], total = 0;
+
+  function buildTimeline() {
+    starts = [];
+    total = 0;
+    for (var s = 0; s < S.length; s++) {
+      var sc = S[s];
+      var tm = useSound() ? TIMING[sc.id] : silentTiming(TIMING[sc.id]);
+      sc.dur = tm.dur;
+      sc.tm = tm;
+      sc.lineStarts = tm.starts;
+      sc.caption = sc.lines.map(function (l) { return l.caption; }).join(" ");
+      var settled = 0;
+      for (var bi = 0; bi < sc.beats.length; bi++) {
+        var bt = sc.beats[bi];
+        /* No `plus`: land in the silence before the line, taking as much of it as there is.
+           With `plus`: land inside the line, deliberately, because the thing being illustrated
+           is a phrase and not the whole line. */
+        bt.at = bt.plus === undefined ? lead(tm, bt.line) : tm.starts[bt.line] + bt.plus;
+        if (bt.outLine !== undefined) bt.out = bt.outPlus === undefined ? lead(tm, bt.outLine) : tm.starts[bt.outLine] + bt.outPlus;
+        if (!bt.held && bt.at > settled) settled = bt.at;
+        if (bt.out !== undefined && bt.out > settled) settled = bt.out;
+      }
+      /* Where the scene is finished drawing. Jumping lands here, not at the first frame. */
+      sc.settled = Math.min(settled + RAMP, sc.dur);
+      starts.push(total);
+      total += sc.dur;
+    }
+  }
+  buildTimeline();
+
+  var stage = document.getElementById("stage");
+  var markup = '<rect x="0" y="0" width="960" height="540" fill="' + PAPER + '"/>';
+  for (var sm = 0; sm < S.length; sm++) {
+    markup += '<g class="scene">';
+    for (var bm = 0; bm < S[sm].beats.length; bm++) {
+      var bt2 = S[sm].beats[bm];
+      markup += '<g class="beat" data-at="' + bt2.at + '" data-anim="' + bt2.anim + '"' +
+        (bt2.out === undefined ? "" : ' data-out="' + bt2.out + '"') +
+        (bt2.linear ? ' data-linear=""' : "") + ">" + bt2.svg + "</g>";
+    }
+    markup += "</g>";
+  }
+  stage.innerHTML = markup;
+
+  var sceneEls = stage.querySelectorAll(".scene"), beatEls = [];
+  for (var k = 0; k < sceneEls.length; k++) beatEls.push(sceneEls[k].querySelectorAll(".beat"));
+
+  /* --- audio: one clip per scene ---------------------------------- */
+  var clips = [];
+  for (var c = 0; c < S.length; c++) {
+    var clip = new Audio("audio/" + S[c].id + ".mp3");
+    clip.preload = "metadata";
+    clip.addEventListener("error", onAudioLost);
+    clips.push(clip);
+  }
+
+  /* --- state ------------------------------------------------------ */
+  var compact = false;
+  var t = 0, playing = false, speed = 1, started = false,
+      last = 0, cur = 0, looping = false, seekUntil = 0;
+  var SPEEDS = [0.75, 1, 1.25, 1.5];
+
+  var captionEl = document.getElementById("caption"),
+      captionText = document.getElementById("captiontext"),
+      readout = document.getElementById("readout"),
+      scrub = document.getElementById("scrub"),
+      playbtn = document.getElementById("playbtn"),
+      poster = document.getElementById("poster"),
+      soundBtn = document.getElementById("sound");
+
+  var SPEAKER = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 4.4 4.8H1.5v6.4h2.9L8 14.4zm2.6 2.2-.9 1.3a3.6 3.6 0 0 1 0 5.8l.9 1.3a5.2 5.2 0 0 0 0-8.4z"/></svg>';
+  var MUTED_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 4.4 4.8H1.5v6.4h2.9L8 14.4zM10.3 5.7l1.5 1.5 1.5-1.5 1 1-1.5 1.5 1.5 1.5-1 1-1.5-1.5-1.5 1.5-1-1L10.8 8.2 9.3 6.7z"/></svg>';
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function mmss(x) {
+    var m = Math.floor(x / 60), ss = Math.floor(x % 60);
+    return m + ":" + (ss < 10 ? "0" : "") + ss;
+  }
+  function sceneAt(time) {
+    for (var i = S.length - 1; i >= 0; i--) if (time >= starts[i]) return i;
+    return 0;
+  }
+  function useSound() { return sound && audioOK; }
+
+  function reflectSound() {
+    var on = useSound();
+    soundBtn.innerHTML = on ? SPEAKER : MUTED_ICON;
+    soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    soundBtn.setAttribute("aria-label", on ? "Narration sound, on"
+      : audioOK ? "Narration sound, off" : "Narration sound, unavailable");
+  }
+
+  function paint(posterMode) {
+    var now = sceneAt(t);
+    for (var i = 0; i < S.length; i++) {
+      var on = i === now;
+      sceneEls[i].style.display = on ? "" : "none";
+      if (!on) continue;
+      var local = t - starts[i];
+      for (var j = 0; j < beatEls[i].length; j++) {
+        var g = beatEls[i][j];
+        var beat = S[i].beats[j];
+        /* What the previous scene left on screen: shown at once, never re-faded. */
+        if (beat.held) { g.style.opacity = 1; g.style.transform = ""; continue; }
+        /* A crossfading pair ramps linearly, so the two opacities sum to one and the
+           outgoing copy is never legible underneath the incoming one. */
+        var lin = beat.linear;
+        var pin = posterMode ? 1 : clamp((local - beat.at) / RAMP, 0, 1);
+        var e = lin ? pin : 1 - Math.pow(1 - pin, 3);
+        if (beat.out !== undefined && !posterMode) {
+          var pout = clamp((local - beat.out) / RAMP, 0, 1);
+          e = e * (1 - (lin ? pout : 1 - Math.pow(1 - pout, 3)));
+        }
+        var off = ANIM[beat.anim] || ANIM.fade;
+        g.style.opacity = e;
+        g.style.transform = "translate(" + (off[0] * (1 - e)).toFixed(2) + "px," + (off[1] * (1 - e)).toFixed(2) + "px)";
+      }
+    }
+    /* One line at a time, so a long scene's caption never outgrows its box. */
+    var ln = 0, localT = t - starts[now];
+    for (var li = 0; li < S[now].lines.length; li++) if (localT >= S[now].lineStarts[li] - 0.3) ln = li;
+    /* Muted, a scene stops once drawn and is read, not heard, so it shows every line. */
+    captionText.textContent = useSound() ? S[now].lines[ln].caption : S[now].caption;
+    /* The thumb reports the scene, not the second: it holds at the scene's own position and
+       steps at the boundary, which answers "where am I in the sequence". The clock keeps
+       running, because with both frozen a viewer with the sound off has no sign at all that
+       anything is happening, and a stopped thumb at the end reads as a broken player. */
+    paintReadout();
+    scrub.value = t >= total ? 1000 : Math.round((starts[now] / total) * 1000);
+    /* A range input insets the thumb so it stays inside the track, so the thumb's centre is
+       at 5.5px + p(W - 11px), not at pW. Putting the gradient stop in the thumb's coordinate
+       space welds the fill's edge to the dot exactly, instead of within its radius. */
+    scrub.style.setProperty("--fill",
+      "calc(5.5px + " + (scrub.value / 1000) + " * (100% - 11px))");
+    scrub.setAttribute("aria-valuetext", "Scene " + (now + 1) + ", " + mmss(t));
+    if (started) markLine(now, ln);
+  }
+
+  /* A narrow player shortens the readout so the control bar stays on one row. */
+  function paintReadout() {
+    var now = sceneAt(t);
+    readout.textContent = (compact ? (now + 1) + "/" + S.length : "Scene " + (now + 1) + " of " + S.length) + " " +
+      String.fromCharCode(183) + " " + mmss(t) + " / " + mmss(total);
+  }
+
+  function stopClips() { for (var i = 0; i < clips.length; i++) clips[i].pause(); }
+
+  function syncClip() {
+    if (!useSound()) { stopClips(); return; }
+    for (var i = 0; i < clips.length; i++) if (i !== cur) clips[i].pause();
+    var clip = clips[cur];
+    clip.playbackRate = speed;
+    var want = clamp(t - starts[cur], 0, S[cur].dur);
+    if (Math.abs(clip.currentTime - want) > 0.25) {
+      try { clip.currentTime = want; seekUntil = performance.now() + 220; } catch (e) {}
+    }
+    if (playing && clip.paused) {
+      var pr = clip.play();
+      if (pr && pr.catch) pr.catch(onAudioLost);
+    }
+    if (!playing && !clip.paused) clip.pause();
+  }
+
+  function setPlaying(on) {
+    playing = on;
+    playbtn.setAttribute("aria-label", on ? "Pause" : "Play");
+    playbtn.innerHTML = on
+      ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h3.5v13H3.5zm5.5 0h3.5v13H9z"/></svg>'
+      : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
+    syncClip();
+    if (on && !looping) { looping = true; last = 0; requestAnimationFrame(step); }
+  }
+
+  function step(now) {
+    if (!playing) { looping = false; return; }
+    if (!last) last = now;
+    var dt = (now - last) / 1000;
+    last = now;
+
+    if (useSound() && !clips[cur].paused && now > seekUntil) {
+      t = starts[cur] + Math.min(clips[cur].currentTime, S[cur].dur);
+    } else {
+      t += dt * speed;
+    }
+
+    if (t >= total - 0.02) { t = total; paint(false); setPlaying(false); looping = false; return; }
+
+    /* Muted, the piece is read rather than heard, so it stops when a scene has finished
+       drawing and the reader goes on when they are ready. The voice carries them across. */
+    if (!useSound() && t >= starts[cur] + S[cur].settled) {
+      t = starts[cur] + S[cur].settled;
+      paint(false);
+      setPlaying(false);
+      looping = false;
+      return;
+    }
+
+    var next = sceneAt(t);
+    if (next !== cur) { cur = next; syncClip(); }
+    paint(false);
+    requestAnimationFrame(step);
+  }
+
+  /* Playing builds a scene; jumping shows it finished. Landing on a scene's first frame means
+     the viewer either sits through the build or arrives at a half-drawn picture, and neither is
+     what someone moving through the piece is asking for. */
+  function goto(time, keepPlaying) {
+    t = clamp(time, 0, total);
+    cur = sceneAt(t);
+    if (!keepPlaying) t = starts[cur] + S[cur].settled;
+    if (!started) { started = true; poster.hidden = true; }
+    paint(false);
+    if (keepPlaying) syncClip(); else setPlaying(false);
+  }
+  function fromTop() {
+    started = true; poster.hidden = true; t = 0; cur = 0; paint(false); setPlaying(true);
+  }
+
+  poster.addEventListener("click", fromTop);
+  document.getElementById("replay").addEventListener("click", fromTop);
+  playbtn.addEventListener("click", function () {
+    if (!started || t >= total) { fromTop(); return; }
+    /* Muted, a finished scene is where play stopped; pressing play goes on to the next one. */
+    if (!playing && !useSound() && cur < S.length - 1 && t >= starts[cur] + S[cur].settled - 0.01) {
+      cur += 1; t = starts[cur]; paint(false);
+    }
+    setPlaying(!playing);
+  });
+  document.getElementById("prev").addEventListener("click", function () {
+    var i = sceneAt(t);
+    /* Mid-play, previous restarts the scene you are in, the way a player does. Paused, where a
+       jump has already put you at the scene's finished picture, it goes back one -- otherwise
+       it lands on the same scene again, because you are never near a scene's start any more. */
+    var replayThisScene = playing && useSound() && t - starts[i] >= 1.2;
+    if (!replayThisScene && i > 0) i--;
+    goto(starts[i], playing && useSound());
+  });
+  document.getElementById("next").addEventListener("click", function () {
+    var i = sceneAt(t);
+    goto(i + 1 < S.length ? starts[i + 1] : total,
+         playing && useSound() && i + 1 < S.length);
+  });
+  scrub.addEventListener("input", function () {
+    var want = sceneAt((scrub.value / 1000) * total);
+    /* Dragging within the scene already playing would re-seek its clip to zero on every
+       pointer event, so only a change of scene moves the clock. */
+    if (want !== sceneAt(t)) goto(starts[want], playing); else paint(false);
+  });
+  /* One arrow press moves the range a fraction of a second, which can never cross a scene, so
+     the arrow keys step scenes instead. */
+  scrub.addEventListener("keydown", function (e) {
+    var dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1
+      : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    var i = Math.min(S.length - 1, Math.max(0, sceneAt(t) + dir));
+    goto(starts[i], playing);
+  });
+
+  soundBtn.addEventListener("click", function () {
+    if (!audioOK) return;
+    var at = cur;
+    sound = !sound;
+    reflectSound();
+    buildTimeline();
+    renderChrome();
+    cur = at;
+    t = starts[at] + (sound ? 0 : S[at].settled);   /* the timelines share scenes, not seconds */
+    if (!sound) { stopClips(); last = 0; } else syncClip();
+    fitPlayer();
+    paint(false);
+  });
+  var ccBtn = document.getElementById("cc");
+  ccBtn.addEventListener("click", function () {
+    var on = this.getAttribute("aria-pressed") === "true";
+    this.setAttribute("aria-pressed", on ? "false" : "true");
+    this.setAttribute("aria-label", on ? "Captions, off" : "Captions, on");
+    captionEl.hidden = on;
+  });
+  var speedBtn = document.getElementById("speed");
+  speedBtn.addEventListener("click", function () {
+    speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
+    speedBtn.textContent = speed + "x";
+    speedBtn.setAttribute("aria-label", "Playback speed, " + speed + "x");
+    if (useSound()) clips[cur].playbackRate = speed;
+  });
+
+  /* The player's keys work wherever focus is on the page, as a video player's do: after a click
+     on a transcript line or CC, Space must still play and pause rather than press that control
+     again. The scene bar keeps its own arrow keys (above); modified keys are left to the browser. */
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === "TEXTAREA" || (tag === "INPUT" && e.target !== scrub) || (e.target && e.target.isContentEditable)) return;
+    if (e.key === " ") { e.preventDefault(); playbtn.click(); }
+    else if (e.key === "c" || e.key === "C") { e.preventDefault(); ccBtn.click(); }
+    else if (e.target === scrub || e.target === tscroll) return;   /* the bar steps scenes; the transcript scrolls */
+    else if (e.key === "ArrowRight") { e.preventDefault(); document.getElementById("next").click(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); document.getElementById("prev").click(); }
+  });
+
+  var ol = document.getElementById("transcript");
+
+  function renderChrome() {
+    var tickHtml = "";
+    for (var ti = 1; ti < S.length; ti++) {
+      tickHtml += '<i style="left:' + ((starts[ti] / total) * 100).toFixed(2) + '%"></i>';
+    }
+    document.getElementById("ticks").innerHTML = tickHtml;
+    document.getElementById("meta-scenes").textContent = S.length + " scenes";
+    document.getElementById("meta-len").textContent = mmss(total);
+
+    /* One entry per spoken line, grouped under its scene, each stamped with where its speech
+       begins on the current timeline (sound on and sound off have different clocks). */
+    var tr = "";
+    lineEls = [];
+    for (var x = 0; x < S.length; x++) {
+      tr += '<li class="scn"><p class="scn-h">Scene ' + (x + 1) + "<span>" + mmss(starts[x]) + "</span></p><ol class=\"lines\">";
+      for (var y = 0; y < S[x].lines.length; y++) {
+        tr += '<li><button class="jump" type="button" data-s="' + x + '" data-l="' + y + '" data-on="false">' +
+          '<span class="tc">' + mmss(starts[x] + S[x].lineStarts[y]) + "</span>" +
+          '<span class="line">' + esc(S[x].lines[y].caption) + "</span></button></li>";
+      }
+      tr += "</ol></li>";
+    }
+    ol.innerHTML = tr;
+    var btns = ol.querySelectorAll(".jump");
+    for (var b = 0; b < btns.length; b++) {
+      var bs = +btns[b].getAttribute("data-s");
+      (lineEls[bs] = lineEls[bs] || []).push(btns[b]);
+    }
+    onLine = null;
+  }
+
+  /* --- transcript: highlight the line being spoken and keep it in view ------ */
+  var lineEls = [], onLine = null, userScrolledAt = -1e9;
+  var tscroll = document.getElementById("p-transcript");
+  /* Following stops while the viewer scrolls the transcript themselves, and resumes a few
+     seconds later or as soon as they pick a line, as a video site's transcript does. */
+  ["wheel", "touchmove"].forEach(function (ev) {
+    tscroll.addEventListener(ev, function () { userScrolledAt = performance.now(); }, { passive: true });
+  });
+  /* A key or a press on the column itself (its scrollbar), not on one of its lines. */
+  ["keydown", "pointerdown"].forEach(function (ev) {
+    tscroll.addEventListener(ev, function (e) { if (e.target === tscroll) userScrolledAt = performance.now(); });
+  });
+
+  /* Scrolls the column only, by setting its own scrollTop: scrollIntoView would also scroll the
+     page, and any frame the page sits in. */
+  function follow(force) {
+    if (!onLine || tscroll.hidden) return;
+    if (!force && performance.now() - userScrolledAt < 4000) return;
+    var r = onLine.getBoundingClientRect(), sr = tscroll.getBoundingClientRect();
+    if (!sr.height) return;
+    var head = 28;   /* the sticky scene label covers the top of the column */
+    var want = tscroll.scrollTop + (r.top - sr.top) - (sr.height + head - r.height) / 2;
+    want = clamp(want, 0, tscroll.scrollHeight - tscroll.clientHeight);
+    if (Math.abs(want - tscroll.scrollTop) < 2) return;
+    try { tscroll.scrollTo({ top: want, behavior: reduce ? "auto" : "smooth" }); }
+    catch (e) { tscroll.scrollTop = want; }
+  }
+
+  function markLine(s, l) {
+    var el = lineEls[s] && lineEls[s][l];
+    if (!el || el === onLine) return;
+    if (onLine) { onLine.setAttribute("data-on", "false"); onLine.removeAttribute("aria-current"); }
+    onLine = el;
+    el.setAttribute("data-on", "true");
+    el.setAttribute("aria-current", "true");
+    follow(false);
+  }
+
+  /* Picking a line plays from it. A scene's first line plays the scene from its first frame so
+     the picture builds; a later line starts just ahead of its speech, where its caption shows. */
+  function seekLine(s, l) {
+    var sc = S[s];
+    var at = l === 0 ? 0 : Math.max(0, sc.lineStarts[l] - 0.3);
+    t = clamp(starts[s] + at, 0, total);
+    cur = s;
+    if (!started) { started = true; poster.hidden = true; }
+    userScrolledAt = -1e9;
+    /* Muted, a scene stops once drawn; a line after that point is shown, and play goes on. */
+    if (!useSound() && at >= sc.settled) { paint(false); setPlaying(false); return; }
+    paint(false);
+    setPlaying(true);
+  }
+
+  renderChrome();
+  ol.addEventListener("click", function (e) {
+    var btn = e.target.closest(".jump");
+    if (btn) seekLine(+btn.getAttribute("data-s"), +btn.getAttribute("data-l"));
+  });
+
+  /* The whole player -- picture, caption and controls -- must be on screen at once, and on a wide
+     window the transcript beside it. Size it from the space actually left in the window below the
+     player's top edge, not from a CSS guess, so it holds inside any viewer frame. The picture is
+     never wider than MAX_PLAYER (a laptop-sized cap, so it never outgrows the screen it is
+     watched on) nor narrower than 320px; the transcript takes what is left, 320 to 460px.
+     The page's own width (--tw) is set to the two together, so the reading column below starts
+     on the player's left edge.
+     The caption box is pinned to the height of the longest caption the current mode can show
+     (one line spoken with sound; a whole scene muted), so the controls never move and never
+     drop below the window as the captions change. */
+  var MAX_PLAYER = 860, MAX_PAGE = 1480;
+  var theaterEl = document.querySelector(".theater"), playerEl = document.querySelector(".player"),
+      consoleEl = document.querySelector(".console"), wrapEl = document.querySelector(".wrap");
+  var WIDE = window.matchMedia ? window.matchMedia("(min-width: 960px)") : { matches: false };
+
+  function longestCaption() {
+    var best = "";
+    for (var i = 0; i < S.length; i++) {
+      var opts = useSound() ? S[i].lines.map(function (l) { return l.caption; }) : [S[i].caption];
+      for (var j = 0; j < opts.length; j++) if (opts[j].length > best.length) best = opts[j];
+    }
+    return best;
+  }
+
+  function sizeCaption() {
+    var wasHidden = captionEl.hidden, keep = captionText.textContent;
+    captionEl.hidden = false;
+    captionEl.style.height = "";
+    captionText.textContent = longestCaption();
+    /* A whole scene's text, muted on a short window, can outgrow any sensible box: past 30% of
+       the window's height the caption scrolls inside itself instead (the transcript beside it
+       carries the same text). */
+    var h = Math.min(Math.ceil(captionEl.getBoundingClientRect().height),
+                     Math.max(104, Math.round(window.innerHeight * 0.3)));
+    captionText.textContent = keep;
+    captionEl.style.height = h + "px";
+    captionEl.hidden = wasHidden;
+    return h;
+  }
+
+  function fitPlayer() {
+    /* Measured from the body, not the theater: the theater's width is what this sets. */
+    var bs = getComputedStyle(document.body);
+    var avail = Math.min(MAX_PAGE, document.body.clientWidth -
+      parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight));
+    var wide = WIDE.matches;
+    var gap = wide ? parseFloat(getComputedStyle(theaterEl).columnGap) || 0 : 0;
+    var sw = wide ? Math.round(clamp(avail * 0.3, 320, 400)) : 0;
+    var room0 = avail - (wide ? sw + gap : 0);
+    var w = Math.max(320, Math.min(MAX_PLAYER, room0));
+    /* Repeated until it settles: the caption's height (and whether the control bar wraps)
+       depends on the width, and the width on them. */
+    theaterEl.style.setProperty("--sw", sw + "px");
+    wrapEl.style.setProperty("--tw", avail + "px");
+    for (var pass = 0; pass < 4; pass++) {
+      var px = Math.floor(w);
+      theaterEl.style.setProperty("--pw", px + "px");
+      compact = px < 660;
+      paintReadout();
+      var capH = sizeCaption();
+      var chrome = consoleEl.getBoundingClientRect().height + (captionEl.hidden ? capH : 0);
+      var top = playerEl.getBoundingClientRect().top + window.scrollY;
+      /* 2px of player border and 14px clear below it, for its shadow. */
+      var room = window.innerHeight - Math.min(top, window.innerHeight * 0.2) - chrome - 16;
+      w = Math.max(320, Math.min(MAX_PLAYER, room0, room * 16 / 9));
+      if (Math.floor(w) === px) break;
+    }
+    var pw = Math.floor(w);
+    /* The transcript takes the rest of the row, within reason. */
+    if (wide) sw = Math.round(clamp(avail - gap - pw, 320, 460));
+    theaterEl.style.setProperty("--pw", pw + "px");
+    theaterEl.style.setProperty("--sw", sw + "px");
+    wrapEl.style.setProperty("--tw", (wide ? pw + gap + sw : avail) + "px");
+    sizeCaption();
+    follow(true);
+  }
+  function onAudioLost() { audioOK = false; reflectSound(); fitPlayer(); }
+
+  fitPlayer();
+  window.addEventListener("resize", fitPlayer);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPlayer);
+
+  reflectSound();
+  paint(true);
+})();
+</script>
+</html>

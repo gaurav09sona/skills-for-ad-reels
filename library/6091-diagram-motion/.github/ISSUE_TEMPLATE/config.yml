@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or idea
+    url: https://github.com/muthuishere/diagram-motion/discussions
+    about: Ask how to do something, show a diagram you made, or float an idea before opening an issue.
+  - name: Drawing and exporting scenes
+    url: https://github.com/muthuishere/hand-drawn-diagrams
+    about: motion animates scenes; hand-drawn-diagrams is where they are drawn and exported.

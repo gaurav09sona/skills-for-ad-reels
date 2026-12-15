@@ -1,0 +1,21 @@
+{
+  "name": "animated-sketch-diagram",
+  "owner": {
+    "name": "OLDyade"
+  },
+  "metadata": {
+    "description": "Hand-drawn animated architecture diagrams for Claude Code — ink on beige paper, flowing dots, one self-contained HTML, seamless-loop GIF export",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "animated-sketch-diagram",
+      "description": "Draws technical diagrams like a senior engineer sketching on paper — ink lines, doodle icons, dots flowing along the wires — then exports a seamlessly-looping GIF. One self-contained HTML, pure SVG+CSS, zero runtime.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "title": "fzf",
+  "subtitle": [
+    "6 components · 60 source files",
+    "surveyed by motion arch, tier C"
+  ],
+  "stat": "60 files",
+  "status": [
+    "tier C",
+    "60 read / 60 kept"
+  ],
+  "chips": [
+    "go 60"
+  ],
+  "footnote": "tests, docs, vendored and generated code excluded · every node names its source",
+  "nodes": [
+    {
+      "id": "fzf",
+      "title": "Fzf",
+      "detail": "fzf/* · 1 file",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "src",
+      "title": "Src",
+      "detail": "src · 31 files · Enabled, Force, Set",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "algo",
+      "title": "Algo",
+      "detail": "src/algo · 8 files · Result, Init, Algo",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "protector",
+      "title": "Protector",
+      "detail": "src/protector · 2 files · Protect",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "tui",
+      "title": "Tui",
+      "detail": "src/tui · 9 files · Attr, UnderlineStyle, Merge",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "util",
+      "title": "Util",
+      "detail": "src/util · 9 files · StringWidth, RunesWidth, StringsWidth",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "src",
+      "to": "util",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "src",
+      "to": "tui",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "tui",
+      "to": "util",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "src",
+      "to": "algo",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "fzf",
+      "to": "src",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "fzf",
+      "to": "protector",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "algo",
+      "to": "util",
+      "label": "IMPORTS"
+    }
+  ]
+}

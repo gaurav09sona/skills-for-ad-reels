@@ -1,0 +1,4 @@
+interface:
+  display_name: "TikTok Product Hero Video"
+  short_description: "Create 5-second product hero ads from static images"
+  default_prompt: "Use $tiktok-product-hero-video to turn this product image and product information into a five-second static-to-motion ad."

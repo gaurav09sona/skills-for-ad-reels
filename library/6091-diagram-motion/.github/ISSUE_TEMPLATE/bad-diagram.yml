@@ -1,0 +1,91 @@
+name: Bad diagram from `motion arch`
+description: The survey ran, but the diagram it produced is wrong, misleading, or unreadable.
+title: "arch: "
+labels: ["arch", "bad-diagram"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template is for a survey that **produced** a diagram you disagree with.
+
+        If `motion arch` refused to draw one, that is often deliberate — it refuses rather than
+        guess on a repo with one component or no resolvable dependencies. Open a
+        [bug report](?template=bug.yml) instead if you think the refusal itself is wrong.
+
+        **Do not paste anything from a private repo you cannot share.** Env-var *names*,
+        directory names and file counts are all `arch` ever reads — but they are still yours.
+
+  - type: input
+    id: repo
+    attributes:
+      label: Repo path
+      description: >
+        The path you passed to `motion arch`. If it is a public repo, please give the URL and
+        the commit — that is what makes this reproducible. For a private one, say so and
+        describe its shape (language, top-level layout, rough file count).
+      placeholder: "https://github.com/gohugoio/hugo @ 49dceb1  —  or: private Go monorepo, ~400 files"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Which tier ran
+      description: >
+        The first line of the output says so — `motion arch: tier A` / `tier C`. Tier matters:
+        A uses a `ctx-optimize` store, C infers from manifests and a bounded scan, and they
+        can legitimately disagree about what a component is.
+      options:
+        - "A — ctx-optimize store, fresh"
+        - "B → C — ctx-optimize installed, no usable store"
+        - "C — ctx-optimize not installed"
+        - "Not sure / the output did not say"
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: The exact command
+      render: shell
+      placeholder: motion arch --out page.html --render --max-nodes 6 ./myrepo
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Full output
+      description: >
+        Everything `motion arch` printed — the scanned/filtered counts, the component list, and
+        every `note:` and `NOT examined:` line. Those disclosures are usually where the problem
+        is visible, so please do not trim them.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: graph
+    attributes:
+      label: The graph JSON
+      description: "Contents of `--out` (or `--graph-out` when you used `--render`), if you can share it."
+      render: json
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should have shown instead
+      description: >
+        Which components are missing, invented, misnamed or wrongly merged — and which edges
+        are wrong. Be concrete: "`internal/store` and `internal/cache` were merged into
+        Supporting Packages, but they are the two biggest subsystems".
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: motion version / commit
+      placeholder: "commit fa67ed5, built from source"
+    validations:
+      required: true

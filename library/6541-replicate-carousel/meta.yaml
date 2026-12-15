@@ -1,0 +1,20 @@
+display-name-zh: 电商轮播复刻
+version: 1.0.0
+tag-en: "E-Commerce / Carousel Replication"
+tag-cn: "电商 / 轮播复刻"
+complete-tags-en:
+  - "E-Commerce"
+  - "Image Generation"
+complete-tags-cn:
+  - "电商"
+  - "图像生成"
+summary-en: "Deconstruct a single e-commerce carousel and rebuild a fixed-structure original set for one product"
+summary-cn: "拆解参考电商轮播视觉结构，为单一明确商品产出同结构原创轮播图并打包交付"
+desc-en: "For replicating the visual structure of a reference e-commerce product carousel for one specific product — image count, page order, hook type, information hierarchy, composition, scene mood, selling-point order and copy rhythm — while keeping original images, models, brand assets and copy out and packaging final deliverables as a ZIP manifest. For cross-niche viral content template extraction, batch variants, per-page product hiding and multi-platform captions, use viral-slideshow-replicate instead."
+desc-cn: "适用于拿到参考电商图组或商品案例，为单一明确商品产出同结构原创轮播并打包交付的场景。拆解参考案例的图片数量、页面顺序、Hook 类型、信息层级、构图关系、场景氛围、卖点顺序与文案节奏，同时避免复制原图、原模特、品牌资产与完整原文案。若需跨品类爆款模板抽象、逐页产品露出隔离与批量变体裂变，请改用 viral-slideshow-replicate（爆款图文裂变）。"
+cover: ""
+author-en: "OmniMux Team"
+author-cn: "OmniMux 团队"
+origin: first-party
+license: MIT
+owner: omnimux-market

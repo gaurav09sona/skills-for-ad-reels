@@ -1,0 +1,311 @@
+{
+  "skill_schema": "passed",
+  "asset_hashes_and_local_links": "passed",
+  "font_subsets": 9,
+  "source_css_tokens": 157,
+  "sample_viewports": [
+    {
+      "viewport": 390,
+      "exit_code": 0,
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "steps": [
+        {
+          "step_id": "scenario_start",
+          "status": "completed"
+        },
+        {
+          "step_id": "settle",
+          "status": "completed"
+        },
+        {
+          "step_id": "open-faq",
+          "status": "completed"
+        }
+      ],
+      "page_errors": [],
+      "screenshot_dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "faq_open_dom": true,
+      "snapshot_reports_expanded": false,
+      "faq_answer_in_accessibility": true,
+      "accessibility_note": "Native details open is verified in the DOM; this snapshot represents details as group/text without an expanded flag."
+    },
+    {
+      "viewport": 768,
+      "exit_code": 0,
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "steps": [
+        {
+          "step_id": "scenario_start",
+          "status": "completed"
+        },
+        {
+          "step_id": "settle",
+          "status": "completed"
+        },
+        {
+          "step_id": "open-faq",
+          "status": "completed"
+        }
+      ],
+      "page_errors": [],
+      "screenshot_dimensions": {
+        "width": 768,
+        "height": 844
+      },
+      "faq_open_dom": true,
+      "snapshot_reports_expanded": false,
+      "faq_answer_in_accessibility": true,
+      "accessibility_note": "Native details open is verified in the DOM; this snapshot represents details as group/text without an expanded flag."
+    },
+    {
+      "viewport": 1280,
+      "exit_code": 0,
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "steps": [
+        {
+          "step_id": "scenario_start",
+          "status": "completed"
+        },
+        {
+          "step_id": "settle",
+          "status": "completed"
+        },
+        {
+          "step_id": "open-faq",
+          "status": "completed"
+        }
+      ],
+      "page_errors": [],
+      "screenshot_dimensions": {
+        "width": 1280,
+        "height": 844
+      },
+      "faq_open_dom": true,
+      "snapshot_reports_expanded": false,
+      "faq_answer_in_accessibility": true,
+      "accessibility_note": "Native details open is verified in the DOM; this snapshot represents details as group/text without an expanded flag."
+    },
+    {
+      "viewport": 1440,
+      "exit_code": 0,
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "steps": [
+        {
+          "step_id": "scenario_start",
+          "status": "completed"
+        },
+        {
+          "step_id": "settle",
+          "status": "completed"
+        },
+        {
+          "step_id": "open-faq",
+          "status": "completed"
+        }
+      ],
+      "page_errors": [],
+      "screenshot_dimensions": {
+        "width": 1440,
+        "height": 844
+      },
+      "faq_open_dom": true,
+      "snapshot_reports_expanded": false,
+      "faq_answer_in_accessibility": true,
+      "accessibility_note": "Native details open is verified in the DOM; this snapshot represents details as group/text without an expanded flag."
+    }
+  ],
+  "independent_forward_tests": [
+    {
+      "task": "brand motion spec",
+      "completed": true,
+      "result": "Produced actionable spec separating observations, source facts and recommendations; covered mobile, video, reduced motion and cleanup."
+    },
+    {
+      "task": "new travel-saving illustration brief",
+      "completed": true,
+      "result": "Inspected real source images and described hatch, palette, composition and feasible animation layers."
+    },
+    {
+      "task": "five-layer arena desktop/mobile implementation specification",
+      "completed": true,
+      "result": "Produced actionable anchors, timing, mobile canvas and component lifecycle plan from real assets and captures."
+    },
+    {
+      "task": "black-outline security illustration and vertical chapter reader specification",
+      "completed": true,
+      "result": "Correctly separated art families, gallery autoplay and story scroll-snap; noted only sample frames are stored offline."
+    }
+  ],
+  "forward_test_issues_resolved": [
+    "Missing page-catalog.md and sources.md were created and link-checked.",
+    "Reference image manifest enriched with dimensions, alpha, source role, and explicit unknown anchors/layers.",
+    "Corrected palette PNG transparency using decoded RGBA alpha, including all five arena layers.",
+    "Disabled lab controls until module/media/font readiness; initial desktop capture raced module loading, all four revised scenarios passed.",
+    "Scoped text-shine animation to enhanced roots so stopping the component leaves static text."
+  ],
+  "not_claimed": [
+    "No baseline benchmark or user visual approval was run.",
+    "The GSAP module is a reusable integration example; it has not been mounted into an existing production application.",
+    "The full website has not been read; see coverage.json for exact scope.",
+    "Viewport-exit pause is a recommended integration extension; the included JS helper pauses when the document is hidden.",
+    "The story index covers 10 chapters and 86 remote frame URLs; the package contains three sample frames rather than every story image."
+  ],
+  "rea_static_scripts_first_phase": 70,
+  "rea_static_scripts_unique": 114,
+  "rea_static_scripts_expansion": 89,
+  "source_html_success": 2886,
+  "discovered_urls": 6338,
+  "manifest_assets": 103,
+  "source_reference_images_added": 46,
+  "selected_source_checkpoints_added": 36,
+  "live_campaign_capture_cases_added": 18,
+  "live_campaign_capture_page_errors": 0,
+  "campaign_lab_checks": [
+    {
+      "case": "desktop",
+      "viewport": 1280,
+      "reduced_motion": false,
+      "exit_code": 0,
+      "evidence_id": "ev_9f0e7295692da8c3f1a77efdde318ae0afe7e0c7623f950d5fda907f674b9074",
+      "steps_completed": true,
+      "page_errors": [],
+      "particles": 15,
+      "expected_particles": 15,
+      "root_states": {
+        "arena": "true",
+        "aquarium": "true"
+      },
+      "dialog_open_after_escape": false,
+      "screenshot_dimensions": [
+        1280,
+        844
+      ],
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "passed": true
+    },
+    {
+      "case": "mobile",
+      "viewport": 390,
+      "reduced_motion": false,
+      "exit_code": 0,
+      "evidence_id": "ev_47817670fd411dd430c75b418977fcda3260035a66c5871dae67a17e91ecaace",
+      "steps_completed": true,
+      "page_errors": [],
+      "particles": 15,
+      "expected_particles": 15,
+      "root_states": {
+        "arena": "true",
+        "aquarium": "true"
+      },
+      "dialog_open_after_escape": false,
+      "screenshot_dimensions": [
+        390,
+        844
+      ],
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "passed": true
+    },
+    {
+      "case": "reduced",
+      "viewport": 390,
+      "reduced_motion": true,
+      "exit_code": 0,
+      "evidence_id": "ev_5dfde9f09fd13449a64f059b2035cb330dcbfee0d0d599e523aac8c3bc2deb7f",
+      "steps_completed": true,
+      "page_errors": [],
+      "particles": 0,
+      "expected_particles": 0,
+      "root_states": {
+        "arena": "false",
+        "aquarium": "false"
+      },
+      "dialog_open_after_escape": false,
+      "screenshot_dimensions": [
+        390,
+        844
+      ],
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "passed": true
+    },
+    {
+      "case": "cleanup",
+      "viewport": 1280,
+      "reduced_motion": false,
+      "exit_code": 0,
+      "evidence_id": "ev_d5ecf470d3edbc0271d9b90e33d73a779a81d54239246cd659ac7929e8df2d7b",
+      "steps_completed": true,
+      "page_errors": [],
+      "particles": 0,
+      "expected_particles": 0,
+      "root_states": {
+        "arena": null,
+        "aquarium": null
+      },
+      "dialog_open_after_escape": false,
+      "screenshot_dimensions": [
+        1280,
+        844
+      ],
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "passed": true
+    }
+  ],
+  "campaign_lab_computed_style_checks": {
+    "method": "read-only browser getComputedStyle after stop and restart",
+    "stopped": {
+      "particles": 0,
+      "shineAnimation": "none",
+      "arenaAnimation": "none",
+      "horizontalOverflow": false
+    },
+    "restarted": {
+      "particles": 15,
+      "shineAnimation": "momo-text-shine",
+      "arenaAnimation": "momo-mascot-enter"
+    },
+    "passed": true
+  }
+}

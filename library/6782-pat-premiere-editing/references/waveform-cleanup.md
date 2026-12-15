@@ -1,0 +1,19 @@
+# Waveform cleanup after text-based editing
+
+## Pat’s required workflow
+
+Added from Pat’s instruction on 2026-09-11. This is a required pass for future full edits. The procedure and shortcuts below were taught by Pat; a complete waveform pass has not yet been executed or verified in this training series. Do not describe the previous full edit as having received this pass.
+
+Text > filter > Pauses > Delete > Extract > Delete all, repeated until a fresh Pauses search says No results, only completes the transcript engine’s pause pass. **No results does not establish that the audio contains no unwanted gaps.** Inspect the dialogue waveforms across the entire sequence afterward, including inside continuous clips, where missed pauses commonly remain. Include this with the transcript/bad-take review and finish it before text, B-roll, and camera treatments.
+
+## Native timeline procedure
+
+1. Confirm the intended edit sequence, focus the timeline, and expose/enlarge dialogue audio tracks until waveform detail is readable. Wait for waveform generation if needed. Keep corresponding video visible. Inspect track targeting, Linked Selection, sync locks and track locks so picture and dialogue remain together.
+2. Zoom in to a useful few-seconds view. Pat uses **plus (+)** for zoom in. Keyboard mappings and focus vary: confirm the timeline scale actually changed. If it does not, inspect Keyboard Shortcuts for Zoom In, or use the observed timeline navigator handles. Derive locations from the current UI, not recorded coordinates.
+3. Scan sequentially from sequence start to end with overlapping visible windows. Examine low-energy/flat intervals inside clips as well as joins. A quiet waveform may contain a soft word, consonant tail, breath, or intentional beat: inspect surrounding speech/transcript and audition uncertain intervals before cutting. There is no universal silence-duration threshold. Preserve deliberate pauses needed for comprehension or an on-screen demonstration.
+4. Set the playhead just after the preceding speech ends, preserving its tail. Pat’s **Cmd+K** makes the first cut. Verify that the intended picture and dialogue tracks were split together. Move to just before the next speech begins, preserve its onset, and use **Cmd+K** again. Verify the two boundaries enclose only the unwanted gap. Do not use Add Edit to All Tracks indiscriminately across existing titles or B-roll.
+5. Select only the isolated middle segment and its linked video/audio. Pat’s **T** removes that segment and closes the gap in his keyboard setup. **Treat T as a user-specific binding, not a portable Premiere default.** Confirm its assignment is Ripple Delete in the current installation before using it. If the binding differs, invoke the named Ripple Delete command. Verify the segment disappeared, the following content moved left, and no empty hole or A/V offset remains. Undo immediately if the wrong command or selection was used.
+6. Play across the new join with dialogue. Check for clipped syllables, audible clicks, unnatural pacing and picture discontinuity; refine the boundaries when needed. A structural boundary match alone does not prove the join sounds right.
+7. Continue through every part of the sequence, keeping a record of the reviewed-through timecode/source and any uncertain intervals. Ripple edits change later timecodes; refresh them rather than reusing an old cut list. At the end, reread the transcript for continuity, check missed pauses again if useful, audit synchronization and any existing overlays, and save.
+
+Record reviewed coverage, removed intervals, remaining intentional gaps, actual shortcut bindings, and listening/visual verification. Never mark the pass complete merely because waveforms are visible or the transcript pause filter reports No results.

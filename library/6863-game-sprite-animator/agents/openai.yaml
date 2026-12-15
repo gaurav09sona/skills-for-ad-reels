@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Sprite Animator"
+  short_description: "Generate contextual game sprite animation sheets"
+  default_prompt: "Create a game-ready animated sprite sheet from the current game context, character notes, user instructions, or reference images. First plan context-appropriate animations in animation_plan.json, then use $imagegen for the canonical base sprite and grounded row strips, ingest selected outputs, validate frames, compose spritesheet.png/webp, and emit an engine-neutral animations.json manifest with QA contact sheets and preview videos. This skill is a modified Apache-2.0 derivative of hatch-pet by pixelsama (pixelsama64@gmail.com)."

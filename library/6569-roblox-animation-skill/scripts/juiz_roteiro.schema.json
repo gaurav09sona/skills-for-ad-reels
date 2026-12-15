@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "required": ["fatos_visiveis", "conhecimento", "eventos", "achados", "veredito"],
+  "properties": {
+    "fatos_visiveis": {"type": "array", "items": {"type": "object",
+      "required": ["fato", "quem_pode_ver", "desde_quando"],
+      "properties": {"fato": {"type": "string"}, "quem_pode_ver": {"type": "string"}, "desde_quando": {"type": "string"}}}},
+    "conhecimento": {"type": "array", "items": {"type": "object",
+      "required": ["personagem", "sabe", "desde_quando", "trecho"],
+      "properties": {"personagem": {"type": "string"}, "sabe": {"type": "string"},
+                     "desde_quando": {"type": "string"}, "trecho": {"type": "string"}}}},
+    "eventos": {"type": "array", "items": {"type": "object",
+      "required": ["trecho", "por_que_agora", "ok"],
+      "properties": {"trecho": {"type": "string"}, "por_que_agora": {"type": "string"}, "ok": {"type": "boolean"}}}},
+    "achados": {"type": "array", "items": {"type": "object",
+      "required": ["gravidade", "tipo", "trecho", "problema", "correcao"],
+      "properties": {"gravidade": {"enum": ["vermelho", "amarelo"]},
+                     "tipo": {"enum": ["surpresa_sem_causa", "por_que_agora", "personagem_burro", "coincidencia",
+                                       "regra_quebrada", "motivacao", "quem_faz", "outro"]},
+                     "trecho": {"type": "string"}, "problema": {"type": "string"}, "correcao": {"type": "string"}}}},
+    "veredito": {"enum": ["APROVADO", "REPROVADO"]}
+  }
+}

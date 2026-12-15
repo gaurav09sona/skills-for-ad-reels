@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/create-chinese-ink-video/approval-log.schema.json",
+  "title": "Chinese Ink Video Approval Log",
+  "type": "object",
+  "required": ["schema_version", "project", "current_gate", "status", "history"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "project": { "type": "string", "minLength": 1 },
+    "current_gate": {
+      "enum": ["gate0", "gate1", "gate2", "gate2.5", "gate2.75", "gate3", "gate4", "gate4.5", "gate5"]
+    },
+    "status": {
+      "enum": ["planning", "awaiting_user_review", "approved", "invalidated", "complete", "blocked"]
+    },
+    "artifact": { "type": ["string", "null"] },
+    "artifact_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timestamp", "gate", "status", "action"],
+        "properties": {
+          "timestamp": { "type": "string", "minLength": 1 },
+          "gate": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "minLength": 1 },
+          "action": { "enum": ["init", "present", "approve", "invalidate", "complete", "block", "note"] },
+          "artifact": { "type": ["string", "null"] },
+          "artifact_sha256": { "type": ["string", "null"] },
+          "user_text": { "type": ["string", "null"] },
+          "note": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

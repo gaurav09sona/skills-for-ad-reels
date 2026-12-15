@@ -1,0 +1,8 @@
+{
+  "_note": "Starting values; sources disagree. verified=false until checked against platform documentation. Margins are pixels on a 1080x1920 canvas and are scaled to the frame.",
+  "safeAreas": {
+    "reels":  { "verified": false, "canvas": [1080, 1920], "top": 220, "bottom": 420, "left": 0,  "right": 0 },
+    "tiktok": { "verified": false, "canvas": [1080, 1920], "top": 108, "bottom": 320, "left": 60, "right": 120 }
+  },
+  "loudness": { "verified": false, "source": "Searched 2026-12-12. Spotify documents -14 LUFS (ITU 1770) with true peak under -1 dBTP, or under -2 dBTP when the master is louder than -14: music streaming, not video (https://support.spotify.com/artists/article/loudness-normalization/). YouTube, Instagram and TikTok: no official figure found; -14 for YouTube is third-party measurement. A delivery spec from the client always wins.", "integrated": -14, "tolerance": 2, "truePeakMax": -1 }
+}

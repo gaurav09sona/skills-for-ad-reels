@@ -1,0 +1,14 @@
+# Exact pins for the Python scripts of the ice-lottie skill. Python 3.11 or newer.
+# Single source of truth: skills/ice-engines/references/versions.json ("pip"). Keep both in sync.
+# Policy (the same in every skill's requirements.txt). The pins are the tested set: `node scripts/gates.mjs --python` installs and imports
+# them in a clean virtual environment. Ice installs them itself, without a question, into a project virtual environment, never into
+# the system Python:
+#   python -m venv .venv
+#   python -m pip install -r <this file>
+# A package already installed at another version (system Python or an existing environment) when the pinned install
+# cannot run: when it has the same major version (the same minor for a 0.x version) and is not older than the pin, use
+# it and write the versions used in the delivery note; otherwise do not use it (run the pinned install, or use
+# the script's documented fallback). A script that fails under an installed version runs only with the pins.
+numpy==2.4.6                        # capture_motion_frames.py, probe_motion_continuity.py, render_overlay.py
+pillow==12.3.0                      # capture_motion_frames.py, probe_motion_continuity.py, render_overlay.py
+playwright==1.58.0                  # capture_motion_frames.py, probe_motion_continuity.py; then: python -m playwright install chromium (a pinned browser download: Ice installs it without a question and records it)

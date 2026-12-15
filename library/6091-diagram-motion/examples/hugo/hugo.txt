@@ -1,0 +1,11 @@
+motion arch: tier C — ctx-optimize is installed but has no usable store for this repo; ran tier C instead
+  source: <repo>
+  scanned: 1390 entries walked, 531 source files kept, 531 read
+  filtered out: docs/spikes 1, generated 3, hidden 2, non-code 202, secrets 1, stdlib/unresolved imports 1962, tests 397, vendored 2
+  components (6): Supporting Packages, Common, Hugolib, Markup, Resources, Tpl
+  note: run `ctx-optimize up` in this repo for a tier A survey; falling back to tier C
+  note: "Supporting Packages" merges 32 directories to stay inside the 6-node ceiling: , bufferpool, cache, codegen, commands, compare, config, create, deploy, deps, docshelper, helpers, htesting, hugofs, identity, internal, langs, livereload, media, metrics, minifiers, modules, navigation, output, parser, publisher, related, releaser, scripts, source, transform, watcher (raise --max-nodes to split them)
+  NOT examined: file contents were read to a 256 KB cap; imports below that offset are not seen
+  NOT examined: secrets are never opened: .env files, vault/, keys and certificates are excluded by the walker, and only env-var NAMES are ever extracted
+  wrote examples/hugo/hugo.json (6 nodes, 12 edges)
+  wrote examples/hugo/hugo.html (12200 bytes, self-contained; 6 nodes, 12 edges, 4 ranks)

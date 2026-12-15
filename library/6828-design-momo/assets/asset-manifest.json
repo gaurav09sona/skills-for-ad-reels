@@ -1,0 +1,1846 @@
+[
+  {
+    "source_url": "https://static.momocdn.net/app/app/web-platform/fonts/momo-trust-sans-vietnamese.woff2",
+    "local_path": "assets/fonts/momo-trust-sans-vietnamese.woff2",
+    "kind": "font",
+    "family": "Momo Trust Sans",
+    "bytes": 9240,
+    "sha256": "680c5e65bf099bebfc6a8a3c4ba9b794b3109b0a7246e0c3665094c15b2863a9",
+    "source_page": "https://www.momo.vn/",
+    "provenance": "downloaded-public-asset",
+    "license": "No separate font license was supplied in the retrieved CSS."
+  },
+  {
+    "source_url": "https://static.momocdn.net/app/app/web-platform/fonts/momo-trust-sans-latin-ext.woff2",
+    "local_path": "assets/fonts/momo-trust-sans-latin-ext.woff2",
+    "kind": "font",
+    "family": "Momo Trust Sans",
+    "bytes": 13756,
+    "sha256": "cdc8ac5477de9a6f148ce9582ce98d51ff62a3aef61fa3083c0d17a8e0380c4f",
+    "source_page": "https://www.momo.vn/",
+    "provenance": "downloaded-public-asset",
+    "license": "No separate font license was supplied in the retrieved CSS."
+  },
+  {
+    "source_url": "https://static.momocdn.net/app/app/web-platform/fonts/momo-trust-sans-latin.woff2",
+    "local_path": "assets/fonts/momo-trust-sans-latin.woff2",
+    "kind": "font",
+    "family": "Momo Trust Sans",
+    "bytes": 51088,
+    "sha256": "97f15bb0c45992da5b34a7c044783028f314a20b3d99e88edf2a74facf96e4e6",
+    "source_page": "https://www.momo.vn/",
+    "provenance": "downloaded-public-asset",
+    "license": "No separate font license was supplied in the retrieved CSS."
+  },
+  {
+    "source_url": "https://static.momocdn.net/app/app/web-platform/fonts/momo-trust-display-vietnamese.woff2",
+    "local_path": "assets/fonts/momo-trust-display-vietnamese.woff2",
+    "kind": "font",
+    "family": "Momo Trust Display",
+    "bytes": 4480,
+    "sha256": "0dd05d7c90e747cb825207a5433587e2a6596944c2f250dc396947cdba5f909f",
+    "source_page": "https://www.momo.vn/",
+    "provenance": "downloaded-public-asset",
+    "license": "No separate font license was supplied in the retrieved CSS."
+  },
+  {
+    "source_url": "https://static.momocdn.net/app/app/web-platform/fonts/momo-trust-display-latin-ext.woff2",
+    "local_path": "assets/fonts/momo-trust-display-latin-ext.woff2",
+    "kind": "font",
+    "family": "Momo Trust Display",
+    "bytes": 6856,
+    "sha256": "64190faeb3cf3362362d0a36a0526c717b9521d1ff7a33bfd22df3037f83d387",
+    "source_page": "https://www.momo.vn/",
+    "provenance": "downloaded-public-asset",
+    "license": "No separate font license was supplied in the retrieved CSS."
+  },
+  {
+    "source_url": "https://static.momocdn.net/app/app/web-platform/fonts/momo-trust-display-latin.woff2",
+    "local_path": "assets/fonts/momo-trust-display-latin.woff2",
+    "kind": "font",
+    "family": "Momo Trust Display",
+    "bytes": 18500,
+    "sha256": "09f478703e5a693ed9f58243a4e49042cceb3616f22a6bdb8afe9d4cd41e9d69",
+    "source_page": "https://www.momo.vn/",
+    "provenance": "downloaded-public-asset",
+    "license": "No separate font license was supplied in the retrieved CSS."
+  },
+  {
+    "source_url": "https://static.momocdn.net/app/app/web-platform/fonts/momo-signature-vietnamese.woff2",
+    "local_path": "assets/fonts/momo-signature-vietnamese.woff2",
+    "kind": "font",
+    "family": "Momo Signature",
+    "bytes": 11256,
+    "sha256": "b6426cb5d3b1e77ebd5a2740c974eed3ec791b0653aef8f42de1850fa23fe58b",
+    "source_page": "https://www.momo.vn/",
+    "provenance": "downloaded-public-asset",
+    "license": "No separate font license was supplied in the retrieved CSS."
+  },
+  {
+    "source_url": "https://static.momocdn.net/app/app/web-platform/fonts/momo-signature-latin-ext.woff2",
+    "local_path": "assets/fonts/momo-signature-latin-ext.woff2",
+    "kind": "font",
+    "family": "Momo Signature",
+    "bytes": 32092,
+    "sha256": "14ed2826f772fee8e752e6a811135e53c7ed1e95840f5152cf0a843da4fdc5a9",
+    "source_page": "https://www.momo.vn/",
+    "provenance": "downloaded-public-asset",
+    "license": "No separate font license was supplied in the retrieved CSS."
+  },
+  {
+    "source_url": "https://static.momocdn.net/app/app/web-platform/fonts/momo-signature-latin.woff2",
+    "local_path": "assets/fonts/momo-signature-latin.woff2",
+    "kind": "font",
+    "family": "Momo Signature",
+    "bytes": 48408,
+    "sha256": "6d334999aa6ae93fc14a3ecbef26d54c0bbd377ae1d2d21cdd74a6323996e13a",
+    "source_page": "https://www.momo.vn/",
+    "provenance": "downloaded-public-asset",
+    "license": "No separate font license was supplied in the retrieved CSS."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-241025113319-638654527990255799.svg",
+    "local_path": "assets/reference-images/reference-image-6ba7459c266a.svg",
+    "kind": "reference-image",
+    "bytes": 1993,
+    "sha256": "877d57fc7d81ad905ab417355d3947dd8f9860f8b466b86985ee8f0f829b0d77",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh",
+      "https://www.momo.vn/tro-thu-tai-chinh"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Original reference artwork; inspect image and source_page before layout",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "viewBox": "0 0 44 42",
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250603140406-638845562463936843.png",
+    "local_path": "assets/reference-images/reference-image-6b07669e7b7e.png",
+    "kind": "reference-image",
+    "bytes": 80084,
+    "sha256": "80a5b9d63db8880e0aa86f1a7087edee987ed35efb12ed9c9a7a29f5adc9a314",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Transparent editorial hero: person, cat, tangled machine and green money",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 649,
+    "height": 795,
+    "alpha": true,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161809-638842186899137807.jpg",
+    "local_path": "assets/reference-images/reference-image-53d077faf6b6.jpg",
+    "kind": "reference-image",
+    "bytes": 287864,
+    "sha256": "fcc3655ce04b981404afe9f03a67e6e96a90e20c2f6cb4e17f1b169d2e945a45",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Financial mindset poster 1: detective character and baked-in text",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 655,
+    "height": 945,
+    "alpha": false,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161824-638842187044733443.jpg",
+    "local_path": "assets/reference-images/reference-image-69234e99e415.jpg",
+    "kind": "reference-image",
+    "bytes": 416251,
+    "sha256": "fde92e93be0fd05031519d693fcffbc240097ab10421eddc595b4bc13380b9dd",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Financial mindset poster 2: characters and baked-in text",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 655,
+    "height": 945,
+    "alpha": false,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161834-638842187149122434.jpg",
+    "local_path": "assets/reference-images/reference-image-80eedefa666c.jpg",
+    "kind": "reference-image",
+    "bytes": 302837,
+    "sha256": "1c4ceab9de1618b867b8814a4200179844b51aaf1cd5880f5ef766ab60607bac",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Original reference artwork; inspect image and source_page before layout",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 655,
+    "height": 945,
+    "alpha": false,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161844-638842187245919021.jpg",
+    "local_path": "assets/reference-images/reference-image-834307e4ea95.jpg",
+    "kind": "reference-image",
+    "bytes": 286359,
+    "sha256": "41912bd42db3092c52c74e3d847f9213bd45ade62c3ba2836f76119fb909127c",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Original reference artwork; inspect image and source_page before layout",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 655,
+    "height": 945,
+    "alpha": false,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250530161854-638842187349659353.jpg",
+    "local_path": "assets/reference-images/reference-image-16bbd35b1481.jpg",
+    "kind": "reference-image",
+    "bytes": 267715,
+    "sha256": "6eb476987c3aa4e65dc7e39fdd9358d9198e4936e81f231f79b7ad9d8ab17eb9",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Original reference artwork; inspect image and source_page before layout",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 655,
+    "height": 945,
+    "alpha": false,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-230620112022-638228568228647578.png",
+    "local_path": "assets/reference-images/reference-image-bbcbf7f11051.png",
+    "kind": "reference-image",
+    "bytes": 33223,
+    "sha256": "afd9bfceea6d6c173e23da3e3f2269be33a1d4e6f5e28a10b316c34bd51ef2cf",
+    "source_pages": [
+      "https://www.momo.vn/bonbon"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Original reference artwork; inspect image and source_page before layout",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 185,
+    "height": 80,
+    "alpha": true,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-230616154445-638225270851769969.jpg",
+    "local_path": "assets/reference-images/reference-image-c00b77472a62.jpg",
+    "kind": "reference-image",
+    "bytes": 214785,
+    "sha256": "b7c95863593f5bdb18a677748adb6f33955677c92ddcb757cd1d8518178f4acc",
+    "source_pages": [
+      "https://www.momo.vn/bonbon"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Original reference artwork; inspect image and source_page before layout",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 800,
+    "height": 450,
+    "alpha": false,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-230615112325-638224250057108234.png",
+    "local_path": "assets/reference-images/reference-image-a5ca61398dfa.png",
+    "kind": "reference-image",
+    "bytes": 17915,
+    "sha256": "5a1a37b781be03730edf590e38b0a8d385fc8b0479120c4bd85a56e0c390633c",
+    "source_pages": [
+      "https://www.momo.vn/bonbon"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Original reference artwork; inspect image and source_page before layout",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 120,
+    "height": 121,
+    "alpha": true,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-241025093515-638654457156803442.jpg",
+    "local_path": "assets/reference-images/reference-image-ada874cc0082.jpg",
+    "kind": "reference-image",
+    "bytes": 45506,
+    "sha256": "d37931aba6d9240ab77a59881179788c57245744683dcba84fdb18f89f60da04",
+    "source_pages": [
+      "https://www.momo.vn/tro-thu-tai-chinh"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Original reference artwork; inspect image and source_page before layout",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 1920,
+    "height": 900,
+    "alpha": false,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-241025135739-638654614596785503.png",
+    "local_path": "assets/reference-images/reference-image-4a739b5ab382.png",
+    "kind": "reference-image",
+    "bytes": 113346,
+    "sha256": "bcfaeecc556e01764df68deab4f065cf1505495c5dfd2a3d79df1136ceb03fe2",
+    "source_pages": [
+      "https://www.momo.vn/tro-thu-tai-chinh"
+    ],
+    "provenance": "downloaded-public-asset",
+    "role": "Original reference artwork; inspect image and source_page before layout",
+    "license": "MoMo source artwork; no separate license supplied by retrieved page.",
+    "width": 1000,
+    "height": 900,
+    "alpha": true,
+    "variant": "as-observed source asset; desktop/mobile pairing not inferred",
+    "focal_point": null,
+    "layer_order": null,
+    "intended_motion": "No source layers recovered; transform whole raster only unless independently layered"
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/logo_dtmm-251119135506.png",
+    "local_path": "assets/campaign-reference/dau-truong-momo--9ae9177542999eb0.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "48cade39424eb80389031b78973432acb7990fa7ff9e37ae1caa83a25dc73990",
+    "bytes": 210898,
+    "width": 842,
+    "height": 326,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Đấu trường MoMo",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/bg-desk-2-1-251126113425.jpg",
+    "local_path": "assets/campaign-reference/dau-truong-momo--9abc69cb1991e75f.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "5819105bdf5e87561087575ec9687547f665a0000d0c9d47e3e933eb4e54eef1",
+    "bytes": 1144355,
+    "width": 1920,
+    "height": 740,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "main-banner-top",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/800x450-251127105435.jpg",
+    "local_path": "assets/campaign-reference/dau-truong-momo--d495cc48b4c12037.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "cd44d79dd4f533a7b736953c05aa537a8b967f111c675ec7d7e9d5d4e3f4f0f6",
+    "bytes": 174242,
+    "width": 800,
+    "height": 450,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/artboard-1-copy-2-251119084301.jpg",
+    "local_path": "assets/campaign-reference/dau-truong-momo--5543a5436b3992c0.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "26b514dbb2de52dc86cd38e3d9873f4460727be00fdc9444a18df58ab228f6c9",
+    "bytes": 86569,
+    "width": 900,
+    "height": 901,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Bai 3",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/artboard-1-copy-3-251119084340.jpg",
+    "local_path": "assets/campaign-reference/dau-truong-momo--876ee9ce6e409312.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "2b80611be9aecf6697249eec9780caa42f591c85f85f220cfed77f33e41c2ab3",
+    "bytes": 170377,
+    "width": 900,
+    "height": 901,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Bài 4",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/artboard-1-copy-251119084235.jpg",
+    "local_path": "assets/campaign-reference/dau-truong-momo--766d4aee3a2a1970.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "f8737acb67e04ad027979c64dd7a5d49f55a22d77b3a00fa83a16914c0270aaa",
+    "bytes": 145920,
+    "width": 900,
+    "height": 901,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Bai 2",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/bg-mb-1-1-251126110802.jpg",
+    "local_path": "assets/campaign-reference/dau-truong-momo--028e9ee9cd12a60f.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "a4811da936b880a16ec0eeb6fe142182181c1d538c3481695781fde25377ef5b",
+    "bytes": 1247838,
+    "width": 1200,
+    "height": 1440,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Responsive hero source",
+    "selector": null,
+    "media_query": "(max-width: 639px)",
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/1920x740_desktop-1-260127090951.png",
+    "local_path": "assets/campaign-reference/lac-xi--da2ae3bf18c6e51c.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/lac-xi"
+    ],
+    "sha256": "eabbb5e362b70c5a115e9b70e58e3f058ec303b5f9340cbe1beb831353a5eaca",
+    "bytes": 301571,
+    "width": 1920,
+    "height": 740,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "BAnner Lắc xì",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/800x450-260127090442.jpg",
+    "local_path": "assets/campaign-reference/lac-xi--b4ceec7f9e715510.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/lac-xi"
+    ],
+    "sha256": "bc63192ddfd3f819d3d9dfdf24d22a84258ed210f5be0bf147f8e346d226a0e0",
+    "bytes": 72329,
+    "width": 800,
+    "height": 450,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/group-2078074544-260127140238.png",
+    "local_path": "assets/campaign-reference/lac-xi--66290eecd24cbeb4.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/lac-xi"
+    ],
+    "sha256": "e0d25852937248ceab1bbd88350074ed911901aef9bbdda1e90e17cba15dd588",
+    "bytes": 144146,
+    "width": 800,
+    "height": 690,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Sắm quà Tết",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/750x900_mobile-260127091007.png",
+    "local_path": "assets/campaign-reference/lac-xi--55ab796a5e54f1dd.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/lac-xi"
+    ],
+    "sha256": "12f6dc0153550c521b0f5e6bd54c015cdf473ee33557c212efabf0e041f23c71",
+    "bytes": 172907,
+    "width": 750,
+    "height": 900,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Responsive hero source",
+    "selector": null,
+    "media_query": "(max-width: 639px)",
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-240816172751-638594260711368681.jpg",
+    "local_path": "assets/campaign-reference/kho-bau-bien-xanh--9202fe48c73aa03f.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/kho-bau-bien-xanh"
+    ],
+    "sha256": "b20637165de67480158855245e3dc85f3179c3eaa6ae6499882b07ee1151fdb3",
+    "bytes": 371686,
+    "width": 1920,
+    "height": 740,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Banner",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-240715093811-638566330916483260.png",
+    "local_path": "assets/campaign-reference/kho-bau-bien-xanh--6f08a84f7f913c9b.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/kho-bau-bien-xanh"
+    ],
+    "sha256": "b015948b28388cdb7e4469a58750f320f746d8eea8031bf0faa15f2f41216e7f",
+    "bytes": 8918,
+    "width": 587,
+    "height": 144,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Đối tác kim cương",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-231103153318-638346223981944668.png",
+    "local_path": "assets/campaign-reference/ho-ca-bac-ty--0f1df403f2695649.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "95907f52c30020181906f0bd557369993f45a4bd1ae14c116aedd2bfb6097c2f",
+    "bytes": 44088,
+    "width": 672,
+    "height": 552,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "element 1",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-231103173233-638346295535009471.png",
+    "local_path": "assets/campaign-reference/ho-ca-bac-ty--442291165e1ca7ac.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "d0e29f443c6ff81718e7bc74f168f9651da3c983cf43b18de2ea5a74ae1bd86b",
+    "bytes": 75403,
+    "width": 600,
+    "height": 236,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "element 2",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-231103153859-638346227398542715.png",
+    "local_path": "assets/campaign-reference/ho-ca-bac-ty--e75df32716b22f11.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "b709ebe814e137d0e9688ff078b8a3211eff563a0dda8a6ef236ba83d9a40698",
+    "bytes": 9614,
+    "width": 269,
+    "height": 155,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "element 3",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-231103154149-638346229095103537.png",
+    "local_path": "assets/campaign-reference/ho-ca-bac-ty--32ac384e571c75f3.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "9b89aa190208ca5427eb5df28190e0c3543a0e7f2f840e28b5162d2382ad850a",
+    "bytes": 12391,
+    "width": 226,
+    "height": 234,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "element 4",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-231103154443-638346230832516844.png",
+    "local_path": "assets/campaign-reference/ho-ca-bac-ty--3525baf4460d9c47.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "8ff8654307ab4c76bb4815610aad2bd99633b551a694e9eee152d580264a25ba",
+    "bytes": 17895,
+    "width": 407,
+    "height": 522,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "element 5",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-231105175007-638348034071460789.png",
+    "local_path": "assets/campaign-reference/ho-ca-bac-ty--e8789007c3d4ac32.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "6e18b515761601dcf2df5203637dd4517c29e828bcca34e6c60b2aa670baf623",
+    "bytes": 10170,
+    "width": 108,
+    "height": 84,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "element 6",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-231105175618-638348037782546730.png",
+    "local_path": "assets/campaign-reference/ho-ca-bac-ty--f1f659c7d422c089.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "55a72859218d04f1b4b47f1e307a6ce331a07ba20f3fe7f6e77426a7fc4770d4",
+    "bytes": 12791,
+    "width": 114,
+    "height": 111,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "element 7",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240108185547-638403369475142044.png",
+    "local_path": "assets/campaign-reference/ho-ca-bac-ty--dcfb00adbe360134.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "6f08475478c38be370aad1660034ffa9d569897e88d21075fb03435623b74fa4",
+    "bytes": 379731,
+    "width": 900,
+    "height": 900,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Responsive hero source",
+    "selector": null,
+    "media_query": "(min-width: 768px)",
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-241205141109-638690046696156048.jpg",
+    "local_path": "assets/campaign-reference/tai-chinh-du-ky--3d3138ebeac2c2db.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/tai-chinh-du-ky"
+    ],
+    "sha256": "969bcd7af2810375b048aa866e21438dc56a64e79df99f57730a1122d8e83958",
+    "bytes": 308780,
+    "width": 1920,
+    "height": 740,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Banner",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-241210143348-638694380282055994.png",
+    "local_path": "assets/campaign-reference/tai-chinh-du-ky--6860b5e366ca6917.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/tai-chinh-du-ky"
+    ],
+    "sha256": "8a558573886e3eba8a28e02be5dca601435cf81471e7086a2a709ac34da2b75e",
+    "bytes": 59471,
+    "width": 770,
+    "height": 324,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Đối tác kim cương",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240402142633-638476647933712389.jpg",
+    "local_path": "assets/campaign-reference/the-next-koc--3a1030e82edd1b6a.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/the-next-koc"
+    ],
+    "sha256": "3783aba7fc565457330d613630187faad6a65d9f6d58583cfaa70e05e39b0784",
+    "bytes": 247086,
+    "width": 1920,
+    "height": 740,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Main KV",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240402142655-638476648159823116.png",
+    "local_path": "assets/campaign-reference/the-next-koc--794b0cb9bdda5270.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/the-next-koc"
+    ],
+    "sha256": "6130c176be894718493f686b8cca6888193986e14fbdb64e5d047b26b7db5629",
+    "bytes": 309493,
+    "width": 800,
+    "height": 450,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "\"NHỮNG ĐIỀU NHỎ NHẶT </br>ĐỜI THƯỜNG\" LÊN NGÔI",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240606162718-638532880385101057.png",
+    "local_path": "assets/campaign-reference/cung-hoc-an-toan-bao-mat--19d7a7321981576c.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/cung-hoc-an-toan-bao-mat"
+    ],
+    "sha256": "7dc49841673062f8f4e253de928b7772bf4cb8d1de93b03f11eb97c2cf70d7b2",
+    "bytes": 137430,
+    "width": 1921,
+    "height": 740,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Main KV",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240607135522-638533653222692748.png",
+    "local_path": "assets/campaign-reference/cung-hoc-an-toan-bao-mat--7acc9e07fae5a6cf.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/cung-hoc-an-toan-bao-mat"
+    ],
+    "sha256": "d9317efa18d73b5bb7c25fadeeb7ade43aa8ee9c9c96566c05fe0f1d55aaf99f",
+    "bytes": 73610,
+    "width": 1200,
+    "height": 1293,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Hiểu bảo mật để giữ bảo vật",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240607164155-638533753159340058.png",
+    "local_path": "assets/campaign-reference/cung-hoc-an-toan-bao-mat--0572b6b3b6785d17.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/cung-hoc-an-toan-bao-mat"
+    ],
+    "sha256": "bfc9279f56890171226cd23df0f552b17a1e93b7c8e2bf4a47ac20336f496b14",
+    "bytes": 18579,
+    "width": 1200,
+    "height": 252,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "VNISA",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240607143523-638533677231351448.png",
+    "local_path": "assets/campaign-reference/cung-hoc-an-toan-bao-mat--054acc04d5e15ea0.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/cung-hoc-an-toan-bao-mat"
+    ],
+    "sha256": "d760052e3ce12d336433ad3e6ab16b2e7fcb623cafb14a98382e250adc9f7a95",
+    "bytes": 42677,
+    "width": 900,
+    "height": 900,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "5 bức tường bảo vệ",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240624142901-638548361413490753.jpg",
+    "local_path": "assets/campaign-reference/bao-ve-dao--0e9b04b1734aa482.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/bao-ve-dao"
+    ],
+    "sha256": "77dcea99b641e75050aaffd353e37dd1012064a21ac0f7c9c28155b92d77c1e6",
+    "bytes": 264605,
+    "width": 1920,
+    "height": 740,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240624102449-638548214890618730.png",
+    "local_path": "assets/campaign-reference/bao-ve-dao--207d50631e692455.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/bao-ve-dao"
+    ],
+    "sha256": "c64d6ff77caeb36904b1b265a6474fdbcb2c554d7ad0209177a0fe83fec76c67",
+    "bytes": 96454,
+    "width": 731,
+    "height": 454,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Chào mừng bạn đến với <span class=\"block sm:inline-block lg:block\">“Bảo Vệ Đảo”</span>",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240625061554-638548929546882046.png",
+    "local_path": "assets/campaign-reference/bao-ve-dao--e9b349932cdb40c9.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/bao-ve-dao"
+    ],
+    "sha256": "1802f32074a1c79a47db3c6f8eb48fd0c93a9f5d77da18f67cc4077e9da51921",
+    "bytes": 19339,
+    "width": 336,
+    "height": 182,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "loi-ich",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240625063209-638548939297616683.png",
+    "local_path": "assets/campaign-reference/bao-ve-dao--6394183dbcc39bf1.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/bao-ve-dao"
+    ],
+    "sha256": "953380cae7f57c00aa48a2776bdd86073f0414a163a7c47f5ef6b572a3829c78",
+    "bytes": 29911,
+    "width": 236,
+    "height": 242,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "loi-ich",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-upload-api-240624143320-638548364005851801.jpg",
+    "local_path": "assets/campaign-reference/bao-ve-dao--7e1c66dcb76cb7c9.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/bao-ve-dao"
+    ],
+    "sha256": "7ef12958d04bf42e16ad28157573342ed3fd10680c3b81905762bd5c867aebfd",
+    "bytes": 85435,
+    "width": 780,
+    "height": 900,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Responsive hero source",
+    "selector": null,
+    "media_query": "(max-width: 639px)",
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/1920x740-260409093146.jpg",
+    "local_path": "assets/campaign-reference/momo-nha-minh--1c8cea22c818b986.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/momo-nha-minh"
+    ],
+    "sha256": "9cb7746369a48845eb717d562f0422c745fedf414df72a46dceb587f7c112184",
+    "bytes": 157106,
+    "width": 1920,
+    "height": 740,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/banner_-final-260410113230.jpg",
+    "local_path": "assets/campaign-reference/momo-nha-minh--4782a09cd421a76e.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/momo-nha-minh"
+    ],
+    "sha256": "534f96e2ef9bc87b4ea6b95838108735317a9f2b0f7d295077276f4db7a8e553",
+    "bytes": 65955,
+    "width": 800,
+    "height": 450,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/value-props-1-260409094211.png",
+    "local_path": "assets/campaign-reference/momo-nha-minh--500b4c500f3b363d.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/momo-nha-minh"
+    ],
+    "sha256": "1646339e97738e030af3b2ece621f2a9b3e2471f0e939459b5be4abdb9faf5a7",
+    "bytes": 19181,
+    "width": 300,
+    "height": 300,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Chia sẻ thu chi gia đình",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250529143357-638841260375837189.jpg",
+    "local_path": "assets/campaign-reference/10-tu-duy-tai-chinh--ac5bb09c3853c1f3.jpg",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "sha256": "3026382ad1181f6aac8c2fcc096a1e4e4173907cedffc32deb53c87bde739164",
+    "bytes": 244486,
+    "width": 780,
+    "height": 1387,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Story modal: mindset 1, observed live",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250526150937-638838689772414902.png",
+    "local_path": "assets/campaign-reference/10-tu-duy-tai-chinh--84f4ed2f08fe927d.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "sha256": "31014a0d0f3576abe8da6561537079f6eedc684352d5aa3e50e4e15b3b9cd48e",
+    "bytes": 80918,
+    "width": 780,
+    "height": 1387,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Story modal: mindset 1, observed live",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-250526150946-638838689866841358.png",
+    "local_path": "assets/campaign-reference/10-tu-duy-tai-chinh--610962bf21fe804a.png",
+    "kind": "reference-image",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "sha256": "c8911b2fbc7e6be8f5ee54bb0f0bae34675729ec0378ee2f7d921e2e70050490",
+    "bytes": 64585,
+    "width": 780,
+    "height": 1387,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Story modal: mindset 1, observed live",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/momo-amazone-s3-api-251008102155-638955157156566983.jpg",
+    "local_path": "assets/campaign-reference/an-toan-bao-mat--a50f19d6bd0c7b24.jpg",
+    "kind": "video-poster",
+    "source_pages": [
+      "https://www.momo.vn/an-toan-bao-mat"
+    ],
+    "sha256": "c04b658a354618d75608e485fffc6c09200189ec1b5c605dd888c3c84b59cda0",
+    "bytes": 221887,
+    "width": 800,
+    "height": 800,
+    "alpha": false,
+    "frame_count": 1,
+    "role": "Security hero video poster",
+    "selector": null,
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/moni-251124164217.png",
+    "local_path": "assets/campaign-reference/dau-truong-momo--08a794ac7d411dec.png",
+    "kind": "layered-hero-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "53cf49ab8c0c36fc310f87d5edba9ee7a8f75fc3b295dacf6bc147dd668bbe48",
+    "bytes": 30244,
+    "width": 381,
+    "height": 372,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Arena hero layer 1",
+    "selector": ".section_banner_motion .banner-custom .animation-element.element-1",
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/tui-tien-251125134854.png",
+    "local_path": "assets/campaign-reference/dau-truong-momo--d3713070cc1c7f14.png",
+    "kind": "layered-hero-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "2578c85018a4a398082d64151b15d1f38af6f3930b2eaca379e37f271953007a",
+    "bytes": 45844,
+    "width": 349,
+    "height": 386,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Arena hero layer 2",
+    "selector": ".section_banner_motion .banner-custom .animation-element.element-2",
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/san-choi-251125145252.png",
+    "local_path": "assets/campaign-reference/dau-truong-momo--61494f854251e012.png",
+    "kind": "layered-hero-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "47ca2666543fb5931acecfd9568dfceea394900736b484249ab4fd73729d6cae",
+    "bytes": 1717,
+    "width": 452,
+    "height": 43,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Arena hero layer 3",
+    "selector": ".section_banner_motion .banner-custom .animation-element.element-3",
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/30tr-xu-251125150108.png",
+    "local_path": "assets/campaign-reference/dau-truong-momo--051940186c542e18.png",
+    "kind": "layered-hero-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "4edfef60982187d67d1c02c3e83e0442955c28e3489ca5b238a2a3613863154d",
+    "bytes": 7028,
+    "width": 564,
+    "height": 111,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Arena hero layer 4",
+    "selector": ".section_banner_motion .banner-custom .animation-element.element-4",
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://homepage.momocdn.net/img/cta-shadow-251125150542.png",
+    "local_path": "assets/campaign-reference/dau-truong-momo--73fb43a6148bee20.png",
+    "kind": "layered-hero-image",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "f1db070fe4ca065eccc09ef98e543ebde630631f10bc35a48ff2b8aee4b20189",
+    "bytes": 10052,
+    "width": 300,
+    "height": 85,
+    "alpha": true,
+    "frame_count": 1,
+    "role": "Arena hero layer 5",
+    "selector": ".section_banner_motion .banner-custom .animation-element.element-5",
+    "media_query": null,
+    "focal_point": null,
+    "layer_order": null,
+    "provenance": "downloaded public MoMo asset",
+    "license": "Source attribution retained; no separate asset license supplied by retrieved page."
+  },
+  {
+    "source_url": "https://www.momo.vn/ho-ca-bac-ty",
+    "local_path": "assets/campaign-captures/fish--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "38e63f62513a2c45ae9bfb410bbe698baad2dbd6c27832b4c8fb1dda1b1038eb",
+    "bytes": 611921,
+    "role": "fish / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_5d98f9a5085512b87e65eebb418b84c2eaf796888e665fbeea400d97167375a7",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/ho-ca-bac-ty",
+    "local_path": "assets/campaign-captures/fish--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "9e03584a5bf55803ba608efc546cef89ca4b9770ce619ab65a9648f7cc29d564",
+    "bytes": 708752,
+    "role": "fish / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_5d98f9a5085512b87e65eebb418b84c2eaf796888e665fbeea400d97167375a7",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/ho-ca-bac-ty",
+    "local_path": "assets/campaign-captures/fish-mobile--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "3102b48ee8d6b6de48a7769ad25dbfb129c8e10a5bc6433282eee6f27c27b4c3",
+    "bytes": 227227,
+    "role": "fish-mobile / hero-after",
+    "viewport_width": 390,
+    "evidence_id": "ev_8be54a1dc5adeca81991524264dfe4c30efe56f501bfa349f83e9f5ae9101e78",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/ho-ca-bac-ty",
+    "local_path": "assets/campaign-captures/fish-mobile--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/ho-ca-bac-ty"
+    ],
+    "sha256": "339ae8cfd64874ebab12b881dbf1ff3cfb3e5775917ccc746eede6e5572cde63",
+    "bytes": 262606,
+    "role": "fish-mobile / section",
+    "viewport_width": 390,
+    "evidence_id": "ev_8be54a1dc5adeca81991524264dfe4c30efe56f501bfa349f83e9f5ae9101e78",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/dau-truong-momo",
+    "local_path": "assets/campaign-captures/arena--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "15bde7415cbbdb9a3f776f35f937d1e3a2d09ee3980fa816b5d5e26c7aa9c6bf",
+    "bytes": 823133,
+    "role": "arena / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_1d42114ebecf1304820de86fca3175c8f7a49d74e66ea346a26be8ecfa1af1fb",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/dau-truong-momo",
+    "local_path": "assets/campaign-captures/arena--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "9a629ebca273d0f5871ecb06f974f4f3465c843413039620a9b8157909f42301",
+    "bytes": 241261,
+    "role": "arena / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_1d42114ebecf1304820de86fca3175c8f7a49d74e66ea346a26be8ecfa1af1fb",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/dau-truong-momo",
+    "local_path": "assets/campaign-captures/arena-mobile--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "3133e6973bf4cfbce99c9140db6bcd3095bfe4e20e6e0ca7e79dc96b11988f5f",
+    "bytes": 299587,
+    "role": "arena-mobile / hero-after",
+    "viewport_width": 390,
+    "evidence_id": "ev_719e514b7469e84c3a28256fe0a2fcd2288fafe997ce5e16baa43e84609723dc",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/dau-truong-momo",
+    "local_path": "assets/campaign-captures/arena-mobile--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-momo"
+    ],
+    "sha256": "19d866ef5d4861f7a4289465691d0eefba8979ae2758cfa6b46bf5ba12e218fe",
+    "bytes": 117524,
+    "role": "arena-mobile / section",
+    "viewport_width": 390,
+    "evidence_id": "ev_719e514b7469e84c3a28256fe0a2fcd2288fafe997ce5e16baa43e84609723dc",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/dau-truong-tri-thuc",
+    "local_path": "assets/campaign-captures/knowledge--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-tri-thuc"
+    ],
+    "sha256": "2ef8f8870cc89e2afaf8361a50d2152126a0fc897eb6fa64d6ec87938f34ef77",
+    "bytes": 423255,
+    "role": "knowledge / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_b95c261bb65c3622205e67117b8367b2c7a1964a0eae7a764651594073a7fd97",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/dau-truong-tri-thuc",
+    "local_path": "assets/campaign-captures/knowledge--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/dau-truong-tri-thuc"
+    ],
+    "sha256": "9aba48bbcc0ca748c1c47ba23ce6571268d9b6031f2b5485dfb11649368f1d03",
+    "bytes": 433978,
+    "role": "knowledge / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_b95c261bb65c3622205e67117b8367b2c7a1964a0eae7a764651594073a7fd97",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/bao-ve-dao",
+    "local_path": "assets/campaign-captures/island--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/bao-ve-dao"
+    ],
+    "sha256": "c4f0b057b360b843ac4503665c99f4ecfe8636e6fe93305f628d41ad2f269225",
+    "bytes": 786543,
+    "role": "island / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_940d56e94bc756e093cda1a6b5b3f52174b5b38ef45d0ce6a5db330bdb06c0fd",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/bao-ve-dao",
+    "local_path": "assets/campaign-captures/island--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/bao-ve-dao"
+    ],
+    "sha256": "77df940e04dd324d233d44dd0bd1423751cc1e2cef3543881870262f582082eb",
+    "bytes": 424999,
+    "role": "island / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_940d56e94bc756e093cda1a6b5b3f52174b5b38ef45d0ce6a5db330bdb06c0fd",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/bao-ve-dao",
+    "local_path": "assets/campaign-captures/island-mobile--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/bao-ve-dao"
+    ],
+    "sha256": "eeb66bd08dcb4a64fe94dcd2e63b1f9ad26a33c32a3f17ea8613693425c86137",
+    "bytes": 222965,
+    "role": "island-mobile / hero-after",
+    "viewport_width": 390,
+    "evidence_id": "ev_9662864e568f4fa725244842c544b895cccd57270c7352e6c8f25b1535639037",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/bao-ve-dao",
+    "local_path": "assets/campaign-captures/island-mobile--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/bao-ve-dao"
+    ],
+    "sha256": "10691c8f99bfc789646b71fc7a528b6da0cb0d9f0fd7b93ac2eed722a92d4cc8",
+    "bytes": 153181,
+    "role": "island-mobile / section",
+    "viewport_width": 390,
+    "evidence_id": "ev_9662864e568f4fa725244842c544b895cccd57270c7352e6c8f25b1535639037",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/cung-hoc-an-toan-bao-mat",
+    "local_path": "assets/campaign-captures/learning--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/cung-hoc-an-toan-bao-mat"
+    ],
+    "sha256": "3a9a3bf8d3803efcdac0017a40152faa8430269368c7a86543638bdb3e59cb2b",
+    "bytes": 227723,
+    "role": "learning / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_2d675aebf6da65ce4c3ca7ec57ee74c3cff3e440088d29dcff3e2f6f17d8bdf9",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/cung-hoc-an-toan-bao-mat",
+    "local_path": "assets/campaign-captures/learning--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/cung-hoc-an-toan-bao-mat"
+    ],
+    "sha256": "42ea6eea83f3af9c580f2aba5e7b4acb5806c252f7334614ef60b9c9aeb65908",
+    "bytes": 199763,
+    "role": "learning / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_2d675aebf6da65ce4c3ca7ec57ee74c3cff3e440088d29dcff3e2f6f17d8bdf9",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/an-toan-bao-mat",
+    "local_path": "assets/campaign-captures/security--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/an-toan-bao-mat"
+    ],
+    "sha256": "9806e680e2e2ea8424d7f320e82e223f05058158ea53895f38d467a41970ad96",
+    "bytes": 229675,
+    "role": "security / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_042868d81fb7f8a5352b48bb25ce030d5ee889f41dd6269f8d5418612026a8fa",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/an-toan-bao-mat",
+    "local_path": "assets/campaign-captures/security--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/an-toan-bao-mat"
+    ],
+    "sha256": "9536f2585fc72fdef70150bffda1ab4e42320e580a371ebb1665290bc60b04b6",
+    "bytes": 159508,
+    "role": "security / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_042868d81fb7f8a5352b48bb25ce030d5ee889f41dd6269f8d5418612026a8fa",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/an-toan-bao-mat",
+    "local_path": "assets/campaign-captures/security-mobile--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/an-toan-bao-mat"
+    ],
+    "sha256": "bdeeed81ff71e9944fbbafa5bba487e8262fc3edfff8547bbdb0e798b571e64c",
+    "bytes": 105539,
+    "role": "security-mobile / hero-after",
+    "viewport_width": 390,
+    "evidence_id": "ev_de2249780931150f9a21c150333798e59410bcf7f0f520484f71bb31296f47b5",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/an-toan-bao-mat",
+    "local_path": "assets/campaign-captures/security-mobile--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/an-toan-bao-mat"
+    ],
+    "sha256": "cad7d0590df439566ba340cc8d19d8671170a1cd493c1006937b721f88470216",
+    "bytes": 84588,
+    "role": "security-mobile / section",
+    "viewport_width": 390,
+    "evidence_id": "ev_de2249780931150f9a21c150333798e59410bcf7f0f520484f71bb31296f47b5",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/lac-xi",
+    "local_path": "assets/campaign-captures/lucky--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/lac-xi"
+    ],
+    "sha256": "04e79321b4ece55f8ba577bdf0b6149ad9d38ec17187069cb4a3a7cc0b6b07f1",
+    "bytes": 764510,
+    "role": "lucky / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_568a527ec0b15919c98e4f0eaad2768beb73d4043905a9f5f384095c5e4f121b",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/lac-xi",
+    "local_path": "assets/campaign-captures/lucky--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/lac-xi"
+    ],
+    "sha256": "95464a0d3e3faefa558287419af7d121864b66bb24e4c9223580a511750bb3f3",
+    "bytes": 515380,
+    "role": "lucky / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_568a527ec0b15919c98e4f0eaad2768beb73d4043905a9f5f384095c5e4f121b",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/lac-xi",
+    "local_path": "assets/campaign-captures/lucky-mobile--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/lac-xi"
+    ],
+    "sha256": "604be3160553cf35f2b6095337560c5a714f1c5ed8861e4b704c5937d1c6003d",
+    "bytes": 299728,
+    "role": "lucky-mobile / hero-after",
+    "viewport_width": 390,
+    "evidence_id": "ev_88d3b1e511fcbe3795c483a472c81a364cc99e132455e133f5fdf91d8fb39db6",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/lac-xi",
+    "local_path": "assets/campaign-captures/lucky-mobile--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/lac-xi"
+    ],
+    "sha256": "c72e1a98f393cb8f51519b28138f6e5fd3b36efff3e3c5c7fe49641be97ccaf3",
+    "bytes": 263284,
+    "role": "lucky-mobile / section",
+    "viewport_width": 390,
+    "evidence_id": "ev_88d3b1e511fcbe3795c483a472c81a364cc99e132455e133f5fdf91d8fb39db6",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/kho-bau-bien-xanh",
+    "local_path": "assets/campaign-captures/ocean--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/kho-bau-bien-xanh"
+    ],
+    "sha256": "43ebab5757b0fe91045859214ecd0fcf78e27214682efbbb2dae6908cf84be53",
+    "bytes": 989199,
+    "role": "ocean / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_a04f5197613785dbb2d0395ba6879230c283c4f68f7014083d5bd9e895d79a40",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/kho-bau-bien-xanh",
+    "local_path": "assets/campaign-captures/ocean--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/kho-bau-bien-xanh"
+    ],
+    "sha256": "ddc705cdd816eaf2fe610be673fc0266de0f132a35697b2101557686239e0ffe",
+    "bytes": 398042,
+    "role": "ocean / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_a04f5197613785dbb2d0395ba6879230c283c4f68f7014083d5bd9e895d79a40",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/tai-chinh-du-ky",
+    "local_path": "assets/campaign-captures/journey--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/tai-chinh-du-ky"
+    ],
+    "sha256": "53ad07ceed8b082089c40a348a84e37236466d6437a1db3dceb8a22161873192",
+    "bytes": 1123552,
+    "role": "journey / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_09b53a8da4e85eea575bda89d5e693c86af970d5c0c198127fcef96bb53e7290",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/tai-chinh-du-ky",
+    "local_path": "assets/campaign-captures/journey--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/tai-chinh-du-ky"
+    ],
+    "sha256": "5175567ff6134f0a490bc7a54d89d54ac12e21783d1d84f6e65fd786c6aa5578",
+    "bytes": 141561,
+    "role": "journey / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_09b53a8da4e85eea575bda89d5e693c86af970d5c0c198127fcef96bb53e7290",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/the-next-koc",
+    "local_path": "assets/campaign-captures/creator--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/the-next-koc"
+    ],
+    "sha256": "a44620ad8505ef5dfc8927637403d0ffac184032c0fe8195fe9009b6b4d0df8e",
+    "bytes": 393888,
+    "role": "creator / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_85223bb65c86f59d0a0c526a4cb306707d6f84aacf2dd2d291bd553153c79851",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/the-next-koc",
+    "local_path": "assets/campaign-captures/creator--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/the-next-koc"
+    ],
+    "sha256": "207db733fcc9ecfc8d96893f7737bb4c8e8f482e9409e21565af42aacfd99e90",
+    "bytes": 393856,
+    "role": "creator / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_85223bb65c86f59d0a0c526a4cb306707d6f84aacf2dd2d291bd553153c79851",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/momo-nha-minh",
+    "local_path": "assets/campaign-captures/family--hero-after.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/momo-nha-minh"
+    ],
+    "sha256": "6d8ac67be7983fba6175146253a7cdd08cdbc103bf489284fc9449252a5dbb0a",
+    "bytes": 589427,
+    "role": "family / hero-after",
+    "viewport_width": 1280,
+    "evidence_id": "ev_2af8c02859e82c99dbdef16116ab7c372c7a26a89ddf9ca6b3b81d27b00b51dd",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/momo-nha-minh",
+    "local_path": "assets/campaign-captures/family--section.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/momo-nha-minh"
+    ],
+    "sha256": "220070742f58df7a049921febc67e008d900369cb13cc50e41213d09312475dd",
+    "bytes": 325946,
+    "role": "family / section",
+    "viewport_width": 1280,
+    "evidence_id": "ev_2af8c02859e82c99dbdef16116ab7c372c7a26a89ddf9ca6b3b81d27b00b51dd",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/10-tu-duy-tai-chinh",
+    "local_path": "assets/campaign-captures/story-1280--story-open.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "sha256": "6ec5d9b0e58f311d7e536e1aeaf1fe720961e305476eec4a73c094d3e7c4af07",
+    "bytes": 328947,
+    "role": "story-1280 / story-open",
+    "viewport_width": 1280,
+    "evidence_id": "ev_9912cfbc89d7f58c59b4786f9a016be232df4dfdbb0d08d08a6260af7a1571c3",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/10-tu-duy-tai-chinh",
+    "local_path": "assets/campaign-captures/story-1280--story-next.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "sha256": "1972bf53dd1f80cf2c76d8ff4036cf24e60a9ee5674bdc91ecebc6ccccd790e9",
+    "bytes": 312177,
+    "role": "story-1280 / story-next",
+    "viewport_width": 1280,
+    "evidence_id": "ev_9912cfbc89d7f58c59b4786f9a016be232df4dfdbb0d08d08a6260af7a1571c3",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/10-tu-duy-tai-chinh",
+    "local_path": "assets/campaign-captures/story-390--story-open.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "sha256": "321659776d16f5dfdeca85ab9c673ac6b64c8c399f6e61c40225f7e8a0428ec4",
+    "bytes": 112643,
+    "role": "story-390 / story-open",
+    "viewport_width": 390,
+    "evidence_id": "ev_920cd1ca73e100f1358ed5e86e659e7f1ef43538b7846464507d838ee9ab1da9",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  },
+  {
+    "source_url": "https://www.momo.vn/10-tu-duy-tai-chinh",
+    "local_path": "assets/campaign-captures/story-390--story-next.png",
+    "kind": "runtime-capture",
+    "source_pages": [
+      "https://www.momo.vn/10-tu-duy-tai-chinh"
+    ],
+    "sha256": "ea9aa5f45643c3b034c8acf6d94975e4352003d1568276141a533a93948a9c0d",
+    "bytes": 84512,
+    "role": "story-390 / story-next",
+    "viewport_width": 390,
+    "evidence_id": "ev_920cd1ca73e100f1358ed5e86e659e7f1ef43538b7846464507d838ee9ab1da9",
+    "provenance": "REA controlled browser replay, 2026-12-04",
+    "alpha": false
+  }
+]

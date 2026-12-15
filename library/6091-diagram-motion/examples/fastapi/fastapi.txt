@@ -1,0 +1,13 @@
+motion arch: tier C — ctx-optimize is installed but has no usable store for this repo; ran tier C instead
+  source: <repo>
+  scanned: 663 entries walked, 527 source files kept, 527 read
+  filtered out: docs/spikes 1, hidden 1, non-code 17, stdlib/unresolved imports 324, tests 8, vendored 2
+  components (4): Docs Src, Supporting Packages, Security, Scripts
+  external systems (2): Headless browser, GitHub API
+  note: run `ctx-optimize up` in this repo for a tier A survey; falling back to tier C
+  note: "Supporting Packages" merges 5 directories to stay inside the 6-node ceiling: fastapi, fastapi/_compat, fastapi/dependencies, fastapi/middleware, fastapi/openapi (raise --max-nodes to split them)
+  note: GitHub API is evidenced (pyproject.toml) but could not be attributed to a component; drawn unconnected
+  NOT examined: file contents were read to a 256 KB cap; imports below that offset are not seen
+  NOT examined: secrets are never opened: .env files, vault/, keys and certificates are excluded by the walker, and only env-var NAMES are ever extracted
+  wrote examples/fastapi/fastapi.json (6 nodes, 4 edges)
+  wrote examples/fastapi/fastapi.html (11157 bytes, self-contained; 6 nodes, 4 edges, 3 ranks)

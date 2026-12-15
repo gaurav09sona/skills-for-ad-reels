@@ -1,0 +1,598 @@
+{
+  "captured_at": "2026-12-04",
+  "cases": [
+    {
+      "name": "fish",
+      "url": "https://www.momo.vn/ho-ca-bac-ty",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_5d98f9a5085512b87e65eebb418b84c2eaf796888e665fbeea400d97167375a7",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "38e63f62513a2c45ae9bfb410bbe698baad2dbd6c27832b4c8fb1dda1b1038eb",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/fish--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "9e03584a5bf55803ba608efc546cef89ca4b9770ce619ab65a9648f7cc29d564",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/fish--section.png"
+        }
+      ]
+    },
+    {
+      "name": "fish-mobile",
+      "url": "https://www.momo.vn/ho-ca-bac-ty",
+      "width": 390,
+      "exit_code": 0,
+      "evidence_id": "ev_8be54a1dc5adeca81991524264dfe4c30efe56f501bfa349f83e9f5ae9101e78",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "3102b48ee8d6b6de48a7769ad25dbfb129c8e10a5bc6433282eee6f27c27b4c3",
+          "width": 390,
+          "height": 844,
+          "local_path": "assets/campaign-captures/fish-mobile--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "339ae8cfd64874ebab12b881dbf1ff3cfb3e5775917ccc746eede6e5572cde63",
+          "width": 390,
+          "height": 844,
+          "local_path": "assets/campaign-captures/fish-mobile--section.png"
+        }
+      ]
+    },
+    {
+      "name": "arena",
+      "url": "https://www.momo.vn/dau-truong-momo",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_1d42114ebecf1304820de86fca3175c8f7a49d74e66ea346a26be8ecfa1af1fb",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "15bde7415cbbdb9a3f776f35f937d1e3a2d09ee3980fa816b5d5e26c7aa9c6bf",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/arena--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "9a629ebca273d0f5871ecb06f974f4f3465c843413039620a9b8157909f42301",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/arena--section.png"
+        }
+      ]
+    },
+    {
+      "name": "arena-mobile",
+      "url": "https://www.momo.vn/dau-truong-momo",
+      "width": 390,
+      "exit_code": 0,
+      "evidence_id": "ev_719e514b7469e84c3a28256fe0a2fcd2288fafe997ce5e16baa43e84609723dc",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "3133e6973bf4cfbce99c9140db6bcd3095bfe4e20e6e0ca7e79dc96b11988f5f",
+          "width": 390,
+          "height": 844,
+          "local_path": "assets/campaign-captures/arena-mobile--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "19d866ef5d4861f7a4289465691d0eefba8979ae2758cfa6b46bf5ba12e218fe",
+          "width": 390,
+          "height": 844,
+          "local_path": "assets/campaign-captures/arena-mobile--section.png"
+        }
+      ]
+    },
+    {
+      "name": "knowledge",
+      "url": "https://www.momo.vn/dau-truong-tri-thuc",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_b95c261bb65c3622205e67117b8367b2c7a1964a0eae7a764651594073a7fd97",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "2ef8f8870cc89e2afaf8361a50d2152126a0fc897eb6fa64d6ec87938f34ef77",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/knowledge--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "9aba48bbcc0ca748c1c47ba23ce6571268d9b6031f2b5485dfb11649368f1d03",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/knowledge--section.png"
+        }
+      ]
+    },
+    {
+      "name": "island",
+      "url": "https://www.momo.vn/bao-ve-dao",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_940d56e94bc756e093cda1a6b5b3f52174b5b38ef45d0ce6a5db330bdb06c0fd",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "c4f0b057b360b843ac4503665c99f4ecfe8636e6fe93305f628d41ad2f269225",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/island--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "77df940e04dd324d233d44dd0bd1423751cc1e2cef3543881870262f582082eb",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/island--section.png"
+        }
+      ]
+    },
+    {
+      "name": "island-mobile",
+      "url": "https://www.momo.vn/bao-ve-dao",
+      "width": 390,
+      "exit_code": 0,
+      "evidence_id": "ev_9662864e568f4fa725244842c544b895cccd57270c7352e6c8f25b1535639037",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "eeb66bd08dcb4a64fe94dcd2e63b1f9ad26a33c32a3f17ea8613693425c86137",
+          "width": 390,
+          "height": 844,
+          "local_path": "assets/campaign-captures/island-mobile--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "10691c8f99bfc789646b71fc7a528b6da0cb0d9f0fd7b93ac2eed722a92d4cc8",
+          "width": 390,
+          "height": 844,
+          "local_path": "assets/campaign-captures/island-mobile--section.png"
+        }
+      ]
+    },
+    {
+      "name": "learning",
+      "url": "https://www.momo.vn/cung-hoc-an-toan-bao-mat",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_2d675aebf6da65ce4c3ca7ec57ee74c3cff3e440088d29dcff3e2f6f17d8bdf9",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "3a9a3bf8d3803efcdac0017a40152faa8430269368c7a86543638bdb3e59cb2b",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/learning--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "42ea6eea83f3af9c580f2aba5e7b4acb5806c252f7334614ef60b9c9aeb65908",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/learning--section.png"
+        }
+      ]
+    },
+    {
+      "name": "security",
+      "url": "https://www.momo.vn/an-toan-bao-mat",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_042868d81fb7f8a5352b48bb25ce030d5ee889f41dd6269f8d5418612026a8fa",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "9806e680e2e2ea8424d7f320e82e223f05058158ea53895f38d467a41970ad96",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/security--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "9536f2585fc72fdef70150bffda1ab4e42320e580a371ebb1665290bc60b04b6",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/security--section.png"
+        }
+      ]
+    },
+    {
+      "name": "security-mobile",
+      "url": "https://www.momo.vn/an-toan-bao-mat",
+      "width": 390,
+      "exit_code": 0,
+      "evidence_id": "ev_de2249780931150f9a21c150333798e59410bcf7f0f520484f71bb31296f47b5",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "bdeeed81ff71e9944fbbafa5bba487e8262fc3edfff8547bbdb0e798b571e64c",
+          "width": 390,
+          "height": 844,
+          "local_path": "assets/campaign-captures/security-mobile--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "cad7d0590df439566ba340cc8d19d8671170a1cd493c1006937b721f88470216",
+          "width": 390,
+          "height": 844,
+          "local_path": "assets/campaign-captures/security-mobile--section.png"
+        }
+      ]
+    },
+    {
+      "name": "lucky",
+      "url": "https://www.momo.vn/lac-xi",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_568a527ec0b15919c98e4f0eaad2768beb73d4043905a9f5f384095c5e4f121b",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "04e79321b4ece55f8ba577bdf0b6149ad9d38ec17187069cb4a3a7cc0b6b07f1",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/lucky--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "95464a0d3e3faefa558287419af7d121864b66bb24e4c9223580a511750bb3f3",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/lucky--section.png"
+        }
+      ]
+    },
+    {
+      "name": "lucky-mobile",
+      "url": "https://www.momo.vn/lac-xi",
+      "width": 390,
+      "exit_code": 0,
+      "evidence_id": "ev_88d3b1e511fcbe3795c483a472c81a364cc99e132455e133f5fdf91d8fb39db6",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "604be3160553cf35f2b6095337560c5a714f1c5ed8861e4b704c5937d1c6003d",
+          "width": 390,
+          "height": 844,
+          "local_path": "assets/campaign-captures/lucky-mobile--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "c72e1a98f393cb8f51519b28138f6e5fd3b36efff3e3c5c7fe49641be97ccaf3",
+          "width": 390,
+          "height": 844,
+          "local_path": "assets/campaign-captures/lucky-mobile--section.png"
+        }
+      ]
+    },
+    {
+      "name": "ocean",
+      "url": "https://www.momo.vn/kho-bau-bien-xanh",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_a04f5197613785dbb2d0395ba6879230c283c4f68f7014083d5bd9e895d79a40",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "43ebab5757b0fe91045859214ecd0fcf78e27214682efbbb2dae6908cf84be53",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/ocean--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "ddc705cdd816eaf2fe610be673fc0266de0f132a35697b2101557686239e0ffe",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/ocean--section.png"
+        }
+      ]
+    },
+    {
+      "name": "journey",
+      "url": "https://www.momo.vn/tai-chinh-du-ky",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_09b53a8da4e85eea575bda89d5e693c86af970d5c0c198127fcef96bb53e7290",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "53ad07ceed8b082089c40a348a84e37236466d6437a1db3dceb8a22161873192",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/journey--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "5175567ff6134f0a490bc7a54d89d54ac12e21783d1d84f6e65fd786c6aa5578",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/journey--section.png"
+        }
+      ]
+    },
+    {
+      "name": "creator",
+      "url": "https://www.momo.vn/the-next-koc",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_85223bb65c86f59d0a0c526a4cb306707d6f84aacf2dd2d291bd553153c79851",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "a44620ad8505ef5dfc8927637403d0ffac184032c0fe8195fe9009b6b4d0df8e",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/creator--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "207db733fcc9ecfc8d96893f7737bb4c8e8f482e9409e21565af42aacfd99e90",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/creator--section.png"
+        }
+      ]
+    },
+    {
+      "name": "family",
+      "url": "https://www.momo.vn/momo-nha-minh",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_2af8c02859e82c99dbdef16116ab7c372c7a26a89ddf9ca6b3b81d27b00b51dd",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "cleanup": "terminated-owned-process",
+      "page_errors": [],
+      "screenshots": [
+        {
+          "step_id": "hero-after",
+          "step_status": "completed",
+          "sha256": "6d8ac67be7983fba6175146253a7cdd08cdbc103bf489284fc9449252a5dbb0a",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/family--hero-after.png"
+        },
+        {
+          "step_id": "section",
+          "step_status": "completed",
+          "sha256": "220070742f58df7a049921febc67e008d900369cb13cc50e41213d09312475dd",
+          "width": 1280,
+          "height": 844,
+          "local_path": "assets/campaign-captures/family--section.png"
+        }
+      ]
+    },
+    {
+      "name": "story-1280",
+      "url": "https://www.momo.vn/10-tu-duy-tai-chinh",
+      "width": 1280,
+      "exit_code": 0,
+      "evidence_id": "ev_9912cfbc89d7f58c59b4786f9a016be232df4dfdbb0d08d08a6260af7a1571c3",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "page_errors": [],
+      "cleanup": "terminated-owned-process",
+      "dialog_closed_in_final_dom": true,
+      "screenshots": [
+        {
+          "step_id": "story-open",
+          "step_status": "completed",
+          "sha256": "6ec5d9b0e58f311d7e536e1aeaf1fe720961e305476eec4a73c094d3e7c4af07",
+          "local_path": "assets/campaign-captures/story-1280--story-open.png"
+        },
+        {
+          "step_id": "story-next",
+          "step_status": "completed",
+          "sha256": "1972bf53dd1f80cf2c76d8ff4036cf24e60a9ee5674bdc91ecebc6ccccd790e9",
+          "local_path": "assets/campaign-captures/story-1280--story-next.png"
+        }
+      ]
+    },
+    {
+      "name": "story-390",
+      "url": "https://www.momo.vn/10-tu-duy-tai-chinh",
+      "width": 390,
+      "exit_code": 0,
+      "evidence_id": "ev_920cd1ca73e100f1358ed5e86e659e7f1ef43538b7846464507d838ee9ab1da9",
+      "completeness": {
+        "equality_eligible": true,
+        "missing_sections": [],
+        "status": "complete",
+        "truncated_sections": []
+      },
+      "page_errors": [],
+      "cleanup": "terminated-owned-process",
+      "dialog_closed_in_final_dom": true,
+      "screenshots": [
+        {
+          "step_id": "story-open",
+          "step_status": "completed",
+          "sha256": "321659776d16f5dfdeca85ab9c673ac6b64c8c399f6e61c40225f7e8a0428ec4",
+          "local_path": "assets/campaign-captures/story-390--story-open.png"
+        },
+        {
+          "step_id": "story-next",
+          "step_status": "completed",
+          "sha256": "ea9aa5f45643c3b034c8acf6d94975e4352003d1568276141a533a93948a9c0d",
+          "local_path": "assets/campaign-captures/story-390--story-next.png"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Completeness refers to requested finite checkpoints, not every possible page state.",
+    "Two archived campaigns open end-state dialogs; underlying sections are not established by the obscured frame.",
+    "Original reduced-motion behavior was not inferred from no-preference captures."
+  ]
+}

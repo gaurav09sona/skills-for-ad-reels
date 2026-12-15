@@ -1,0 +1,86 @@
+{
+  "source_findings": [
+    {
+      "url": "https://www.momo.vn/_next/static/chunks/pages/tro-thu-tai-chinh-fc33022c54fda614.js",
+      "hits": {
+        "ScrollTrigger": {
+          "count": 15,
+          "snippets": [
+            "0,r.useEffect)(()=>{if(a)return a.on(\"scroll\",e),a.emit(),()=>{a.off(\"scroll\",e)}},[a,e,[...t]])}(v.ScrollTrigger.update),(0,r.useEffect)(()=>{i&&(v.ScrollTrigger.refresh(),null==i||i.start())},[i]),v.ScrollTrigger.defaults({markers:!1}),(0,r.useEffect)(()=>{window.scrollTo(0,0);let e=new y({smoothWheel:!0,smoothTouch:!0,syncTouch:!0,duration:2,touchMultiplier:2});return window.lenis=e,s(e),()=>{e.destroy(),s(null)}},[]),!function(e,t=0){(0,r.useEffect)(()",
+            "a.emit(),()=>{a.off(\"scroll\",e)}},[a,e,[...t]])}(v.ScrollTrigger.update),(0,r.useEffect)(()=>{i&&(v.ScrollTrigger.refresh(),null==i||i.start())},[i]),v.ScrollTrigger.defaults({markers:!1}),(0,r.useEffect)(()=>{window.scrollTo(0,0);let e=new y({smoothWheel:!0,smoothTouch:!0,syncTouch:!0,duration:2,touchMultiplier:2});return window.lenis=e,s(e),()=>{e.destroy(),s(null)}},[]),!function(e,t=0){(0,r.useEffect)(()=>{if(e)return c.add(e,t),()=>c.remove(e)},[e,t])"
+          ]
+        },
+        "power2": {
+          "count": 3,
+          "snippets": [
+            ");let m=l.ZP.timeline(),handleOpenCardSlide=()=>{c?(o(!0),m.to(a.current,{scale:1,duration:.2,ease:\"power2.in\",opacity:0}).to(i.current,{opacity:1,scale:1,ease:\"power2.inOut\",duration:.1})):m.to(a.current,{scale:.9,duration:.15,ease:\"power2.out\",clearProps:\"all\",onComplete:()=>{setTimeout(()=>{o(!0)},100)}})},resetAnimations=()=>{l.ZP.set(i.current,{clearProps:\"all\"}),l.ZP.set(a.current,{clearProps:\"all\"})};return(0,n.jsx)(n.Fragment,{children:(0,n.jsxs)(\"",
+            "o(a.current,{scale:1,duration:.2,ease:\"power2.in\",opacity:0}).to(i.current,{opacity:1,scale:1,ease:\"power2.inOut\",duration:.1})):m.to(a.current,{scale:.9,duration:.15,ease:\"power2.out\",clearProps:\"all\",onComplete:()=>{setTimeout(()=>{o(!0)},100)}})},resetAnimations=()=>{l.ZP.set(i.current,{clearProps:\"all\"}),l.ZP.set(a.current,{clearProps:\"all\"})};return(0,n.jsx)(n.Fragment,{children:(0,n.jsxs)(\"div\",{className:\"grid w-full grid-cols-1 md:w-auto\",children:"
+          ]
+        },
+        "scrub:": {
+          "count": 5,
+          "snippets": [
+            "ect)(()=>{let e=i.current,a=l.p8.timeline({scrollTrigger:{trigger:e,start:\"top top\",end:\"bottom 0%\",scrub:1}});return a.to(e,{yPercent:t,duration:1,ease:\"Power1.inOut\"}),()=>{v.ScrollTrigger.getAll().forEach(e=>e.kill())}},[]),(0,n.jsx)(\"div\",{ref:i,children:a})};function Hero(){let handleScrollDown=()=>{let e=document.querySelector(\"#hero\");if(!e)return;let t=e.scrollHeight-100,a=window.scrollY,n=t-a,i=null,step=e=>{i||(i=e);let t=e-i,s=Math.min(t/1e3,1);",
+            "Down:n,transformY:i}=e,s=l.p8.timeline({scrollTrigger:{trigger:t,start:\"top top\",end:\"+=\".concat(i),scrub:!0}}),o=l.p8.timeline({scrollTrigger:{trigger:t,start:0,end:\"+=50\",scrub:!0}});return s.fromTo(a,{y:0,position:\"fixed\"},{y:0,position:\"fixed\"}),o.fromTo(n,{y:0,opacity:1},{y:0,opacity:0}),s.to(a,{position:\"static\",y:i,duration:0},\"+=0.01\"),s},init=()=>{let t=calculateValues();e&&e.kill(),e=createTimeline(t)};init();let onResize=()=>{v.ScrollTrigger.ref"
+          ]
+        },
+        "start:": {
+          "count": 8,
+          "snippets": [
+            "(0,r.useRef)();return(0,r.useEffect)(()=>{let e=i.current,a=l.p8.timeline({scrollTrigger:{trigger:e,start:\"top top\",end:\"bottom 0%\",scrub:1}});return a.to(e,{yPercent:t,duration:1,ease:\"Power1.inOut\"}),()=>{v.ScrollTrigger.getAll().forEach(e=>e.kill())}},[]),(0,n.jsx)(\"div\",{ref:i,children:a})};function Hero(){let handleScrollDown=()=>{let e=document.querySelector(\"#hero\");if(!e)return;let t=e.scrollHeight-100,a=window.scrollY,n=t-a,i=null,step=e=>{i||(i=e",
+            "ection_hero:t,textHeadline:a,scrollDown:n,transformY:i}=e,s=l.p8.timeline({scrollTrigger:{trigger:t,start:\"top top\",end:\"+=\".concat(i),scrub:!0}}),o=l.p8.timeline({scrollTrigger:{trigger:t,start:0,end:\"+=50\",scrub:!0}});return s.fromTo(a,{y:0,position:\"fixed\"},{y:0,position:\"fixed\"}),o.fromTo(n,{y:0,opacity:1},{y:0,opacity:0}),s.to(a,{position:\"static\",y:i,duration:0},\"+=0.01\"),s},init=()=>{let t=calculateValues();e&&e.kill(),e=createTimeline(t)};init();le"
+          ]
+        },
+        "end:": {
+          "count": 10,
+          "snippets": [
+            "eturn(0,r.useEffect)(()=>{let e=i.current,a=l.p8.timeline({scrollTrigger:{trigger:e,start:\"top top\",end:\"bottom 0%\",scrub:1}});return a.to(e,{yPercent:t,duration:1,ease:\"Power1.inOut\"}),()=>{v.ScrollTrigger.getAll().forEach(e=>e.kill())}},[]),(0,n.jsx)(\"div\",{ref:i,children:a})};function Hero(){let handleScrollDown=()=>{let e=document.querySelector(\"#hero\");if(!e)return;let t=e.scrollHeight-100,a=window.scrollY,n=t-a,i=null,step=e=>{i||(i=e);let t=e-i,s=Ma",
+            "xtHeadline:a,scrollDown:n,transformY:i}=e,s=l.p8.timeline({scrollTrigger:{trigger:t,start:\"top top\",end:\"+=\".concat(i),scrub:!0}}),o=l.p8.timeline({scrollTrigger:{trigger:t,start:0,end:\"+=50\",scrub:!0}});return s.fromTo(a,{y:0,position:\"fixed\"},{y:0,position:\"fixed\"}),o.fromTo(n,{y:0,opacity:1},{y:0,opacity:0}),s.to(a,{position:\"static\",y:i,duration:0},\"+=0.01\"),s},init=()=>{let t=calculateValues();e&&e.kill(),e=createTimeline(t)};init();let onResize=()=>{"
+          ]
+        },
+        "duration:": {
+          "count": 28,
+          "snippets": [
+            "is.to,t=!0;t&&this.stop(),this.onUpdate?.(this.value,t)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:a,duration:n,easing:i,onStart:s,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=a,this.duration=n,this.easing=i,this.currentTime=0,this.isRunning=!0,s?.(),this.onUpdate=o}},u=class{constructor(e,t,{autoResize:a=!0,debounce:n=250}={}){if(this.wrapper=e,this.content=t,a){var i;let e;this.debouncedResize=(i=this.resize,function(...t){let a=this;clearTimeo",
+            "t,eventsTarget:a=e,smoothWheel:n=!0,syncTouch:i=!1,syncTouchLerp:s=.075,touchInertiaMultiplier:o=35,duration:r,easing:l=e=>Math.min(1,1.001-Math.pow(2,-10*e)),lerp:c=.1,infinite:m=!1,orientation:d=\"vertical\",gestureOrientation:h=\"vertical\",touchMultiplier:p=1,wheelMultiplier:f=1,autoResize:x=!0,prevent:g,virtualScroll:b,overscroll:y=!0,__experimental__naiveDimensions:v=!1}={}){window.lenisVersion=\"1.1.14\",e&&e!==document.documentElement&&e!==document.body|"
+          ]
+        },
+        "stagger:": {
+          "count": 1,
+          "snippets": [
+            "nt.querySelectorAll(\".img-feature-mb\");l.ZP.to(e,{opacity:1,transform:\"translate(0, 0)\",duration:.3,stagger:.2})},200),()=>{}),[]),(0,n.jsxs)(n.Fragment,{children:[(0,n.jsxs)(L.default,{isOpen:!0,onDismiss:a,isFull:!1,isMobileCenter:!0,isShowHeaderClose:!1,isBgTransparent:!0,className:\"modal-feature-mb \",clusterClassName:\"shadow-none\",children:[(0,n.jsx)(\"button\",{onClick:a,\"aria-label\":\"Close\",className:\"jsx-75155b09af6eb6f4 absolute -top-16  right-3 z-20"
+          ]
+        },
+        "loop:": {
+          "count": 2,
+          "snippets": [
+            ",{poster:\"https://homepage.momocdn.net/img/momo-amazone-s3-api-241024154333-638653814139421997.png\",loop:!0,autoPlay:!0,playsInline:!0,muted:!0,className:\"jsx-8c159dc3cfa01571 w-full max-w-full object-cover\",children:(0,n.jsx)(\"source\",{src:\"https://homepage.momocdn.net/fileuploads/momo-amazone-s3-api-241024161233-638653831538913979.mp4\",type:\"video/mp4\",className:\"jsx-8c159dc3cfa01571\"})})})})]})})})}),(0,n.jsx)(s(),{id:\"8c159dc3cfa01571\",children:'@-webk",
+            "center justify-center rounded-md md:max-w-md\",children:(0,n.jsxs)(\"video\",{ref:o,poster:t.thumb||\"\",loop:!0,playsInline:!0,muted:!0,className:\"absolute left-1/2 top-1/2 h-full max-h-full w-full max-w-full -translate-x-1/2 -translate-y-1/2 transform object-cover\",children:[(0,n.jsx)(\"source\",{src:t.video,type:\"video/mp4\"}),t.title]})})})]})})},BlockVideo=e=>{var t,a;let{dataVideo:i}=e,[s,o]=(0,r.useState)(0),[l]=(0,p.KO)(h);return(0,n.jsx)(\"div\",{id:\"slider"
+          ]
+        },
+        "wrapper{": {
+          "count": 2,
+          "snippets": [
+            "o .button-swiper.swiper-button-lock{display:none}@media(max-width:991px){.swiper-video-list .swiper-wrapper{padding:0 32px}}@media(max-width:767px){.swiper-video-list .swiper-wrapper{padding:0 20px}}\"})]})}function EpicEndingOne(){return(0,r.useEffect)(()=>{let e=document.getElementById(\"ending-1\"),t=document.getElementById(\"text-bounce-in\");return v.ScrollTrigger.create({trigger:e,start:\"top center\",onEnter:()=>{null==t||t.classList.add(\"run-animation\")},",
+            "wiper-video-list .swiper-wrapper{padding:0 32px}}@media(max-width:767px){.swiper-video-list .swiper-wrapper{padding:0 20px}}\"})]})}function EpicEndingOne(){return(0,r.useEffect)(()=>{let e=document.getElementById(\"ending-1\"),t=document.getElementById(\"text-bounce-in\");return v.ScrollTrigger.create({trigger:e,start:\"top center\",onEnter:()=>{null==t||t.classList.add(\"run-animation\")},onLeaveBack:()=>{null==t||t.classList.remove(\"run-animation\")}}),()=>{v.Scr"
+          ]
+        },
+        "@keyframes": {
+          "count": 19,
+          "snippets": [
+            "ey(-20px);transform:translatey(-20px)}60%{-o-transform:translatey(-7px);transform:translatey(-7px)}}@keyframes bounce{0%,20%,50%,80%,100%{-webkit-transform:translatey(0);-moz-transform:translatey(0);-o-transform:translatey(0);transform:translatey(0)}40%{-webkit-transform:translatey(-20px);-moz-transform:translatey(-20px);-o-transform:translatey(-20px);transform:translatey(-20px)}60%{-webkit-transform:translatey(-7px);-moz-transform:translatey(-7px);-o-tran",
+            "nslate(0,20px);-o-transform:translate(0,20px);transform:translate(0,20px);opacity:0}100%{opacity:0}}@keyframes scroll_down{0%{-webkit-transform:translate(0,0);-moz-transform:translate(0,0);-o-transform:translate(0,0);transform:translate(0,0);opacity:0}40%{opacity:1}80%{-webkit-transform:translate(0,20px);-moz-transform:translate(0,20px);-o-transform:translate(0,20px);transform:translate(0,20px);opacity:0}100%{opacity:0}}#hero{width:100%;aspect-ratio:1920/9"
+          ]
+        },
+        "bounceIn": {
+          "count": 12,
+          "snippets": [
+            "f285 sliding-background\"})})})]}),(0,n.jsx)(s(),{id:\"bb5ce4f13191f285\",children:'@-webkit-keyframes bounceIn{0%{opacity:0;-webkit-transform:scale(.3);transform:scale(.3)}100%{-webkit-transform:scale(1);transform:scale(1)}}@-moz-keyframes bounceIn{0%{opacity:0;-moz-transform:scale(.3);transform:scale(.3)}100%{-moz-transform:scale(1);transform:scale(1)}}@-o-keyframes bounceIn{0%{opacity:0;-o-transform:scale(.3);transform:scale(.3)}100%{-o-transform:scale(1);",
+            "m:scale(.3);transform:scale(.3)}100%{-webkit-transform:scale(1);transform:scale(1)}}@-moz-keyframes bounceIn{0%{opacity:0;-moz-transform:scale(.3);transform:scale(.3)}100%{-moz-transform:scale(1);transform:scale(1)}}@-o-keyframes bounceIn{0%{opacity:0;-o-transform:scale(.3);transform:scale(.3)}100%{-o-transform:scale(1);transform:scale(1)}}@keyframes bounceIn{0%{opacity:0;-webkit-transform:scale(.3);-moz-transform:scale(.3);-o-transform:scale(.3);transform"
+          ]
+        }
+      }
+    }
+  ],
+  "evidence_level": "source-confirmed, not full runtime proof"
+}

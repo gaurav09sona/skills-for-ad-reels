@@ -1,0 +1,4 @@
+interface:
+  display_name: "中国水墨视频生成"
+  short_description: "制作可审批、可拆层、可恢复并能稳定高清交付的中国水墨视频"
+  default_prompt: "Use $create-chinese-ink-video to turn my topic or references into a validated layered Chinese ink video or a textless workflow-showcase animation."

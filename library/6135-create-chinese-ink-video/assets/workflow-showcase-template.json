@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "duration_s": 8.6,
+  "text_policy": "none",
+  "audio_policy": "none",
+  "beats": [
+    { "id": "style-confirmation", "start": 0.0, "end": 1.15 },
+    { "id": "keyframe-matrix", "start": 1.15, "end": 2.15 },
+    { "id": "layer-pack-breakdown", "start": 2.15, "end": 4.75 },
+    { "id": "dynamic-preview", "start": 4.75, "end": 6.15 },
+    { "id": "local-revision", "start": 6.15, "end": 7.35 },
+    { "id": "final-lock", "start": 7.35, "end": 8.6 }
+  ],
+  "layer_layout": {
+    "type": "3x3-textless-matrix",
+    "occupancy": [[0, 1, 2], [3, 4, 5], [null, 6, null]],
+    "minimum_hold_s": 1.0,
+    "reassemble": "reverse-spatial-paths-exact-z-order"
+  }
+}

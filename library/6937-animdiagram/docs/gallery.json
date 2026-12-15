@@ -1,0 +1,178 @@
+{
+  "site": {
+    "name": "animdiagram",
+    "tagline": "Looping animated SVG explainers. One file, one <style>, no script.",
+    "repo": "https://github.com/praveenvijayan/animdiagram",
+    "install": "npx skills add praveenvijayan/animdiagram"
+  },
+  "entries": [
+    {
+      "slug": "news-feed-fanout",
+      "title": "News feed fan-out",
+      "category": "System design",
+      "source": "System Design Interview · news feed, fan-out on write",
+      "claim": "One post becomes N feed entries at write time, so every friend's read is a cache hit.",
+      "primitives": [
+        "packets",
+        "arrival rings",
+        "destination glow",
+        "tile glow",
+        "simultaneous fan-out",
+        "phase captions",
+        "ambient stream"
+      ],
+      "cuts": "web tier, load balancer, DNS, notification service, user cache and user DB — the read path is a second diagram."
+    },
+    {
+      "slug": "rate-limiter",
+      "title": "Rate limiter",
+      "category": "System design",
+      "source": "System Design Interview · rate limiter middleware",
+      "claim": "Over the limit, the middleware answers 429 itself; the API servers only ever see the allowed share.",
+      "primitives": [
+        "packets",
+        "labelled packets",
+        "growing bar",
+        "colour lanes",
+        "return corridor",
+        "phase captions"
+      ],
+      "cuts": "rules store and rule-refresh workers, drop-vs-queue option for refused requests."
+    },
+    {
+      "slug": "ai-agents-azure",
+      "title": "AI agents at scale",
+      "category": "Cloud architecture",
+      "source": "Azure Architecture Center · AI agents at scale (AKS + Foundry)",
+      "claim": "The prompt crosses the gateway once; everything after it stays on private endpoints inside the VNet.",
+      "primitives": [
+        "zone boundary",
+        "packets with waypoints",
+        "labelled reply",
+        "two ambient streams",
+        "boundary crossing",
+        "phase captions",
+        "passive sinks"
+      ],
+      "cuts": "load balancer, container registry, key vault, storage, Redis, Entra ID, Monitor / App Insights, private DNS, DDoS plan."
+    },
+    {
+      "slug": "aws-serverless",
+      "title": "Serverless web app",
+      "category": "Cloud architecture",
+      "source": "AWS reference architecture · serverless web application",
+      "claim": "No server waits for the request; each hop exists, and is billed, only while it runs.",
+      "primitives": [
+        "packets",
+        "labelled packets",
+        "cold-start phase",
+        "growing bar",
+        "return corridor",
+        "ambient stream",
+        "passive sink"
+      ],
+      "cuts": "Cognito user pool (folded into the gateway's authorizer sublabel), Amplify hosting, CloudWatch, DynamoDB streams."
+    },
+    {
+      "slug": "gcp-streaming",
+      "title": "Streaming on GCP",
+      "category": "Cloud architecture",
+      "source": "Google Cloud Architecture Center · streaming analytics",
+      "claim": "The producer is acknowledged immediately; the warehouse write happens later, off the device's clock.",
+      "primitives": [
+        "packets",
+        "immediate ack on the same stroke",
+        "simultaneous writes",
+        "labelled ack",
+        "two ambient streams",
+        "phase captions",
+        "passive sink"
+      ],
+      "cuts": "Looker / BI layer, Bigtable serving path, Dataflow autoscaling, dead-letter topic, IoT Core ingestion."
+    },
+    {
+      "slug": "consistent-hashing",
+      "title": "Consistent hashing",
+      "category": "System design",
+      "source": "System Design Interview · consistent hashing, adding a server",
+      "claim": "Adding a server moves only the keys between it and its predecessor; every other key stays put.",
+      "primitives": [
+        "packets with waypoints",
+        "wrap-around corridor",
+        "tile glow",
+        "show window (server joins)",
+        "pulse",
+        "phase captions",
+        "before / after in one loop"
+      ],
+      "cuts": "virtual nodes, server removal, replication to the next N servers, the ring drawn as a circle (orthogonal space instead)."
+    },
+    {
+      "slug": "long-polling",
+      "title": "Long polling",
+      "category": "System design",
+      "source": "System Design Interview · chat system, long polling",
+      "claim": "Ask once and let the server hold the request until something happens; idle round trips disappear.",
+      "primitives": [
+        "comparison panels",
+        "ambient stream vs story",
+        "held-state show window",
+        "waiting slot",
+        "labelled packets",
+        "re-poll chain"
+      ],
+      "cuts": "WebSocket alternative, timeout-and-retry on the held request, message persistence, presence."
+    },
+    {
+      "slug": "rag-on-gke",
+      "title": "RAG on GKE",
+      "category": "Cloud architecture",
+      "source": "Google Cloud Architecture Center · RAG-capable generative AI app using GKE",
+      "claim": "Retrieval runs before generation; the model only ever sees a prompt already stuffed with the nearest chunks.",
+      "primitives": [
+        "two subsystems + spanning cluster",
+        "packets",
+        "parallel safety check",
+        "labelled reply",
+        "generate phase in amber",
+        "return corridor",
+        "four ambient streams",
+        "inner tiles",
+        "passive sinks"
+      ],
+      "cuts": "Nothing structural: every box in the source is present (chat interface and Ray parts as inner tiles, logging / monitoring / analytics as one sink with three tiles). Region label and the Google Cloud banner dropped. Over the skill's budget on purpose: 9 story packets, 4 streams."
+    },
+    {
+      "slug": "pkce-flow",
+      "title": "PKCE flow",
+      "category": "Sequence",
+      "source": "RFC 7636 · OAuth 2.0 authorization code flow with Proof Key for Code Exchange",
+      "claim": "A public client proves it started the flow: the code is useless without the verifier only it holds.",
+      "primitives": [
+        "sequence layout (lifelines)",
+        "eight ordered messages",
+        "destination glow on participants",
+        "show windows for computations",
+        "phase captions",
+        "exchange phase in amber"
+      ],
+      "cuts": "Refresh-token rotation, token introspection, the attacker's failed replay (told in the caption instead), id_token / OpenID Connect claims, nonce."
+    },
+    {
+      "slug": "url-shortener",
+      "title": "URL shortener",
+      "category": "Flowchart",
+      "source": "System Design Interview · URL shortener, collision handling",
+      "claim": "A hash can collide; the flow re-salts and tries again until the short URL is unique, then saves once.",
+      "primitives": [
+        "flowchart layout (pills, boxes, diamonds)",
+        "decision branches with YES / NO labels",
+        "retry loop in amber",
+        "one token walks the path",
+        "untaken branch drawn cold",
+        "phase captions"
+      ],
+      "cuts": "Bloom filter before the DB lookup, the pre-generated key service alternative, rate limiting, the read path (short → long redirect)."
+    }
+  ]
+}

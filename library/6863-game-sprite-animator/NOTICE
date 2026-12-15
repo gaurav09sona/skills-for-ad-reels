@@ -1,0 +1,21 @@
+This distribution includes a modified derivative of the `hatch-pet` skill.
+
+Derivative work:
+- `game-sprite-animator`
+
+Modifier:
+- pixelsama
+- Contact: pixelsama64@gmail.com
+
+License:
+- Apache License 2.0
+
+Summary of modifications made on 2026-05-06:
+- Generalized the fixed pet action set into dynamic `animation_plan.json` planning.
+- Added configurable atlas dimensions (`cell_width`, `cell_height`, `columns`).
+- Reworked deterministic scripts to read sprite run configuration instead of fixed Codex pet rows.
+- Replaced Codex pet packaging with engine-neutral `animations.json` output.
+- Added generalized row mirroring via `derive_mirrored_row.py`.
+- Kept the original upstream license text in `LICENSE.txt`.
+
+This NOTICE file is provided for attribution and change disclosure. See `LICENSE.txt` for the full Apache License 2.0 terms.

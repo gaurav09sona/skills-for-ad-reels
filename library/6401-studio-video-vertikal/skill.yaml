@@ -1,0 +1,5 @@
+name: studio_video_vertikal
+title: Studio Video Vertikal
+description: Make a vertical 9:16 short video end to end: check tools, pick a route, plan with a style bible and shot list, build, assemble with FFmpeg, and pass mandatory frame QA before delivery.
+category: Media
+include_in_prompt: false

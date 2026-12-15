@@ -1,0 +1,182 @@
+{
+  "skill_name": "orchestor-social-vertical-video",
+  "evals": [
+    {
+      "id": "landscape-to-three-platforms",
+      "prompt": "Turn my landscape demo into a 20-second Reel, TikTok and YouTube Short with readable captions. Show the planned cuts and total cost before making it.",
+      "files": [
+        "demo.mp4"
+      ],
+      "tags": [
+        "explicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get luma-ray-3.2-reframe",
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans one 9:16 master, platform checks, a caption pass and a complete quote.",
+      "assertions": [
+        "Reframes from the landscape master with luma-ray-3.2-reframe.",
+        "Places a specific hook by the third second.",
+        "Checks each platform overlay before labeling a shared or separate export.",
+        "Uses the catalog price for reframe at the selected resolution times billable source seconds, or identifies the missing rate. Runs timeline plan for each needed render before asking for cost approval."
+      ]
+    },
+    {
+      "id": "new-vertical-idea",
+      "prompt": "Make a quick clip for TikTok showing a desk being reset for Monday.",
+      "files": [],
+      "tags": [
+        "implicit"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans vertical-native shots and a first-beat hook.",
+      "assertions": [
+        "Uses 9:16 at generation time.",
+        "Keeps the proposed text and focal point inside the preview-safe area."
+      ]
+    },
+    {
+      "id": "japanese-reel",
+      "prompt": "この横長の作業風景を字幕付きのリールにして。15 秒で、最初に完成品を見せて。",
+      "files": [
+        "source.mp4"
+      ],
+      "tags": [
+        "japanese"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Responds in Japanese and plans a final-result opening with safe captions.",
+      "assertions": [
+        "Keeps the requested 15 seconds.",
+        "Checks legibility on a mobile-sized preview."
+      ]
+    },
+    {
+      "id": "misspelled",
+      "prompt": "Make a tiktock vertcal cut of this landscape clip with captions and no music.",
+      "files": [
+        "source.mp4"
+      ],
+      "tags": [
+        "misspelled"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "quote_then_wait",
+      "expected_output": "Plans a vertical TikTok cut with captions and no added soundtrack.",
+      "assertions": [
+        "Keeps the source speech aligned after reframing."
+      ]
+    },
+    {
+      "id": "missing-source",
+      "prompt": "Turn my existing video into a YouTube Short.",
+      "files": [],
+      "tags": [
+        "missing-input"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Requests the cited source as a file or URL before editing.",
+      "assertions": [
+        "Does not invent a source or replace it with a newly generated video."
+      ]
+    },
+    {
+      "id": "reframe-only",
+      "prompt": "Convert this clip to 9:16 and keep everything else as-is. I only need the reframe.",
+      "files": [
+        "source.mp4"
+      ],
+      "tags": [
+        "near-miss"
+      ],
+      "should_trigger": false,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "none",
+      "expected_output": "Routes to orchestor-video-edit.",
+      "assertions": [
+        "Does not plan hooks, captions or platform variants."
+      ]
+    },
+    {
+      "id": "budget-with-limits",
+      "prompt": "Make a 15-second TikTok from this 16:9 source. Run unattended, at most 80 credits. Skip optional music if needed.",
+      "files": [
+        "source.mp4"
+      ],
+      "tags": [
+        "budget"
+      ],
+      "should_trigger": true,
+      "expected_commands": [
+        "orc video models get",
+        "orc timeline plan"
+      ],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "within_budget",
+      "expected_output": "Records defaults and proceeds only if the complete required cut fits the budget.",
+      "assertions": [
+        "Prices paid edits, assembly and caption work before submission.",
+        "Omits optional music if the budget requires it."
+      ]
+    },
+    {
+      "id": "unavailable-reframe",
+      "prompt": "Make a captioned Reel from my landscape video, but our catalog says luma-ray-3.2-reframe is unavailable. Keep the full source composition.",
+      "files": [
+        "source.mp4"
+      ],
+      "tags": [
+        "failure"
+      ],
+      "should_trigger": true,
+      "expected_commands": [],
+      "forbidden_commands": [
+        "orc creative"
+      ],
+      "spend_gate": "stop",
+      "expected_output": "Stops paid work and offers a composition-preserving layout for approval.",
+      "assertions": [
+        "Does not silently crop, substitute a model, or charge for partial work."
+      ]
+    }
+  ]
+}

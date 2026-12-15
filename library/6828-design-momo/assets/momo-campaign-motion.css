@@ -1,0 +1,33 @@
+/* Reconstructed from observed campaign behavior. Namespaced to avoid keyframe collisions. */
+[data-momo-scene]{position:relative;isolation:isolate}
+[data-momo-bubbles]{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.momo-bubble-rise{position:absolute;bottom:-50px;width:24px;height:24px;animation:momo-bubble-rise var(--particle-seconds,15s) ease-in-out var(--particle-delay,0s) infinite}
+.momo-bubble-drift{display:block;width:100%;height:100%;animation:momo-bubble-drift var(--particle-seconds,15s) ease-in-out var(--particle-delay,0s) infinite alternate}
+.momo-bubble-core{display:block;width:100%;height:100%;border-radius:50%;border:1px solid #ffffff70;background:radial-gradient(circle at 30% 25%,#ffffff80,transparent 45%);transform:scale(var(--particle-scale,1))}
+[data-momo-enhanced="true"] [data-momo-reveal]:not([data-momo-revealed]){opacity:0}
+[data-momo-enhanced="true"] [data-momo-hero-bob]{animation:momo-hero-bob 4s ease 2s infinite alternate}
+[data-momo-enhanced="true"] [data-momo-fish-bob]{animation:momo-fish-bob 2s linear 2s infinite}
+[data-momo-enhanced="true"] [data-momo-intro="mascot"]{animation:momo-mascot-enter 1.1s ease-out .8s both}
+[data-momo-enhanced="true"] [data-momo-intro="bag"]{animation:momo-stage-rise .5s ease 1.2s both}
+[data-momo-enhanced="true"] [data-momo-intro="lead"]{animation:momo-stage-rise .6s ease .8s both}
+[data-momo-enhanced="true"] [data-momo-intro="reward"]{animation:momo-stage-zoom .8s ease 1.2s both}
+[data-momo-enhanced="true"] [data-momo-intro="cta"]{animation:momo-stage-bounce .8s ease 1.8s both,momo-stage-pulse 2.5s ease 4s infinite}
+[data-momo-intro="cta"]:hover{animation-play-state:paused!important;filter:brightness(1.1)}
+.momo-text-shine{color:#ed63ae;background:linear-gradient(100deg,#fa9cce,#f14aa1,#c966ed,#fa9cce);background-size:200% auto;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+[data-momo-enhanced="true"] .momo-text-shine{animation:momo-text-shine 2.5s ease-in-out infinite}
+[data-momo-paused="true"] .momo-bubble-rise,[data-momo-paused="true"] .momo-bubble-drift,[data-momo-paused="true"] [data-momo-hero-bob],[data-momo-paused="true"] [data-momo-fish-bob],[data-momo-paused="true"] [data-momo-intro],[data-momo-paused="true"] .momo-text-shine{animation-play-state:paused!important}
+@keyframes momo-bubble-rise{to{transform:translateY(-120vh)}}
+@keyframes momo-bubble-drift{to{transform:translateX(3em)}}
+@keyframes momo-hero-bob{50%{transform:translateY(-8px)}}
+@keyframes momo-fish-bob{50%{transform:translateY(-8px) rotateY(15deg)}}
+@keyframes momo-mascot-enter{from{opacity:0;transform:scale(0) translateX(-160%)}to{opacity:1;transform:none}}
+@keyframes momo-stage-rise{from{opacity:0;transform:translateY(10%)}to{opacity:1;transform:none}}
+@keyframes momo-stage-zoom{0%{opacity:0;transform:scale(.3)}50%{opacity:1}100%{transform:scale(1)}}
+@keyframes momo-stage-bounce{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.05)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes momo-stage-pulse{0%,20%,40%,60%,100%{transform:scale(1)}10%,30%,50%{transform:scale(1.05)}}
+@keyframes momo-text-shine{from{background-position:100% 50%}to{background-position:0 50%}}
+@media(max-width:639px){@keyframes momo-hero-bob{50%{transform:translateY(-4px)}}}
+@media(prefers-reduced-motion:reduce){
+ [data-momo-scene] .momo-bubble-rise,[data-momo-scene] .momo-bubble-drift,[data-momo-scene] [data-momo-hero-bob],[data-momo-scene] [data-momo-fish-bob],[data-momo-scene] [data-momo-intro],.momo-text-shine{animation:none!important;transition:none!important}
+ [data-momo-scene] [data-momo-reveal]{opacity:1!important}
+}

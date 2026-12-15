@@ -1,0 +1,188 @@
+/* Source tokens from https://www.momo.vn/_next/static/css/c5736f87677c5d48.css; semantic aliases and components below are reconstructed examples. */
+:root {
+  --mobase-white: 255 255 255;
+  --mobase-black: 0 0 0;
+  --mobase-black-pure: 0 0 0;
+  --mobase-gray-new-8: 19 20 21;
+  --mobase-gray-new-10: 24 25 27;
+  --mobase-gray-new-15: 36 38 40;
+  --mobase-gray-new-20: 48 50 54;
+  --mobase-gray-new-30: 73 75 80;
+  --mobase-gray-new-40: 97 100 107;
+  --mobase-gray-new-45: 113 113 122;
+  --mobase-gray-new-50: 121 125 134;
+  --mobase-gray-new-60: 148 151 158;
+  --mobase-gray-new-70: 175 177 182;
+  --mobase-gray-new-80: 201 203 207;
+  --mobase-gray-new-85: 215 216 219;
+  --mobase-gray-new-90: 228 229 231;
+  --mobase-gray-new-94: 239 239 240;
+  --mobase-gray-new-95: 242 242 243;
+  --mobase-gray-new-98: 250 250 250;
+  --mobase-blue-50: 238 248 255;
+  --mobase-blue-100: 217 238 255;
+  --mobase-blue-200: 188 225 255;
+  --mobase-blue-300: 142 208 255;
+  --mobase-blue-400: 89 180 255;
+  --mobase-blue-500: 66 156 255;
+  --mobase-blue-600: 27 116 245;
+  --mobase-blue-700: 20 94 225;
+  --mobase-blue-800: 23 75 182;
+  --mobase-blue-900: 25 66 143;
+  --mobase-blue: 66 156 255;
+  --mobase-green-50: 241 252 243;
+  --mobase-green-100: 223 249 229;
+  --mobase-green-200: 192 242 204;
+  --mobase-green-300: 143 230 164;
+  --mobase-green-400: 87 209 117;
+  --mobase-green-500: 52 199 89;
+  --mobase-green-600: 34 151 63;
+  --mobase-green-700: 30 119 53;
+  --mobase-green-800: 29 94 46;
+  --mobase-green-900: 25 78 40;
+  --mobase-green: 52 199 89;
+  --mobase-pink-50: 254 241 249;
+  --mobase-pink-100: 254 229 246;
+  --mobase-pink-200: 254 204 237;
+  --mobase-pink-300: 255 162 223;
+  --mobase-pink-400: 254 104 198;
+  --mobase-pink-500: 235 47 150;
+  --mobase-pink-600: 212 42 135;
+  --mobase-pink-700: 203 11 111;
+  --mobase-pink-800: 167 13 91;
+  --mobase-pink-900: 139 16 78;
+  --mobase-pink: 235 47 150;
+  --mobase-purple-50: 250 245 255;
+  --mobase-purple-100: 244 233 254;
+  --mobase-purple-200: 234 214 254;
+  --mobase-purple-300: 218 182 252;
+  --mobase-purple-400: 196 135 249;
+  --mobase-purple-500: 171 85 243;
+  --mobase-purple-600: 153 55 230;
+  --mobase-purple-700: 131 38 202;
+  --mobase-purple-800: 111 36 165;
+  --mobase-purple-900: 91 30 133;
+  --mobase-purple: 171 85 243;
+  --mobase-red-50: 255 241 242;
+  --mobase-red-100: 255 225 227;
+  --mobase-red-200: 255 200 203;
+  --mobase-red-300: 255 161 166;
+  --mobase-red-400: 254 107 115;
+  --mobase-red-500: 247 78 87;
+  --mobase-red-600: 228 30 41;
+  --mobase-red-700: 192 21 30;
+  --mobase-red-800: 158 22 29;
+  --mobase-red-900: 131 25 31;
+  --mobase-red: 247 78 87;
+  --mobase-yellow-50: 255 254 231;
+  --mobase-yellow-100: 255 254 193;
+  --mobase-yellow-200: 255 248 134;
+  --mobase-yellow-300: 255 236 65;
+  --mobase-yellow-400: 255 219 13;
+  --mobase-yellow-500: 255 204 0;
+  --mobase-yellow-600: 209 149 0;
+  --mobase-yellow-700: 166 106 2;
+  --mobase-yellow-800: 137 83 10;
+  --mobase-yellow-900: 116 67 15;
+  --mobase-yellow: 255 204 0;
+  --mobase-gray-50: 250 249 250;
+  --mobase-gray-100: 245 244 245;
+  --mobase-gray-200: 231 228 230;
+  --mobase-gray-300: 214 209 212;
+  --mobase-gray-400: 166 155 162;
+  --mobase-gray-500: 121 107 115;
+  --mobase-gray-600: 87 77 83;
+  --mobase-gray-700: 68 59 65;
+  --mobase-gray-800: 41 36 39;
+  --mobase-gray-900: 28 23 26;
+  --mobase-gray: 28 23 26;
+  --mobase-orange-50: 255 244 237;
+  --mobase-orange-100: 255 230 213;
+  --mobase-orange-200: 254 202 170;
+  --mobase-orange-300: 254 164 115;
+  --mobase-orange-400: 252 116 59;
+  --mobase-orange-500: 250 84 28;
+  --mobase-orange-600: 235 53 11;
+  --mobase-orange-700: 195 36 11;
+  --mobase-orange-800: 155 30 17;
+  --mobase-orange-900: 124 28 18;
+  --mobase-orange: 250 84 28;
+  --mobase-disabled-opacity: .5;
+  --mobase-box-shadow-small: 0px 0px 5px 0px rgba(0,0,0,.02),0px 2px 10px 0px rgba(0,0,0,.06),0px 0px 1px 0px rgba(0,0,0,.3);
+  --mobase-box-shadow-medium: 0px 0px 15px 0px rgba(0,0,0,.03),0px 2px 30px 0px rgba(0,0,0,.08),0px 0px 1px 0px rgba(0,0,0,.3);
+  --mobase-box-shadow-large: 0px 0px 30px 0px rgba(0,0,0,.04),0px 30px 60px 0px rgba(0,0,0,.12),0px 0px 1px 0px rgba(0,0,0,.3);
+  --mobase-radius-none: 0px;
+  --mobase-radius-sm: 0.125rem;
+  --mobase-radius-default: 0.25rem;
+  --mobase-radius-md: 0.375rem;
+  --mobase-radius-lg: 0.5rem;
+  --mobase-radius-xl: 0.75rem;
+  --mobase-radius-2xl: 1rem;
+  --mobase-radius-3xl: 1.5rem;
+  --mobase-radius-full: 9999px;
+  --mobase-z-index-negative: -1;
+  --mobase-z-index-workbench: 0;
+  --mobase-z-index-default: 1;
+  --mobase-z-index-workbench-header: 10;
+  --mobase-z-index-modal: 100;
+  --mobase-z-index-modal-content: 101;
+  --mobase-z-index-dropdown: 1000;
+  --mobase-z-index-tooltip: 10000;
+  --mobase-z-index-notification: 100000;
+  --mobase-font-size-xxs: 0.625rem;
+  --mobase-font-size-xs: 0.75rem;
+  --mobase-font-size-sm: 0.875rem;
+  --mobase-font-size-base: 1rem;
+  --mobase-font-size-lg: 1.125rem;
+  --mobase-font-size-xl: 1.25rem;
+  --mobase-font-size-2xl: 1.5rem;
+  --mobase-font-size-3xl: 1.875rem;
+  --mobase-font-size-4xl: 2.25rem;
+  --mobase-font-size-5xl: 3rem;
+  --mobase-font-size-6xl: 3.75rem;
+  --mobase-font-size-7xl: 4.5rem;
+  --mobase-font-size-8xl: 6rem;
+  --mobase-font-size-9xl: 8rem;
+  --mobase-line-height-xxs: 1rem;
+  --mobase-line-height-xs: 1rem;
+  --mobase-line-height-sm: 1.25rem;
+  --mobase-line-height-base: 1.5rem;
+  --mobase-line-height-lg: 1.75rem;
+  --mobase-line-height-xl: 1.75rem;
+  --mobase-line-height-2xl: 2rem;
+  --mobase-line-height-3xl: 2.25rem;
+  --mobase-line-height-4xl: 2.5rem;
+  --mobase-line-height-5xl: 1;
+  --mobase-line-height-6xl: 1;
+  --mobase-line-height-7xl: 1;
+  --mobase-line-height-8xl: 1;
+  --mobase-line-height-9xl: 1;
+}
+
+:root {
+  --momo-primary: rgb(var(--mobase-pink-600));
+  --momo-primary-bright: rgb(var(--mobase-pink-500));
+  --momo-ink: rgb(var(--mobase-gray-900));
+  --momo-muted: rgb(var(--mobase-gray-600));
+  --momo-soft: rgb(var(--mobase-pink-50));
+  --momo-border: rgb(var(--mobase-gray-200));
+  --momo-font-body: "Momo Trust Sans", sans-serif;
+  --momo-font-display: "Momo Trust Display", sans-serif;
+  --momo-font-hand: "Momo Signature", cursive;
+}
+*,*::before,*::after {box-sizing:border-box}
+body {margin:0;font:400 16px/1.5 var(--momo-font-body);color:var(--momo-ink)}
+h1,h2,h3,h4 {font-family:var(--momo-font-display);text-wrap:balance}
+button,input,select,textarea {font:inherit}
+img,video {max-width:100%;height:auto;display:block}
+.momo-container {width:100%;max-width:72rem;margin-inline:auto;padding-inline:1.25rem}
+@media(min-width:768px){.momo-container{padding-inline:2rem}}
+.momo-section{padding-block:3.5rem}
+@media(min-width:768px){.momo-section{padding-block:5rem}}
+.momo-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 24px;border:1px solid transparent;border-radius:9999px;background:var(--momo-primary);color:white;font-weight:700;text-decoration:none;transition:background .15s,transform .15s}
+.momo-button:hover{background:rgb(var(--mobase-pink-700))}
+.momo-button:focus-visible{outline:3px solid rgb(var(--mobase-pink-300));outline-offset:3px}
+.momo-button:active{transform:translateY(1px)}
+.momo-button--outline{background:transparent;border-color:var(--momo-primary);color:var(--momo-primary)}
+.momo-button--outline:hover{background:var(--momo-soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.momo-button{transition:none}}

@@ -1,0 +1,130 @@
+{
+  "title": "hugo",
+  "subtitle": [
+    "6 components · 531 source files",
+    "surveyed by motion arch, tier C"
+  ],
+  "stat": "531 files",
+  "status": [
+    "tier C",
+    "531 read / 531 kept"
+  ],
+  "chips": [
+    "go 520",
+    "javascript 7",
+    "c 4"
+  ],
+  "footnote": "tests, docs, vendored and generated code excluded · every node names its source",
+  "nodes": [
+    {
+      "id": "supporting-packages",
+      "title": "Supporting Packages",
+      "detail": "*, bufferpool, cache +29 · 163 files · ConfigLanguage, Language, Langua…",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "common",
+      "title": "Common",
+      "detail": "common · 65 files · PathParser, NormalizePathStringBasic, SitesMatrixFr…",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "hugolib",
+      "title": "Hugolib",
+      "detail": "hugolib · 53 files · TestOpt, TestOptRunning, TestOptWatching",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "markup",
+      "title": "Markup",
+      "detail": "markup · 32 files · NewConverterProvider, ConverterProvider, IsGoldmark",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "resources",
+      "title": "Resources",
+      "detail": "resources · 90 files · Resources, Get, Mount",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    },
+    {
+      "id": "tpl",
+      "title": "Tpl",
+      "detail": "tpl · 128 files · Index",
+      "kind": "card",
+      "pills": null,
+      "rank": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "supporting-packages",
+      "to": "common",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "resources",
+      "to": "common",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "hugolib",
+      "to": "supporting-packages",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "resources",
+      "to": "supporting-packages",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "hugolib",
+      "to": "common",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "tpl",
+      "to": "supporting-packages",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "tpl",
+      "to": "common",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "hugolib",
+      "to": "resources",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "tpl",
+      "to": "resources",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "markup",
+      "to": "common",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "markup",
+      "to": "supporting-packages",
+      "label": "IMPORTS"
+    },
+    {
+      "from": "hugolib",
+      "to": "markup",
+      "label": "IMPORTS"
+    }
+  ]
+}
