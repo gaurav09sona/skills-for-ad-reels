@@ -1,0 +1,251 @@
+@import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@100;300;400;500;700;800&display=swap");
+@import "tailwindcss";
+@import "../styles/showverse-icomoon-font-style.css";
+@import "../styles/navbar-links.css";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant tall (@media (min-height: 1201px));
+
+/*
+  Token layout
+  ------------
+  :root          - brand seeds AND the light-mode values. Light lives here
+                   rather than in a `.light` block because the inline script in
+                   layout.tsx only ever adds `dark`; `light` is added by an
+                   effect after hydration, so a `.light` block would leave every
+                   token undefined on a light-mode first paint.
+  .dark          - only the properties that genuinely differ in dark mode.
+  .site-scope    - public-site-only overrides (see below). The admin is
+                   deliberately outside this scope so a low-contrast text colour
+                   can never make the CMS unreadable.
+  --cms-*        - set only by the <style> block the root layout injects from
+                   SiteSettings (src/lib/theme-settings.ts). Nothing is injected
+                   for an uncustomised colour, so each var() falls back to the
+                   default beside it and this file stays authoritative.
+*/
+:root {
+  --primary-font: "M PLUS Rounded 1c", sans-serif;
+
+  --clr-accent-1: var(--cms-primary, oklch(0.8834 0.1636 125.02));
+  --clr-accent-2: oklch(0.4366 0.0183 170.25);
+  --clr-accent-3: oklch(0.97 0.0082 121.63);
+
+  --clr-white: oklch(1 0 0);
+  --clr-black: oklch(0 0 0);
+  --clr-dark: oklch(0.2743 0.0093 173.57);
+  --clr-dark-2: oklch(0.1965 0.0051 173.82);
+  --clr-body: var(--clr-accent-2);
+
+  --clr-skills-card-light: oklch(0.961 0.0233 122.72);
+  --clr-skills-card-dark: oklch(0.27 0.02 173.12);
+
+  /* Social Medias colors */
+  --clr-facebook: oklch(0.5891 0.2029 257.86);
+  --clr-linkedin: oklch(0.5458 0.130182 242.2738);
+  --clr-youtube: oklch(0.628 0.2577 29.23);
+  --clr-github: oklch(0.2781 0.0117 248.25);
+
+  /* Derived from the primary when it is customised, so navbar hover keeps up. */
+  --clr-accent-1-light: var(--cms-primary-light, hsl(79deg 81% 80%));
+  --clr-accent-1-dark: var(--cms-primary-dark, hsl(82deg 73% 44%));
+
+  --clr-accent-2-light: hsl(155deg 7% 50%);
+  --clr-accent-2-dark: hsl(163deg 6% 22%);
+
+  --clr-primary: var(--clr-accent-1);
+  --clr-primary-light: var(--clr-accent-1-light);
+  --clr-primary-dark: var(--clr-accent-1-dark);
+
+  /* Overrides --clr-secondary only, never --clr-accent-2 - the latter also
+     feeds --clr-body-txt, so retinting it would recolour all body text. */
+  --clr-secondary: var(--cms-secondary, var(--clr-accent-2));
+  --clr-secondary-light: var(--clr-accent-2-light);
+  --clr-secondary-dark: var(--clr-accent-2-dark);
+
+  --radius: 0.625rem;
+
+  /* Illustration colors */
+  --illustration-accent-1: var(--clr-accent-1);
+  --illustration-accent-2: var(--clr-accent-2); /* #263238 */
+  --illustration-dark: var(--clr-dark);
+  --illustration-dark-2: var(--clr-dark-2);
+  --illustration-stroke: var(--clr-dark);
+  --illustration-black: var(--clr-black);
+  --illustration-white: var(--clr-white);
+
+  /* Home illustration colors */
+  --home-illustration-skin: #edced9;
+  --home-illustration-paper: #f7f7f7;
+  --home-illustration-gray: #afafaf;
+  --home-illustration-gray-2: #919191;
+  --home-illustration-ink: #232323;
+
+  /* ---- Light-mode values (overridden in .dark where they differ) ---- */
+  --clr-body-txt: var(--clr-body);
+  --clr-page-bg: var(--clr-white);
+  --clr-surface-bg: var(--cms-surface-light, var(--clr-accent-3));
+
+  /* Identical in both colour modes, so they live here rather than being
+     duplicated. The button-text trio is overridden per-site in .site-scope. */
+  --clr-button-txt: var(--clr-dark);
+  --clr-button-primary-txt: var(--clr-dark);
+  --clr-button-secondary-txt: var(--clr-white);
+  --clr-navbar-link-hover: var(--clr-accent-1-dark);
+  --clr-navbar-link-icon-active: var(--clr-dark);
+  --about-illustration-shade: var(--clr-white);
+
+  --clr-shadow-page: rgba(0, 0, 0, 0.15);
+  --clr-skills-card: var(--clr-skills-card-light);
+  --about-illustration-overlay: var(--clr-white);
+  --shadow-card: 4px 8px 16px rgba(0, 0, 0, 0.1);
+
+  /*
+    ShadCN color variables.
+    --card/--popover/--muted/--foreground currently have no consumers, but they
+    are the baseline a future `shadcn add dialog|card|popover` expects; without
+    them a newly generated component renders unstyled with no obvious cause.
+    Note there is deliberately no --primary/--secondary here: @theme inline maps
+    --color-primary/--color-secondary to the *brand* --clr-primary/--clr-secondary,
+    so shadcn's greyscale versions were unreachable and are gone.
+  */
+  --background: var(--clr-white);
+  --foreground: var(--clr-accent-2);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+/* Only what actually differs in dark mode. */
+.dark {
+  --clr-body-txt: var(--clr-white);
+  /* Override the per-mode token, not --clr-dark-2/--clr-dark themselves: those
+     also supply button text, the active nav icon, and illustration strokes. */
+  --clr-page-bg: var(--cms-page-dark, var(--clr-dark-2));
+  --clr-surface-bg: var(--cms-surface-dark, var(--clr-dark));
+
+  --clr-shadow-page: rgba(57, 67, 64, 0.15);
+  --clr-skills-card: var(--clr-skills-card-dark);
+  --about-illustration-overlay: var(--clr-black);
+  --shadow-card: 4px 8px 16px rgba(57, 67, 64, 0.15);
+
+  /* ShadCN color variables */
+  --background: var(--clr-dark-2);
+  --foreground: var(--clr-white);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+/*
+  Public-site-only text colours.
+
+  Applied to the <main> wrapper in src/app/(site)/layout.tsx, which also carries
+  `text-body-txt` so the element's own colour resolves against the scoped value
+  and descendants inherit it. The admin renders outside this scope and therefore
+  always keeps the readable defaults above - which is what guarantees the
+  Settings page stays legible no matter what colour is chosen here.
+
+  Button text cascades: individual variant -> global -> CSS default. Secondary
+  reads --cms-button-txt directly rather than the already-resolved
+  --clr-button-txt, so an unset global leaves it white instead of flipping dark.
+*/
+.site-scope {
+  --clr-body-txt: var(--cms-body-txt-light, var(--clr-body));
+
+  --clr-button-txt: var(--cms-button-txt, var(--clr-dark));
+  --clr-button-primary-txt: var(--cms-button-primary-txt, var(--clr-button-txt));
+  --clr-button-secondary-txt: var(
+    --cms-button-secondary-txt,
+    var(--cms-button-txt, var(--clr-white))
+  );
+}
+
+.dark .site-scope {
+  --clr-body-txt: var(--cms-body-txt-dark, var(--clr-white));
+}
+
+@theme inline {
+  --font-sans: var(--primary-font);
+  /* --font-mono: var(--font-geist-mono); */
+
+  --color-primary: var(--clr-primary);
+  --color-secondary: var(--clr-secondary);
+
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-facebook: var(--clr-facebook);
+  --color-linkedin: var(--clr-linkedin);
+  --color-youtube: var(--clr-youtube);
+  --color-github: var(--clr-github);
+  --color-body-txt: var(--clr-body-txt);
+  --color-page-bg: var(--clr-page-bg);
+  --color-surface-bg: var(--clr-surface-bg);
+  --color-button-txt: var(--clr-button-txt);
+  --color-button-primary-txt: var(--clr-button-primary-txt);
+  --color-button-secondary-txt: var(--clr-button-secondary-txt);
+  --color-navbar-link-hover: var(--clr-navbar-link-hover);
+  --color-navbar-link-icon-active: var(--clr-navbar-link-icon-active);
+
+  --color-skills-card: var(--clr-skills-card);
+
+  /* ShadCN color variables */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) - 4px); /* 6px */
+  --radius-md: calc(var(--radius) - 2px); /* 8px */
+  --radius-lg: var(--radius); /* 10px */
+  --radius-xl: calc(var(--radius) + 4px); /* 14px */
+  --radius-xl-plus: calc(var(--radius) + 5px); /* 15px */
+
+  --text-tiny: 0.625rem; /* 10px */
+  --text-tiny-plus: 0.6875rem; /* 11px */
+  --text-xs-plus: 0.8125rem; /* 13px */
+  --text-sm-plus: 0.9375rem; /* 15px */
+
+  --shadow-card-sm: var(--shadow-card);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50 transition-colors duration-500;
+  }
+
+  body {
+    @apply bg-background text-body-txt font-sans;
+    /*font-family: var(--primary-font);*/
+  }
+}
+
+.main-content-shape {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}

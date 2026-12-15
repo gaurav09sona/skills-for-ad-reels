@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story to Video Studio"
+  short_description: "Turn stories into editable videos, subtitles, and aligned stems"
+  default_prompt: "Use $story-to-video-studio to turn my story or script into a complete editable video package with shots, prompts, subtitles, and aligned audio stems."

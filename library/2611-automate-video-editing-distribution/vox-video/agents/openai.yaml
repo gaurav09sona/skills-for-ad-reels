@@ -1,0 +1,6 @@
+interface:
+  display_name: "Build Vox-Style Motion Graphics"
+  short_description: "Storyboard, build, verify, and hand off Vox-style scenes"
+  default_prompt: "Use $vox-video to storyboard and build a Vox-style Remotion graphic from my evidence assets, show me the storyboard before coding, verify the complete render, and wait for my approval before placing it into Selects."
+policy:
+  allow_implicit_invocation: true

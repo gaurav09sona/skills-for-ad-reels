@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML 镜头工程结构"
+  short_description: "建立 HTML 镜头、资源与确定性渲染规则，避免预览和逐帧导出的画面不一致。"
+  default_prompt: "使用 $codex-hyperframes-core 完成这项HTML 镜头工程结构任务。"

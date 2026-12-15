@@ -1,0 +1,334 @@
+
+!  === audio-metasounds.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 10/49 uncorroborated (20%)   [multi-word/CamelCase only: 11/37 = 30%]
+   topic coverage: 4 corpus files  <-- TOO THIN to judge by corroboration
+   all terms: 12/56 (21%)   |   weak (1-2 files): 21   |   stem-only: 1   |   release-notes-only: 1
+     [table] Audio Mix Sample Rate: 48000
+     [table] InName
+     [table] Window → Audio Insights
+     [code ] AttachToComponent
+     [code ] DialogueLine
+     [code ] EmotionIntensity
+     [code ] Get Player Velocity
+     [code ] InFloat
+     [code ] Store AudioComponent
+     [code ] YourMetaSound
+     [prose] SetSubtitleEnabled
+     [prose] SetSubtitleLocale
+   -- stem matches only (likely the formal-suffix convention, verify before cutting):
+     [table] Window → Subtitles  -> stem in 4 files
+
+!  === blueprints-scripting.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 28/103 uncorroborated (27%)   [multi-word/CamelCase only: 28/68 = 41%]
+   topic coverage: undetermined
+   all terms: 28/104 (27%)   |   weak (1-2 files): 20   |   stem-only: 0   |   release-notes-only: 0
+     [table] Avoid Tick
+     [code ] Call Interface Message
+     [code ] Call OnExplode
+     [code ] Cast To MyCharacterBP
+     [code ] Cast To MyGameInstance
+     [code ] Cast To MyGameState
+     [code ] DynMat
+     [code ] EndOverlap
+     [code ] Event EndPlay
+     [code ] Get Bound Objects
+     [code ] Get Current Time
+     [code ] Get Game Instance
+     [code ] Get Game State
+     [code ] Get Overlapping Actors
+     [code ] Get Player Camera Manager
+     [code ] Get Reference
+     [code ] Get Sequence Player
+     [code ] HandleExplosion
+     [code ] MyCharacterBP
+     [code ] OnImpact
+     [code ] Reset System
+     [code ] Set Niagara Variable
+     [code ] Set Texture Parameter Value
+     [code ] Set Vector Parameter Value
+     [code ] Spawn Emitter
+     ... and 3 more (use --verbose)
+
+!  === chaos-physics.md (class: topic-reference, verified: partial) ===
+   ASSERTED (table/code): 30/85 uncorroborated (35%)   [multi-word/CamelCase only: 29/57 = 51%]
+   topic coverage: 30 corpus files
+   all terms: 34/94 (36%)   |   weak (1-2 files): 21   |   stem-only: 0   |   release-notes-only: 0
+     [table] Anchor Field Cluster
+     [table] Angular Sleep Threshold
+     [table] COM Offset
+     [table] Drag Field
+     [table] Enable Gravity
+     [table] Linear Sleep Threshold
+     [table] Max Cluster Level
+     [table] Physics Substeps
+     [table] Radial Vector Field
+     [table] Self Collision Thickness
+     [table] Sleep Threshold
+     [table] Uniform Vector Field
+     [code ] Add Chaos Vehicle Movement
+     [code ] AFieldSystemActor
+     [code ] Air Damping
+     [code ] Apply Field
+     [code ] CaptureCSV
+     [code ] ChaosVehiclePawn
+     [code ] ChaosVehicleWheel
+     [code ] Cluster Damage Threshold
+     [code ] Create Vehicle Blueprint
+     [code ] DebugDraw
+     [code ] Differential
+     [code ] EnableSleeping
+     [code ] Generate Geometry Collection Asset
+     ... and 9 more (use --verbose)
+
+   === color-pipeline.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 3/20 uncorroborated (15%)   [multi-word/CamelCase only: 8/14 = 57%]
+   topic coverage: 174 corpus files
+   all terms: 6/34 (18%)   |   weak (1-2 files): 6   |   stem-only: 5   |   release-notes-only: 0
+     [table] Filmic Blender
+     [table] Override Tonemapper → None
+     [table] Rendering Color Space
+     [prose] ACEScct
+     [prose] LUT Intensity
+     [prose] Sequencer Camera Cut
+   -- stem matches only (likely the formal-suffix convention, verify before cutting):
+     [table] Color Grading → LUT  -> stem in 9 files
+     [table] Exposure → Exposure Compensation  -> stem in 11 files
+     [table] Vignette → Intensity  -> stem in 20 files
+     [table] Chromatic Aberration → Intensity  -> stem in 23 files
+     [table] Bloom → Intensity  -> stem in 25 files
+
+!  === control-rig-animation.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 4/13 uncorroborated (31%)   [multi-word/CamelCase only: 4/11 = 36%]
+   topic coverage: 111 corpus files
+   all terms: 9/31 (29%)   |   weak (1-2 files): 3   |   stem-only: 0   |   release-notes-only: 1
+     [table] Collision Sphere Radius
+     [table] FK Chain
+     [table] IK Foot Floor Constraint
+     [table] Simulation Warmup Frames
+     [prose] Add Animation Layer
+     [prose] Create Modular Control Rig
+     [prose] Dynamics Chain
+     [prose] Export Retargeted Assets
+     [prose] hair_tip
+
+!! === lip-sync.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 17/34 uncorroborated (50%)   [multi-word/CamelCase only: 17/22 = 77%]
+   topic coverage: 11 corpus files  <-- TOO THIN to judge by corroboration
+   all terms: 23/51 (45%)   |   weak (1-2 files): 1   |   stem-only: 1   |   release-notes-only: 0
+     [table] CTRL_expressions_jawFwd
+     [table] CTRL_expressions_jawOpen
+     [table] CTRL_expressions_lipPucker
+     [table] CTRL_expressions_mouthClose
+     [table] CTRL_expressions_mouthShrugUpper
+     [table] FACIAL_C_JawRoot
+     [table] Jaw Bias
+     [table] Jaw Bone
+     [table] Max Jaw Open
+     [table] OVR Lipsync Playback Actor
+     [table] UOVRLipSyncContextWrapper
+     [code ] DialogueAudioFile
+     [code ] Get Audio Volume
+     [code ] Get OVR Lipsync Visemes
+     [code ] OVRLipsyncComponent
+     [code ] Set Bone Transform
+     [code ] Start Lipsync
+     [prose] BP_Manny_C
+     [prose] Fixed Frame Rate
+     [prose] JawForward
+     [prose] MouthOpen
+     [prose] sil
+     [prose] Window → Subtitles Settings
+   -- stem matches only (likely the formal-suffix convention, verify before cutting):
+     [prose] New Session → Audio-Driven  -> stem in 1 files
+
+!  === materials-shaders.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 12/55 uncorroborated (22%)   [multi-word/CamelCase only: 11/25 = 44%]
+   topic coverage: 34 corpus files
+   all terms: 12/61 (20%)   |   weak (1-2 files): 15   |   stem-only: 0   |   release-notes-only: 0
+     [table] Dynamic Parameter
+     [table] Masked Sprites
+     [code ] BaseMaterial
+     [code ] CustomDepth
+     [code ] DistanceToNearestSurface
+     [code ] DynMat
+     [code ] MaterialParameterCollection
+     [code ] MPC
+     [code ] SceneTexture
+     [code ] SetScalarParameterValue
+     [code ] SetVectorParameterValue
+     [code ] Vector Parameter Value
+
+   === metahuman-reference.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 8/79 uncorroborated (10%)   [multi-word/CamelCase only: 6/49 = 12%]
+   topic coverage: 58 corpus files
+   all terms: 8/79 (10%)   |   weak (1-2 files): 30   |   stem-only: 0   |   release-notes-only: 1
+     [table] Batch Processing API
+     [table] MetaHuman Animator: Audio-Driven
+     [table] MetaHuman Animator: Monocular Body
+     [table] MI_Face_Skin_Baked_LOD2
+     [table] MI_Face_Skin_Baked_LOD3
+     [table] SKM_Name_BodyMesh
+     [table] SKM_Name_FaceMesh
+     [code ] Disable Snap
+
+!! === narrative-blueprints.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 27/53 uncorroborated (51%)   [multi-word/CamelCase only: 27/40 = 68%]
+   topic coverage: 11 corpus files  <-- TOO THIN to judge by corroboration
+   all terms: 31/70 (44%)   |   weak (1-2 files): 6   |   stem-only: 0   |   release-notes-only: 0
+     [table] Evaluation Type: Always Re-evaluate
+     [table] Get Level Streaming State
+     [table] Is Level Loaded
+     [table] LevelStreaming
+     [table] Set Level Visibility
+     [code ] Box Trigger Volume
+     [code ] ClosedRotation
+     [code ] DoorMesh
+     [code ] DoorOpenTimeline
+     [code ] ExplosionActor
+     [code ] Get Level Sequence Player
+     [code ] Get Sequence Player
+     [code ] Level BP
+     [code ] LevelName
+     [code ] MakeVisibleAfterLoad
+     [code ] OnDialogueComplete
+     [code ] OnExplosionFrame
+     [code ] OpenRotation
+     [code ] ParticleSystem
+     [code ] SequenceAsset
+     [code ] Set Relative Rotation
+     [code ] Shake Camera
+     [code ] ShakeClass
+     [code ] ShouldBlockOnLoad
+     [code ] Spawn Emitter
+     ... and 6 more (use --verbose)
+
+   === ndisplay-icvfx.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 8/64 uncorroborated (12%)   [multi-word/CamelCase only: 8/42 = 19%]
+   topic coverage: 8 corpus files  <-- TOO THIN to judge by corroboration
+   all terms: 8/64 (12%)   |   weak (1-2 files): 28   |   stem-only: 0   |   release-notes-only: 0
+     [table] Outer Frustum
+     [code ] Add Live Link Component
+     [code ] GetClusterId
+     [code ] GetClusterNodesIds
+     [code ] RenderSync
+     [code ] Set GPU Index
+     [code ] Set View Origin
+     [code ] SetDisplayClusterConfigPath
+
+!  === niagara-vfx.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 11/40 uncorroborated (28%)   [multi-word/CamelCase only: 11/30 = 37%]
+   topic coverage: 56 corpus files
+   all terms: 13/44 (30%)   |   weak (1-2 files): 10   |   stem-only: 0   |   release-notes-only: 0
+     [table] Color Over Life
+     [table] CPU Sim
+     [table] Emitter Lifetime
+     [table] Gas Solver
+     [table] GPU Sim
+     [table] Grid2D Collection
+     [table] Grid3D Collection
+     [table] Scale Sprite Size Over Life
+     [table] Shallow Water Solver
+     [table] Skeletal Mesh Location
+     [table] Vortex Force
+     [prose] High-Quality Rendering
+     [prose] Niagara Data Interface
+
+   === plugin-blackeye-versions.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 1/10 uncorroborated (10%)   [multi-word/CamelCase only: 0/7 = 0%]
+   topic coverage: 18 corpus files
+   all terms: 1/19 (5%)   |   weak (1-2 files): 2   |   stem-only: 0   |   release-notes-only: 0
+     [table] blackeye-v1-sequencer
+
+!  === plugin-dash-versions.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 9/35 uncorroborated (26%)   [multi-word/CamelCase only: 9/35 = 26%]
+   topic coverage: 77 corpus files
+   all terms: 12/50 (24%)   |   weak (1-2 files): 16   |   stem-only: 0   |   release-notes-only: 0
+     [table] FAB Support
+     [table] IES Profiles Library
+     [table] Image to Grading
+     [table] Redesigned Compounds
+     [table] Scatter Table Dropdown
+     [table] Simplified Baking
+     [table] Sophon AI Assistant
+     [table] Terrain Deformation Enhancements
+     [table] Vines Creation Tool
+     [prose] Tool Enhancements
+     [prose] UE Compatibility
+     [prose] Workflow Change
+
+?? === plugin-lightforge-versions.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 2/3 uncorroborated (67%)   [multi-word/CamelCase only: 0/0 = 0%]
+   topic coverage: 17 corpus files
+   all terms: 5/17 (29%)   |   weak (1-2 files): 1   |   stem-only: 0   |   release-notes-only: 0
+     [table] lightforge-1x
+     [table] lightforge-2x
+     [prose] Central Console
+     [prose] Resource Hub
+     [prose] Supported UE
+
+!  === python-unreal.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 8/33 uncorroborated (24%)   [multi-word/CamelCase only: 8/16 = 50%]
+   topic coverage: 16 corpus files
+   all terms: 8/33 (24%)   |   weak (1-2 files): 3   |   stem-only: 0   |   release-notes-only: 0
+     [code ] AssetRegistryHelpers
+     [code ] EditorUtilityLibrary
+     [code ] LevelSequenceActor
+     [code ] MaterialFactoryNew
+     [code ] NiagaraActor
+     [code ] ProjectPath
+     [code ] ScopedSlowTask
+     [code ] ScriptPath
+
+!  === rendering-pipeline.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 15/75 uncorroborated (20%)   [multi-word/CamelCase only: 15/46 = 33%]
+   topic coverage: 155 corpus files
+   all terms: 17/80 (21%)   |   weak (1-2 files): 11   |   stem-only: 0   |   release-notes-only: 0
+     [code ] Bokeh DOF
+     [code ] Circle DOF
+     [code ] Crush Blacks
+     [code ] Depth Blur F
+     [code ] Filmic Tone Curve
+     [code ] GI Samples
+     [code ] GPU Lightmass Settings
+     [code ] Lumen Final Gather Quality
+     [code ] MaxPixelsPerEdge
+     [code ] NaniteVisualization
+     [code ] RT GI
+     [code ] ScreenTraces
+     [code ] Stationary Sky Light Samples
+     [code ] TraceMeshSDFs
+     [code ] WorldSettings
+     [prose] r.ScreenPercentage 100
+     [prose] r.ShadowQuality 5
+
+   === sequencer-cinematics.md (class: topic-reference, verified: no) ===
+   ASSERTED (table/code): 1/52 uncorroborated (2%)   [multi-word/CamelCase only: 1/32 = 3%]
+   topic coverage: 122 corpus files
+   all terms: 1/54 (2%)   |   weak (1-2 files): 12   |   stem-only: 1   |   release-notes-only: 0
+     [code ] MotionBlur
+   -- stem matches only (likely the formal-suffix convention, verify before cutting):
+     [prose] Output → Add Output  -> stem in 3 files
+
+======================================================================
+RANKED BY ZERO-CORROBORATION RATIO (most suspect first)
+  calibration: fabricated copernicus.md scores 31% strict-zero (23/74)
+======================================================================
+ ??  50.9%    27/53    cov=11   narrative-blueprints.md  (thin coverage -- unmeasurable, verify vs docs)
+ ??  50.0%    17/34    cov=11   lip-sync.md  (thin coverage -- unmeasurable, verify vs docs)
+ !   35.3%    30/85    cov=30   chaos-physics.md
+ !   30.8%     4/13    cov=111  control-rig-animation.md
+ !   27.5%    11/40    cov=56   niagara-vfx.md
+ !   27.2%    28/103   cov=n/a  blueprints-scripting.md  (topic undetermined from filename)
+ !   25.7%     9/35    cov=77   plugin-dash-versions.md
+ !   24.2%     8/33    cov=16   python-unreal.md
+ !   21.8%    12/55    cov=34   materials-shaders.md
+ ??  20.4%    10/49    cov=4    audio-metasounds.md  (thin coverage -- unmeasurable, verify vs docs)
+ !   20.0%    15/75    cov=155  rendering-pipeline.md
+     15.0%     3/20    cov=174  color-pipeline.md
+ ??  12.5%     8/64    cov=8    ndisplay-icvfx.md  (thin coverage -- unmeasurable, verify vs docs)
+     10.1%     8/79    cov=58   metahuman-reference.md
+     10.0%     1/10    cov=18   plugin-blackeye-versions.md
+      1.9%     1/52    cov=122  sequencer-cinematics.md
+
+  too few asserted terms to score (<8) -- review by hand, the ratio would be noise:
+ ??           2/3     cov=17   plugin-lightforge-versions.md

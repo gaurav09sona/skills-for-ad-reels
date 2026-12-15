@@ -1,0 +1,29 @@
+{
+  "name": "gsap-premium-frontend-architect",
+  "version": "1.0.0",
+  "files": [
+    "README.md",
+    "SKILL.md",
+    "references/animation-principles.md",
+    "references/awwwards-analysis.md",
+    "references/design-rules.md",
+    "references/easing-cheatsheet.md",
+    "references/gsap-best-practices.md",
+    "references/layout-system.md",
+    "references/micro-interactions.md",
+    "references/premium-colors.md",
+    "references/scrolltrigger-guide.md",
+    "references/typography.md",
+    "scripts/createSection.ts",
+    "scripts/createTimeline.ts",
+    "scripts/gsapUtils.ts",
+    "templates/cards.md",
+    "templates/dashboard.md",
+    "templates/features.md",
+    "templates/footer.md",
+    "templates/hero.md",
+    "templates/navbar.md",
+    "templates/portfolio.md",
+    "templates/pricing.md"
+  ]
+}

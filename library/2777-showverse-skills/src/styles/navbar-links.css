@@ -1,0 +1,7 @@
+.menu-nav-link:not(.active):hover .menu-nav-icon {
+  color: var(--clr-navbar-link-hover);
+}
+
+.menu-nav-link:hover .menu-nav-text {
+  color: var(--clr-navbar-link-hover);
+}

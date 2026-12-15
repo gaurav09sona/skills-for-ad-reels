@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hatch Pet"
+  short_description: "Create 2D characters and rig real 3D models"
+  default_prompt: "Use $hatch-pet to create or import characters, select states, animate a layered 2D cast or rig and skin a genuine 3D mesh with FK/IK, retarget motion, and review exact artifacts before exporting."

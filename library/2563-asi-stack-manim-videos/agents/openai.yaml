@@ -1,0 +1,4 @@
+interface:
+  display_name: "ASI Stack Manim Videos"
+  short_description: "Build source-bound visual explanations with audited A/V"
+  default_prompt: "Use $asi-stack-manim-videos to select one source-bound, chapter-distinct teaching promise; co-design its concrete-to-transfer representation bridge, narration, and semantic keyframes; calibrate it against the series; produce an audio-timed ManimCE or Manim-composited hybrid visual abstract through the isolated render path; and pass accessibility, source-aware, and cold-proxy reviews without overstating learning evidence."

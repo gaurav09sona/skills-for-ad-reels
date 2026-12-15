@@ -1,0 +1,26 @@
+"""Offline G5 review of the actual frame sequences; no rendered preview video."""
+from pathlib import Path
+import json
+import argparse
+_parser=argparse.ArgumentParser(add_help=False);_parser.add_argument('--story',type=Path);_args,_remaining=_parser.parse_known_args()
+ROOT=(_args.story or Path.cwd()).resolve();BASE=ROOT/'assets/footer-ip';lib=json.loads((BASE/'library.json').read_text())
+html='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>底部IP公共动作库</title><style>
+body{margin:0;background:#f5f1e8;color:#34382f;font:16px/1.65 system-ui,sans-serif}header{padding:24px;max-width:1300px;margin:auto}h1{font-size:26px;margin:0}p{margin:8px 0}button,select{font:inherit;padding:5px 10px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 auto;padding:0 24px 40px;max-width:1300px}.card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 6px #0001}.card canvas{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:linear-gradient(45deg,#eee 25%,transparent 25%) 0 0/20px 20px,linear-gradient(-45deg,#eee 25%,transparent 25%) 0 10px/20px 20px,linear-gradient(45deg,transparent 75%,#eee 75%) 10px -10px/20px 20px,linear-gradient(-45deg,transparent 75%,#eee 75%) -10px 0/20px 20px}.name{font-weight:700}.meta{font-size:13px;color:#62675e}.missing{color:#a54737}.actions{display:flex;gap:8px;align-items:center;margin-top:8px}</style>
+<header><h1>底部IP公共动作库 · G5素材</h1><p>播放的是实际透明PNG帧序列。每个动作保持原始整数帧时长；站坐姿态、身体尺度和动作连续性请结合观察。此页不代替用户确认。</p><label>筛选 <select id="filter"><option value="all">全部</option><option value="baseline">已确认基础动作</option><option value="listening">听讲思考</option><option value="expression">轻情绪</option><option value="emotion">情绪回应</option><option value="body">身体互动</option><option value="social">招呼收尾</option><option value="transition">姿态衔接</option></select></label> <button id="pause">全部暂停</button><p id="count"></p></header><main id="grid"></main><script>
+const filterEl=document.querySelector('#filter'),pauseEl=document.querySelector('#pause'),countEl=document.querySelector('#count');const library=__LIB__;let paused=false;let players=[];let zero=performance.now();
+function build(){document.querySelector('#grid').innerHTML='';players=[];for(const m of library.motions){if(filterEl.value!=='all'&&m.category!==filterEl.value)continue;
+const card=document.createElement('article');card.className='card';const total=m.frames.reduce((s,f)=>s+f.durationFrames,0);card.innerHTML=`<div class="name"></div><div class="meta"></div><canvas width="640" height="640" aria-label="实际动作帧序列"></canvas><div class="actions"><button>暂停</button><span class="meta">0 / ${total} 帧</span></div>`;
+card.querySelector('.name').textContent=m.label||m.id;card.querySelector('.meta').textContent=`${m.id} · ${m.posture||'standing'} · ${m.intensity||'light'} · ${(total/30).toFixed(2)}秒 · ${m.frames.length}张实际姿态`;
+const p={m,total,canvas:card.querySelector('canvas'),images:m.frames.map(f=>{const im=new Image();im.src=f.file;return im}),counter:card.querySelector('span'),paused:false,offset:0,start:performance.now(),last:-1,visible:true};card.querySelector('button').onclick=e=>{p.paused=!p.paused;if(p.paused)p.offset=(performance.now()-p.start)*.03;else p.start=performance.now()-p.offset/.03;e.target.textContent=p.paused?'播放':'暂停'};
+if(!total){p.canvas.remove();card.insertAdjacentHTML('beforeend','<p class="missing">尚缺实际动作素材</p>')}else players.push(p);document.querySelector('#grid').append(card);observer.observe(card);card.player=p}
+countEl.textContent=`库版本 ${library.version}，${library.motions.length} 个动作/姿态版本，${library.motions.reduce((s,m)=>s+m.frames.length,0)}张实际帧。`;}
+const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.player)e.target.player.visible=e.isIntersecting}));
+filterEl.onchange=build;pauseEl.onclick=()=>{paused=!paused;pauseEl.textContent=paused?'全部播放':'全部暂停';for(const p of players){if(paused)p.offset=(performance.now()-p.start)*.03;else p.start=performance.now()-p.offset/.03}};
+function offset(m,t){const keys=m.trajectory?.keyframes||[[0,0,0]];if(t<=keys[0][0])return keys[0].slice(1);for(let i=1;i<keys.length;i++){if(t<=keys[i][0]){const a=keys[i-1],b=keys[i];let q=(t-a[0])/(b[0]-a[0]);q=q*q*(3-2*q);return [a[1]+(b[1]-a[1])*q,a[2]+(b[2]-a[2])*q]}}return keys.at(-1).slice(1)}
+function tick(now){for(const p of players){if(!p.visible||!p.total)continue;const f=Math.floor((paused||p.paused?p.offset:(now-p.start)*.03)%p.total);let n=f,i=0;while(n>=p.m.frames[i].durationFrames)n-=p.m.frames[i++].durationFrames;const im=p.images[i];if(im.complete&&im.naturalWidth){const ctx=p.canvas.getContext('2d'),anchor=p.m.frames[i].footAnchorPx,off=offset(p.m,f);ctx.clearRect(0,0,640,640);ctx.drawImage(im,320-anchor[0]+off[0]/library.displayScale,600-anchor[1]+off[1]/library.displayScale)}p.counter.textContent=`${f+1} / ${p.total} 帧`}requestAnimationFrame(tick)}build();requestAnimationFrame(tick);
+</script></html>'''.replace('__LIB__',json.dumps(lib,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
+(BASE/'动作目录.html').write_text(html)
+review=ROOT/'assets/完成态供确认/附属素材';review.mkdir(parents=True,exist_ok=True)
+link=review/'底部IP动作'
+if not link.exists():link.symlink_to(BASE,target_is_directory=True)
+print('Actual frame catalog ready')

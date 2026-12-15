@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Why Give Up Your Veto? — Full-Animation Stick-Man Short (9:16)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Patrick Hand";
+        src: url("fonts/PatrickHand-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Caveat";
+        src: url("fonts/Caveat.ttf") format("truetype");
+        font-weight: 400 700;
+        font-style: normal;
+      }
+
+      /* Palette: warm cream paper #f2ebdd · dark brown ink #2a2420 · pencil-red #b5381f */
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #f2ebdd;
+        color: #2a2420;
+        font-family: "Patrick Hand", cursive;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #f2ebdd;
+      }
+      .clip { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .grain { position: absolute; inset: 0; pointer-events: none; }
+
+      /* Full-screen vertical animation canvas (y = 80..1440px) — NO notebook card! */
+      .stage-full {
+        position: absolute;
+        left: 20px;
+        top: 70px;
+        width: 1040px;
+        height: 1370px;
+      }
+
+      .hand { font-family: "Patrick Hand", cursive; fill: #2a2420; }
+      .script { font-family: "Caveat", cursive; font-weight: 700; fill: #2a2420; }
+      .muted { fill: #6b6158; }
+      .red-t { fill: #b5381f; }
+      .ink {
+        fill: none;
+        stroke: #2a2420;
+        stroke-width: 6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ink.red-s { stroke: #b5381f; }
+      .ink.thin { stroke-width: 4; }
+      .ink.thick { stroke-width: 9; }
+
+      /* Caption strip in YouTube Shorts safe zone (top: 1465px, left of right-side icons x < 900) */
+      .caption-clip { pointer-events: none; z-index: 40; }
+      .caption-pill {
+        position: absolute;
+        top: 1465px;
+        left: 68px;
+        width: 836px;
+        padding: 14px 26px;
+        background: rgba(251, 247, 238, 0.94);
+        border: 3px solid #2a2420;
+        border-radius: 14px;
+        box-shadow: 6px 6px 0 rgba(42, 36, 32, 0.14);
+        text-align: center;
+      }
+      .caption-text {
+        font-family: "Patrick Hand", cursive;
+        font-size: 38px;
+        line-height: 1.22;
+        color: #2a2420;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-width="1080"
+      data-height="1920"
+      data-start="0"
+      data-duration="39.58"
+    >
+      <audio
+        id="vo-main"
+        src="audio/voiceover.mp3"
+        data-start="0"
+        data-duration="39.58"
+        data-track-index="4"
+      ></audio>
+
+      <!-- Persistent paper texture only (zero clutter, full-screen animation) -->
+      <div id="bg-stage" class="clip" data-start="0" data-duration="39.58" data-track-index="0">
+        <svg class="grain" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore="true">
+          <filter id="paper-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" />
+            <feColorMatrix values="0 0 0 0 0.32  0 0 0 0 0.26  0 0 0 0 0.2  0 0 0 0.07 0" />
+          </filter>
+          <rect width="1080" height="1920" filter="url(#paper-grain)" />
+        </svg>
+      </div>
+
+      <!-- ============================================================
+           SCENE 1 (0.0 → 11.93s): 1951 — Lock Weapons in One Box
+           ============================================================ -->
+      <section id="scene-1" class="clip" data-start="0.0" data-duration="11.93" data-track-index="1">
+        <svg class="stage-full" width="1040" height="1370" viewBox="0 0 1040 1370">
+          <defs>
+            <filter id="wob1"><feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="3" /><feDisplacementMap in="SourceGraphic" scale="2.8" /></filter>
+          </defs>
+          <g id="s1-cam" filter="url(#wob1)">
+            <!-- Minimal scene header -->
+            <text id="s1-title" class="script" x="520" y="114" font-size="82" text-anchor="middle">Paris, 1951</text>
+
+            <!-- Crossed swords in the upper sky -->
+            <g id="s1-swords">
+              <path class="ink" pathLength="1" stroke-dasharray="1" d="M400 220 L640 460 M422 272 L455 240 M640 220 L400 460 M618 272 L585 240" />
+            </g>
+            <g id="s1-swords-x">
+              <path class="ink red-s thick" pathLength="1" stroke-dasharray="1" d="M375 205 C 455 290, 565 400, 665 475 M665 205 C 575 290, 465 395, 375 475" />
+            </g>
+
+            <!-- Giant red question pop -->
+            <g id="s1-q">
+              <text class="script red-t" x="520" y="420" font-size="250" text-anchor="middle">?</text>
+              <text class="hand red-t" x="520" y="520" font-size="52" text-anchor="middle">give up your veto?</text>
+            </g>
+
+            <!-- Ground line -->
+            <path id="s1-ground" class="ink" pathLength="1" stroke-dasharray="1" d="M50 1120 C 320 1114, 720 1126, 990 1120" />
+
+            <!-- Giant shared vault box in the middle -->
+            <g id="s1-box">
+              <path class="ink" pathLength="1" stroke-dasharray="1" d="M355 860 L685 854 L690 1120 L350 1122 Z M355 860 L320 825 M685 854 L720 820" />
+              <text class="hand" x="520" y="995" font-size="46" text-anchor="middle">shared box</text>
+            </g>
+            <!-- Red padlock + impact rays -->
+            <g id="s1-lock">
+              <path class="ink red-s thick" pathLength="1" stroke-dasharray="1" d="M492 848 L548 848 L548 900 L492 900 Z M500 848 C 500 808, 540 808, 540 848" />
+              <path class="ink red-s thin" pathLength="1" stroke-dasharray="1" d="M460 820 L435 800 M580 820 L605 800 M520 790 L520 760" />
+            </g>
+
+            <!-- Coal & steel props -->
+            <g id="s1-coal">
+              <path class="ink" pathLength="1" stroke-dasharray="1" d="M230 1120 C 248 1060, 270 1042, 296 1060 C 314 1020, 344 1026, 356 1060 C 372 1054, 384 1090, 388 1120" />
+              <text class="hand" x="310" y="1005" font-size="42" text-anchor="middle">coal</text>
+            </g>
+            <g id="s1-steel">
+              <path class="ink" pathLength="1" stroke-dasharray="1" d="M660 1120 L810 1120 L806 1086 L656 1088 Z M670 1086 L800 1084 L796 1052 L674 1054 Z M682 1052 L788 1050 L784 1018 L686 1020 Z" />
+              <text class="hand" x="735" y="998" font-size="42" text-anchor="middle">steel</text>
+            </g>
+
+            <!-- Two BIG stick-men (scale 1.75) -->
+            <g data-fig="s1-fr" data-x="155" data-y="1120" data-s="1.75" data-pose="pushR"></g>
+            <g data-fig="s1-de" data-x="885" data-y="1120" data-s="1.75" data-pose="pushL"></g>
+            <text id="s1-fr-l" class="hand" x="155" y="1195" font-size="46" text-anchor="middle">France</text>
+            <text id="s1-de-l" class="hand" x="885" y="1195" font-size="46" text-anchor="middle">Germany</text>
+          </g>
+        </svg>
+      </section>
+
+      <!-- ============================================================
+           SCENE 2 (11.93 → 20.87s): The Veto Trap (1 "No" Freezes All)
+           ============================================================ -->
+      <section id="scene-2" class="clip" data-start="11.93" data-duration="8.94" data-track-index="1">
+        <svg class="stage-full" width="1040" height="1370" viewBox="0 0 1040 1370">
+          <defs>
+            <filter id="wob2"><feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="5" /><feDisplacementMap in="SourceGraphic" scale="2.8" /></filter>
+          </defs>
+          <g id="s2-cam" filter="url(#wob2)">
+            <text id="s2-title" class="script" x="520" y="114" font-size="82" text-anchor="middle">1. Keep Your Veto</text>
+            <text id="s2-sub" class="hand muted" x="520" y="172" font-size="42" text-anchor="middle">(ASEAN consensus)</text>
+
+            <!-- 3 Big Stick-Men at the negotiation table (s=1.55) -->
+            <g data-fig="s2-a1" data-x="230" data-y="780" data-s="1.55" data-pose="yes"></g>
+            <g data-fig="s2-a2" data-x="480" data-y="780" data-s="1.55" data-pose="yes"></g>
+            <g data-fig="s2-a3" data-x="740" data-y="780" data-s="1.55" data-pose="cross" data-face="frown"></g>
+
+            <!-- Big Round Table -->
+            <g id="s2-table">
+              <ellipse cx="485" cy="735" rx="370" ry="64" fill="#f2ebdd" />
+              <path class="ink" pathLength="1" stroke-dasharray="1" d="M115 735 C 115 655, 855 655, 855 735 C 855 815, 115 815, 115 735 Z M175 785 L168 920 M795 785 L802 920" />
+            </g>
+
+            <!-- Speech bubbles -->
+            <g id="s2-yes1">
+              <path class="ink thin" pathLength="1" stroke-dasharray="1" d="M160 355 C 160 305, 300 305, 300 355 C 300 400, 235 406, 218 402 L 195 438 L 198 396 C 174 388, 160 374, 160 355 Z" />
+              <text class="hand" x="230" y="372" font-size="50" text-anchor="middle">yes</text>
+            </g>
+            <g id="s2-yes2">
+              <path class="ink thin" pathLength="1" stroke-dasharray="1" d="M410 355 C 410 305, 550 305, 550 355 C 550 400, 485 406, 468 402 L 445 438 L 448 396 C 424 388, 410 374, 410 355 Z" />
+              <text class="hand" x="480" y="372" font-size="50" text-anchor="middle">yes</text>
+            </g>
+            <g id="s2-no">
+              <path class="ink red-s thick" pathLength="1" stroke-dasharray="1" d="M655 345 C 655 285, 845 285, 845 345 C 845 402, 765 410, 745 406 L 720 448 L 724 398 C 680 390, 655 372, 655 345 Z" />
+              <text class="script red-t" x="750" y="368" font-size="72" text-anchor="middle">NO!</text>
+            </g>
+
+            <!-- Giant Red Stop Stamp at Bottom -->
+            <g id="s2-stuck">
+              <path class="ink red-s thick" pathLength="1" stroke-dasharray="1" d="M485 965 C 565 965, 595 1035, 590 1075 C 584 1145, 525 1180, 480 1178 C 412 1175, 380 1115, 380 1072 C 380 1012, 425 965, 485 965 Z M410 998 L 560 1148" />
+              <text class="script red-t" x="485" y="1265" font-size="78" text-anchor="middle">1 veto = everyone stuck!</text>
+            </g>
+          </g>
+        </svg>
+      </section>
+
+      <!-- ============================================================
+           SCENE 3 (20.87 → 29.5s): High Court Overrides the Veto (EU)
+           ============================================================ -->
+      <section id="scene-3" class="clip" data-start="20.87" data-duration="8.63" data-track-index="1">
+        <svg class="stage-full" width="1040" height="1370" viewBox="0 0 1040 1370">
+          <defs>
+            <filter id="wob3"><feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="9" /><feDisplacementMap in="SourceGraphic" scale="2.8" /></filter>
+          </defs>
+          <g id="s3-cam" filter="url(#wob3)">
+            <text id="s3-title" class="script" x="520" y="114" font-size="82" text-anchor="middle">2. Pool Power in a Court</text>
+            <text id="s3-sub" class="hand muted" x="520" y="172" font-size="42" text-anchor="middle">(European Union)</text>
+
+            <!-- Upper Tier: Giant High Court Bench + Judge (s=1.45) -->
+            <g id="s3-bench">
+              <path class="ink" pathLength="1" stroke-dasharray="1" d="M310 520 L730 512 L738 740 L302 744 Z M280 520 L760 512" />
+              <text class="hand" x="520" y="648" font-size="52" text-anchor="middle">High Court</text>
+            </g>
+            <g data-fig="s3-j" data-x="520" data-y="516" data-s="1.45" data-pose="gavel"></g>
+            <!-- Red gavel impact rays -->
+            <path id="s3-bang" class="ink red-s thick" pathLength="1" stroke-dasharray="1" d="M620 475 L665 445 M635 500 L685 495 M605 455 L630 415" />
+
+            <!-- Lower Tier: 3 State Stick-Men + Giant Binding Law Scroll -->
+            <path id="s3-ground" class="ink" pathLength="1" stroke-dasharray="1" d="M60 1220 C 340 1214, 700 1226, 980 1220" />
+            <g data-fig="s3-m1" data-x="150" data-y="1220" data-s="1.35" data-pose="yes"></g>
+            <g data-fig="s3-m2" data-x="310" data-y="1220" data-s="1.35" data-pose="yes"></g>
+            <g data-fig="s3-m3" data-x="470" data-y="1220" data-s="1.35" data-pose="cross" data-face="frown"></g>
+
+            <!-- Arrow from Court down to Binding Law -->
+            <path id="s3-arr" class="ink red-s thick" pathLength="1" stroke-dasharray="1" d="M660 760 C 720 810, 760 850, 780 910 M752 888 L782 914 L802 880" />
+
+            <g id="s3-law">
+              <path class="ink thick" pathLength="1" stroke-dasharray="1" d="M665 935 L865 935 L905 975 L905 1215 L665 1215 Z M865 935 L865 975 L905 975" />
+              <text class="script red-t" x="785" y="1075" font-size="68" text-anchor="middle">LAW</text>
+              <text class="hand" x="785" y="1145" font-size="42" text-anchor="middle">beats veto!</text>
+            </g>
+          </g>
+        </svg>
+      </section>
+
+      <!-- ============================================================
+           SCENE 4 (29.5 → 39.58s): Spillover Stairs + Trade Wall
+           ============================================================ -->
+      <section id="scene-4" class="clip" data-start="29.5" data-duration="10.08" data-track-index="1">
+        <svg class="stage-full" width="1040" height="1370" viewBox="0 0 1040 1370">
+          <defs>
+            <filter id="wob4"><feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="11" /><feDisplacementMap in="SourceGraphic" scale="2.8" /></filter>
+          </defs>
+          <g id="s4-cam" filter="url(#wob4)">
+            <text id="s4-title" class="script" x="520" y="114" font-size="80" text-anchor="middle">3. The Regional Fortress</text>
+
+            <!-- Upper Half: Giant 3-Step Spillover Staircase -->
+            <g id="s4-top" transform="translate(20, 40)">
+              <path id="s4-stairs" class="ink" pathLength="1" stroke-dasharray="1" d="M70 560 L70 470 L350 470 L350 370 L630 370 L630 270 L920 270 L920 560 Z M350 470 L350 560 M630 370 L630 560" />
+              <text id="s4-st1" class="hand" x="210" y="530" font-size="42" text-anchor="middle">1. coal</text>
+              <text id="s4-st2" class="hand" x="490" y="450" font-size="42" text-anchor="middle">2. market</text>
+              <text id="s4-st3" class="hand" x="775" y="360" font-size="42" text-anchor="middle">3. euro</text>
+              <path id="s4-arr1" class="ink red-s thin" pathLength="1" stroke-dasharray="1" d="M230 445 C 295 330, 390 315, 465 350 M442 332 L468 352 L438 362" />
+              <path id="s4-arr2" class="ink red-s thin" pathLength="1" stroke-dasharray="1" d="M515 350 C 585 235, 680 220, 750 250 M728 232 L752 252 L724 262" />
+              <g data-fig="s4-c" data-x="190" data-y="470" data-s="0.95" data-pose="cheer"></g>
+            </g>
+
+            <!-- Lower Half: Giant Red Brick Tariff Wall -->
+            <g id="s4-bot" transform="translate(10, 80)">
+              <path id="s4-ground" class="ink" pathLength="1" stroke-dasharray="1" d="M40 1160 C 320 1154, 720 1166, 980 1160" />
+              <g id="s4-wall">
+                <path class="ink red-s thick" pathLength="1" stroke-dasharray="1" d="M600 720 L652 720 L652 1160 L600 1160 Z M600 775 L652 775 M600 830 L652 830 M600 885 L652 885 M600 940 L652 940 M600 995 L652 995 M600 1050 L652 1050 M600 1105 L652 1105" />
+              </g>
+              <g data-fig="s4-i1" data-x="130" data-y="1160" data-s="1.25" data-pose="pushR"></g>
+              <g data-fig="s4-i2" data-x="480" data-y="1160" data-s="1.25" data-pose="pushL"></g>
+              <g data-fig="s4-o" data-x="910" data-y="1160" data-s="1.25" data-pose="pushL" data-face="frown"></g>
+
+              <g id="s4-crate">
+                <path class="ink" pathLength="1" stroke-dasharray="1" d="M245 1040 L375 1036 L378 1156 L242 1158 Z" />
+                <text class="hand" x="310" y="1112" font-size="42" text-anchor="middle">0% tax</text>
+              </g>
+              <g id="s4-cheap">
+                <path class="ink" pathLength="1" stroke-dasharray="1" d="M715 1040 L835 1036 L838 1156 L712 1158 Z" />
+                <text class="hand" x="775" y="1112" font-size="40" text-anchor="middle">outsider</text>
+              </g>
+              <path id="s4-bump" class="ink red-s thick" pathLength="1" stroke-dasharray="1" d="M668 940 L712 984 M712 940 L668 984" />
+            </g>
+          </g>
+        </svg>
+      </section>
+
+      <!-- CAPTIONS (Synced to ElevenLabs Daniel VO — 39.58s) -->
+      <div id="cap-0" class="clip caption-clip" data-start="0.45" data-duration="7.67" data-track-index="3" data-layout-allow-caption-zone="true">
+        <div class="caption-pill"><p class="caption-text">In 1951, six European war enemies locked their coal and steel inside one shared box.</p></div>
+      </div>
+      <div id="cap-1" class="clip caption-clip" data-start="8.47" data-duration="3.28" data-track-index="3" data-layout-allow-caption-zone="true">
+        <div class="caption-pill"><p class="caption-text">Why would any nation willingly surrender its own veto?</p></div>
+      </div>
+      <div id="cap-2" class="clip caption-clip" data-start="12.1" data-duration="8.6" data-track-index="3" data-layout-allow-caption-zone="true">
+        <div class="caption-pill"><p class="caption-text">In ASEAN-style cooperation, every country keeps a veto — so a single "no" freezes everyone.</p></div>
+      </div>
+      <div id="cap-3" class="clip caption-clip" data-start="21.05" data-duration="8.27" data-track-index="3" data-layout-allow-caption-zone="true">
+        <div class="caption-pill"><p class="caption-text">In EU-style integration, states pool power in a High Court whose binding law overrides any veto.</p></div>
+      </div>
+      <div id="cap-4" class="clip caption-clip" data-start="29.67" data-duration="7.66" data-track-index="3" data-layout-allow-caption-zone="true">
+        <div class="caption-pill"><p class="caption-text">Coal snowballs into a single market and currency — while a tariff wall locks outsiders out.</p></div>
+      </div>
+    </div>
+
+    <script>
+      // ------------------------------------------------------------
+      // Stick-figure builder (deterministic; runs once before timeline)
+      // ------------------------------------------------------------
+      const L = { la: [-20, -104, -30, -76], ra: [20, -104, 30, -76], ll: [-12, -38, -22, 0], rl: [12, -38, 22, 0] };
+      const mirror = (p) => [-p[0], p[1], -p[2], p[3]];
+      const POSES = {
+        stand: L,
+        yes: { ...L, ra: [26, -160, 34, -196] },
+        cheer: { ...L, la: [-26, -160, -34, -196], ra: [26, -160, 34, -196] },
+        cross: { ...L, la: [-22, -112, 16, -108], ra: [22, -118, -16, -114] },
+        pushR: { la: [24, -116, 58, -112], ra: [28, -126, 62, -124], ll: [-16, -36, -30, 0], rl: [10, -40, 20, 0] },
+        pointR: { ...L, ra: [36, -140, 72, -150] },
+        gavel: { ...L, ra: [30, -158, 52, -182] },
+        hand: { ...L, ra: [30, -112, 60, -110] },
+        shrug: { ...L, la: [-28, -112, -48, -145], ra: [28, -112, 48, -145] },
+        walkR: { la: [-18, -106, -34, -84], ra: [22, -106, 38, -88], ll: [-14, -38, -28, 0], rl: [16, -36, 28, -4] },
+      };
+      POSES.pushL = { la: mirror(POSES.pushR.ra), ra: mirror(POSES.pushR.la), ll: mirror(POSES.pushR.rl), rl: mirror(POSES.pushR.ll) };
+      POSES.handL = { ...L, la: mirror(POSES.hand.ra) };
+
+      const limb = (sx, sy, p, sw) =>
+        `<path class="ink" style="stroke-width:${sw}px" pathLength="1" stroke-dasharray="1" d="M${sx} ${sy} L${p[0]} ${p[1]} L${p[2]} ${p[3]}"/>`;
+
+      document.querySelectorAll("[data-fig]").forEach((g) => {
+        const id = g.dataset.fig;
+        const x = +g.dataset.x, y = +g.dataset.y, s = +g.dataset.s;
+        const P = POSES[g.dataset.pose || "stand"];
+        const frown = g.dataset.face === "frown";
+        const sw = (6.5 / s).toFixed(2);
+        let h = `<g transform="translate(${x},${y}) scale(${s})"><g id="${id}">`;
+        h += `<circle class="ink" style="stroke-width:${sw}px" pathLength="1" stroke-dasharray="1" cx="0" cy="-172" r="22"/>`;
+        h += `<path class="ink" style="stroke-width:${sw}px" pathLength="1" stroke-dasharray="1" d="M0 -150 L0 -75"/>`;
+        h += limb(0, -135, P.la, sw) + limb(0, -135, P.ra, sw);
+        h += limb(0, -75, P.ll, sw) + limb(0, -75, P.rl, sw);
+        h += `<g class="face"><circle cx="-8" cy="-176" r="3" fill="#2a2420"/><circle cx="8" cy="-176" r="3" fill="#2a2420"/>`;
+        h += frown
+          ? `<path d="M-9 -158 Q0 -166 9 -158" fill="none" stroke="#2a2420" stroke-width="3" stroke-linecap="round"/>`
+          : `<path d="M-9 -164 Q0 -157 9 -164" fill="none" stroke="#2a2420" stroke-width="3" stroke-linecap="round"/>`;
+        if (g.dataset.pose === "gavel")
+          h += `<path d="M40 -200 L68 -190 L62 -174 L34 -184 Z" fill="#b5381f"/>`;
+        h += `</g></g></g>`;
+        g.outerHTML = h;
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const D = (sel, t, d = 0.55, st = 0.05) =>
+        tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut", stagger: st }, t);
+      const F = (sel, t, d = 0.35) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, ease: "power1.out" }, t);
+      const FIG = (id, t) => { D(`#${id} .ink`, t, 0.45, 0.06); F(`#${id} .face`, t + 0.35, 0.3); };
+      const CAM = (sel, t, d) =>
+        tl.fromTo(sel, { scale: 1 }, { scale: 1.03, duration: d, ease: "sine.inOut", transformOrigin: "50% 50%" }, t);
+
+      // ---------------- SCENE 1 (0 -> 11.93s) ----------------
+      CAM("#s1-cam", 0, 11.88);
+      F("#s1-title", 0.15);
+      D("#s1-ground", 0.25, 0.7);
+      FIG("s1-fr", 0.45); FIG("s1-de", 0.65);
+      F("#s1-fr-l", 0.85); F("#s1-de-l", 1.0);
+      D("#s1-swords .ink", 1.1, 0.6);
+      D("#s1-coal .ink", 1.6); F("#s1-coal text", 1.8);
+      D("#s1-steel .ink", 1.8); F("#s1-steel text", 2.0);
+      D("#s1-swords-x .ink", 2.8, 0.45);
+      D("#s1-box .ink", 3.3, 0.7); F("#s1-box text", 6.2);
+      // Both giant stick-men push coal & steel into the shared box (s=1.75 -> local x=52 = 91px stage)
+      tl.to("#s1-coal", { x: 140, opacity: 0, duration: 2.0, ease: "power1.in" }, 4.2);
+      tl.to("#s1-steel", { x: -140, opacity: 0, duration: 2.0, ease: "power1.in" }, 4.2);
+      tl.to("#s1-fr", { x: 52, duration: 2.0, ease: "power1.inOut" }, 4.2);
+      tl.to("#s1-de", { x: -52, duration: 2.0, ease: "power1.inOut" }, 4.2);
+      tl.to("#s1-fr-l", { x: 90, duration: 2.0, ease: "power1.inOut" }, 4.2);
+      tl.to("#s1-de-l", { x: -90, duration: 2.0, ease: "power1.inOut" }, 4.2);
+      D("#s1-lock .ink", 6.3, 0.45);
+      tl.to(["#s1-swords", "#s1-swords-x"], { opacity: 0, duration: 0.35 }, 8.0);
+      tl.fromTo("#s1-q", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)", transformOrigin: "50% 50%" }, 8.47);
+
+      // ---------------- SCENE 2 (11.93 -> 20.87s) ----------------
+      CAM("#s2-cam", 11.93, 8.89);
+      F("#s2-title", 12.0); F("#s2-sub", 12.25);
+      FIG("s2-a1", 12.4); FIG("s2-a2", 12.6); FIG("s2-a3", 12.8);
+      D("#s2-table .ink", 13.0, 0.65);
+      D("#s2-yes1 .ink", 13.9, 0.4); F("#s2-yes1 text", 14.1);
+      D("#s2-yes2 .ink", 14.6, 0.4); F("#s2-yes2 text", 14.8);
+      D("#s2-no .ink", 15.8, 0.4); F("#s2-no text", 16.0);
+      // Veto figure shakes head/body stubbornly
+      tl.fromTo("#s2-a3", { x: -6 }, { x: 6, duration: 0.12, yoyo: true, repeat: 5 }, 16.0);
+      D("#s2-stuck .ink", 17.0, 0.6); F("#s2-stuck text", 17.5);
+
+      // ---------------- SCENE 3 (20.87 -> 29.5s) ----------------
+      CAM("#s3-cam", 20.87, 8.58);
+      F("#s3-title", 20.95); F("#s3-sub", 21.2);
+      D("#s3-ground", 21.35, 0.55);
+      FIG("s3-m1", 21.5); FIG("s3-m2", 21.7); FIG("s3-m3", 21.9);
+      D("#s3-bench .ink", 22.3, 0.6); F("#s3-bench text", 22.7);
+      FIG("s3-j", 22.8);
+      // Judge pounds the gavel repeatedly
+      tl.fromTo("#s3-j", { rotation: 0 }, { rotation: -6, duration: 0.15, yoyo: true, repeat: 5, transformOrigin: "50% 100%" }, 24.0);
+      D("#s3-bang", 24.3, 0.3);
+      D("#s3-arr", 24.9, 0.45);
+      D("#s3-law .ink", 25.4, 0.6); F("#s3-law text", 25.9);
+
+      // ---------------- SCENE 4 (29.5 -> 39.58s) ----------------
+      CAM("#s4-cam", 29.5, 10.03);
+      F("#s4-title", 29.6);
+      D("#s4-stairs", 29.8, 0.8);
+      F("#s4-st1", 30.2); F("#s4-st2", 30.5); F("#s4-st3", 30.8);
+      FIG("s4-c", 30.4);
+      D("#s4-arr1", 31.0, 0.45);
+      D("#s4-arr2", 32.1, 0.45);
+      // s4-c has data-s="0.95", so local dx = stage_dx / 0.95 (step 2 = +295, -105; step 3 = +590, -210)
+      tl.to("#s4-c", { keyframes: [
+        { x: 150, y: -150, duration: 0.42, ease: "power1.out" },
+        { x: 295, y: -105, duration: 0.42, ease: "power1.in" },
+        { x: 445, y: -255, duration: 0.42, delay: 0.25, ease: "power1.out" },
+        { x: 590, y: -210, duration: 0.42, ease: "power1.in" },
+      ] }, 31.1);
+
+      D("#s4-ground", 33.1, 0.55);
+      FIG("s4-i1", 33.3); FIG("s4-i2", 33.5);
+      D("#s4-crate .ink", 33.8, 0.45); F("#s4-crate text", 34.0);
+      tl.fromTo("#s4-crate", { x: -55 }, { x: 55, duration: 0.65, ease: "sine.inOut", yoyo: true, repeat: 5 }, 34.2);
+      D("#s4-wall .ink", 34.5, 0.65);
+      FIG("s4-o", 35.1);
+      D("#s4-cheap .ink", 35.4, 0.45); F("#s4-cheap text", 35.6);
+      tl.to("#s4-cheap", { x: -48, duration: 0.45, ease: "power2.in" }, 36.1);
+      tl.to("#s4-o", { x: -38, duration: 0.45, ease: "power2.in" }, 36.1);
+      tl.to("#s4-cheap", { x: -32, duration: 0.25, ease: "power1.out" }, 36.55);
+      tl.to("#s4-o", { x: -25, duration: 0.25, ease: "power1.out" }, 36.55);
+      D("#s4-bump", 36.55, 0.3);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

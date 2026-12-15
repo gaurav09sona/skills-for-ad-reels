@@ -1,0 +1,26 @@
+{
+  "name": "video-studio-remotion",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "still": "remotion still Tutorial",
+    "render": "remotion render Tutorial out/final.mp4 --codec=h264 --crf=18",
+    "render:slides": "remotion render Slides out/final.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  },
+  "overrides": {
+    "@remotion/renderer": {
+      "ws": "^8.23.0"
+    }
+  }
+}

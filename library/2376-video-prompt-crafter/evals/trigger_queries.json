@@ -1,0 +1,131 @@
+{
+  "skill_name": "video-prompt-crafter",
+  "queries": [
+    {
+      "id": 1,
+      "query": "Attached is a photo of my grandmother's kitchen table at dawn. Make the steam rise off the coffee cups and the curtains move in a light breeze, camera holding still. Keep it 5 seconds.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": 2,
+      "query": "Trim the first 4 seconds off intro.mp4 and re-encode to H.264 1080p with ffmpeg, keep the audio track.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": 3,
+      "query": "convert this Veo 3 prompt for Wan 3: 'Cinematic drone shot over a fjord at sunrise, the camera glides forward, ambient birds, no music'.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": 4,
+      "query": "Write a prompt for a studio still life of three ripe pears on slate under soft north light, 3:2, for my shop's product page.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": 5,
+      "query": "I have a start frame of a car parked on a rainy street and an end frame of the same car with the headlights on and the driver door open. Need the in-between motion, about 6 seconds.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": 6,
+      "query": "Set up a uv project with ROCm PyTorch on Python 3.13 and write a training loop that fine-tunes a small video classifier on my 8 labeled clips.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": 7,
+      "query": "Need a 10-second car ad: a sedan climbing a switchback road at dusk, an interior shot of the driver, and a snappy tagline voiceover at the end. Something Gemini can make for my Shorts channel.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": 8,
+      "query": "Which camera should I buy for a YouTube channel: Sony ZV-E10 or Canon M50 II? Mostly indoors at a desk, budget 900 dollars.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": 9,
+      "query": "Idea: a chef slicing a tomato in a steamy open kitchen. The knife hits the board in slow motion, then the camera pulls back to show the whole line cooking. Kitchen sounds, no music. Make it ready to hand to the model.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": 10,
+      "query": "Our checkout Playwright test is flaky. Turn on video recording for failed runs and tell me where the .webm files land.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": 11,
+      "query": "make this Kling prompt better, 10s dolly shot of a skater on a rooftop at dusk: skater rolls toward the edge, camera tracks at ankle height.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": 12,
+      "query": "What OBS settings should I use to record a 1080p tutorial at 30 fps on a laptop without dropping frames?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": 13,
+      "query": "Three-shot sequence for my bike courier ad. Shot one: wide, courier leaves a bakery at 7am. Shot two: close-up on the bell being rung. Shot three: drone pulling away over the river. About 3 seconds each.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": 14,
+      "query": "Write a docker-compose file for Jellyfin with a config volume and a transcode cache on /mnt/ssd, port 8096 exposed.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": 15,
+      "query": "I have a photo of my corgi and a 10-second recording of a bark. I want a 15 second scene of the corgi running on a beach, with that bark heard in the scene.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": 16,
+      "query": "Turn this 90-word script into a warm male narration as an mp3 at 44.1 kHz. I only need the audio file, no visuals.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": 17,
+      "query": "my 3090 box has ComfyUI and Wan 2.2 installed. I want a 5 sec clip of a kingfisher diving into a pond, slow motion. Write the prompt for it.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": 18,
+      "query": "Write a matplotlib FuncAnimation script that saves a 12-second sine wave animation to sine.mp4 at 30 fps.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": 19,
+      "query": "The last clip I generated has a great first 6 seconds of a dancer, but the ending is wrong, she freezes and the lights cut. Give me a short change to extend it another 4 seconds with her walking off stage.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": 20,
+      "query": "Concept a one-color logo mark for a bakery called Crumb & Co: a wheat stalk inside a circle. Write it as an image generation prompt so I can run it on my GPU.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": 21,
+      "query": "Hailuo prompt please: 12 seconds of a street magician making a coin vanish while the crowd gasps, then he grins and says 'Check your pocket.'",
+      "should_trigger": true,
+      "split": "train"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+Copyright (c) 2026 Frank Nillard. All rights reserved.
+
+SOURCE-AVAILABLE LICENSE
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to use,
+copy, and modify the Software for PERSONAL, EDUCATIONAL, and NON-COMMERCIAL
+purposes only, subject to the following conditions:
+
+1. ATTRIBUTION REQUIRED. The above copyright notice and this permission notice
+   shall be included in all copies or substantial portions of the Software.
+   You must give appropriate credit to the original author (Frank Nillard),
+   provide a link to the original repository, and indicate if changes were made.
+
+2. NO COMMERCIAL USE. You may not use the Software, or any derivative works,
+   for commercial purposes without prior written permission from the copyright
+   holder. Commercial purposes include, but are not limited to: selling the
+   Software or derivative works, using the Software as part of a paid product
+   or service, or using the Software to generate revenue directly or indirectly.
+
+3. NO REDISTRIBUTION AS YOUR OWN. You may not present the Software or
+   substantial portions thereof as your own original work. Forks and
+   modifications must clearly acknowledge the original source.
+
+4. NO SUBLICENSING. You may not sublicense the Software or grant others rights
+   beyond what this license permits.
+
+5. SHARE-ALIKE. If you distribute modified versions of the Software, you must
+   do so under this same license.
+
+6. FORMAT TRADEMARK. The .avt file format, the "Agentic Video Transcript" name,
+   and the "AGENTIC-VT" header identifier are trademarks of Frank Nillard. You
+   may implement software that reads and writes .avt files (interoperability is
+   encouraged), but you may not claim authorship of the format, create competing
+   format specifications using the .avt extension or "Agentic Video Transcript"
+   name, or use these marks in a way that implies endorsement without written
+   permission from the copyright holder.
+
+For commercial licensing inquiries, contact the copyright holder.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

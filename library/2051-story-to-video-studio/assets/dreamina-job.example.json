@@ -1,0 +1,10 @@
+{
+  "kind": "image2video",
+  "image": "path/to/first-frame.png",
+  "prompt": "A restrained cinematic camera push; preserve identity and costume; no text.",
+  "duration": 4,
+  "video_resolution": "720p",
+  "model_version": "seedance2.0mini",
+  "session": 0,
+  "poll": 0
+}

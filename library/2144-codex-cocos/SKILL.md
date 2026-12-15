@@ -1,0 +1,8 @@
+---
+name: codex-cocos
+description: "Cocos Creator 3.8.x 与 COCOS 4 跨平台 2D/3D 游戏引擎开发助手。用于编写与调试 TypeScript 组件、节点与组件体系、事件系统、Tween/Animation 动画、物理与碰撞、UI（Label/Sprite/Button/Widget/Layout）、资源加载与 AssetBundle、场景管理、性能与 DrawCall 优化，以及发布到微信小游戏、抖音小游戏、H5、iOS、Android、HarmonyOS Next 等平台。当用户提到 Cocos、Cocos Creator、Creator 3.8、COCOS 4、cocos-cli、cc 模块、.scene/.prefab/.meta 文件、@ccclass/@property 装饰器、小游戏发布、Spine 动画或游戏引擎性能时使用。"
+---
+
+# 互动场景与游戏
+
+Use the project's installed Cocos Creator version and serialized scene/prefab identities. Trace a behavior through node lifecycle, components and assets before editing. Preview the actual scene, exercise start and restart, then check the platform-specific build separately.

@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!--
+  Example: Custom shape (hexagon)
+  ============================================
+  - Defines a regular hexagon shape
+  - Single param: radius
+  - 6 bezier segments with straight lines (no curvature needed)
+-->
+<shape id="com.example.hexagon" name="Hexagon">
+
+    <params>
+        <spinner id="radius"
+                 min="0"
+                 max="2000"
+                 default="100"
+                 step="1"
+                 label="Radius" />
+    </params>
+
+    <handle id="r" param="radius" type="radius" icon="grip" />
+
+    <script lang="js"><![CDATA[
+
+        function getHandles(params) {
+            // Place handle at the right vertex (0 degrees)
+            return {
+                r: [params.radius, 0]
+            };
+        }
+
+        function getPath(params) {
+            let r = params.radius;
+            let points = [];
+            // Hexagon: 6 vertices at 60-degree intervals, starting at 0
+            for (let i = 0; i < 6; i++) {
+                let angle = (i * 60) * Math.PI / 180.0;
+                points.push({
+                    in:  [0, 0],
+                    p:   [r * Math.cos(angle), r * Math.sin(angle)],
+                    out: [0, 0]
+                });
+            }
+            points.push({ closed: true });
+            return points;
+        }
+
+    ]]></script>
+
+</shape>

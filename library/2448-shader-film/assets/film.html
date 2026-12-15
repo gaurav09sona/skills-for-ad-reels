@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLATZHALTER-TITEL</title>
+<!-- Webfont: hier per <link rel="stylesheet" href="..."> oder @font-face einbinden und
+     vor die Stacks in --serif/--mono setzen. Ohne externe Abhaengigkeit bleiben die Systemschriften. -->
+<style>
+:root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+html,body{margin:0;height:100%;background:#050507;color:#f2ece2;overflow:hidden;font:17px/1.5 var(--serif)}
+#stage{position:fixed;inset:0;transition:transform 2.6s cubic-bezier(.6,0,.2,1),opacity 2.6s}
+#stage.end{transform:perspective(900px) rotateX(3deg) rotateZ(-.8deg) scale(1.06);opacity:0}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:clamp(20px,7vw,120px);top:clamp(24px,11vh,130px);pointer-events:none}
+.t{position:absolute;left:0;top:0;width:min(760px,86vw);opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1),filter .7s;white-space:pre-line}
+.t.on{opacity:1;transform:none;filter:none}
+.h{font-size:clamp(32px,5.4vw,76px);line-height:1.05;font-weight:500;text-wrap:balance}
+.s{margin-top:.6em;font:400 clamp(13px,1.2vw,16px)/1.4 var(--mono);color:#b9b0a2}
+.lab{position:absolute;left:0;top:0;opacity:0;transition:opacity .7s;pointer-events:none;white-space:nowrap;font:400 13px/1.2 var(--mono);color:#ffd9b0;will-change:transform}
+.lab.on{opacity:1}
+body.frozen #stage,body.frozen .t,body.frozen .lab,body.frozen #gate{transition:none}
+#gate{position:fixed;inset:0;display:grid;place-items:center;background:#050507;z-index:5;transition:opacity .8s,visibility 0s}
+#gate.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+#gate h1{font-weight:500}
+#msg{max-width:30em;margin:0 auto 1em;color:#e8a08a;font:14px/1.4 var(--mono)}
+button{font:500 16px var(--mono);background:#ffcf9f;color:#120d09;border:0;border-radius:999px;padding:15px 26px;cursor:pointer}
+</style></head><body>
+<div id="stage"><canvas id="c"></canvas>
+  <div class="cap">
+    <div class="t" data-in="1" data-out="9.2"><div class="h">Platzhalter-Headline Szene 1</div><div class="s">Platzhalter-Unterzeile Szene 1</div></div>
+    <div class="t" data-in="11" data-out="19.2"><div class="h">Platzhalter-Headline Szene 2</div><div class="s">Platzhalter-Unterzeile Szene 2</div></div>
+    <div class="t" data-in="21" data-out="28.5"><div class="h">Platzhalter-Headline Szene 3</div><div class="s">Platzhalter-Unterzeile Szene 3</div></div>
+  </div>
+  <div class="lab" id="lab">Platzhalter-Label</div></div>
+<div id="gate"><div style="text-align:center"><h1>PLATZHALTER-TITEL</h1><p id="msg"></p>
+  <button id="go">▶ Abspielen mit Ton</button> <button id="mute">ohne Ton</button></div></div>
+
+<script id="fs" type="x-shader">#version 300 es
+precision highp float;
+#define PI 3.14159265
+#define TAU 6.2831853
+uniform vec2 uRes; uniform float uT,uD,uTR; uniform float uS[6]; uniform int uN;
+out vec4 o;
+float px; // Breite eines Pixels im p-Raum
+float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h12(i),h12(i+vec2(1,0)),f.x),mix(h12(i+vec2(0,1)),h12(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+7.1;a*=.5;}return s;}
+float dot2(vec2 v){return dot(v,v);}
+float sdSeg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.));}
+// Kern + enger Glow + weiter Glow
+vec3 glow(float d,float w,vec3 col){return col*((1.-smoothstep(w-px*.5,w+px,d))*1.4+exp(-d*70.)*.45+exp(-d*14.)*.1);}
+// sehr dunkel: Tonemapping und Gamma heben an, .0002-.0013 linear ergeben etwa 6-15 von 255
+vec3 bg(vec2 p,float t){float n=fbm(p*1.6+vec2(t*.02,0.));return mix(vec3(.0002,.00022,.0004),vec3(.0011,.0009,.0013),n)*max(1.-.45*dot(p,p),0.);}
+
+// Lichtpunkt von scene0; die JS-Funktion lpos() muss dieselbe Formel haben
+// Motiv um (.2,0) versetzt, damit es frei von der Headline oben links steht;
+// im Hochformat reicht p.x nur bis +-.5: Lichtpunkt und Linie bleiben bei x<=.42, der Ring bei x<=.47
+vec2 lpos(float t){return vec2(.17+.25*cos(t*.5),.16*sin(t*.7)+.05);}
+vec3 scene0(vec2 p,float t){
+  vec3 c=bg(p,t);
+  c+=glow(sdSeg(p,vec2(-.35,-.22),vec2(.42,-.12)),.0035,vec3(.5,.62,.9))*.35;
+  c+=glow(abs(length(p-vec2(.2,0.))-.26-.01*sin(t)),.003,vec3(1.,.7,.42))*.5;
+  float d2=dot2(p-lpos(t));
+  c+=vec3(1.,.8,.55)*.0012*(.8+.2*sin(t*3.))/(d2+.0004)*exp(-sqrt(d2)*12.);
+  return c;
+}
+vec3 scene1(vec2 p,float t){ vec3 c=bg(p,t+10.); c+=glow(abs(length(p)-.1-.04*t),.003,vec3(.5,.62,.9))*.4; return c; }
+vec3 scene2(vec2 p,float t){ vec3 c=bg(p,t+20.); c+=glow(sdSeg(p,vec2(-.5,0.),vec2(.5,.1)),.0035,vec3(1.,.7,.42))*.4; return c; }
+vec3 scene3(vec2 p,float t){ return bg(p,t); }
+vec3 scene4(vec2 p,float t){ return bg(p,t); }
+vec3 scene5(vec2 p,float t){ return bg(p,t); }
+vec3 scene(int i,vec2 p,float t){
+  if(i==0)return scene0(p,t); if(i==1)return scene1(p,t); if(i==2)return scene2(p,t);
+  if(i==3)return scene3(p,t); if(i==4)return scene4(p,t); return scene5(p,t);
+}
+
+vec3 dissolve(vec3 a,vec3 b,float k,vec2 p){
+  float n=fbm(p*4.+3.)*.8+.2*length(p), e=k*1.25-.12;
+  vec3 c=mix(b,a,smoothstep(e-.04,e+.04,n));
+  return c+vec3(1.,.7,.4)*exp(-abs(n-e)*60.)*.8*sin(k*PI);
+}
+// Szenenzeit: Szene i>0 beginnt, wenn ihr Dissolve sichtbar wird (uS[i]-uTR), t ist nie negativ
+float tOf(int i,float T){return i==0?T:T-(uS[i]-uTR);}
+void main(){
+  px=1./min(uRes.x,uRes.y);
+  vec2 p=(gl_FragCoord.xy-.5*uRes)*px; float T=uT; vec3 c;
+  int i=0;
+  for(int k=1;k<6;k++) if(k<uN&&T>=uS[k]-uTR) i=k;
+  if(i>0&&T<uS[i]+uTR) c=dissolve(scene(i-1,p,tOf(i-1,T)),scene(i,p,tOf(i,T)),smoothstep(uS[i]-uTR,uS[i]+uTR,T),p);
+  else c=scene(i,p,tOf(i,T));
+  c*=smoothstep(0.,1.2,T)*(1.-smoothstep(uD-1.5,uD,T));
+  c=max(c,0.);
+  c=pow(1.-exp(-c*1.4),vec3(1./2.2));
+  c+=(h12(gl_FragCoord.xy+fract(T*7.)*100.)-.5)*.018;
+  o=vec4(c,1.);
+}
+</script>
+<script>
+(()=>{
+const START=[0,10,20],DUR=30,TR=.7; // einzige Quelle der Szenenzeiten (bis 6 Szenen)
+window.__film={START,DUR,TR};
+const $=id=>document.getElementById(id);
+const cv=$('c'),stage=$('stage'),gate=$('gate'),goB=$('go'),muteB=$('mute'),msg=$('msg'),lab=$('lab');
+const fail=(m,log)=>{console.error(m+(log?'\n'+log:''));msg.textContent=m;goB.style.display=muteB.style.display='none';};
+if(START.length>6){fail('Maximal 6 Szenen.');return;}
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false});
+if(!gl){fail('Dieser Browser kann WebGL2 nicht, der Film laeuft hier nicht.');return;}
+const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){fail('Shader-Fehler (Compile).',gl.getShaderInfoLog(s));return null;}return s;};
+const vs=sh(gl.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
+const fs=sh(gl.FRAGMENT_SHADER,$('fs').textContent.trim());
+if(!vs||!fs)return;
+const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){fail('Shader-Fehler (Link).',gl.getProgramInfoLog(pr));return;}
+gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const la=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n);
+const uRes=U('uRes'),uT=U('uT'),uD=U('uD'),uTR=U('uTR'),uS=U('uS'),uN=U('uN');
+const SA=new Float32Array(6);SA.set(START);
+gl.uniform1fv(uS,SA);gl.uniform1i(uN,START.length);gl.uniform1f(uTR,TR);gl.uniform1f(uD,DUR);
+let W,H;
+const resize=()=>{W=innerWidth;H=innerHeight;
+  const d=Math.min(devicePixelRatio||1,2,Math.sqrt(2.5e6/(W*H))); // hoechstens ~2,5 Mio. Pixel
+  cv.width=Math.max(1,W*d|0);cv.height=Math.max(1,H*d|0);gl.viewport(0,0,cv.width,cv.height);};
+const texts=[...document.querySelectorAll('.t')];
+let t0=0,running=false,frozen=-1,ended=false,timer=0,raf=0,ac=null;
+// p-Raum (Shader) -> CSS-Pixel, fuer Labels an Shader-Punkten
+const toCss=(x,y)=>{const m=Math.min(W,H);return [W/2+x*m,H/2-y*m];};
+// Lichtpunkt von scene0: muss mit lpos() im Shader uebereinstimmen
+const lpos=t=>[.17+.25*Math.cos(t*.5),.16*Math.sin(t*.7)+.05];
+const curT=now=>frozen>=0?frozen:running?Math.max(0,Math.min((now-t0)/1000,DUR)):0;
+function render(T){
+  gl.uniform2f(uRes,cv.width,cv.height);gl.uniform1f(uT,T);gl.drawArrays(gl.TRIANGLES,0,3);
+  for(const el of texts)el.classList.toggle('on',running&&T>=+el.dataset.in&&T<+el.dataset.out);
+  lab.classList.toggle('on',running&&T>=1.5&&T<(START.length>1?START[1]-TR:DUR));
+  // Label rechts vom Punkt; kommt es dem rechten Rand nahe, gleitet es weich auf die linke Seite (kein Sprung)
+  const [x,y]=toCss(...lpos(T)),lw=lab.offsetWidth,k=Math.min(1,Math.max(0,(x+14+lw-(W-68))/60)),
+    lx=x+14-k*k*(3-2*k)*(28+lw);
+  lab.style.transform=`translate(${lx}px,${y+10}px)`;
+}
+function frame(now){
+  raf=0;const T=curT(now);render(T);
+  if(frozen<0&&running&&T>=DUR&&!ended){ended=true;stage.classList.add('end');timer=setTimeout(finish,3000);}
+  if(running&&frozen<0)kick();
+}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(frame);};
+function closeAudio(){if(ac){ac.close().catch(console.error);ac=null;}}
+function finish(){running=false;closeAudio();gate.classList.remove('gone');goB.textContent='Nochmal';}
+addEventListener('resize',()=>{resize();render(curT(performance.now()));});
+resize();kick();
+function audio(){try{
+  ac=new AudioContext();const n=ac.currentTime+.05;
+  const m=ac.createGain();m.gain.setValueAtTime(0,n);m.gain.linearRampToValueAtTime(.22,n+2);m.gain.setValueAtTime(.22,n+DUR-2);m.gain.linearRampToValueAtTime(0,n+DUR+1.5);m.connect(ac.destination);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=3;lp.frequency.setValueAtTime(260,n);lp.frequency.linearRampToValueAtTime(1600,n+DUR*.66);lp.frequency.exponentialRampToValueAtTime(400,n+DUR);lp.connect(m);
+  [55,55.35,82.4].forEach((f,i)=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;const g=ac.createGain();g.gain.value=i==2?.18:.32;o.connect(g);g.connect(lp);o.start(n);o.stop(n+DUR+2);});
+  const bell=(t,f,g)=>[1,2.76,5.4].forEach((r,i)=>{const o=ac.createOscillator();o.frequency.value=f*r;const e=ac.createGain();e.gain.setValueAtTime(0,n+t);e.gain.linearRampToValueAtTime(g/(i+1),n+t+.01);e.gain.exponentialRampToValueAtTime(1e-4,n+t+3.5/(i+1));o.connect(e);e.connect(m);o.start(n+t);o.stop(n+t+4);});
+  const F=[523,392,330,440,349,294];
+  bell(1,F[0],.25);START.slice(1).forEach((s,k)=>bell(s,F[k+1],.3)); // eine Glocke je Szenenwechsel
+}catch(e){console.error(e)}}
+function start(snd){
+  clearTimeout(timer);ended=false;frozen=-1;document.body.classList.remove('frozen');stage.classList.remove('end');
+  if(document.activeElement)document.activeElement.blur();
+  gate.classList.add('gone');closeAudio();if(snd)audio();
+  t0=performance.now();running=true;kick();
+}
+// Test-Hooks fuer Screenshots: __seek friert die Zeit ein, __play laeuft von dort in Echtzeit weiter
+window.__seek=s=>{
+  clearTimeout(timer);ended=false;closeAudio();
+  document.body.classList.add('frozen');stage.classList.remove('end');gate.classList.add('gone');
+  running=true;frozen=Math.max(0,+s);render(frozen);
+};
+window.__play=()=>{
+  if(frozen<0)return;
+  t0=performance.now()-frozen*1000;frozen=-1;document.body.classList.remove('frozen');kick();
+};
+goB.onclick=()=>start(true);
+muteB.onclick=()=>start(false);
+})();
+</script></body></html>

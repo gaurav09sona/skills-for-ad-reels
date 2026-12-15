@@ -1,0 +1,12 @@
+interface:
+  display_name: "Edit and Distribute Repurposed Video"
+  short_description: "Preflight, edit, caption, and schedule videos"
+  default_prompt: "Use $automate-video-editing-distribution to check dependencies first, pause for my multicam sync review before project creation, then create the edits, pause for my draft review and manual exports, finish blurred vertical layouts and karaoke captions, and ask me to drag the eleven final files into YouTube Studio before you complete metadata and scheduling."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "Selects"
+      description: "Selects desktop video-editing MCP server"
+      transport: "stdio"
+policy:
+  allow_implicit_invocation: true

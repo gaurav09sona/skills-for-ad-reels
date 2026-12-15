@@ -1,0 +1,14 @@
+interface:
+  display_name: "AI \u89C6\u9891\u5BFC\u6F14\u5DE5\u4F5C\u6D41"
+  short_description: "\u7528\u8D28\u91CF\u5173\u53E3\u7BA1\u7406 AI \u89C6\u9891\u4ECE\
+    \u547D\u9898\u3001\u8D44\u4EA7\u3001\u5236\u4F5C\u5230\u6210\u7247\u4EA4\u4ED8"
+  default_prompt: "\u4F7F\u7528 $ai-video-director-workflow \u4E3A\u6211\u7684\u65B0\
+    \ AI \u89C6\u9891\u9879\u76EE\u5EFA\u7ACB V2 \u5236\u4F5C\u6D41\u7A0B\u5E76\u68C0\
+    \u67E5\u5F53\u524D\u5173\u53E3\u3002"
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

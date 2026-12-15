@@ -1,0 +1,4 @@
+interface:
+  display_name: "Render QC"
+  short_description: "Check renders, atoms, captions, crops, transitions, metadata, and consistency."
+  default_prompt: "Use render-qc to verify this rendered video or atom and report issues."

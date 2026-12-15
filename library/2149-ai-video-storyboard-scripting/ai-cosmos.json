@@ -1,0 +1,23 @@
+{
+  "id": "ai-video-storyboard-scripting",
+  "title": "AI 视频分镜框架（Wan3）",
+  "category": "漫剧",
+  "summary": "Wan3 分镜制作标准：F1-F5 空间/轴线/切点/边界锁定 + P1-P9 表演层 + 22 章自查；与 h3-prompt-writing 桥接产出 H3 Ref2VA 提示词。",
+  "version": "1.0.0",
+  "license": "MIT",
+  "requires": {
+    "api_keys": [],
+    "env": [],
+    "tools": ["python"]
+  },
+  "executable": false,
+  "plan": [
+    {
+      "id": "load-guide",
+      "label": "加载分镜标准",
+      "kind": "template",
+      "template": "{skill_dir}/SKILL.md",
+      "set": "guide"
+    }
+  ]
+}

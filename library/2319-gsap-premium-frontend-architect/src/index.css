@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/*
+  Sistema de design — baseado em references/premium-colors.md,
+  references/typography.md e references/layout-system.md
+*/
+:root {
+  --bg: #07090d;
+  --surface: #10141b;
+  --surface-2: #171c25;
+  --text: #f7f8fa;
+  --muted: #9aa3b2;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #d9ff57;
+  --accent-ink: #0c0e08;
+
+  --page-max: 90rem;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --section-space: clamp(5rem, 10vw, 10rem);
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.82rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.25rem, 1.12rem + 0.6vw, 1.65rem);
+  --text-xl: clamp(2rem, 1.55rem + 2vw, 3.5rem);
+  --text-hero: clamp(3rem, 1.9rem + 5vw, 7.5rem);
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-display: "Syne", "Space Grotesk", system-ui, sans-serif;
+  --font-numeric: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
+}
+
+html {
+  color-scheme: dark;
+}
+
+/* Tema claro — ativado via data-theme na raiz (persistido no painel) */
+:root[data-theme="light"] {
+  --bg: #f3f2ec;
+  --surface: #fdfcf8;
+  --surface-2: #ecebe3;
+  --text: #16181d;
+  --muted: #5d6470;
+  --border: rgba(22, 24, 29, 0.14);
+  --accent: #94b800;
+  --accent-ink: #10130a;
+  color-scheme: light;
+}
+
+:root[data-theme="light"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+:root[data-theme="light"] .text-outline {
+  -webkit-text-stroke-color: rgba(22, 24, 29, 0.25);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Tipografia utilitária */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Números estilizados: Space Grotesk com dígitos tabulares */
+.tabular {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Texto vazado — usado nos marquees e números fantasma */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+}
+
+/* Máscara de linha para reveals de texto (references/typography.md) */
+.line-mask {
+  display: block;
+  overflow: clip;
+}
+
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Skip link acessível (templates/navbar.md) */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Foco visível consistente (WCAG AA) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Grão sutil para profundidade sem gradientes baratos */
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Estado inicial dos reveals — a página permanece completa sem motion
+   (references/animation-principles.md → reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+  }
+}

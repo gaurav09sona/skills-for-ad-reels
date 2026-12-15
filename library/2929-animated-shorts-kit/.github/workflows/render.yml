@@ -1,0 +1,84 @@
+name: Render 15_db_cooper 720p
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Video folder name"
+        required: false
+        default: "15_db_cooper"
+
+jobs:
+  render-chunk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk:
+          - { id: 0, range: "0-196" }
+          - { id: 1, range: "197-393" }
+          - { id: 2, range: "394-590" }
+          - { id: 3, range: "591-787" }
+          - { id: 4, range: "788-984" }
+          - { id: 5, range: "985-1181" }
+          - { id: 6, range: "1182-1378" }
+          - { id: 7, range: "1379-1573" }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install system deps & Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 fonts-noto-core || sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 fonts-noto-core
+
+      - name: Install npm dependencies
+        working-directory: code
+        run: npm ci
+
+      - name: Render chunk ${{ matrix.chunk.id }} (${{ matrix.chunk.range }})
+        working-directory: code
+        env:
+          VIDEO: ${{ github.event.inputs.video || '15_db_cooper' }}
+        run: npx remotion render src/index.ts Video out/chunk_${{ matrix.chunk.id }}.mp4 --frames=${{ matrix.chunk.range }} --scale=0.75 --gl=swangle --concurrency=1
+
+      - name: Upload chunk ${{ matrix.chunk.id }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.id }}
+          path: code/out/chunk_${{ matrix.chunk.id }}.mp4
+
+  merge:
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Merge chunks and mux audio
+        env:
+          VIDEO: ${{ github.event.inputs.video || '15_db_cooper' }}
+        run: |
+          for i in $(seq 0 7); do
+            echo "file '$PWD/chunks/chunk_${i}.mp4'" >> list.txt
+          done
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy video_only.mp4
+          ffmpeg -y -i video_only.mp4 -i code/public/${VIDEO}/voice.wav -i code/public/${VIDEO}/bed.wav -filter_complex "[1:a]volume=1.0[v];[2:a]volume=0.85[b];[v][b]amix=inputs=2:duration=first:dropout_transition=2[aout]" -map 0:v -map "[aout]" -c:v copy -c:a aac -b:a 192k ${VIDEO}_720p.mp4
+
+      - name: Upload final 720p video
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.video || '15_db_cooper' }}-720p-video
+          path: ${{ github.event.inputs.video || '15_db_cooper' }}_720p.mp4

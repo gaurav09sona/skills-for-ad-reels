@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<!-- MotionForge promo v5 — 9:16 GIF-loop. World-driven acts, everything locks in, colour fields carry the act breaks, the close exits so it loops seamlessly. -->
+<head>
+<meta charset="utf-8">
+<title>MotionForge — loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{--blue:#4C8DFF;--blue2:#2F6FE0;--amber:#FFB86B;--amber2:#F59133;--navy:#101322;--navy2:#1A1F33;--ground:#F4F7FF;--soft:#DCE7FF;--ink:#101322;--grey:#7C86A3;--line:#E3E8F5;--green:#1FA463;
+  --disp:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#0d0f16;overflow:hidden;font-family:var(--disp);color:var(--ink)}
+#stage{position:fixed;left:50%;top:50%;width:1080px;height:1920px;transform:translate(-50%,-50%) scale(1);overflow:hidden;background:var(--ground)}
+#world{position:absolute;inset:0;will-change:transform;transform-origin:0 0}
+.hid{opacity:0;visibility:hidden}
+img{display:block;user-select:none;-webkit-user-drag:none}
+
+#ground{position:absolute;inset:-200px;background:var(--ground);z-index:0}
+.blob{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.b1{left:-300px;top:-120px;width:1200px;height:1200px;background:radial-gradient(circle,rgba(76,141,255,.28) 0%,rgba(76,141,255,0) 66%)}
+.b2{left:380px;top:1000px;width:1250px;height:1250px;background:radial-gradient(circle,rgba(255,184,107,.32) 0%,rgba(255,184,107,0) 64%)}
+.b3{left:-160px;top:900px;width:900px;height:900px;background:radial-gradient(circle,rgba(220,231,255,.95) 0%,rgba(220,231,255,0) 66%)}
+
+/* colour fields that carry the act breaks */
+#fNavy{position:absolute;inset:0;z-index:2;pointer-events:none}
+#fNavy .band{position:absolute;inset:0}
+#fNavy .soft{background:var(--soft)}
+#fNavy .navy{background:radial-gradient(70% 40% at 50% 100%,rgba(76,141,255,.35),rgba(76,141,255,0) 70%),var(--navy)}
+/* act 3 colour order: AMBER bursts out of the laptop first, then BLUE slides in */
+#fBlue{position:absolute;left:440px;top:1180px;width:200px;height:200px;border-radius:50%;background:var(--amber);z-index:4;will-change:transform}
+#fAmber{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 0%,rgba(220,231,255,.45),rgba(220,231,255,0) 70%),var(--blue);z-index:5}
+#fClose{position:absolute;inset:0;background:radial-gradient(70% 40% at 50% 100%,rgba(76,141,255,.35),rgba(76,141,255,0) 70%),var(--navy);z-index:9}
+#grain{position:absolute;inset:-80px;z-index:14;pointer-events:none;mix-blend-mode:multiply;opacity:.08;background-repeat:repeat;will-change:transform}
+
+/* ---------- act 1 · the config card ---------- */
+#act1{position:absolute;inset:0;z-index:1;pointer-events:none}
+#cfg{position:absolute;left:70px;top:640px;width:940px;border-radius:40px;background:#fff;padding:34px 40px 40px;box-shadow:0 60px 120px -40px rgba(16,19,34,.35);will-change:transform}
+#cfg .hd{display:flex;align-items:center;gap:16px;font-size:32px;font-weight:600;color:var(--grey);padding-bottom:22px;border-bottom:3px solid var(--line);margin-bottom:22px}
+#cfg .hd img{width:44px;height:44px}
+#cfg .hd .fn{color:var(--ink)}
+.jl{font-family:var(--mono);font-size:36px;font-weight:500;line-height:1.6;white-space:pre;color:#3E4660;will-change:transform,opacity}
+.jl .k{color:var(--blue2)}.jl .s{color:#C25000}.jl .n{color:var(--green)}
+.sw{display:inline-block;width:.7em;height:.7em;border-radius:.2em;margin-left:.3em;vertical-align:-.05em;border:2px solid rgba(16,19,34,.15)}
+
+/* ---------- act 2 · laptop, cards land on its screen ---------- */
+#act2{position:absolute;inset:0;z-index:3;pointer-events:none}
+#laptop{position:absolute;left:20px;top:860px;width:1040px;will-change:transform}
+#laptop img{width:100%}
+/* the cards come OUT of the laptop and hover above it — never inside the busy screen art */
+.card{position:absolute;width:330px;will-change:transform,opacity}
+.card img{width:100%;filter:drop-shadow(0 34px 44px rgba(0,0,0,.45))}
+#cM{left:360px;top:800px}#cP{left:730px;top:780px}#cX{left:730px;top:780px}
+.tap{position:absolute;width:130px;height:130px;border-radius:50%;border:8px solid rgba(255,255,255,.95);box-shadow:0 0 0 6px rgba(76,141,255,.55);pointer-events:none;transform:scale(.3);z-index:20}
+
+/* ---------- act 3 · colour field, cards fan, logo lands ---------- */
+#act3{position:absolute;inset:0;z-index:6;pointer-events:none}
+.fc{position:absolute;width:280px;will-change:transform,opacity}
+.fc img{width:100%;filter:drop-shadow(0 30px 40px rgba(16,19,34,.25))}
+#f1{left:250px;top:760px}#f2{left:540px;top:720px}#f3{left:830px;top:760px}
+#lg{position:absolute;left:540px;top:1190px;width:320px;will-change:transform}
+/* app-style white outline (stacked hard drop-shadows), like the reference's lock mark — no box */
+.edge img{width:100%;filter:drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(0 26px 30px rgba(16,19,34,.32))}
+
+/* ---------- act 4 · terminal + phone ---------- */
+#term{position:absolute;left:40px;top:1120px;width:1000px;height:820px;border-radius:48px 48px 0 0;background:var(--navy);z-index:7;box-shadow:0 -40px 100px -40px rgba(16,19,34,.5);will-change:transform;overflow:hidden;font-family:var(--mono)}
+#term .bar{height:80px;display:flex;align-items:center;gap:14px;padding:0 40px;background:var(--navy2);font-family:var(--disp);font-size:30px;color:#8E97B3;font-weight:500}
+#term .bar i{width:18px;height:18px;border-radius:50%;background:#2B3244}#term .bar i.r{background:#FF5F57}#term .bar i.y{background:#FEBC2E}#term .bar i.g{background:#28C840}
+#tb{padding:34px 40px;font-size:36px;line-height:1.6;color:#C7CDE0}
+#tb .pr{color:#28C840}#tb .cmd{color:#fff}#tb .dim{color:#6E7891}
+.c{display:none}.c.on{display:inline}
+.caret{display:inline-block;width:.5em;height:1.05em;background:#fff;vertical-align:-.15em;margin-left:4px;opacity:0}
+#prog{display:inline-block;width:420px;height:12px;border-radius:6px;background:#1C2233;vertical-align:middle;margin-left:14px}
+#progF{width:0%;height:100%;border-radius:6px;background:var(--amber)}
+#gearSp{display:inline-block;width:38px;height:38px;vertical-align:middle;margin-right:14px}#gearSp img{width:100%}
+#phone{position:absolute;left:560px;top:1180px;width:380px;z-index:8;will-change:transform}
+#phone img{width:100%;filter:drop-shadow(0 40px 60px rgba(16,19,34,.4))}
+
+/* ---------- close ---------- */
+#close{position:absolute;inset:0;z-index:10;pointer-events:none}
+#lgBig{position:absolute;left:370px;top:430px;width:340px;will-change:transform}
+#lgBig img{width:100%}
+#wm{position:absolute;left:0;right:0;top:830px;text-align:center;font-weight:700;font-size:150px;letter-spacing:-.03em;color:#fff;line-height:1;white-space:nowrap}
+#wm i{font-style:normal;color:var(--amber)}
+#pill{position:absolute;left:50%;top:1040px;width:920px;margin-left:-460px;height:104px;border-radius:52px;background:#fff;color:var(--grey);font-family:var(--mono);font-size:36px;font-weight:500;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 24px 50px -18px rgba(0,0,0,.5)}
+#pill i{font-style:normal;color:var(--ink);font-weight:700}
+
+/* ---------- headlines (in the rig) ---------- */
+#hud{position:absolute;inset:0;z-index:12;pointer-events:none}
+.line{position:absolute;font-weight:600;letter-spacing:-.015em;line-height:1.06;white-space:nowrap;color:var(--ink)}
+.line.w{color:#fff;text-shadow:0 3px 18px rgba(16,19,34,.28)}
+.line .l2{display:block;font-weight:700}
+.wd{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;will-change:transform,opacity,filter;opacity:0}
+
+#ui{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:none;align-items:center;gap:14px;padding:11px 18px;border-radius:16px;background:rgba(14,16,22,.9);border:1px solid rgba(255,255,255,.1);font:13px system-ui;color:#A0A6B4;z-index:50}
+#ui.on{display:flex}#ui button{background:#262A34;color:#fff;border:none;padding:8px 16px;border-radius:9px;font:inherit;cursor:pointer}
+#scrub{width:340px;accent-color:var(--blue)}#clock{font-variant-numeric:tabular-nums;min-width:5.2ch;text-align:right}
+</style>
+</head>
+<body>
+<svg id="filters" style="position:fixed;width:0;height:0"><defs></defs></svg>
+
+<div id="stage"><div id="world">
+  <div id="ground"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+
+  <!-- ACT 1 -->
+  <div id="act1">
+    <div id="cfg" class="hid">
+      <div class="hd"><img src="assets/gen/emblem.png" alt=""><span class="fn">project.config.json</span></div>
+      <div class="jl hid">{</div>
+      <div class="jl hid">  <span class="k">"ratio"</span>: <span class="s">"9:16"</span>,</div>
+      <div class="jl hid">  <span class="k">"palette"</span>: [<span class="s">"#FFB86B"</span><i class="sw" style="background:#FFB86B"></i>, <span class="s">"#4C8DFF"</span><i class="sw" style="background:#4C8DFF"></i>],</div>
+      <div class="jl hid">  <span class="k">"assets"</span>: [<span class="s">"mountain"</span>, <span class="s">"portrait"</span>],</div>
+      <div class="jl hid">  <span class="k">"logo"</span>: <span class="s">"logo.png"</span>,</div>
+      <div class="jl hid">  <span class="k">"camera"</span>: <span class="s">"push-through"</span></div>
+      <div class="jl hid">}</div>
+    </div>
+  </div>
+
+  <div id="fNavy"><div class="band soft"></div><div class="band navy"></div></div>
+
+  <!-- ACT 2 -->
+  <div id="act2">
+    <div id="laptop" class="hid"><img src="assets/gen/device.png" alt=""></div>
+    <div class="card hid" id="cM"><img src="assets/gen/card-mountain.png" alt=""></div>
+    <div class="card hid" id="cP"><img src="assets/gen/card-portrait.png" alt=""></div>
+    <div class="card hid" id="cX"><img src="assets/gen/card-product.png" alt=""></div>
+    <div class="tap hid" id="tap1" style="left:665px;top:715px"></div>
+  </div>
+
+  <div id="fBlue"></div>
+  <div id="fAmber"></div>
+
+  <!-- ACT 3 -->
+  <div id="act3">
+    <div class="fc hid" id="f1"><img src="assets/gen/card-mountain.png" alt=""></div>
+    <div class="fc hid" id="f2"><img src="assets/gen/card-product.png" alt=""></div>
+    <div class="fc hid" id="f3"><img src="assets/gen/card-portrait.png" alt=""></div>
+    <div id="lg" class="hid edge"><img src="assets/gen/logo.png" alt=""></div>
+  </div>
+
+  <!-- ACT 4 -->
+  <div id="term" class="hid">
+    <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>terminal</span></div>
+    <div id="tb">
+      <div id="tl1"></div>
+      <div id="tl2" class="hid"><span id="gearSp"><img src="assets/gen/gear.png" alt=""></span><span class="dim">rendering</span><span id="prog"><div id="progF"></div></span></div>
+      <div id="tl3" class="hid"><span class="pr">done</span><span class="dim">  out/motionforge.mp4</span></div>
+    </div>
+  </div>
+  <div id="phone" class="hid"><img src="assets/gen/phone.png" alt=""></div>
+  <div class="tap hid" id="tap2" style="left:685px;top:1450px"></div>
+
+  <!-- CLOSE -->
+  <div id="fClose"></div>
+  <div id="close">
+    <div id="lgBig" class="hid edge"><img src="assets/gen/logo.png" alt=""></div>
+    <div id="wm" class="hid">Motion<i>Forge</i></div>
+    <div id="pill" class="hid">github.com/<i>codewithwan/motionforge</i></div>
+  </div>
+
+  <div id="hud">
+    <h1 class="line" id="l1" style="left:0;right:0;top:300px;text-align:center;font-size:104px"><span class="txt">One config</span><span class="l2 txt">is the video</span></h1>
+    <h1 class="line w" id="l2" style="left:0;right:0;top:250px;text-align:center;font-size:100px"><span class="txt">Prompt</span><span class="l2 txt">your assets</span></h1>
+    <h1 class="line w" id="l3" style="left:0;right:0;top:250px;text-align:center;font-size:100px"><span class="txt">Edit the data</span><span class="l2 txt">the video follows</span></h1>
+    <h1 class="line w" id="l4" style="left:80px;top:300px;font-size:104px"><span class="txt">Colours</span><span class="l2 txt">from the config</span></h1>
+    <h1 class="line w" id="l5" style="left:0;right:0;top:330px;text-align:center;font-size:96px"><span class="txt">Export in</span><span class="l2 txt">one command</span></h1>
+  </div>
+
+  <div id="grain"></div>
+</div></div>
+
+<div id="ui"><button id="btn-play">Pause</button><button id="btn-restart">Restart</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00s</span></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920;
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};
+  tl.set(targets,{filter:b.url},at);tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1};
+function splitChars(el){const words=(el.textContent||'').split(' ');el.textContent='';const out=[];
+  words.forEach((w,i)=>{const wr=document.createElement('span');wr.className='wd';for(const c of w){const s=document.createElement('span');s.className='ch';s.textContent=c;wr.appendChild(s);out.push(s);}
+  el.appendChild(wr);if(i<words.length-1){const sp=document.createElement('span');sp.className='ch';sp.innerHTML='&nbsp;';el.appendChild(sp);out.push(sp);}});return out;}
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const im=x.createImageData(256,256);
+ for(let i=0;i<im.data.length;i+=4){const v=200+Math.floor(rnd()*55);im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}
+ x.putImageData(im,0,0);$('#grain').style.backgroundImage=`url(${c.toDataURL()})`;}
+
+/* camera */
+const world=$('#world');const CAM={s:1,fx:W/2,fy:H/2};
+function applyCam(t){const s=CAM.s*(1+.006*(1+Math.sin(t*.6)));let tx=W/2-CAM.fx*s,ty=H/2-CAM.fy*s;
+  tx=Math.min(0,Math.max(W-W*s,tx));ty=Math.min(0,Math.max(H-H*s,ty));world.style.transform=`translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${s.toFixed(4)})`;}
+const grain=$('#grain'),blobs=$$('.blob'),gearImg=$('#gearSp img');
+function render(t){applyCam(t);const k=Math.floor(t*12);grain.style.transform=`translate(${k*37%60-30}px,${k*61%60-30}px)`;
+  blobs.forEach((b,i)=>{b.style.transform=`translate(${(Math.sin(t*.42+i*2.1)*60).toFixed(1)}px,${(Math.cos(t*.37+i*1.3)*45).toFixed(1)}px)`;});
+  gearImg.style.transform=`rotate(${(t*420)%360}deg)`;}
+
+/* timeline */
+const Q=new URLSearchParams(location.search);
+const DURATION=15.6;
+const tl=gsap.timeline({paused:true});
+const IR={immediateRender:false};
+const inUp=(ch,el,at,{dur=.7,st=.022}={})=>{tl.fromTo(ch,{opacity:0,yPercent:60,scaleY:1.45},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,...IR},at);blurTween(tl,el,at,30,0,dur,VERT);};
+const inRight=(ch,el,at,{dur=.65,st=.02}={})=>{tl.fromTo(ch,{opacity:0,xPercent:45},{opacity:1,xPercent:0,duration:dur,ease:'power4.out',stagger:{each:st,from:'end'},...IR},at);blurTween(tl,el,at,50,0,dur,{ease:'power4.out'});};
+const inMask=(ch,el,at,{dur=.75}={})=>{tl.set(ch,{opacity:1,xPercent:0,yPercent:0,scale:1,scaleY:1},at);tl.fromTo(el,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:dur,ease:'power3.inOut',...IR},at);tl.set(el,{clipPath:'none'},at+dur);};
+const inWords=(ch,el,at,{dur=.55,st=.12}={})=>{const w=el.querySelectorAll('.wd');tl.set(ch,{opacity:1,xPercent:0,yPercent:0,scale:1,scaleY:1},at);tl.fromTo(w,{opacity:0,yPercent:40,rotateX:-55},{opacity:1,yPercent:0,rotateX:0,duration:dur,ease:'back.out(1.6)',stagger:st,...IR},at);};
+const outUp=(ch,el,at,{dur=.38,st=.01}={})=>{tl.to(ch,{opacity:0,yPercent:-70,duration:dur,ease:'power2.in',stagger:st},at);blurTween(tl,el,at,0,45,dur+.1,{ease:'power2.in',...VERT});};
+const outLeft=(ch,el,at,{dur=.38,st=.01}={})=>{tl.to(ch,{opacity:0,xPercent:-60,duration:dur,ease:'power2.in',stagger:st},at);blurTween(tl,el,at,0,55,dur+.1,{ease:'power2.in'});};
+const outDepth=(ch,el,at,{dur=.45,st=.008}={})=>{tl.to(ch,{opacity:0,scale:2.4,duration:dur,ease:'power2.in',stagger:{each:st,from:'center'}},at);blurTween(tl,el,at,0,30,dur+.1,{ease:'power2.in',ax:1,ay:1});};
+/* lock-in signature: slam + click */
+const lockIn=(el,at,{from={y:60,scale:.8},to={},dur=.6,click=true}={})=>{
+  tl.fromTo(el,{autoAlpha:0,...from},{autoAlpha:1,x:0,y:0,scale:1,rotate:0,...to,duration:dur,ease:'back.out(1.6)',...IR},at);
+  if(click){tl.to(el,{scale:.965,duration:.06,ease:'power1.in'},at+dur);tl.to(el,{scale:1,duration:.12,ease:'power2.out'},at+dur+.06);}};
+const click=(el,at)=>{tl.to(el,{scale:.965,duration:.06,ease:'power1.in'},at);tl.to(el,{scale:1,duration:.12,ease:'power2.out'},at+.06);};
+const tap=(ring,btn,at)=>{tl.fromTo(ring,{autoAlpha:1,scale:.3},{scale:1.5,autoAlpha:0,duration:.5,ease:'power2.out',...IR},at);
+  if(btn){tl.to(btn,{scale:.93,duration:.08,ease:'power1.in'},at);tl.to(btn,{scale:1,duration:.22,ease:'back.out(3)'},at+.08);}};
+const shot=(at,dur,s,fx,fy,ease='power2.inOut')=>tl.to(CAM,{s,fx,fy,duration:dur,ease},at);
+const cutTo=(at,s,fx,fy)=>tl.set(CAM,{s,fx,fy},at);
+
+const L={};for(const id of ['l1','l2','l3','l4','l5']){const el=$('#'+id);L[id]={el,ch:$$('.txt',el).flatMap(splitChars)};}
+const LINES=['#l1','#l2','#l3','#l4','#l5'];
+$$('.card,.fc').forEach(el=>gsap.set(el,{xPercent:-50,yPercent:-50}));gsap.set('#lg',{xPercent:-50,yPercent:-50});
+
+/* terminal line (typed fast) */
+const TCH=[];{const cmd=$('#tl1');for(const [txt,cls] of [['$ ','pr'],['motionforge export','cmd']]){for(const c of txt){const s=document.createElement('span');s.className='c '+cls;s.textContent=c;cmd.appendChild(s);TCH.push(s);}}
+  const cr=document.createElement('span');cr.className='caret';cr.id='tcaret';cmd.appendChild(cr);}
+const showN=(cs,n)=>{for(let i=0;i<cs.length;i++)cs[i].classList.toggle('on',i<n);};
+
+/* ================= RESET at t=0 (the loop point) ================= */
+tl.set(CAM,{s:1.5,fx:400,fy:1250},0);
+tl.set('#cfg',{autoAlpha:0,y:0,scale:1},0);tl.set('#cfg .jl',{autoAlpha:0,x:0},0);
+tl.set('#fNavy .band',{yPercent:100},0);
+tl.set(['#laptop','#cM','#cP','#cX','#tap1'],{autoAlpha:0},0);tl.set('#laptop',{y:0,scale:1},0);
+tl.set('#fBlue',{scale:0},0);tl.set('#fAmber',{xPercent:100},0);
+tl.set(['#f1','#f2','#f3','#lg'],{autoAlpha:0},0);
+tl.set('#term',{autoAlpha:0,y:0},0);tl.set(['#tl2','#tl3','#phone','#tap2'],{autoAlpha:0},0);tl.set('#progF',{width:'0%'},0);tl.set('#tcaret',{opacity:0},0);
+tl.set('#fClose',{yPercent:100},0);tl.set(['#lgBig','#wm','#pill'],{autoAlpha:0},0);tl.set('#lgBig',{x:0,y:0,scale:1},0);
+tl.set(LINES.map(s=>s+' .ch'),{opacity:0,xPercent:0,yPercent:0,scale:1,scaleY:1},0);tl.set(LINES,{clipPath:'none',filter:'none'},0);
+tl.set(['#l1','#l2','#l4'].map(s=>s+' .wd'),{opacity:1,yPercent:0,rotateX:0},0);
+
+/* ================= ACT 1 · 0–3.2 · the config card ================= */
+shot(0,.9,1,540,960,'power3.out');
+lockIn('#cfg',.15,{from:{y:260,scale:.9},dur:.7});
+$$('#cfg .jl').forEach((l,i)=>lockIn(l,.55+i*.1,{from:{x:-40,scale:1},dur:.4,click:false}));
+inWords(L.l1.ch,L.l1.el,.9);
+shot(1.9,.6,1.25,540,1080);
+shot(2.55,.5,1,540,960);
+outUp(L.l1.ch,L.l1.el,2.85);
+tl.to('#cfg',{y:-320,autoAlpha:0,duration:.45,ease:'power3.in'},2.95);
+
+/* ================= ACT 2 · 3.2–6.4 · laptop, cards land, swap ================= */
+tl.to('#fNavy .soft',{yPercent:0,duration:.4,ease:'power3.inOut'},3.1);
+tl.to('#fNavy .navy',{yPercent:0,duration:.46,ease:'power3.inOut'},3.26);
+lockIn('#laptop',3.5,{from:{y:420,scale:.82},dur:.8});
+inUp(L.l2.ch,L.l2.el,3.85);
+lockIn('#cM',4.15,{from:{y:260,scale:.4,rotate:-14},to:{rotate:-6},dur:.55});   // pop OUT of the laptop, hover above it
+lockIn('#cP',4.4,{from:{y:260,scale:.4,rotate:14},to:{rotate:6},dur:.55});
+shot(4.2,.7,1.15,540,1000);
+outLeft(L.l2.ch,L.l2.el,5.0);
+inMask(L.l3.ch,L.l3.el,5.15);
+tap('#tap1','#cP',5.2);
+tl.to('#cP',{scale:0,rotate:20,autoAlpha:0,duration:.3,ease:'back.in(1.8)'},5.45);
+lockIn('#cX',5.6,{from:{y:-160,scale:.4,rotate:-14},to:{rotate:6},dur:.5});
+shot(5.7,.55,1,540,960);
+outDepth(L.l3.ch,L.l3.el,6.25);
+
+/* ================= ACT 3 · 6.4–9.4 · the colour field bursts out of the laptop ================= */
+tl.to('#fBlue',{scale:17,duration:.5,ease:'power3.in'},6.35);
+tl.set(['#laptop','#cM','#cX','#fNavy .band'],{autoAlpha:0},6.9);tl.set('#fNavy .band',{yPercent:100},6.9);
+lockIn('#f1',6.9,{from:{y:200,scale:.6,rotate:-14},to:{rotate:-8},dur:.6});
+lockIn('#f2',7.0,{from:{y:200,scale:.6},dur:.6});
+lockIn('#f3',7.1,{from:{y:200,scale:.6,rotate:14},to:{rotate:8},dur:.6});
+inRight(L.l4.ch,L.l4.el,7.15);
+cutTo(6.9,1.1,540,900);shot(6.9,.9,1,540,960,'sine.inOut');
+tl.to('#fAmber',{xPercent:0,duration:.42,ease:'power3.inOut'},7.9);           // amber slides in, cards ride on top
+lockIn('#lg',8.25,{from:{scale:.2,rotate:-40},dur:.65});
+shot(8.3,.7,1.15,540,1150);
+outUp(L.l4.ch,L.l4.el,9.1);
+
+/* ================= ACT 4 · 9.4–12.2 · terminal export, phone ================= */
+tl.set('#term',{autoAlpha:1,y:900},9.3);
+tl.to('#term',{y:0,duration:.75,ease:'power3.out'},9.35);click('#term',10.1);
+tl.to(['#f1','#f2','#f3'],{y:-160,autoAlpha:0,duration:.4,ease:'power2.in',stagger:.05},9.35);
+tl.to('#lg',{y:-420,scale:.7,duration:.6,ease:'power3.inOut'},9.4);
+shot(9.35,.8,1,540,960);
+inUp(L.l5.ch,L.l5.el,9.7);
+{const o={i:0};tl.to('#tcaret',{opacity:1,duration:.01},9.95);
+ tl.fromTo(o,{i:0},{i:TCH.length,duration:TCH.length/34,ease:'none',...IR,onUpdate(){showN(TCH,Math.round(o.i));}},9.95);
+ tl.to('#tcaret',{opacity:0,duration:.01},10.6);}
+tl.to('#tl2',{autoAlpha:1,duration:.15},10.65);
+tl.to('#progF',{width:'100%',duration:.75,ease:'power1.inOut'},10.7);
+tl.to('#tl2',{autoAlpha:0,duration:.12},11.45);tl.to('#tl3',{autoAlpha:1,duration:.15},11.5);
+lockIn('#phone',11.15,{from:{y:520,scale:.8,rotate:6},dur:.8});
+tap('#tap2','#phone',11.95);
+shot(11.6,.6,1.08,580,1400);
+tl.to('#lg',{x:210,y:327,scale:.2,autoAlpha:0,duration:.38,ease:'power3.in'},11.85);   // the logo goes INTO the phone…
+outUp(L.l5.ch,L.l5.el,12.1);
+
+/* ================= CLOSE · 12.2–15.6 · the logo grows out of the phone, in, hold, OUT (loop) ================= */
+tl.set('#lgBig',{autoAlpha:1,x:210,y:905,scale:.22},12.25);                              // …and comes back out as the video
+tl.to('#lgBig',{x:0,y:0,scale:1,duration:.85,ease:'power3.inOut'},12.25);
+shot(12.2,.85,1.04,540,760);
+click('#lgBig',13.05);
+tl.to('#fClose',{yPercent:0,duration:.42,ease:'power3.in'},12.75);
+tl.set(['#term','#phone','#lg','#fAmber'],{autoAlpha:0},13.2);tl.set('#fBlue',{scale:0},13.2);tl.set('#fAmber',{xPercent:100,autoAlpha:1},13.2);
+lockIn('#wm',13.2,{from:{y:60,scale:.9},dur:.65});
+lockIn('#pill',13.6,{from:{y:40,scale:.85},dur:.6});
+shot(13.1,1.5,1.06,540,800,'sine.inOut');
+/* out — everything leaves, the field slides away, the camera returns to the t=0 framing */
+tl.to('#pill',{y:-60,autoAlpha:0,duration:.35,ease:'power2.in'},14.7);
+tl.to('#wm',{scale:.85,autoAlpha:0,duration:.4,ease:'power2.in'},14.75);
+tl.to('#lgBig',{scale:.5,autoAlpha:0,duration:.4,ease:'power2.in'},14.8);
+tl.to('#fClose',{yPercent:-100,duration:.5,ease:'power3.inOut'},15.05);
+shot(15.0,.6,1.5,400,1250,'power2.inOut');
+tl.to({},{duration:.01},DURATION);
+
+/* glue */
+const stage=$('#stage');const fit=()=>{const s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(-50%,-50%) scale(${s})`;};addEventListener('resize',fit);fit();
+const clock=$('#clock'),scrub=$('#scrub'),btn=$('#btn-play');let scrubbing=false;
+(function frame(){const t=tl.time();render(t);clock.textContent=t.toFixed(2)+'s';if(!scrubbing)scrub.value=String(t/DURATION*1000);requestAnimationFrame(frame);})();
+const toggle=()=>{if(tl.paused()||tl.progress()>=1){if(tl.progress()>=1)tl.progress(0);tl.play();btn.textContent='Pause';}else{tl.pause();btn.textContent='Play';}};
+btn.onclick=toggle;$('#btn-restart').onclick=()=>{tl.pause(0);tl.play();btn.textContent='Pause';};
+scrub.addEventListener('pointerdown',()=>{scrubbing=true;tl.pause();btn.textContent='Play';});addEventListener('pointerup',()=>scrubbing=false);
+scrub.addEventListener('input',()=>{tl.pause();tl.time(scrub.value/1000*DURATION);});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle();}if(/^[rR]$/.test(e.key)){tl.pause(0);tl.play();}if(/^[hH]$/.test(e.key))$('#ui').classList.toggle('on');});
+if(Q.has('debug'))$('#ui').classList.add('on');
+tl.eventCallback('onComplete',()=>{tl.play(0);});
+const seek=t=>{tl.pause();tl.time(t,false);if(gsap.ticker.tick)gsap.ticker.tick();render(t);};
+window.OPENER={tl,DURATION,seek,ready:false,W,H};
+Promise.all([document.fonts.ready,...$$('img').map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r;}))]).then(()=>{window.OPENER.ready=true;if(!Q.has('clean'))tl.play(0);});
+</script>
+</body>
+</html>

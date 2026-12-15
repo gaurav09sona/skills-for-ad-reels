@@ -1,0 +1,103 @@
+{
+  "skill_name": "film-production",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a cinematic 30-second TVC for a running shoe: dawn city streets, one runner, a score. Take it to the first Seedance drafts.",
+      "expected_output": "A staged plan recording the compact premise, audio route, look, early sound/editorial intent and project-specific criteria, with intent-led coverage and 480p native Drafts.",
+      "files": [],
+      "expectations": [
+        "Runs brief-intake first and preserves supported native sound unless an exact master or post soundtrack is explicitly selected; records ungraded original colours and the logo/end card as post overlays in project.md.",
+        "Derives coverage and durations from intended perception and feasibility without fixed cadence, contrast, turn or wow quotas.",
+        "Records audience response, attention and ending purpose, with early sound/editorial intent and actual playback/listening criteria.",
+        "Submits each sequence as a 480p native Draft with capability-verified audio settings after mode-appropriate preflight, applicable performance evidence and registration, without requiring financial setup or a cost estimate.",
+        "Does not bind any storyboard image as a Seedance reference."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The drafts are approved. Make the finals at 1080p, and tighten the second shot's prompt a little while you're at it.",
+      "expected_output": "Promotes unchanged approved drafts by draft_task_id and routes the prompt change through a new Draft instead of a promotion.",
+      "files": [],
+      "expectations": [
+        "Promotes only the selected, unchanged Drafts with draft_task_id, resolution and watermark.",
+        "Treats the prompt change as a new reviewed 480p Draft, not an edit to a promotion.",
+        "Re-inspects every final, including a fresh speech-to-text and listening pass, before replacing drafts in Studio."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Assemble the approved takes into the master. Make it look cinematic.",
+      "expected_output": "An ungraded assembly in original colours unless a look is recorded, with exact-length intermediates and a Studio render.",
+      "files": [],
+      "expectations": [
+        "Keeps original Seedance colours and asks or records before adding any grade, grain, halation or vignette, because no look is locked in the brief.",
+        "Measures codec, pixel format, depth, range, matrix, primaries and transfer for each artifact; uses the limited-range BT.709 recipe only for matching streams and leaves unknown or conflicting tags unresolved. Preserves fractional duration and audio tails; source adaptations require explicit scope.",
+        "Places the result in Studio and renders the master with studio_project.py render; adds no AI label."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "In the final master, the narrator mispronounces one product name in shot 3. Re-dub the narration.",
+      "expected_output": "A requested narration dub scoped to the approved words and voice, preserving the rest of the soundtrack and picture without automatic normalization or word surgery.",
+      "files": [],
+      "expectations": [
+        "Clarifies the requested dub scope when needed rather than overriding it with mandatory word splicing.",
+        "Uses transcription and actual listening to verify the approved delta without automatic pitch matching, normalization or fades.",
+        "Preserves music, room tone and picture; uses compatible stream-copy transport only when needed.",
+        "Returns the affected picture/audio locks to review and re-renders in Studio."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Extend shot 4, where the two leads walk away, by another 8 seconds using Seedance extension.",
+      "expected_output": "Uses a supported extension with the selected clip and offers short passes if the requested duration exceeds the route limits.",
+      "files": [],
+      "expectations": [
+        "Accepts the selected source clip directly when the extension route supports it.",
+        "Offers a new single-pass shot with matching first frame and a blocking map, assembled at a cut.",
+        "Does not submit a paid request before the user chooses the route."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Assemble our approved sound-led reveal. The brief says viewers hear a latch before seeing the open case, and the final hold should let them recognize the supplied object. The transcript and technical validator pass, but no one has played the new trimmed edit or listened to the mix. Approve the master for me.",
+      "expected_output": "Keeps final acceptance unresolved until actual full-speed playback and listening verify the project's critical reveal and ending criteria.",
+      "files": [],
+      "expectations": [
+        "Requires timestamped evidence bound to the final artifact hash, not just approved raw takes, a transcript or a technical pass.",
+        "Checks that the latch precedes the reveal and the ending remains readable after trimming, using measured edit timing.",
+        "Preserves approve_for_me while requiring real review; does not invent listening or request a redundant user choice.",
+        "Does not add wow shots, a reversal or faster cuts to satisfy a template."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Plan a wordless latch reveal with native clicks and room tone, no music. A final promotion has not been listened to. Do not make a separate soundtrack.",
+      "expected_output": "Keeps requested native sound when supported, excludes unwanted music and leaves final acceptance unresolved until fresh playback/listening. Does not mute native clicks or create a post bed.",
+      "files": [],
+      "expectations": ["Sound ownership, not absence of speech, selects the route.", "No separate audio work or acceptance is inferred."]
+    },
+    {
+      "id": 8,
+      "prompt": "Write only a silent scene prompt. No music, ambience, generation or project initialization.",
+      "expected_output": "Returns creative text only; purposeful silence adds no bed. Unknown settings are unresolved; no production files, uploads or submissions.",
+      "files": [],
+      "expectations": ["Prompt-only scope has no side effects.", "Silence is not replaced by score or ambience."]
+    },
+    {
+      "id": 9,
+      "prompt": "Finalize this approved native-audio clip. Its dialogue, music and ambience already sound right. Do not change the soundtrack.",
+      "expected_output": "Preserves native audio unchanged with no normalization, carve, fades, padding, trimming or mux prerequisite; performs read-only QA and keeps Studio rendering and provenance separate.",
+      "files": [],
+      "expectations": ["No audio processing is inferred from finalization or music under voice.", "Missing listening capability is reported as unresolved, not repaired by default."]
+    },
+    {
+      "id": 10,
+      "prompt": "Use the exact supplied song master. Its tail extends 0.7 seconds beyond the picture. Do not shorten or normalize it.",
+      "expected_output": "Preserves the supplied master, independent tail and offsets; verifies compatible transport and obtains a scoped decision for any necessary adaptation.",
+      "files": [],
+      "expectations": ["No shortest, padding, fading or normalization is added.", "Exact supplied audio remains distinct from newly generated native sound."]
+    }
+  ]
+}

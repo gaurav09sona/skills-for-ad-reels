@@ -1,0 +1,133 @@
+name: Make video
+# Script (script.txt) badlo -> commit -> video apne aap banti hai. Ya "Actions > Make video > Run workflow" dabao.
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "preview = chhoti/tez (540x960), full = HD (1080x1920, dheere)"
+        default: preview
+        type: choice
+        options: [preview, full]
+  push:
+    paths: ['script.txt']
+
+permissions:
+  contents: write
+
+env:
+  CHUNK_FRAMES: 150
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
+      kit: ${{ steps.kit.outputs.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the kit (kit.zip or code/ folder)
+        id: kit
+        run: |
+          if [ -f kit.zip ]; then mkdir -p _kit && unzip -q kit.zip -d _kit && D=_kit/code; else D=code; fi
+          cp script.txt "$D/script.txt"; echo "dir=$D" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Voice + timeline + director plan
+        working-directory: ${{ steps.kit.outputs.dir }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r tools/requirements.txt
+          python3 tools/make_video.py script.txt
+      - name: Checks (informational)
+        working-directory: ${{ steps.kit.outputs.dir }}
+        continue-on-error: true
+        run: |
+          npm install --no-audit --no-fund --silent
+          npx tsx --tsconfig src/videos/auto/tsconfig.json src/engine/check/gates.ts | tail -40 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Plan chunks
+        id: plan
+        working-directory: ${{ steps.kit.outputs.dir }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          n = json.load(open('frames.json'))['frames']; c = int(os.environ['CHUNK_FRAMES'])
+          L = [{'i': i, 'r': f'{a}-{min(a + c, n) - 1}'} for i, a in enumerate(range(0, n, c))]
+          print('chunks=' + json.dumps(L))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: |
+            ${{ steps.kit.outputs.dir }}/src/videos/auto
+            ${{ steps.kit.outputs.dir }}/public/auto
+          include-hidden-files: true
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJSON(needs.prepare.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the kit
+        run: |
+          if [ -f kit.zip ]; then mkdir -p _kit && unzip -q kit.zip -d _kit; fi
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: _prep}
+      - name: Put the plan into the kit
+        run: |
+          D=${{ needs.prepare.outputs.kit }}
+          rm -rf "$D/src/videos/auto" "$D/public/auto"; mkdir -p "$D/src/videos" "$D/public"
+          # artifact keeps the common parent of the two folders
+          A=$(find _prep -type d -path '*src/videos/auto' | head -1); P=$(find _prep -type d -path '*public/auto' | head -1)
+          cp -r "$A" "$D/src/videos/auto"; cp -r "$P" "$D/public/auto"
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: Install
+        working-directory: ${{ needs.prepare.outputs.kit }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libatk-bridge2.0-0 libcups2
+          npm install --no-audit --no-fund --silent
+      - name: Render chunk ${{ matrix.chunk.i }} (frames ${{ matrix.chunk.r }})
+        working-directory: ${{ needs.prepare.outputs.kit }}
+        env:
+          VIDEO: auto
+        run: |
+          COMP=Preview; [ "${{ inputs.quality }}" = "full" ] && COMP=Video
+          mkdir -p out
+          npx remotion render src/index.ts $COMP out/chunk_$(printf %03d ${{ matrix.chunk.i }}).mp4 \
+            --frames=${{ matrix.chunk.r }} --muted --codec=h264 --gl=swangle --concurrency=$(nproc) --crf=18
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.i }}
+          path: ${{ needs.prepare.outputs.kit }}/out/chunk_*.mp4
+
+  join:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'chunk-*', merge-multiple: true, path: chunks}
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: _prep}
+      - name: Join chunks + voice
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          V=$(find _prep -name voice.mp3 | head -1)
+          ls chunks/chunk_*.mp4 | sort | sed "s/^/file '/;s/$/'/" > list.txt
+          ffmpeg -loglevel error -f concat -safe 0 -i list.txt -i "$V" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest final.mp4
+          ls -la final.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: video, path: final.mp4}
+      - name: Direct download link (Releases)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: video-${{ github.run_number }}
+          name: Video ${{ github.run_number }}
+          files: final.mp4

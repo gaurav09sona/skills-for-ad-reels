@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!--
+  Example: Custom effect (color tint)
+  ============================================
+  - Defines a simple color tint effect
+  - Takes input texture, amount (0..1), tint color, invert switch
+  - Multiplies tint color into source by amount
+  - This is NOT a scene — it's an <effect> definition file
+  - Place in assets/effects/ or load as a user effect
+-->
+<effect id="com.example.tint"
+        name="Tint (Custom)"
+        desc="Tints the layer by a color, with optional invert."
+        category="color"
+        tags="color,tint,custom">
+
+    <params>
+        <texture id="inputImg" srcType="content" />
+
+        <spinner id="amount"
+                 default="0.5"
+                 min="0"
+                 max="1"
+                 step="0.01"
+                 label="Amount"
+                 type="percent"
+                 ticks="0,0.25,0.5,0.75,1" />
+
+        <color id="tint"
+               default="#FF00FF66"
+               label="Tint Color"
+               alpha="true" />
+
+        <switch id="invert"
+                default="false"
+                label="Invert Source" />
+
+        <section text="Advanced" />
+
+        <selector id="blendMode"
+                  style="dropdown"
+                  default="0"
+                  label="Blend Mode">
+            <choice label="Normal"   value="0" />
+            <choice label="Multiply" value="1" />
+            <choice label="Screen"   value="2" />
+        </selector>
+    </params>
+
+    <shader type="fragment" precision="high"><![CDATA[
+
+        void main() {
+            // Sample source
+            vec4 c = texture2DCv(inputImg.texture, acScreenNorm);
+
+            // Optional invert (before tint)
+            if (invert > 0.5) {
+                c.rgb = vec3(1.0) - c.rgb;
+            }
+
+            // Compute tinted version
+            vec3 tinted = c.rgb * tint.rgb;
+
+            // Blend by amount
+            vec3 result = mix(c.rgb, tinted, amount);
+
+            // Apply blend mode
+            int mode = int(blendMode + 0.5);
+            if (mode == 1) {       // multiply
+                result = result * c.rgb;
+            } else if (mode == 2) { // screen
+                result = 1.0 - (1.0 - result) * (1.0 - c.rgb);
+            }
+
+            // Output (preserve source alpha, premultiply)
+            gl_FragColor = vec4(result * c.a, c.a) * tint.a;
+        }
+
+    ]]></shader>
+
+</effect>

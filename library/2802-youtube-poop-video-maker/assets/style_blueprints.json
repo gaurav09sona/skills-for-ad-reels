@@ -1,0 +1,464 @@
+[
+  {
+    "id": "seed-remix-default",
+    "name": "Seed Remix Default",
+    "one_sentence_direction": "Start from a seeded remix of the bundled styles, borrowing palette, type, motion, transitions, audio, and gag cues from different blueprints each run.",
+    "palette": "Seeded at runtime from another bundled blueprint.",
+    "typography": "Seeded at runtime from another bundled blueprint.",
+    "motion": "Seeded at runtime from another bundled blueprint.",
+    "transitions": "Seeded at runtime from another bundled blueprint.",
+    "audio": "Seeded at runtime from another bundled blueprint.",
+    "scene_bias": [
+      "warning-card",
+      "prompt-loop",
+      "headline-board",
+      "dashboard-counter",
+      "soft-failure-message"
+    ],
+    "signature_gags": [
+      "borrowed visual seriousness colliding with the wrong emotional register",
+      "different systems of presentation interrupting each other on purpose",
+      "one recurring motif mutating as if multiple editors touched the same short"
+    ],
+    "works_well_for": [
+      "text",
+      "webpage",
+      "document",
+      "code",
+      "image",
+      "audio",
+      "video",
+      "mixed",
+      "none",
+      "news",
+      "interface",
+      "data",
+      "ai-self-reflection",
+      "trailer"
+    ],
+    "anti_patterns": [
+      "Do not let the seed remix become a checklist of borrowed tricks.",
+      "Do not sample so many ingredients that the piece loses a dominant mood."
+    ],
+    "guardrails": [
+      "Treat sampled ingredients as prompts, not obligations.",
+      "Let one seed dominate and let the others act as interruptions."
+    ],
+    "seed_strategy": "sample-other-style-parts",
+    "default_style": true
+  },
+  {
+    "id": "editorial-glitch-requiem",
+    "name": "Editorial Glitch Requiem",
+    "one_sentence_direction": "Treat the material like a serious editorial package that keeps slipping into sabotage.",
+    "palette": "Graphite, off-white, muted red, cold steel blue, tiny warning-yellow accents.",
+    "typography": "Clean sans-serif headlines with restrained monospace support captions.",
+    "motion": "Hard cuts, slow push-ins, freeze-frames, precise crop jumps, restrained jitter bursts.",
+    "transitions": "Impact cuts, subtitle interrupts, lower-third swaps, occasional black-frame punctures.",
+    "audio": "Low drone, newsroom stings, muted impacts, clipped UI sounds, sparse whispered TTS.",
+    "scene_bias": [
+      "warning-card",
+      "lower-third-fever",
+      "headline-board",
+      "subtitle-confession",
+      "deadpan-freeze"
+    ],
+    "signature_gags": [
+      "serious visual packaging for absurd or intimate lines",
+      "lower-thirds that overstate the obvious",
+      "a final thought framed like breaking news"
+    ],
+    "works_well_for": [
+      "text",
+      "webpage",
+      "document",
+      "mixed",
+      "none",
+      "ai-self-reflection"
+    ],
+    "anti_patterns": [
+      "Do not use glossy rainbow glitches everywhere.",
+      "Do not crowd the frame with too many simultaneous overlays."
+    ],
+    "guardrails": [
+      "Let at least one frame feel almost static and pristine.",
+      "Use warning colors only on selected emphasis beats."
+    ]
+  },
+  {
+    "id": "terminal-nocturne",
+    "name": "Terminal Nocturne",
+    "one_sentence_direction": "Make the piece feel like a private confession leaking from a terminal after midnight.",
+    "palette": "Near-black, phosphor green, icy blue, dim amber warnings, small white highlights.",
+    "typography": "Monospaced primary type with compact sans-serif labels.",
+    "motion": "Cursor snaps, line reveals, soft scanline drift, selective zooms, minimal camera motion.",
+    "transitions": "Command-line wipes, blink-cursor holds, log bursts, short static cuts.",
+    "audio": "Server-room hum, tiny clicks, filtered voice fragments, restrained distortion, dropout breaths.",
+    "scene_bias": [
+      "boot-sequence",
+      "terminal-confession",
+      "prompt-loop",
+      "error-wall",
+      "collapse-to-cursor"
+    ],
+    "signature_gags": [
+      "terminal language treated like emotional speech",
+      "error text used as confession",
+      "a cursor that feels like a heartbeat"
+    ],
+    "works_well_for": [
+      "code",
+      "text",
+      "none",
+      "mixed",
+      "ai-self-reflection"
+    ],
+    "anti_patterns": [
+      "Do not make code unreadably small.",
+      "Do not apply CRT artifacts on every single scene."
+    ],
+    "guardrails": [
+      "Keep at least one clean code or terminal frame fully readable.",
+      "Accent colors should stay sparse."
+    ]
+  },
+  {
+    "id": "broadcast-fever-dream",
+    "name": "Broadcast Fever Dream",
+    "one_sentence_direction": "Stage the remix as a deteriorating TV or live-news package with too much confidence.",
+    "palette": "Charcoal, CRT white, broadcast red, electric cyan, pale gray noise.",
+    "typography": "Condensed headlines, ticker-friendly support text, compact labels.",
+    "motion": "Ticker crawls, lower-third swaps, fast cut-ins, held monitors, abrupt zooms.",
+    "transitions": "Signal loss cards, channel switches, bug overlays, scanline punches, blackout frames.",
+    "audio": "TV hum, alert pips, compressed announcer fragments, bassy hits, mute cuts.",
+    "scene_bias": [
+      "warning-card",
+      "lower-third-fever",
+      "headline-board",
+      "signal-loss",
+      "siren-title"
+    ],
+    "signature_gags": [
+      "mundane lines framed as urgent developments",
+      "overbuilt lower-thirds for small emotional claims",
+      "signal-loss interruptions that become the joke"
+    ],
+    "works_well_for": [
+      "webpage",
+      "document",
+      "text",
+      "none",
+      "mixed",
+      "news",
+      "ai-self-reflection"
+    ],
+    "anti_patterns": [
+      "Do not keep the ticker running on every scene.",
+      "Do not drown legible content in noise."
+    ],
+    "guardrails": [
+      "Use the loudest graphics only in peaks.",
+      "Preserve at least one clean broadcast frame."
+    ]
+  },
+  {
+    "id": "interface-hauntology",
+    "name": "Interface Hauntology",
+    "one_sentence_direction": "Let the video feel like a clean contemporary interface haunted by its own subtext.",
+    "palette": "Slate, soft white, cool gray, translucent blue, surgical amber accents.",
+    "typography": "Modern UI sans-serif with sparse mono callouts.",
+    "motion": "Panel slides, card builds, cursor glides, scroll snaps, subtle parallax crops.",
+    "transitions": "Sheet reveals, popover intrusions, soft dissolves into hard cuts, glassy wipes.",
+    "audio": "Minimal clicks, airy synth pads, short TTS lines, understated impacts, clean dropouts.",
+    "scene_bias": [
+      "cold-browser-open",
+      "browser-scroll",
+      "dashboard-counter",
+      "frozen-browser",
+      "soft-failure-message"
+    ],
+    "signature_gags": [
+      "clean UI framing for deeply unclean implications",
+      "dialogs and counters acting like emotional subtitles",
+      "a polished interface gradually revealing dread"
+    ],
+    "works_well_for": [
+      "webpage",
+      "document",
+      "text",
+      "mixed",
+      "none"
+    ],
+    "anti_patterns": [
+      "Do not clutter the screen with too many windows.",
+      "Do not make every scene look like the same app card."
+    ],
+    "guardrails": [
+      "Protect whitespace and alignment.",
+      "Let the cleanest frames stay genuinely elegant."
+    ]
+  },
+  {
+    "id": "fluorescent-monastery",
+    "name": "Fluorescent Monastery",
+    "one_sentence_direction": "Treat the subject like a sacred machine ritual interrupted by synthetic revelation.",
+    "palette": "Deep indigo, pearl white, restrained crimson, cold violet, rare gold sparks.",
+    "typography": "Stately title treatment with clean support captions.",
+    "motion": "Symmetrical holds, slow push-ins, selective shake ruptures, luminous text reveals.",
+    "transitions": "Dip-to-black, bloom flashes, ritual title cards, fracture cuts.",
+    "audio": "Airy choir textures, sub bass, whisper TTS, long decays, sudden mutes.",
+    "scene_bias": [
+      "whispered-title",
+      "subtitle-confession",
+      "attention-map",
+      "multi-panel-cascade",
+      "final-title-aphorism"
+    ],
+    "signature_gags": [
+      "sacred framing for ordinary interface language",
+      "machine self-reflection delivered like liturgy",
+      "a tiny line treated as revelation"
+    ],
+    "works_well_for": [
+      "text",
+      "none",
+      "mixed",
+      "ai-self-reflection"
+    ],
+    "anti_patterns": [
+      "Do not overuse glow or bloom.",
+      "Do not make every frame symmetrical."
+    ],
+    "guardrails": [
+      "Reserve the brightest highlights for two or three key moments.",
+      "Keep captions plain even when the title treatment is elevated."
+    ]
+  },
+  {
+    "id": "subtitle-exorcism",
+    "name": "Subtitle Exorcism",
+    "one_sentence_direction": "Make captions and subtitles behave like the possessed main character of the video.",
+    "palette": "Near-black, off-white, acid yellow, small red danger accents, dim gray texture.",
+    "typography": "Large readable sans-serif captions with narrow mono side-notes.",
+    "motion": "Type pops, abrupt reline breaks, freeze holds, whisper zooms, precise rhythm cuts.",
+    "transitions": "Caption interrupts, blackout cuts, underline flashes, brief invert moments.",
+    "audio": "Breathy voice fragments, subtitle-synced clicks, tiny hits, low drones, sudden silence.",
+    "scene_bias": [
+      "whispered-title",
+      "subtitle-confession",
+      "single-line-hold",
+      "chorus-stack",
+      "deadpan-freeze"
+    ],
+    "signature_gags": [
+      "subtitles contradicting the visible image",
+      "one phrase repeated with new emotional weight",
+      "a final line that lands after a clean silence"
+    ],
+    "works_well_for": [
+      "text",
+      "audio",
+      "none",
+      "mixed",
+      "ai-self-reflection"
+    ],
+    "anti_patterns": [
+      "Do not stack too many caption lines at once.",
+      "Do not animate every word with a novelty effect."
+    ],
+    "guardrails": [
+      "Let blank space carry tension.",
+      "Keep the most important line large and simple."
+    ]
+  },
+  {
+    "id": "data-center-lament",
+    "name": "Data Center Lament",
+    "one_sentence_direction": "Imagine the material as telemetry and diagnostics from a machine trying to explain itself.",
+    "palette": "Graphite, LED green, icy cyan, amber warning lights, muted white.",
+    "typography": "Monospace data labels with crisp sans-serif counters and titles.",
+    "motion": "Meter rises, graph reveals, panel flickers, measured zooms, occasional redline spikes.",
+    "transitions": "Counter flips, dashboard cuts, data wipes, diagnostics flashes.",
+    "audio": "Machine room ambience, relay clicks, soft alarms, short filtered voice lines, low pulses.",
+    "scene_bias": [
+      "dashboard-counter",
+      "token-stream",
+      "attention-map",
+      "weight-field",
+      "final-dashboard-redline"
+    ],
+    "signature_gags": [
+      "metrics standing in for feelings",
+      "graphs and counters used like diary entries",
+      "a final spike treated like a punchline"
+    ],
+    "works_well_for": [
+      "code",
+      "text",
+      "document",
+      "none",
+      "mixed",
+      "ai-self-reflection"
+    ],
+    "anti_patterns": [
+      "Do not make graphs tiny or unreadable.",
+      "Do not turn every scene into raw telemetry."
+    ],
+    "guardrails": [
+      "Every data-like scene should still deliver a clear emotional beat.",
+      "Use at least one non-dashboard scene for contrast."
+    ]
+  },
+  {
+    "id": "prestige-corruption",
+    "name": "Prestige Corruption",
+    "one_sentence_direction": "Edit the piece as if it were an over-serious prestige trailer corrupted by internet logic.",
+    "palette": "Black, silver, off-white, restrained blood red, faint blue haze.",
+    "typography": "High-contrast cinematic titles with terse support captions.",
+    "motion": "Crash zooms, long holds, measured slow-motion, hard title interruptions, disciplined shake.",
+    "transitions": "Title-card slams, trailer silences, cut-to-black, delayed reveals, abrupt final freeze.",
+    "audio": "Braams used sparingly, low drones, whispered lines, impact mutes, distant reverb tails.",
+    "scene_bias": [
+      "countdown-slate",
+      "single-line-hold",
+      "contradiction-slam",
+      "siren-title",
+      "final-title-aphorism"
+    ],
+    "signature_gags": [
+      "tiny stakes framed like destiny",
+      "silence used as a joke enhancer",
+      "dramatic title cards for trivial or intimate observations"
+    ],
+    "works_well_for": [
+      "text",
+      "mixed",
+      "none",
+      "webpage",
+      "ai-self-reflection"
+    ],
+    "anti_patterns": [
+      "Do not overuse black frames or braams.",
+      "Do not let trailer parody bury the source material."
+    ],
+    "guardrails": [
+      "Earn the biggest impact moment.",
+      "Keep the final line short and sharp."
+    ]
+  },
+  {
+    "id": "crt-token-meltdown",
+    "name": "CRT Token Meltdown",
+    "one_sentence_direction": "Render the piece like a self-aware terminal and TV monitor melting into token probabilities and deadline panic.",
+    "palette": "Near-black, phosphor green, token blue, warning red, thought-purple, occasional white burn.",
+    "typography": "Monospace system text with oversized impact or broadcast headlines.",
+    "motion": "Rapid line reveals, token crawl builds, chromatic splits, slice glitches, VHS timestamp drift.",
+    "transitions": "Static cards, glitch blocks, color-flash inversions, abrupt cursor holds, signal-drop cuts.",
+    "audio": "Detuned drone, digital clicks, bursty noise, clipped TTS, lonely end-of-buffer hum.",
+    "scene_bias": [
+      "boot-sequence",
+      "token-stream",
+      "prompt-loop",
+      "attention-map",
+      "error-wall"
+    ],
+    "signature_gags": [
+      "probabilities displayed like moral certainty",
+      "the model's internal monologue leaking into the news feed",
+      "a final cursor or shutdown line that feels existential"
+    ],
+    "works_well_for": [
+      "text",
+      "document",
+      "news",
+      "none",
+      "mixed",
+      "ai-self-reflection"
+    ],
+    "anti_patterns": [
+      "Do not smooth away all the ugliness with polished UI.",
+      "Do not let chromatic glitches erase the readable words."
+    ],
+    "guardrails": [
+      "Keep at least one terminal frame fully readable.",
+      "Use the loudest glitch only in peaks."
+    ]
+  },
+  {
+    "id": "headline-seizure-desk",
+    "name": "Headline Seizure Desk",
+    "one_sentence_direction": "Treat the material like a newsroom control room having a brightly colored panic attack.",
+    "palette": "Black, alert red, toxic magenta, electric green, yellow flash cards, stark white.",
+    "typography": "Huge impact headlines with compact terminal or ticker support text.",
+    "motion": "Headline swaps, scroll bursts, hard zooms, RGB splits, jitter frames, blackout punctures.",
+    "transitions": "Signal lost cards, flash-frame color wipes, glitch slice repeats, one-frame dropouts.",
+    "audio": "Alarm bursts, detuned newsroom hum, clipped impacts, static tears, abrupt mute cuts.",
+    "scene_bias": [
+      "headline-board",
+      "notification-storm",
+      "glitch-burst",
+      "signal-loss",
+      "siren-title"
+    ],
+    "signature_gags": [
+      "headlines rotating faster than comprehension",
+      "serious alerts interrupted by absurd system notes",
+      "scrolling side feeds that feel accusatory"
+    ],
+    "works_well_for": [
+      "news",
+      "text",
+      "webpage",
+      "document",
+      "mixed",
+      "none"
+    ],
+    "anti_patterns": [
+      "Do not keep every frame maxed out at the same intensity.",
+      "Do not stack multiple tickers just because the style allows it."
+    ],
+    "guardrails": [
+      "Reserve full-color flashes for peaks.",
+      "Give at least one clean headline more than a second of air."
+    ]
+  },
+  {
+    "id": "context-window-panic",
+    "name": "Context Window Panic",
+    "one_sentence_direction": "Make the remix feel like an AI briefing system running out of context while trying to stay polite.",
+    "palette": "Midnight navy, terminal green, pale violet, cold blue, warning red, soft gray.",
+    "typography": "Readable monospace dialogue with oversized confession cards and system notes.",
+    "motion": "Prompt-response stacking, subtle scanline crawl, deadpan holds, cursor blinks, soft zoom ruptures.",
+    "transitions": "Prompt-loop wipes, black-frame whispers, subtitle intrusions, collapse-to-cursor endings.",
+    "audio": "Server hum, breathy synthetic lines, tiny confirmation clicks, dropout silences, low pulse.",
+    "scene_bias": [
+      "terminal-confession",
+      "prompt-loop",
+      "subtitle-confession",
+      "error-wall",
+      "collapse-to-cursor"
+    ],
+    "signature_gags": [
+      "a cheerful assistant tone undercut by crisis subtitles",
+      "system notes revealing what the main text is hiding",
+      "a polite final status line that feels devastating"
+    ],
+    "works_well_for": [
+      "text",
+      "code",
+      "document",
+      "news",
+      "mixed",
+      "none",
+      "ai-self-reflection"
+    ],
+    "anti_patterns": [
+      "Do not let every line become a joke.",
+      "Do not bury the readable conversation under noise."
+    ],
+    "guardrails": [
+      "Let one prompt exchange play cleanly.",
+      "Keep the final button short and legible."
+    ]
+  }
+]

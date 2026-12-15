@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Example: 3D title built from cubes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #06070b; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "../../templates/starter/vendor/three/build/three.module.min.js",
+    "three/addons/": "../../templates/starter/vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script type="module">
+// A title made of 3D cubes that fly in from the depth and lock into place, then a slow camera move and a light sweep.
+// The letters are drawn on a hidden canvas and every lit pixel becomes a cube, so no font file is needed. The title is
+// registered with trackText(), so `--qa` checks it like HTML text: inside the safe area and readable (contrast).
+// Rendered from the repository root so it can share the starter's lib/ (see the command below). To use it elsewhere,
+// copy templates/starter/, replace its index.html with this file and change every ../../templates/starter/ to ./
+//   node scripts/render.mjs examples/3d-title/index.html --root . --out title3d.mp4
+import { THREE, createStage, installTimeline, trackText, ease, seg, spring, rng, clamp01 } from '../../templates/starter/lib/stage.js';
+
+const DURATION = 6;
+const LINES = ['YOUR', 'TITLE']; // one or two short lines read best
+const stage = createStage({ background: 0x06070b, envIntensity: 0.7, bloom: { strength: 0.55, radius: 0.5, threshold: 0.9 } });
+const { scene, camera } = stage;
+
+// ---- the letters as a pixel mask -------------------------------------------------------------------
+const mask = document.createElement('canvas');
+mask.width = 220; mask.height = 120;
+const m = mask.getContext('2d');
+m.fillStyle = '#fff';
+m.textAlign = 'center'; m.textBaseline = 'middle';
+m.font = '900 50px "Arial Black", "Segoe UI Black", Arial, sans-serif';
+LINES.forEach((line, i) => m.fillText(line, mask.width / 2, mask.height / 2 + (i - (LINES.length - 1) / 2) * 54));
+const STEP = 2, VOXEL = 0.1; // one cube per 2x2 canvas pixels, 0.1 units wide
+const px = m.getImageData(0, 0, mask.width, mask.height).data;
+const cells = [];
+for (let y = 0; y < mask.height; y += STEP) for (let x = 0; x < mask.width; x += STEP) {
+  if (px[(y * mask.width + x) * 4 + 3] > 128) cells.push([x, y]);
+}
+const xs = cells.map(([x]) => x), ys = cells.map(([, y]) => y);
+const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+const titleW = ((Math.max(...xs) - Math.min(...xs)) / STEP + 1) * VOXEL, titleH = ((Math.max(...ys) - Math.min(...ys)) / STEP + 1) * VOXEL;
+
+// ---- one instanced mesh: a cube per cell, warm on the left to cool on the right --------------------
+const rand = rng(7);
+const cubes = new THREE.InstancedMesh(new THREE.BoxGeometry(VOXEL * 0.92, VOXEL * 0.92, VOXEL * 1.6),
+  new THREE.MeshPhysicalMaterial({ metalness: 0.35, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.2 }), cells.length);
+const warm = new THREE.Color(0xffd29a), cool = new THREE.Color(0xa8d8ff), tmpColor = new THREE.Color();
+const target = [], from = [], start = [], spin = [], spread = [];
+cells.forEach(([x, y], i) => {
+  const tx = ((x - cx) / STEP) * VOXEL, ty = (-(y - cy) / STEP) * VOXEL;
+  target.push(new THREE.Vector3(tx, ty, 0));
+  // Each cube starts far behind its place and a little off to the side, so the title assembles towards the viewer.
+  from.push(new THREE.Vector3(tx, ty * (1.6 + rand()), -9 - rand() * 7));
+  spread.push(0.2 + 0.6 * rand()); // sideways spread, scaled down in narrow frames (see update)
+  // Left to right, with some scatter: about 1.6 s from the first cube to the last.
+  start.push(0.25 + ((tx / titleW) + 0.5) * 1.1 + rand() * 0.5);
+  spin.push(new THREE.Euler((rand() - 0.5) * 6, (rand() - 0.5) * 6, (rand() - 0.5) * 6));
+  cubes.setColorAt(i, tmpColor.copy(warm).lerp(cool, (tx / titleW) + 0.5));
+});
+scene.add(cubes);
+trackText(cubes, LINES.join(' '), camera);
+
+// ---- backdrop: a soft glow behind the title (left out on a transparent background), and dust for depth -----------
+const glowTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grad.addColorStop(0, 'rgba(40,58,104,0.5)'); grad.addColorStop(1, 'rgba(40,58,104,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+})();
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false }));
+glow.position.z = -3;
+if (!stage.alpha) scene.add(glow); // with --alpha --query alpha only the title and the dust are drawn, for overlays
+const D = 600, dust = new Float32Array(D * 3);
+for (let i = 0; i < D; i++) dust.set([(rand() - 0.5) * 30, (rand() - 0.5) * 18, -4 - rand() * 20], i * 3);
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dust, 3));
+const dots = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.04, color: 0x8899bb, transparent: true, opacity: 0.6, depthWrite: false }));
+scene.add(dots);
+
+// ---- lights: a key from the upper left, and a sweep light that crosses the title once ----------------
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(-4, 5, 7);
+scene.add(key);
+scene.add(new THREE.AmbientLight(0x404858, 0.6));
+const sweep = new THREE.PointLight(0xffffff, 18, 0, 2);
+scene.add(sweep);
+
+// ---- timeline ---------------------------------------------------------------------------------------
+const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), E = new THREE.Euler();
+function update(t) {
+  // Camera distance so the title fills about 70% of the width (or 40% of the height, whichever is smaller):
+  // the same framing in landscape and portrait.
+  const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  const dist = Math.max(titleW / (0.7 * 2 * tanHalf * camera.aspect), titleH / (0.4 * 2 * tanHalf));
+  const push = 1 - 0.08 * ease.inOutSine(clamp01(t / DURATION));           // slow push in over the whole shot
+  const yaw = THREE.MathUtils.degToRad(-10 + 14 * ease.inOutSine(clamp01(t / DURATION)));
+  camera.position.set(Math.sin(yaw) * dist * push, 0.12 * dist * push, Math.cos(yaw) * dist * push);
+  camera.lookAt(0, 0, 0);
+
+  const wide = Math.min(1, camera.aspect); // a 9:16 frame has little room beside the title
+  for (let i = 0; i < cells.length; i++) {
+    const k = spring(t, start[i], { freq: 1.4, damping: 0.55 });        // 0 -> 1 with a small overshoot
+    const s = seg(t, start[i], 0.2, ease.outCubic);                    // pops in as it starts to fly
+    P.lerpVectors(from[i], target[i], k);
+    // Sideways only within the title's own width, so the flying cubes never reach the frame's edges.
+    P.x = THREE.MathUtils.clamp(P.x + from[i].x * spread[i] * wide * (1 - k), -titleW / 2, titleW / 2);
+    E.set(spin[i].x * (1 - k), spin[i].y * (1 - k), spin[i].z * (1 - k));
+    M.compose(P, Q.setFromEuler(E), S.setScalar(Math.max(s, 1e-4)));
+    cubes.setMatrixAt(i, M);
+  }
+  cubes.instanceMatrix.needsUpdate = true;
+
+  sweep.position.set(THREE.MathUtils.lerp(-titleW, titleW, ease.inOutSine(seg(t, 2.4, 2.6))), 0.4, 1.2);
+  glow.scale.set(titleW * 3.2, titleH * 4.5, 1);
+  dots.rotation.y = 0.03 * t;
+}
+
+installTimeline({ duration: DURATION, update, render: stage.render });
+</script>
+</body>
+</html>

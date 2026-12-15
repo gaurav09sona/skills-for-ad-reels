@@ -1,0 +1,19 @@
+{
+  "duration": 10.0,
+  "sample_rate": 48000,
+  "delay_rounding": "millisecond",
+  "dialogue": [
+    {"path": "media/dialogue.wav", "start": 0.0, "media_start": 0.0, "duration": 6.0, "gain_db": 0.0, "fade_in": 0.006, "fade_out": 0.01}
+  ],
+  "music": {
+    "path": "media/music.wav", "media_start": 0.0, "duration": 10.0,
+    "gain_db": -9.0, "highpass_hz": 45, "speech_notch_db": -5.0,
+    "fade_in": 0.08, "fade_out": 0.45,
+    "rise": {"start": 6.1, "end": 8.4, "to_db": -4.5}
+  },
+  "sfx": [
+    {"id": "outro-1", "path": "media/light-hit.wav", "impact_time": 7.0, "media_start": 0.0, "duration": 0.6, "peak_dbfs": -16.0, "gain_db": 0.0, "fade_in": 0.004, "fade_out": 0.06},
+    {"id": "outro-2", "path": "media/medium-hit.wav", "impact_time": 8.0, "media_start": 0.0, "duration": 0.8, "peak_dbfs": -12.0, "gain_db": 0.0, "fade_in": 0.004, "fade_out": 0.08},
+    {"id": "outro-3", "path": "media/final-hit.wav", "impact_time": 9.0, "media_start": 0.0, "duration": 0.95, "peak_dbfs": -7.0, "gain_db": 0.0, "fade_in": 0.004, "fade_out": 0.12}
+  ]
+}

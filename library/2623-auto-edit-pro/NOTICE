@@ -1,0 +1,15 @@
+川云添 · 自动剪辑 Pro
+Maintained and published by 川云添 (cytxnyu).
+Project: https://github.com/cytxnyu/chuanyuntian-auto-edit-pro
+Feedback: https://github.com/cytxnyu/chuanyuntian-auto-edit-pro/issues
+
+Project code license: MIT. Copyright and permission notices are in LICENSE.
+
+Third-party dependencies
+- Remotion: https://www.remotion.dev/license
+- HyperFrames: the optional adapter follows the selected package's terms.
+- Other dependencies retain their respective package licenses.
+
+This repository distributes code, documentation, brand assets and synthetic
+test inputs. It does not distribute private talking-head footage, portraits,
+contact QR codes or external product media.

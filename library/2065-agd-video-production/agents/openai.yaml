@@ -1,0 +1,4 @@
+interface:
+  display_name: "agd｜电影感短视频制作与分发"
+  short_description: "复用电影感剪辑、字幕校对、连续混音、成片验收与发布流程"
+  default_prompt: "用 $agd-video-production 沿用当前 HyperFrames 或 OpenMotion 工程处理这些素材，按已确认风格完成剪辑、字幕、声音和实际成片验收。"

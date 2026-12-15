@@ -1,0 +1,14 @@
+{
+  "title": "",
+  "duration": 0,
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "aspect_ratio": "16:9",
+  "style": "",
+  "budget": {"currency": "credits", "limit": 0, "spent": 0},
+  "provider": "",
+  "approval": {"adaptation": false, "bulk_generation": false, "rough_cut": false},
+  "picture_master": "",
+  "delivery_folder": "09_delivery"
+}

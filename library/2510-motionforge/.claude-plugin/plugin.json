@@ -1,0 +1,24 @@
+{
+  "name": "motionforge",
+  "displayName": "MotionForge",
+  "version": "2.1.0",
+  "description": "Config-first cinematic motion graphics in the browser — openers, promos, bumpers, intros, kinetic typography, and explainers that move like video instead of reading like a slide deck. Every project is a JSON config (style brief + scene rundown + asset manifest), and the workflow emits ready-to-paste GPT image prompts for transparent-background assets. Output is a single index.html that autoplays and loops. English rewrite of bang-motion.",
+  "author": {
+    "name": "codewithwan"
+  },
+  "license": "MIT",
+  "keywords": [
+    "motion-graphics",
+    "explainer",
+    "opener",
+    "promo",
+    "animation",
+    "kinetic-typography",
+    "gsap",
+    "three-js",
+    "video",
+    "config-first",
+    "gpt-image",
+    "ai-assets"
+  ]
+}

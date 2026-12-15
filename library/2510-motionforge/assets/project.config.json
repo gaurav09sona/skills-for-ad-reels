@@ -1,0 +1,89 @@
+{
+  "$schema": "see ../references/config-schema.md",
+  "meta": {
+    "title": "Example Opener",
+    "type": "opener",
+    "ratio": "16:9",
+    "duration": 12,
+    "fps": 60,
+    "audio": "none"
+  },
+  "brief": {
+    "theme": "a fast, precise developer tool",
+    "adjectives": ["sharp", "confident", "technical"],
+    "concept": "one-feature-demo",
+    "structureFingerprint": "one-feature-demo · 3 scenes · terminal, result card, logo · cold open on the command · logo build-on",
+    "palette": {
+      "primary": "#2F77FF",
+      "base": "#0B0E14",
+      "accent": "#7CF0C6",
+      "source": "primary + accent from the brand logo; base is a derived deep ink"
+    },
+    "fonts": { "display": "Clash Display", "support": "Inter" },
+    "backgroundSurface": "duotone-diagonal",
+    "backgroundMotion": "grid-breathing",
+    "objectStyle": "glossy-3d",
+    "emphasis": "box",
+    "transitions": ["push-through", "card-rotate-in"],
+    "signatureMotion": "cursor-driven UI reacting to clicks",
+    "specialMoment": "3D dive through the result card at the midpoint"
+  },
+  "assets": [
+    {
+      "id": "terminal",
+      "type": "image",
+      "file": "assets/terminal.png",
+      "transparent": true,
+      "source": "gpt",
+      "prompt": "glossy 3D render of a floating terminal window, dark UI, shiny plastic edges, rim light, deep blue #0B0E14 with mint #7CF0C6 accents, centered, margin around it. Transparent background, no background, isolated subject, PNG with alpha, no drop shadow on the ground, no scene, no text, no watermark.",
+      "notes": "the recurring subject; on screen scenes 0-1"
+    },
+    {
+      "id": "result-card",
+      "type": "image",
+      "file": "assets/result-card.png",
+      "transparent": true,
+      "source": "gpt",
+      "prompt": "glossy 3D render of a rounded result card with a green check, shiny plastic, rim light, deep blue #0B0E14 with mint #7CF0C6 accents, centered. Transparent background, no background, isolated subject, PNG with alpha, no drop shadow on the ground, no scene, no text, no watermark.",
+      "notes": "blooms out of the terminal at the midpoint"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "dur": 4,
+      "style": "cinematic-dark",
+      "text": { "line": "Ship faster", "tier2": "" },
+      "textDoor": "inUp",
+      "assets": ["terminal"],
+      "camera": "into",
+      "bgMotion": "grid-breathing",
+      "transitionOut": "push-through"
+    },
+    {
+      "id": "s2",
+      "start": 4,
+      "dur": 5,
+      "style": "cinematic-dark",
+      "text": { "line": "One command", "tier2": "done" },
+      "textDoor": "inLeft",
+      "assets": ["terminal", "result-card"],
+      "camera": "look",
+      "bgMotion": "grid-breathing",
+      "transitionOut": "card-rotate-in"
+    },
+    {
+      "id": "s3",
+      "start": 9,
+      "dur": 3,
+      "style": "cinematic-dark",
+      "text": { "line": "", "tier2": "" },
+      "textDoor": "inWords",
+      "assets": [],
+      "camera": "home",
+      "bgMotion": "grid-breathing",
+      "transitionOut": ""
+    }
+  ]
+}

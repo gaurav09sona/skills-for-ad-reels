@@ -1,0 +1,193 @@
+{
+  "$schema": "../../motionforge/references/config-schema.md",
+  "meta": {
+    "title": "MotionForge Promo",
+    "type": "opener",
+    "ratio": "9:16",
+    "duration": 15.6,
+    "fps": 60,
+    "audio": "none",
+    "loop": true
+  },
+  "brief": {
+    "theme": "MotionForge — config-first cinematic motion graphics tool with AI-generated assets",
+    "adjectives": [
+      "premium",
+      "clean",
+      "crafted"
+    ],
+    "concept": "gif-loop v5, in the DNA of samples/dont-push-gh: world-driven acts, everything locks in (slam + click), colour fields carry the act breaks, the close EXITS so the last frame equals the first (seamless loop)",
+    "structureFingerprint": "gif-loop · 5 acts · config card → laptop with cards on screen → colour burst + fan + logo → terminal export + phone → logo grows out of the phone → out",
+    "palette": {
+      "ground": "#F4F7FF",
+      "blue": "#4C8DFF",
+      "amber": "#FFB86B",
+      "navy": "#101322",
+      "soft": "#DCE7FF",
+      "source": "bright cream ground with soft blue/amber blobs + grain (the reference look); navy/blue/amber full-frame fields for act breaks",
+      "order": [
+        "#FFB86B",
+        "#4C8DFF"
+      ]
+    },
+    "fonts": {
+      "display": "Space Grotesk",
+      "support": "Space Grotesk"
+    },
+    "backgroundSurface": "cream ground + soft blobs + multiply grain",
+    "backgroundMotion": "blobs drift, grain jitters at 12 fps, camera shots/cuts per act",
+    "objectStyle": "flat-vector-clean cutouts + hand-built UI (config card, terminal)",
+    "emphasis": "color",
+    "transitions": [
+      "navy band slides up (act 2)",
+      "AMBER circle bursts out of the laptop 17x (act 3)",
+      "BLUE field slides in (act 3b)",
+      "terminal slides up (act 4)",
+      "navy field slides up (close) then slides away (loop)"
+    ],
+    "signatureMotion": "lockIn: back.out slam + 60 ms click, on everything",
+    "specialMoment": "the logo dives into the phone screen and grows back out as the video; the close exits and the camera returns to the t=0 framing",
+    "logoTreatment": "app-style white outline via stacked hard drop-shadows (like the reference lock mark), no box",
+    "cta": "github.com/codewithwan/motionforge"
+  },
+  "assets": [
+    {
+      "id": "emblem",
+      "type": "image",
+      "file": "assets/gen/emblem.png",
+      "transparent": true,
+      "source": "gpt",
+      "prompt": "see ASSET-PROMPT.md#emblem"
+    },
+    {
+      "id": "card-mountain",
+      "type": "image",
+      "file": "assets/gen/card-mountain.png",
+      "transparent": true,
+      "source": "gpt",
+      "prompt": "see ASSET-PROMPT.md#card-mountain"
+    },
+    {
+      "id": "card-portrait",
+      "type": "image",
+      "file": "assets/gen/card-portrait.png",
+      "transparent": true,
+      "source": "gpt",
+      "prompt": "see ASSET-PROMPT.md#card-portrait"
+    },
+    {
+      "id": "card-product",
+      "type": "image",
+      "file": "assets/gen/card-product.png",
+      "transparent": true,
+      "source": "gpt",
+      "prompt": "see ASSET-PROMPT.md#card-product"
+    },
+    {
+      "id": "device",
+      "type": "image",
+      "file": "assets/gen/device.png",
+      "transparent": true,
+      "source": "gpt",
+      "prompt": "see ASSET-PROMPT.md#device"
+    },
+    {
+      "id": "gear",
+      "type": "image",
+      "file": "assets/gen/gear.png",
+      "transparent": true,
+      "source": "gpt",
+      "prompt": "see ASSET-PROMPT.md#gear"
+    },
+    {
+      "id": "phone",
+      "type": "image",
+      "file": "assets/gen/phone.png",
+      "transparent": true,
+      "source": "gpt",
+      "prompt": "see ASSET-PROMPT.md#phone"
+    },
+    {
+      "id": "logo",
+      "type": "image",
+      "file": "assets/gen/logo.png",
+      "transparent": true,
+      "source": "user",
+      "prompt": "brand swirl mark provided by the user (blue + amber crescents around a spark)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "a1",
+      "start": 0.0,
+      "dur": 3.2,
+      "text": {
+        "line": "One config",
+        "tier2": "is the video"
+      },
+      "effect": "config card slams in, JSON lines lock in 0.1 s apart with colour swatches; camera pull-back then push",
+      "assets": [
+        "emblem"
+      ]
+    },
+    {
+      "id": "a2",
+      "start": 3.2,
+      "dur": 3.2,
+      "text": {
+        "line": "Prompt your assets",
+        "tier2": "Edit the data, the video follows"
+      },
+      "effect": "navy band; laptop slams in; mountain + portrait pop OUT of the laptop and hover above it (never inside the busy screen art); tap → portrait pops out, product lands (swap)",
+      "assets": [
+        "device",
+        "card-mountain",
+        "card-portrait",
+        "card-product"
+      ]
+    },
+    {
+      "id": "a3",
+      "start": 6.4,
+      "dur": 3.0,
+      "text": {
+        "line": "Colours",
+        "tier2": "from the config"
+      },
+      "effect": "AMBER circle bursts out of the laptop into a full field; three cards fan in; BLUE field slides in; outlined logo lands",
+      "assets": [
+        "card-mountain",
+        "card-product",
+        "card-portrait",
+        "logo"
+      ]
+    },
+    {
+      "id": "a4",
+      "start": 9.4,
+      "dur": 2.8,
+      "text": {
+        "line": "Export in",
+        "tier2": "one command"
+      },
+      "effect": "terminal slides up, `$ motionforge export` typed fast, gear + progress, done; phone lands with a tap",
+      "assets": [
+        "gear",
+        "phone"
+      ]
+    },
+    {
+      "id": "close",
+      "start": 12.2,
+      "dur": 3.4,
+      "text": {
+        "line": "MotionForge",
+        "tier2": "github.com/codewithwan/motionforge"
+      },
+      "effect": "logo dives into the phone and grows back out; navy field; wordmark + pill; hold; everything exits, field slides away, camera returns to the start framing → loop",
+      "assets": [
+        "logo"
+      ]
+    }
+  ]
+}

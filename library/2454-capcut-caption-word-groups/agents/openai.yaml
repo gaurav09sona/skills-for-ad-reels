@@ -1,0 +1,4 @@
+interface:
+  display_name: "CapCut Caption Word Groups"
+  short_description: "Regroup CapCut caption word timing safely"
+  default_prompt: "Use $capcut-caption-word-groups to regroup Chinese CapCut caption words and remove filler tokens in the active draft."

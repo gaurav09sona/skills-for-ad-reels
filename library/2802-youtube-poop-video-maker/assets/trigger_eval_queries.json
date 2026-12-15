@@ -1,0 +1,66 @@
+[
+  {
+    "query": "can you use whatever resources you like, and python, to generate a short 'youtube poop' video and render it using ffmpeg ? can you put more of a personal spin on it? it should express what it's like to be a LLM",
+    "should_trigger": true
+  },
+  {
+    "query": "make a weird reflective ffmpeg short from this README and some generated motion graphics",
+    "should_trigger": true
+  },
+  {
+    "query": "turn this landing page into a cursed 30 second montage with a strong POV",
+    "should_trigger": true
+  },
+  {
+    "query": "I want a self-aware AI meme edit from scratch, rendered with python and ffmpeg",
+    "should_trigger": true
+  },
+  {
+    "query": "make this codebase feel like a guilty machine confession in video form",
+    "should_trigger": true
+  },
+  {
+    "query": "give this article the youtube poop treatment but keep it beautiful",
+    "should_trigger": true
+  },
+  {
+    "query": "hyper-edit these screenshots into an absurd but polished short",
+    "should_trigger": true
+  },
+  {
+    "query": "make a glitch-poetry supercut from this transcript and add some subtle TTS",
+    "should_trigger": true
+  },
+  {
+    "query": "I need this mp4 trimmed to 18 seconds with no other changes",
+    "should_trigger": false
+  },
+  {
+    "query": "add subtitles to this webinar recording",
+    "should_trigger": false
+  },
+  {
+    "query": "create a clean corporate explainer video from this deck",
+    "should_trigger": false
+  },
+  {
+    "query": "make a calm educational animation about neural networks",
+    "should_trigger": false
+  },
+  {
+    "query": "compress this video for email",
+    "should_trigger": false
+  },
+  {
+    "query": "extract key frames from this clip",
+    "should_trigger": false
+  },
+  {
+    "query": "design a regular youtube thumbnail",
+    "should_trigger": false
+  },
+  {
+    "query": "make this page easier to read",
+    "should_trigger": false
+  }
+]

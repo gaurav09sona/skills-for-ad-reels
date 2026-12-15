@@ -1,0 +1,76 @@
+========================================================================
+scan_promo.py -- promotional / no-content candidates (READ-ONLY)
+========================================================================
+scanned 353 tutorials in C:\Users\KABUM\.claude\skills\unreal-sidekick\tutorials
+threshold 50 | 5 candidate(s) (5 allowlisted) | 9 structural-only
+score distribution: max 105 | p95 40 | median 0 | zero-score 226
+
+ 105  unreal-engine-black-eye-cameras-behind-the-lens.md  [ALLOWLISTED]
+        - notes: calls it promotional/advertising (+30)
+        - notes: says there is no technical content (+30)
+        - Key Steps has only 0 item(s) (+20)
+        - only 0 distinct node/tool names in the node section (+25)
+        REASON: DEMOTE (A4/A6). Testimonial reel -- zero technique, real provenance value. Tags stripped and summary marked so it cannot win 'how do I' camera queries. Plugin coverage is wanted (Gotcha #7).
+
+  87  unreal-engine-black-eye-cameras-car-camera-intro.md  [ALLOWLISTED]
+        - notes: calls it promotional/advertising (+30)
+        - YouTube, 77s -- under the 180s floor where check #9 never runs (+25)
+        - Key Steps has only 0 item(s) (+20)
+        - only 8 distinct node/tool names in the node section (+12)
+        REASON: DEMOTE (A4/A6). Teaser that names real features and now explicitly points at the full car-cameras tutorial in this library.
+
+  70  ue5-filmmaking-series-xꙩdus-animatic-to-teaser---real-time-micro-budget-movies.md  [ALLOWLISTED]
+        - notes: says it is not a real tutorial (+20)
+        - YouTube, 111s -- under the 180s floor where check #9 never runs (+25)
+        - only 4 distinct node/tool names in the node section (+25)
+        REASON: DEMOTE (A4/A6). Channel update, but carries a real 5-step production pipeline (animatic -> teaser cut -> sound -> live plates -> final pixel). Kept as a pipeline reference, labelled not-a-tutorial.
+
+  50  survive-the-vfx-war-battle-ready-skills-you-need-for-virtual-production-in-2026-.md  [ALLOWLISTED]
+        - notes: says there is no step-by-step (+25)
+        - only 2 distinct node/tool names in the node section (+25)
+        REASON: KEEP (A4) -- false positive. A 59m37s NCSU guest lecture by an ILM compositor. Flagged only because its notes honestly say 'no step-by-step UE technical content'. Real career and tooling knowledge; simply not a technique tutorial.
+
+  50  unreal-engine-for-filmmakers---create-cinematic-3d-worlds-for-free-course-in-des.md  [ALLOWLISTED]
+        - notes: announces a course, in the opening lines (+25)
+        - only 0 distinct node/tool names in the notes (no node section at all) (+25)
+        REASON: KEEP (A4) -- false positive of the 'announces a course' signal. It reads as an announcement but is a real 12m38s tutorial with 11 sections: full Quixel Bridge walkthrough and a UE lighting setup.
+
+========================================================================
+STRUCTURAL-ONLY -- scored at or above threshold but the extraction
+never called this promotional. NOT candidates.
+========================================================================
+These fired only corroborating signals: short video, thin Key Steps,
+few named nodes. That is also the exact shape of a legitimate
+short-form feature tutorial -- one minute, one feature, a handful of
+concrete steps -- which is how most plugin and add-on documentation
+is published. Default KEEP. Look here only for an entry that is BOTH
+structurally empty AND teaches nothing.
+
+  70  how-to-get-precision-control-in-davinci-resolve---use-shift-drag.md  (key steps 2, named terms 4)
+  70  unreal-engine-black-eye-cameras-multiple-targets-on-a-character.md  (key steps 0, named terms 4)
+  70  unreal-engine-black-eye-cameras-v117-switcher-pilot.md  (key steps 0, named terms 4)
+  57  unreal-engine-black-eye-cameras-november-release.md  (key steps 0, named terms 5)
+  50  beginner-water-tool-tutorial-for-ue5.md  (key steps 7, named terms 3)
+  50  unreal-engine-black-eye-cameras-change-anims-the-cameras-are-fine.md  (key steps 5, named terms 2)
+  50  unreal-engine-black-eye-cameras-dynamic-dialog-intro.md  (key steps 5, named terms 4)
+  50  unreal-engine-black-eye-cameras-follow-component-dwell-radius.md  (key steps 5, named terms 4)
+  50  unreal-engine-black-eye-cameras-multiple-follow-and-look-at-modules.md  (key steps 5, named terms 3)
+
+------------------------------------------------------------------------
+This tool WRITES NOTHING and DECIDES NOTHING. Every candidate above
+needs hand triage: REMOVE (pure promo) / DEMOTE (real content, oversold
+tags) / KEEP (false positive or deliberate gap-filler). Record the
+decisions in PROMO_ENTRY_CLEANUP_PLAN.md Findings -- batches A4/A5.
+
+========================================================================
+NEAR-MISS BAND (score 40-49) -- below threshold, context only
+========================================================================
+The threshold has a soft edge. TRIAGE RULE: once ONE member of a series or
+product family is flagged, triage the WHOLE family -- that rule found three
+mis-scored files in A4 that the ranked list alone never would have.
+
+  45  ai-real-time-and-surviving-hollywoods-vfx-industry-for-30-years.md
+  45  lip-sync-in-unreal-engine.md [structural-only]
+  43  unreal-engine-vfx-breakdown---ragdoll-opening-shot.md [structural-only]
+  42  introducing-easywaterscape-for-unreal-engine-5.md
+  40  how-to-get-pro-motion-capture-for-metahumans-on-a-budget-in-unreal-engine-5.md

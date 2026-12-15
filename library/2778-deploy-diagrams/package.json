@@ -1,0 +1,27 @@
+{
+  "name": "deploy-diagrams",
+  "version": "1.0.0",
+  "description": "Portable agent skill for building Deploy-style animated SVG system diagrams (self-contained HTML embeds + GIF export).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "shot": "node scripts/screenshot.js",
+    "minify": "node scripts/minify_embed.js",
+    "gif": "node scripts/record_gif.js",
+    "postinstall": "echo 'Run: npx playwright install chromium   (and ensure ffmpeg is on PATH for gif export)'"
+  },
+  "dependencies": {
+    "playwright": "^1.44.0"
+  },
+  "keywords": [
+    "svg",
+    "animation",
+    "webflow",
+    "embed",
+    "agent-skill",
+    "dataviz",
+    "gif"
+  ]
+}

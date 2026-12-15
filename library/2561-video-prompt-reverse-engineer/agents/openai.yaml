@@ -1,0 +1,3 @@
+interface:
+  display_name: "Video Prompt Reverse Engineer"
+  short_description: "Reverse reference videos into concrete AI video prompts"

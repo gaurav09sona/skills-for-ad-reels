@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!--
+  Example: Animated shape with keyframes
+  ============================================
+  - 1080x1080 square canvas
+  - 3 seconds total
+  - 30 fps
+  - One star that:
+    * Fades in (opacity 0 → 1) over 0.5s with ease-out
+    * Rotates 360° continuously (linear)
+    * Scales up from 0.5 to 1.0 with ease-in-out
+  - Uses cubicBezier easings (CSS-compatible)
+-->
+<scene title="Animated Star"
+       width="1080" height="1080"
+       exportWidth="1920" exportHeight="1080"
+       bgcolor="#FF000000"
+       totalTime="3000"
+       fps="30"
+       modifiedTime="1700000000000"
+       amver="106"
+       ffver="101"
+       am="com.alightcreative.motion/5.0.0"
+       amplatform="android">
+
+  <shape id="1"
+         label="Spinning Star"
+         startTime="0"
+         endTime="3000"
+         fillType="color"
+         s=".star">
+
+    <transform>
+      <location value="540.000000,540.000000" />
+
+      <!-- Scale animates from 0.5 to 1.0 with ease-in-out -->
+      <scale type="vec2">
+        <kf t="0.000000" v="0.500000,0.500000" />
+        <kf t="0.333000" v="1.000000,1.000000" e="cubicBezier 0.42 0.0 0.58 1.0" />
+      </scale>
+
+      <!-- Rotation animates 0 to 360 continuously (linear) -->
+      <rotation type="float">
+        <kf t="0.000000" v="0.000000" />
+        <kf t="1.000000" v="360.000000" />
+      </rotation>
+
+      <!-- Opacity fades in -->
+      <opacity type="float">
+        <kf t="0.000000" v="0.000000" />
+        <kf t="0.166000" v="1.000000" e="cubicBezier 0.0 0.0 0.58 1.0" />
+      </opacity>
+    </transform>
+
+    <fillColor value="#FFFF8800" />
+
+    <!-- Shape params (star geometry) -->
+    <property name="pointCount"   type="float" value="5.000000" />
+    <property name="outerRadius"  type="float" value="200.000000" />
+    <property name="innerRadius"  type="float" value="100.000000" />
+    <property name="offsetAngle"  type="float" value="0.000000" />
+
+  </shape>
+
+</scene>

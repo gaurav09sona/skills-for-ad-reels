@@ -1,0 +1,46 @@
+{
+  "title": "Generated Demo Scene",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_ms": 3000,
+  "layers": [
+    {
+      "type": "shape",
+      "shape": ".rect",
+      "label": "Fade-in Rect",
+      "fill": "#FF00BFFF",
+      "start_ms": 0,
+      "end_ms": 3000,
+      "transform": {
+        "location": [540, 960],
+        "opacity": [
+          {"t": 0.0, "v": 0.0, "e": "linear"},
+          {"t": 0.3, "v": 1.0, "e": "cubicBezier 0.0 0.0 0.58 1.0"}
+        ]
+      },
+      "properties": {
+        "size": {"type": "vec2", "value": "400.000000,400.000000"}
+      }
+    },
+    {
+      "type": "shape",
+      "shape": ".circle",
+      "label": "Spinning Circle",
+      "fill": "#FFFF8800",
+      "start_ms": 500,
+      "end_ms": 3000,
+      "blend_mode": "screen",
+      "transform": {
+        "location": [540, 960],
+        "rotation": [
+          {"t": 0.0, "v": 0.0},
+          {"t": 1.0, "v": 360.0}
+        ]
+      },
+      "properties": {
+        "size": {"type": "vec2", "value": "300.000000,300.000000"}
+      }
+    }
+  ]
+}

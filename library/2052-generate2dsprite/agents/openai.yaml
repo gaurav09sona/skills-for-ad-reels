@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate 2D Sprite"
+  short_description: "Pixel sprites, clean HD props, bundles, and transparent GIFs."
+  default_prompt: "Use $generate2dsprite to create one usable asset first, inspect it at the intended scale, and add postprocessing, sheets, or a bundle only when the requested runtime role needs them."

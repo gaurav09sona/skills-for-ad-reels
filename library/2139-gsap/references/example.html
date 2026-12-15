@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSAP — timeline + ScrollTrigger demo</title>
+<style>
+  :root {
+    --bg: #0f1113;
+    --surface: #17191c;
+    --fg: #f2f1ee;
+    --muted: #8d9096;
+    --border: #262a2e;
+    --accent: #4de6a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Charter", "Iowan Old Style", Georgia, serif;
+  }
+  header {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 40px;
+  }
+  .eyebrow {
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0;
+  }
+  h1 {
+    font-size: clamp(32px, 6vw, 56px);
+    margin: 10px 0 0;
+    max-width: 14ch;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  p.lead {
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    color: var(--muted);
+    max-width: 46ch;
+    margin-top: 14px;
+    opacity: 0;
+  }
+  section.panel {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid var(--border);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    width: min(680px, calc(100vw - 48px));
+  }
+  .stat {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    background: var(--surface);
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .stat .num {
+    font-family: ui-monospace, monospace;
+    font-size: 22px;
+    color: var(--accent);
+  }
+  .stat .label { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  footer {
+    padding: 24px 40px 60px;
+    font-family: -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header data-od-id="hero">
+  <div class="eyebrow">gsap.timeline()</div>
+  <h1>One entrance timeline, one scroll-linked reveal</h1>
+  <p class="lead">
+    The hero plays a three-step timeline on load (eyebrow → heading →
+    lead). Scroll down and the stat row reveals via ScrollTrigger's
+    <code>batch()</code> — same duration/easing language as the hero, no
+    second motion vocabulary introduced.
+  </p>
+</header>
+
+<section class="panel" data-od-id="stats-panel">
+  <div class="stats">
+    <div class="stat"><div class="num">150ms</div><div class="label">Default UI duration</div></div>
+    <div class="stat"><div class="num">3–6</div><div class="label">Items per stagger group</div></div>
+    <div class="stat"><div class="num">1</div><div class="label">Motion language per page</div></div>
+  </div>
+</section>
+
+<footer>
+  Reduced-motion users get the same content in its final state instantly
+  — see <code>gsap.matchMedia()</code> below.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    // Reduced motion: land in the final state instantly, no travel.
+    gsap.set(".eyebrow, h1, p.lead, .stat", { opacity: 1, y: 0 });
+  });
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const tl = gsap.timeline({ defaults: { ease: "power2.out", duration: 0.6 } });
+    tl.to(".eyebrow", { opacity: 1 })
+      .to("h1", { opacity: 1, y: 0 }, "-=0.35")
+      .to("p.lead", { opacity: 1 }, "-=0.3");
+
+    ScrollTrigger.batch(".stat", {
+      start: "top 85%",
+      onEnter: (batch) =>
+        gsap.to(batch, { opacity: 1, y: 0, stagger: 0.08, duration: 0.5, ease: "power2.out", overwrite: true }),
+    });
+
+    return () => tl.kill();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+Apple-style 20s Vertical Intro — Design Brief & Storyboard
+=========================================================
+
+BRIEF
+-----
+- 20 seconds, 1080×1920 vertical
+- Smooth, rich, elegant (Apple-style)
+- NO neon colors or neon gradients (BANNED)
+- Use shapes for the Apple-style intro
+- Proper text (no overlap, no out-of-canvas)
+- Proper keyframes with consistent easing
+
+PALETTE (strict, no neon)
+-------------------------
+- Background:    #FF1D1D1F  (Apple space gray)
+- Black overlay: #FF000000  (pure black, for fade in/out)
+- Primary shape: #FFF5F5F7  (Apple cloud white)
+- Primary text:  #FFFFFFFF  (pure white)
+- Accent text:   #FF86868B  (Apple gray)
+
+EASING FAMILY (Apple-style, no bouncy/elastic)
+----------------------------------------------
+- Primary motion: cubicBezier 0.42 0.0 0.58 1.0  (ease-in-out)
+- Entrances:      cubicBezier 0.0 0.0 0.2 1.0    (decel)
+- Exits:          cubicBezier 0.4 0.0 1.0 1.0    (accel)
+
+STORYBOARD (20s = 20000ms, 5 beats)
+-----------------------------------
+Beat 1 (0-3s):    Fade in from black, white circle appears at upper third
+Beat 2 (3-7s):    Circle holds, "Designed" text fades in below
+Beat 3 (7-11s):   Text changes to "in California"
+Beat 4 (11-15s):  Text changes to "Crafted with care"
+Beat 5 (15-20s):  Circle gracefully scales up + fades, "Apple Style" hero text appears center, slow fade to black
+
+CANVAS POSITIONING (1080×1920)
+------------------------------
+Safe zone: x ∈ [80, 1000], y ∈ [80, 1840]
+- Circle: (540, 760), size 360×360 → bounds x[360,720] y[580,940] ✓
+- Secondary text: (540, 1240), wrap 900 → text region x[90,990] y[1212,1268] ✓
+- Hero text: (540, 960), wrap 900 → centered, no overflow ✓
+
+LAYERS (z-order, BG first)
+--------------------------
+1. BG rect (deep gray, full duration, static)
+2. Opening black overlay (0-1500ms, fades out)
+3. Main white circle (full duration, scale + opacity animated)
+4. Text "Designed" (3000-7000ms)
+5. Text "in California" (7000-11000ms)
+6. Text "Crafted with care" (11000-15000ms)
+7. Text "Apple Style" (15000-20000ms, hero)
+
+NON-OVERLAP VERIFICATION
+------------------------
+- Text layers 4-7 do not overlap in time (sequential windows)
+- Text layers 4-6 share position (540, 1240) but never overlap in time
+- Text 7 at (540, 960) — different position from 4-6, no spatial overlap
+- Circle at (540, 760) — 480px above text 4-6, no overlap
+- Circle has faded out (opacity=0 by 17000ms) before final text holds
+
+NORMALIZED KEYFRAME COMPUTATION
+-------------------------------
+Layer 2 (0-1500ms):        t = ms / 1500
+Layer 3 (0-20000ms):       t = ms / 20000
+Layer 4 (3000-7000ms):     t = (ms - 3000) / 4000
+Layer 5 (7000-11000ms):    t = (ms - 7000) / 4000
+Layer 6 (11000-15000ms):   t = (ms - 11000) / 4000
+Layer 7 (15000-20000ms):   t = (ms - 15000) / 5000
+
+All t values verified to be in [0, 1] and strictly increasing within each property.

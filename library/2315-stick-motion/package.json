@@ -1,0 +1,15 @@
+{
+  "name": "stick-motion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent skill: a jointed 2D stick-figure rig (FK arms, IK legs, foot-locked walk cycle) for motion graphics agents.",
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/snap.mjs"
+  },
+  "license": "MIT",
+  "homepage": "./SKILL.md",
+  "optionalDependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}
