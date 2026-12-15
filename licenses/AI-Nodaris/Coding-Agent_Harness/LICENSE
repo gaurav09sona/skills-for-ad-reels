@@ -1,0 +1,43 @@
+Nodaris Harness Licence
+
+Copyright (c) 2026 Nodaris AI. All rights reserved.
+
+This licence covers the Nodaris coding-agent harness in this repository: the engine, installer, packs, skills,
+rules, documentation and every file in the repository except the third-party components listed in NOTICE.md, which
+are governed by their own licences (the "Software").
+
+1. Ownership. The Software is the confidential and proprietary property of Nodaris AI. No rights are granted except
+   those stated here.
+
+2. Who may use it. The following people may install, run, copy and modify the Software, only for work carried out for
+   Nodaris AI:
+   a. employees and contractors of Nodaris AI; and
+   b. people and organisations that Nodaris AI has authorised in writing, within the scope of that authorisation.
+
+3. What is not permitted. Unless Nodaris AI agrees in writing, you may not:
+   a. publish, distribute, sublicense, sell, rent or otherwise make the Software available to anyone who is not
+      permitted under section 2;
+   b. use the Software, or knowledge gained from its non-public parts, to build a product that competes with it;
+   c. remove or change this licence, NOTICE.md or any copyright notice;
+   d. use the Software to process patient data except in the way its documentation and Nodaris AI's policies allow.
+
+4. Contributions. Changes you make to the Software are covered by your agreement with Nodaris AI. Where no agreement
+   covers them, you grant Nodaris AI a perpetual, worldwide, irrevocable, royalty-free licence to use, copy, modify,
+   distribute and sublicense them, including as part of products and models Nodaris AI offers to others.
+
+5. Data the Software shares. Team sync is off unless you turn it on, and it shares only what docs/TEAM-DATA.md
+   describes. Nodaris AI may use that data to improve the Software and, where contracts allow, to build datasets and
+   models, as that document describes.
+
+6. Other terms. Nodaris AI may offer the Software, or parts of it, to others under different terms.
+
+7. Ending. Your permission under section 2 ends when your work for Nodaris AI ends or your authorisation is withdrawn.
+   You must then stop using the Software and delete your copies, except where the law requires you to keep them.
+
+8. No warranty. The Software is provided "as is", without warranty of any kind, express or implied, including
+   warranties of merchantability, fitness for a particular purpose and non-infringement.
+
+9. Limitation of liability. To the extent the law allows, Nodaris AI is not liable for any claim, damages or other
+   liability arising from the Software or its use.
+
+Questions about this licence go to the maintainers named in .github/CODEOWNERS.

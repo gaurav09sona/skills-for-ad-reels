@@ -1,0 +1,31 @@
+# Licença Dual (Dual Licensing) - OctoBox Control
+
+A **OctoBox Control** é disponibilizada sob um modelo de **Licenciamento Dual**. Você pode escolher entre duas licenças diferentes, dependendo do seu caso de uso:
+
+---
+
+## 🌎 1. Uso de Código Aberto (AGPLv3)
+
+Para uso não comercial, acadêmico, ou por organizações que **desejam e podem compartilhar suas modificações**, o software é licenciado sob a **GNU Affero General Public License v3 (AGPLv3)**.
+
+*   **Regra de Ouro**: Se você modificar o OctoBox e disponibilizá-lo em uma rede (SaaS), você **deve** disponibilizar o código-fonte das suas modificações ao público sob a mesma licença AGPLv3.
+*   O texto completo da AGPLv3 pode ser encontrado no arquivo [LICENSE-AGPL](./LICENSE-AGPL) deste repositório.
+
+---
+
+## 💼 2. Licença Comercial (Proprietária)
+
+Se você deseja incorporar o OctoBox Control em um produto proprietário, utilizá-lo sem as restrições de compartilhamento de código da AGPLv3, ou necessita de suporte e garantias corporativas, **uma Licença Comercial é necessária**.
+
+*   **Ideal para**: Empresas que querem integrar o sistema a soluções fechadas ou customizadas para clientes sem abrir o código-fonte.
+*   **Como Adquirir**: Entre em contato com os mantenedores do projeto para negociar os termos de uso comercial.
+
+---
+
+### ❓ Qual licença devo escolher?
+
+*   ✅ **Escolha AGPLv3** se você está rodando o sistema internamente no seu próprio box de Crossfit e não vai revendê-lo como um SaaS fechado.
+*   ✅ **Escolha Comercial** se você é uma agência ou startup vendendo o OctoBox como seu próprio produto "White Label" sem querer abrir suas customizações.
+
+---
+*Copyright (c) 2026 OctoBox Control Contributors.*

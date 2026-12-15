@@ -1,0 +1,9 @@
+Copyright (c) 2026 J3vb. All rights reserved.
+
+This repository and everything in it (code, art, sound, text and data) may not
+be copied, changed, shared or used without written permission from the
+copyright holder.
+
+Third-party parts keep their own licences. They are listed in docs/CREDITS.md
+(for example the GUT test addon in addons/gut/, which is MIT licensed and
+ships its own LICENSE file).
